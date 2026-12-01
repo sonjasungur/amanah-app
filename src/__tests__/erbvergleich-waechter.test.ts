@@ -82,7 +82,12 @@ describe("Erbvergleich-Wächter", () => {
 
   it("keine Funktion der App hängt heute vom Erbvergleich ab – auch nicht über Wortvorkommen oder zusammengesetzte Pfade", () => {
     const nutzer = alle.filter((f) => /erbvergleich/i.test(readFileSync(f, "utf8"))).map(rel);
-    expect(nutzer.filter((f) => !ERLAUBTE_NUTZER.includes(f))).toEqual([]);
+    expect(
+      nutzer.filter((f) => !ERLAUBTE_NUTZER.includes(f)),
+      "Diese Dateien erwähnen den gesperrten Erbvergleich. Bitte nicht den Test abschwächen: Vorhaben an Strang D bzw. die Koordination melden. " +
+        "Freigabe nur nach Kanzlei- und Fachpersonenprüfung (R4 §1/§6) durch Eintrag der Datei in ERLAUBTE_NUTZER dieses Tests (nur Server-Dateien, nur Import von @/lib/erbvergleich); " +
+        "bloße Erwähnungen (Texte, Kommentare) bis dahin umformulieren."
+    ).toEqual([]);
   });
 
   it("kein App-Code importiert Testdateien oder Test-Helfer (kein Umweg über src/__tests__)", () => {
