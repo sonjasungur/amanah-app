@@ -182,6 +182,13 @@ export function validateProductionEnv(env = process.env) {
   }
 
   errors.push(...collectProductionAiErrors(env));
+  // Fable M4: a staging label in production would switch off staging-only checks and the runtime AI block.
+  if (env.AMANAH_DEPLOYMENT_ENV?.trim() === "staging") {
+    errors.push("AMANAH_DEPLOYMENT_ENV=staging is not allowed in production");
+  }
+  if (env.NEXT_PUBLIC_AMANAH_ENVIRONMENT?.trim() === "staging") {
+    errors.push("NEXT_PUBLIC_AMANAH_ENVIRONMENT=staging is not allowed in production");
+  }
 
   if (!env.NEXT_PUBLIC_SITE_URL?.trim() && !env.NEXT_PUBLIC_APP_URL?.trim()) {
     warnings.push("NEXT_PUBLIC_SITE_URL or NEXT_PUBLIC_APP_URL should be set");

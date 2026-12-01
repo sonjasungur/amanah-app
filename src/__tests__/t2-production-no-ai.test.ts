@@ -86,3 +86,31 @@ describe("T-2 both validators agree", () => {
     expect(validateTs(env).errors).toEqual((validateMjs as Validator)(env).errors);
   });
 });
+
+describe("T-2 production check rejects staging labels (Fable M4)", () => {
+  it.each(validators)("%s", (_name, validate) => {
+    for (const patch of [{ AMANAH_DEPLOYMENT_ENV: "staging" }, { NEXT_PUBLIC_AMANAH_ENVIRONMENT: "staging" }]) {
+      const r = validate({ ...validEnv, ...patch });
+      expect(r.valid).toBe(false);
+      expect(r.errors.some((e) => e.includes("=staging is not allowed in production"))).toBe(true);
+    }
+  });
+
+  it("the staging check still accepts its own label but refuses the production database and domain", async () => {
+    const { validateStagingEnv } = await import("../../scripts/validate-staging-env.mjs");
+    const base = {
+      ...validEnv,
+      AMANAH_DEPLOYMENT_ENV: "staging",
+      NEXT_PUBLIC_AMANAH_ENVIRONMENT: "staging",
+      AMANAH_REGISTRATION_ALLOWED_DOMAINS: "staging.invalid",
+      DATABASE_URL: "postgresql://amanah_staging:supersecretlongpass@postgres:5432/amanah_staging",
+      NEXT_PUBLIC_SITE_URL: "https://amanah-test.mscisystems.com",
+    };
+    const ok = validateStagingEnv(base);
+    expect(ok.errors.filter((e: string) => /staging is not allowed|production database|production domain/.test(e))).toEqual([]);
+    expect(validateStagingEnv({ ...base, DATABASE_URL: "postgresql://amanah:supersecretlongpass@postgres:5432/amanah" }).errors).toContain(
+      "Staging must not use the production database name",
+    );
+    expect(validateStagingEnv({ ...base, AMANAH_PUBLIC_BASE_URL: "https://wasiyya.de" }).errors).toContain("Staging must not use the production domain");
+  });
+});

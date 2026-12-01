@@ -72,10 +72,24 @@ if [[ -f "$ENV_FILE" ]]; then
       rules|none|disabled|off) pass "AI provider ${AMANAH_AI_PROVIDER:-rules} (no AI processing)" ;;
       *) fail "AI provider ${AMANAH_AI_PROVIDER} is not allowed in production (T-2)" ;;
     esac
-    case "${AMANAH_AI_ENABLED:-false}" in
-      false|0|"") pass "AMANAH_AI_ENABLED off" ;;
-      *) fail "AMANAH_AI_ENABLED must be false in production (T-2)" ;;
+    case "${AI_PROVIDER:-rules}" in
+      rules|none|disabled|off) : ;;
+      *) fail "AI_PROVIDER ${AI_PROVIDER} is not allowed in production (T-2)" ;;
     esac
+    for v in AMANAH_AI_ENABLED AI_ENABLED NEXT_PUBLIC_AMANAH_AI_ENABLED; do
+      case "${!v:-false}" in
+        false|0|off|no|"") pass "$v off" ;;
+        *) fail "$v must be false in production (T-2)" ;;
+      esac
+    done
+    case "${AMANAH_EMBEDDING_PROVIDER:-none}" in none|disabled|off|"") : ;; *) fail "AMANAH_EMBEDDING_PROVIDER must be none (T-2)" ;; esac
+    case "${AMANAH_KNOWLEDGE_RETRIEVAL:-keyword}" in keyword|"") : ;; *) fail "AMANAH_KNOWLEDGE_RETRIEVAL must be keyword (T-2)" ;; esac
+    while IFS= read -r name; do
+      if [[ -n "${!name:-}" ]]; then fail "$name must not be set in production (T-2, value not logged)"; fi
+    done < <(compgen -e | grep -E '^(OPENAI|AZURE_OPENAI|ANTHROPIC|CLAUDE|GEMINI|GOOGLE_AI|GOOGLE_GENERATIVE_AI|MISTRAL|COHERE|GROQ|HUGGINGFACE|HF|TOGETHER|PERPLEXITY|DEEPSEEK|XAI|AMANAH_AI|AI)_(API_)?(KEY|TOKEN|SECRET)$' || true)
+    for v in AMANAH_DEPLOYMENT_ENV NEXT_PUBLIC_AMANAH_ENVIRONMENT; do
+      if [[ "${!v:-}" == "staging" ]]; then fail "$v=staging is not allowed in production"; fi
+    done
   fi
 
   # T-2 (Owner 01.12.2026): keine KI-Verarbeitung von Kundendaten in Produktion.

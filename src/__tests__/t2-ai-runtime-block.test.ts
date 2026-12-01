@@ -116,3 +116,32 @@ describe("T-2 every /api/ai route answers 404 in production", () => {
     }
   });
 });
+
+describe("T-2 a staging label cannot switch the block off for production data (Fable M4)", () => {
+  const prodDb = "postgresql://amanah:x@postgres:5432/amanah?schema=public";
+  it.each([
+    ["AMANAH_DEPLOYMENT_ENV", { AMANAH_DEPLOYMENT_ENV: "staging", AMANAH_SERVER_STORAGE: "postgres", DATABASE_URL: prodDb }],
+    ["NEXT_PUBLIC_AMANAH_ENVIRONMENT", { NEXT_PUBLIC_AMANAH_ENVIRONMENT: "staging", AMANAH_SERVER_STORAGE: "postgres", DATABASE_URL: prodDb }],
+    ["production domain", { AMANAH_DEPLOYMENT_ENV: "staging", AMANAH_PUBLIC_BASE_URL: "https://wasiyya.de" }],
+    ["www domain", { NEXT_PUBLIC_AMANAH_ENVIRONMENT: "staging", NEXT_PUBLIC_SITE_URL: "https://www.wasiyya.de/" }],
+  ])("staging label + %s: start refused, switches off, routes 404", async (_l, patch) => {
+    const env = { ...prodBase, ...aiOn, ...patch } as unknown as NodeJS.ProcessEnv;
+    expect(decideAiAtStart(env, true).decision).toBe("refuse");
+    stub(env as Env);
+    expect(isAiEnabled()).toBe(false);
+    const mod = await import("@/app/api/ai/status/route");
+    expect((await mod.GET()).status).toBe(404);
+  });
+
+  it("real staging (own database and domain) keeps its switches", () => {
+    const env = {
+      ...prodBase,
+      ...aiOn,
+      AMANAH_DEPLOYMENT_ENV: "staging",
+      AMANAH_SERVER_STORAGE: "postgres",
+      DATABASE_URL: "postgresql://amanah_staging:x@postgres:5432/amanah_staging",
+      AMANAH_PUBLIC_BASE_URL: "https://amanah-test.mscisystems.com",
+    } as unknown as NodeJS.ProcessEnv;
+    expect(decideAiAtStart(env, true).decision).toBe("ok");
+  });
+});

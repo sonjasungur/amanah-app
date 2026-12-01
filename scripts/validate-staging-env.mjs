@@ -21,7 +21,19 @@ const ALLOWED_IN_STAGING = [
   "AMANAH_DEV_OUTBOX must not",
   "AMANAH_INTERNAL_TOOLS must not",
   "AMANAH_STAGING_DIRECT_LOGIN must not",
+  "AMANAH_DEPLOYMENT_ENV=staging is not allowed",
+  "NEXT_PUBLIC_AMANAH_ENVIRONMENT=staging is not allowed",
 ];
+// Fable M4: staging must never point at production data (same markers as src/lib/ai/production-guard.ts).
+const PRODUCTION_DATABASE_NAME = "amanah";
+const PRODUCTION_HOSTS = ["wasiyya.de", "www.wasiyya.de"];
+function hostOf(url) {
+  try {
+    return url ? new URL(url).hostname.toLowerCase() : "";
+  } catch {
+    return "";
+  }
+}
 
 function databaseName(url) {
   try {
@@ -37,6 +49,12 @@ export function validateStagingEnv(env = process.env) {
   const warnings = [...base.warnings];
 
   if (env.AMANAH_DEPLOYMENT_ENV !== "staging") errors.push("AMANAH_DEPLOYMENT_ENV must be staging");
+  if (databaseName(env.DATABASE_URL ?? "") === PRODUCTION_DATABASE_NAME) {
+    errors.push("Staging must not use the production database name");
+  }
+  if ([env.AMANAH_PUBLIC_BASE_URL, env.NEXT_PUBLIC_SITE_URL, env.NEXT_PUBLIC_APP_URL].some((u) => PRODUCTION_HOSTS.includes(hostOf(u)))) {
+    errors.push("Staging must not use the production domain");
+  }
   if (env.NEXT_PUBLIC_AMANAH_ENVIRONMENT !== "staging") {
     errors.push("NEXT_PUBLIC_AMANAH_ENVIRONMENT must be staging (banner, noindex)");
   }
