@@ -163,6 +163,11 @@ export function validateProductionEnv(
   if (!env.AMANAH_PUBLIC_BASE_URL?.trim() && !env.NEXT_PUBLIC_SITE_URL?.trim() && !env.NEXT_PUBLIC_APP_URL?.trim()) {
     errors.push("AMANAH_PUBLIC_BASE_URL (or NEXT_PUBLIC_SITE_URL) is required for links in e-mails");
   }
+  if (env.AMANAH_DELETION_LEDGER !== "required") {
+    warnings.push("Deletion ledger off: a restored backup brings deleted accounts back (owner decision F9)");
+  } else if (!env.AMANAH_DELETION_LEDGER_WATERMARK?.trim()) {
+    warnings.push("Deletion ledger without AMANAH_DELETION_LEDGER_WATERMARK: no protection if ledger and head are restored together");
+  }
   if ((env.AMANAH_MAIL_TRANSPORT ?? "disabled") === "disabled") {
     warnings.push("No mail transport configured: registration, e-mail confirmation and password reset are unavailable");
   }

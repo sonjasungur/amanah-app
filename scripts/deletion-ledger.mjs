@@ -10,6 +10,8 @@
  *   repair-tail                    removes half a last line after a crash; needs AMANAH_LEDGER_REPAIR=yes
  *   rebuild-head                   new head for an intact ledger, checked by the anchor; needs AMANAH_LEDGER_REPAIR=yes
  *   accept-loss                    new epoch after a real loss; needs AMANAH_LEDGER_ACCEPT_LOSS=yes
+ *   sign-anchor                    signs an existing unsigned database anchor once after the migration, only if
+ *                                  the ledger is intact and not behind it; needs AMANAH_LEDGER_REPAIR=yes
  * Exit 0 = fine. Requires Node >= 22.18 / 24 (native TypeScript type stripping).
  */
 import pg from "pg";
@@ -18,6 +20,8 @@ const {
   acceptLedgerLoss,
   anchorOf,
   ANCHOR_SQL,
+  anchorMacOf,
+  checkAnchor,
   assertBackupCovered,
   isRestorePending,
   ledgerCoversFrom,
@@ -45,23 +49,45 @@ async function withDb(fn) {
   }
 }
 
-async function readAnchor(client) {
-  const { rows } = await client.query("SELECT epoch, seq FROM deletion_ledger_anchor WHERE id = 1");
+async function readAnchorUnchecked(client) {
+  const { rows } = await client.query("SELECT epoch, seq, mac FROM deletion_ledger_anchor WHERE id = 1");
   return rows[0] ?? null;
 }
+
+/** The anchor travels in every database backup; it counts only with a valid signature. */
+async function readAnchor(client, config) {
+  const anchor = await readAnchorUnchecked(client);
+  checkAnchor(config, anchor);
+  return anchor;
+}
+
+const writeAnchor = (client, config, anchor) => client.query(ANCHOR_SQL, [anchor.epoch, anchor.seq, anchorMacOf(config, anchor)]);
 
 async function main() {
   const config = readLedgerConfig(process.env);
   if (command === "lock") return lockForRestore(config);
   if (command === "unlock") return unlockAfterRestore(config);
   if (command === "purge") return console.log(JSON.stringify({ removed: purgeLedger(config) }));
+  if (command === "sign-anchor") {
+    if (process.env.AMANAH_LEDGER_REPAIR !== "yes") {
+      console.error("✗ sign-anchor requires AMANAH_LEDGER_REPAIR=yes");
+      process.exit(2);
+    }
+    return withDb(async (client) => {
+      const anchor = await readAnchorUnchecked(client);
+      if (!anchor) return console.log(JSON.stringify({ signed: false, reason: "no_anchor" }));
+      verifyLedger(config, anchor);
+      await writeAnchor(client, config, anchor);
+      console.log(JSON.stringify({ signed: true }));
+    });
+  }
   if (command === "repair-tail" || command === "rebuild-head") {
     if (process.env.AMANAH_LEDGER_REPAIR !== "yes") {
       console.error(`✗ ${command} requires AMANAH_LEDGER_REPAIR=yes`);
       process.exit(2);
     }
     return withDb(async (client) => {
-      const anchor = await readAnchor(client);
+      const anchor = await readAnchor(client, config);
       if (command === "rebuild-head") {
         rebuildHead(config, anchor);
         return console.log(JSON.stringify({ rebuilt: true }));
@@ -75,9 +101,8 @@ async function main() {
       process.exit(2);
     }
     const entries = await withDb(async (client) => {
-      const created = acceptLedgerLoss(config, await readAnchor(client));
-      const anchor = anchorOf(created);
-      await client.query(ANCHOR_SQL, [anchor.epoch, anchor.seq]);
+      const created = acceptLedgerLoss(config, await readAnchorUnchecked(client));
+      await writeAnchor(client, config, anchorOf(created));
       return created;
     });
     return console.log(JSON.stringify({ epoch: entries[0].epoch, coversFrom: entries[0].coversFrom }));
@@ -87,7 +112,7 @@ async function main() {
     return console.log(JSON.stringify({ entries: entries.length, restorePending: isRestorePending(config) }));
   }
   if (command === "status") {
-    const entries = await withDb(async (client) => verifyLedger(config, await readAnchor(client)));
+    const entries = await withDb(async (client) => verifyLedger(config, await readAnchor(client, config)));
     return console.log(JSON.stringify({ entries: entries.length, coversFrom: entries.length ? ledgerCoversFrom(entries) : null, restorePending: isRestorePending(config) }));
   }
   if (command === "replay") {
@@ -98,7 +123,7 @@ async function main() {
     }
     const result = await withDb(async (client) => {
       // The anchor comes from the restored backup and is older than the ledger: that is expected.
-      const entries = openLedger(config, await readAnchor(client));
+      const entries = openLedger(config, await readAnchor(client, config));
       assertBackupCovered(entries, takenAt);
       const db = {
         rows: async (sql) => (await client.query(sql)).rows,
@@ -110,8 +135,7 @@ async function main() {
         const again = await replayDeletions(db, config, entries);
         const left = again.accounts + again.folders + again.versions + again.consents;
         if (left !== 0) throw new Error("replay_not_stable");
-        const anchor = anchorOf(entries);
-        await client.query(ANCHOR_SQL, [anchor.epoch, anchor.seq]);
+        await writeAnchor(client, config, anchorOf(entries));
         await client.query("COMMIT");
         return applied;
       } catch (error) {

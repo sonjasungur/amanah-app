@@ -318,7 +318,7 @@ export class PostgresRepository implements ServerRepository {
     });
   }
 
-  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number }): Promise<void> {
+  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number; mac: string }): Promise<void> {
     await prisma.deletionLedgerAnchor.upsert({
       where: { id: 1 },
       create: { id: 1, ...anchor },

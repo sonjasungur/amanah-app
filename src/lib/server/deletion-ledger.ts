@@ -10,6 +10,11 @@ import { dirname, join, resolve } from "node:path";
  *   deletion. No names, no e-mail addresses, no folder content.
  * - Every entry is authenticated and chained to the one before it. A head record in a second
  *   place and an anchor in the database reveal a cut-off or lost ledger.
+ * - Four separate checks (owner order 01.12.2026): checksum/authenticity (HMAC per entry with a key
+ *   outside the database and outside the ledger store), completeness (gap-free sequence and chain),
+ *   freshness/rollback (signed high-water marks: the head, an optional watermark in a third place that
+ *   is also copied off the server, and the signed database anchor that travels in every database
+ *   backup). An older but formally valid ledger is refused as soon as any mark is newer.
  * - Kept only as long as a backup could still be restored, then removed.
  *
  * Prepared and off: only AMANAH_DELETION_LEDGER=required turns it on. Uses no project imports,
@@ -56,6 +61,8 @@ export interface LedgerHead {
 export interface LedgerAnchor {
   epoch: number;
   seq: number;
+  /** "kid.mac" over epoch and seq; set wherever the anchor is written. */
+  mac?: string | null;
 }
 
 export interface LedgerConfig {
@@ -64,6 +71,8 @@ export interface LedgerConfig {
   keys: Map<string, Buffer>;
   activeKid: string;
   retentionDays: number;
+  /** Optional third high-water mark (signed like the head), on another volume and copied off the server. */
+  watermarkPath?: string;
 }
 
 export type LedgerErrorCode =
@@ -74,7 +83,10 @@ export type LedgerErrorCode =
   | "head_missing"
   | "unknown_key"
   | "restore_pending"
-  | "backup_not_covered";
+  | "backup_not_covered"
+  | "ledger_stale"
+  | "watermark_missing"
+  | "anchor_unsigned";
 
 /** The message is the code: it never contains pseudonyms, keys or paths. */
 export class LedgerError extends Error {
@@ -110,7 +122,12 @@ export function readLedgerConfig(env: NodeJS.ProcessEnv = process.env): LedgerCo
   }
   const activeKid = env.AMANAH_DELETION_LEDGER_KEY_ACTIVE?.trim() || [...keys.keys()].at(-1)!;
   if (!keys.has(activeKid)) throw new LedgerError("config_invalid");
-  return { dir, headPath, keys, activeKid, retentionDays: backupDays + RETENTION_MARGIN_DAYS };
+  const watermarkPath = env.AMANAH_DELETION_LEDGER_WATERMARK?.trim() || undefined;
+  // The watermark must not vanish together with the ledger or the head.
+  if (watermarkPath && [resolve(dir), resolve(dirname(headPath))].includes(resolve(dirname(watermarkPath)))) {
+    throw new LedgerError("config_invalid");
+  }
+  return { dir, headPath, keys, activeKid, retentionDays: backupDays + RETENTION_MARGIN_DAYS, ...(watermarkPath ? { watermarkPath } : {}) };
 }
 
 function derived(key: Buffer, purpose: "mac" | "pseudonym"): Buffer {
@@ -175,20 +192,48 @@ function appendDurably(path: string, line: string): void {
 
 function writeHead(config: LedgerConfig, last: LedgerEntry): void {
   const head = { epoch: last.epoch, seq: last.seq, mac: last.mac, kid: config.activeKid };
-  writeDurably(config.headPath, `${JSON.stringify({ ...head, headMac: headMacOf(config, head) })}\n`);
+  const line = `${JSON.stringify({ ...head, headMac: headMacOf(config, head) })}\n`;
+  writeDurably(config.headPath, line);
+  // The watermark only ever moves forward (a restored older ledger must not pull it back).
+  if (config.watermarkPath) {
+    const current = readSignedMark(config, config.watermarkPath);
+    if (!current || isAhead(head, current)) writeDurably(config.watermarkPath, line);
+  }
 }
 
-function readHead(config: LedgerConfig): LedgerHead | null {
-  if (!existsSync(config.headPath)) return null;
+function isAhead(a: { epoch: number; seq: number }, b: { epoch: number; seq: number }): boolean {
+  return a.epoch > b.epoch || (a.epoch === b.epoch && a.seq > b.seq);
+}
+
+function readSignedMark(config: LedgerConfig, path: string): LedgerHead | null {
+  if (!existsSync(path)) return null;
   let head: LedgerHead;
   try {
-    head = JSON.parse(readFileSync(config.headPath, "utf8")) as LedgerHead;
+    head = JSON.parse(readFileSync(path, "utf8")) as LedgerHead;
   } catch {
     throw new LedgerError("ledger_tampered");
   }
   const { headMac, ...rest } = head;
   if (!same(headMac ?? "", headMacOf(config, rest))) throw new LedgerError("ledger_tampered");
   return head;
+}
+
+function readHead(config: LedgerConfig): LedgerHead | null {
+  return readSignedMark(config, config.headPath);
+}
+
+/** Signature of the database anchor, so that the copy in every database backup is authenticated too. */
+export function anchorMacOf(config: LedgerConfig, anchor: { epoch: number; seq: number }, kid: string = config.activeKid): string {
+  const mac = createHmac("sha256", derived(keyOf(config, kid), "mac")).update(JSON.stringify(["anchor", anchor.epoch, anchor.seq])).digest("base64url");
+  return `${kid}.${mac}`;
+}
+
+/** An anchor read from the database must carry a valid signature; a missing anchor is fine (empty database). */
+export function checkAnchor(config: LedgerConfig, anchor: LedgerAnchor | null): void {
+  if (!anchor) return;
+  if (!anchor.mac) throw new LedgerError("anchor_unsigned");
+  const [kid] = anchor.mac.split(".");
+  if (!same(anchor.mac, anchorMacOf(config, anchor, kid))) throw new LedgerError("ledger_tampered");
 }
 
 function parseEntries(config: LedgerConfig): LedgerEntry[] {
@@ -220,8 +265,9 @@ function parseEntries(config: LedgerConfig): LedgerEntry[] {
 export function verifyLedger(config: LedgerConfig, anchor: LedgerAnchor | null = null): LedgerEntry[] {
   const exists = existsSync(ledgerPath(config));
   const head = readHead(config);
+  const watermark = config.watermarkPath ? readSignedMark(config, config.watermarkPath) : null;
   if (!exists) {
-    if (head || anchor) throw new LedgerError("ledger_lost");
+    if (head || anchor || watermark) throw new LedgerError("ledger_lost");
     return [];
   }
   const entries = parseEntries(config);
@@ -238,6 +284,15 @@ export function verifyLedger(config: LedgerConfig, anchor: LedgerAnchor | null =
   if (anchor) {
     if (anchor.epoch > last.epoch) throw new LedgerError("ledger_lost");
     if (anchor.epoch === last.epoch && anchor.seq > last.seq) throw new LedgerError("ledger_truncated");
+  }
+  // Freshness: ledger and head restored together from an older copy are both formally valid; only a
+  // newer independent mark reveals the rollback.
+  if (config.watermarkPath) {
+    if (!watermark) throw new LedgerError("watermark_missing");
+    if (isAhead(watermark, last)) throw new LedgerError("ledger_stale");
+    const atMark = entries.find((e) => e.seq === watermark.seq && e.epoch === watermark.epoch);
+    if (atMark && !same(atMark.mac, watermark.mac)) throw new LedgerError("ledger_tampered");
+    if (isAhead(last, watermark)) writeHead(config, last);
   }
   return entries;
 }
@@ -257,6 +312,7 @@ function append(config: LedgerConfig, entries: LedgerEntry[], input: Pick<Ledger
 
 /** The ledger starts here: deletions before `coversFrom` are not known to it. */
 export function initLedger(config: LedgerConfig, now: Date = new Date(), epoch = 1): LedgerEntry[] {
+  // A watermark of an older epoch is legitimately behind a new epoch; writeHead moves it forward.
   const entry = chainEntry(config, { epoch, seq: 1, at: now.toISOString(), type: "genesis", coversFrom: now.toISOString(), prev: "" });
   writeDurably(ledgerPath(config), `${JSON.stringify(entry)}\n`);
   writeHead(config, entry);
@@ -375,6 +431,11 @@ export function acceptLedgerLoss(config: LedgerConfig, anchor: LedgerAnchor | nu
   } catch {
     // A damaged head cannot be trusted either; the new epoch still moves past the anchor.
   }
+  try {
+    if (config.watermarkPath) epoch = Math.max(epoch, readSignedMark(config, config.watermarkPath)?.epoch ?? 0);
+  } catch {
+    // Same for a damaged watermark.
+  }
   if (existsSync(ledgerPath(config))) renameSync(ledgerPath(config), `${ledgerPath(config)}.damaged-${now.getTime()}`);
   return initLedger(config, now, epoch + 1);
 }
@@ -452,5 +513,6 @@ export function anchorOf(entries: LedgerEntry[]): LedgerAnchor {
   return { epoch: last.epoch, seq: last.seq };
 }
 
+/** Parameters: epoch, seq, signature (anchorMacOf). */
 export const ANCHOR_SQL =
-  "INSERT INTO deletion_ledger_anchor (id, epoch, seq, updated_at) VALUES (1, $1, $2, now()) ON CONFLICT (id) DO UPDATE SET epoch = EXCLUDED.epoch, seq = EXCLUDED.seq, updated_at = now()";
+  "INSERT INTO deletion_ledger_anchor (id, epoch, seq, mac, updated_at) VALUES (1, $1, $2, $3, now()) ON CONFLICT (id) DO UPDATE SET epoch = EXCLUDED.epoch, seq = EXCLUDED.seq, mac = EXCLUDED.mac, updated_at = now()";

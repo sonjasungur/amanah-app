@@ -74,6 +74,8 @@ model DeletionLedgerAnchor {
   id        Int      @id @default(1)
   epoch     Int
   seq       Int
+  /// "kid.mac": HMAC over epoch and seq with the ledger key (outside the database). Travels in every backup.
+  mac       String?
   updatedAt DateTime @default(now()) @map("updated_at")
 
   @@map("deletion_ledger_anchor")

@@ -1,6 +1,8 @@
 import {
   ANCHOR_SQL,
+  anchorMacOf,
   anchorOf,
+  checkAnchor,
   cancelDeletion,
   isDeletionLedgerEnabled,
   isRestorePending,
@@ -19,40 +21,81 @@ import type { ServerRepository } from "./repository/types";
 
 async function readAnchor(): Promise<LedgerAnchor | null> {
   const { prisma } = await import("./prisma");
-  return prisma.deletionLedgerAnchor.findUnique({ where: { id: 1 }, select: { epoch: true, seq: true } });
+  return prisma.deletionLedgerAnchor.findUnique({ where: { id: 1 }, select: { epoch: true, seq: true, mac: true } });
+}
+
+export interface LedgerRunResult {
+  accounts: number;
+  folders: number;
+  versions: number;
+  consents: number;
 }
 
 /**
- * Before the application accepts requests: checks the ledger and applies it. Repeating this is
- * harmless, so a normal start and the start after a restore are the same path. Anything unclear
- * stops the start: no service is better than deleted data coming back.
+ * Checks the ledger and applies it. Repeating this is harmless, so a normal start, the start after a
+ * restore and the periodic reconciliation are the same path. Anything unclear throws: no service is
+ * better than deleted data coming back (fail closed).
  */
-export async function enforceDeletionLedger(): Promise<void> {
-  if (!isDeletionLedgerEnabled()) return;
+export async function enforceDeletionLedger(): Promise<LedgerRunResult> {
+  const none = { accounts: 0, folders: 0, versions: 0, consents: 0 };
+  if (!isDeletionLedgerEnabled()) return none;
   const config = readLedgerConfig();
   if (isRestorePending(config)) throw new LedgerError("restore_pending");
   if (!isPostgresStorage()) {
     openLedger(config);
-    return;
+    return none;
   }
   const { prisma } = await import("./prisma");
-  const entries = openLedger(config, await readAnchor());
-  await prisma.$transaction(async (tx) => {
+  const stored = await readAnchor();
+  checkAnchor(config, stored);
+  const entries = openLedger(config, stored);
+  return prisma.$transaction(async (tx) => {
     const db = {
       rows: (sql: string) => tx.$queryRawUnsafe<{ id: string }[]>(sql),
       exec: (sql: string, params: unknown[]) => tx.$executeRawUnsafe(sql, ...params),
     };
     const result = await replayDeletions(db, config, entries);
     const anchor = anchorOf(entries);
-    await tx.$executeRawUnsafe(ANCHOR_SQL, anchor.epoch, anchor.seq);
+    await tx.$executeRawUnsafe(ANCHOR_SQL, anchor.epoch, anchor.seq, anchorMacOf(config, anchor));
     const changed = result.accounts + result.folders + result.versions + result.consents;
     if (changed > 0) console.info(`[deletion-ledger] applied: ${JSON.stringify(result)}`);
+    return result;
   });
 }
 
-async function moveAnchor(repo: ServerRepository, seq: number, epoch: number): Promise<void> {
+/**
+ * Periodic reconciliation while the application runs (owner order 01.12.2026): a database restored by hand
+ * (psql) brings deleted accounts back only until the next run. Anything found is deleted again and raised as
+ * ALARM (prod-check.sh reads it). A ledger that fails its checks closes the gate and ends the process, so the
+ * restart refuses to start: never silent operation.
+ */
+export async function reconcileDeletionLedger(exit: (code: number) => never = process.exit): Promise<void> {
+  const { closeLedgerGate } = await import("./ledger-readiness");
   try {
-    await repo.setDeletionLedgerAnchor?.({ epoch, seq });
+    const result = await enforceDeletionLedger();
+    const changed = result.accounts + result.folders + result.versions + result.consents;
+    if (changed > 0) console.error(`[deletion-ledger] ALARM deleted data reappeared and was deleted again: ${JSON.stringify(result)}`);
+  } catch (error) {
+    closeLedgerGate();
+    const code = error instanceof LedgerError ? error.code : error instanceof Error ? error.name : "unknown";
+    console.error(`[deletion-ledger] ALARM reconciliation failed (${code}): stopping`);
+    exit(1);
+  }
+}
+
+export const LEDGER_RECONCILE_INTERVAL_MS = 15 * 60 * 1000;
+let reconcileStarted = false;
+
+/** Every 15 minutes while the ledger is on. */
+export function startLedgerReconciliation(): void {
+  if (reconcileStarted || !isDeletionLedgerEnabled()) return;
+  reconcileStarted = true;
+  setInterval(() => void reconcileDeletionLedger(), LEDGER_RECONCILE_INTERVAL_MS).unref();
+}
+
+async function moveAnchor(repo: ServerRepository, seq: number, epoch: number, config: LedgerConfig): Promise<void> {
+  try {
+    await repo.setDeletionLedgerAnchor?.({ epoch, seq, mac: anchorMacOf(config, { epoch, seq }) });
   } catch {
     // Only an additional check; the head file still holds the position.
     console.error("[deletion-ledger] anchor not updated");
@@ -76,7 +119,7 @@ export function withDeletionLedger(repo: ServerRepository, config: LedgerConfig)
     }
     if (!succeeded(value)) cancelAll();
     const last = entries.at(-1);
-    if (last) await moveAnchor(repo, last.seq, last.epoch);
+    if (last) await moveAnchor(repo, last.seq, last.epoch, config);
     return value;
   };
 

@@ -25,6 +25,10 @@ mkdir -p "$TARGET"; chmod 700 "$TARGET"
 # overwritten. Archives such as altbestand-*.tar.gz.age are NOT fetched until the owner decides on them (T-3, M5).
 rsync -a --ignore-existing --include='amanah_amanah_[0-9]*_[0-9]*.sql.gz.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/"
 
+# Deletion ledger copy (owner order 01.12.2026): always the newest one, overwritten on purpose. Needed after a
+# complete loss of the server, so that deletions are applied again (docs: 09-TECHNIK-LOESCHUNG-BACKUP-KI.md).
+rsync -a --include='amanah_ledger_latest.tar.gz.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/" || true
+
 bad=0; count=0
 for f in "$TARGET"/*.age; do
   [ -e "$f" ] || continue
