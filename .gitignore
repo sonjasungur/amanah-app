@@ -113,4 +113,24 @@ id_ecdsa
 *credential*.csv
 # Prisma-Schema-Migrationen gezielt zulassen; Begruendung in .msc-secret-ausnahmen
 !/prisma/migrations/*/migration.sql
+# Echte Gegenstuecke der *.example-Vorlagen und weitere Zugangsdaten-Dateien (Strang E, 2026-12-01)
+*.env
+.envrc
+.env-*
+.env_*
+env.local
+env.*.local
+*credential*.json
+.npmrc
+.netrc
+.pgpass
+.htpasswd
+id_dsa
+*.ppk
+*.p8
+*.sqlite
+*.sqlite3
+*.sql.zip
+*.sql.bz2
+*.tfstate
 # --- Ende MSC-Vorlage ---

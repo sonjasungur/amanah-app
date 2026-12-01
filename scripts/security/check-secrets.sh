@@ -65,7 +65,7 @@ fi
 
 scan_history() {
   info "scanning git history (redacted)"
-  run_gitleaks "$BIN" detect --source "$ROOT" --no-banner --redact "${CFG_ARGS[@]}" --exit-code 1
+  run_gitleaks "$BIN" detect --source "$ROOT" --log-opts "-m --full-history --all" --no-banner --redact "${CFG_ARGS[@]}" --exit-code 1
 }
 
 scan_working_tree() {
@@ -86,7 +86,7 @@ case "$MODE" in
     # Git log options of what is about to leave this machine.
     [[ -n "${2:-}" ]] || die "--range needs git log options"
     info "scanning range (redacted)"
-    run_gitleaks "$BIN" detect --source "$ROOT" --log-opts "$2" --no-banner --redact "${CFG_ARGS[@]}" --exit-code 1
+    run_gitleaks "$BIN" detect --source "$ROOT" --log-opts "-m $2" --no-banner --redact "${CFG_ARGS[@]}" --exit-code 1
     ;;
   --all)
     # Every part runs; any finding or failure makes the whole check fail.

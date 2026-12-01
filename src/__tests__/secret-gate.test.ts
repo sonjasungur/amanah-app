@@ -20,7 +20,7 @@ const BASH = spawnSync("bash", ["-c", "command -v bash"], { encoding: "utf8" }).
 /** A PATH with the basic tools and a gitleaks that behaves as told; no docker to fall back to. */
 function pathWith(gitleaks: string | null) {
   const bin = scratch();
-  for (const tool of ["bash", "git", "dirname", "tr", "head", "wc", "basename"]) {
+  for (const tool of ["bash", "git", "dirname", "tr", "head", "wc", "basename", "mktemp", "rm", "cat"]) {
     const found = spawnSync("bash", ["-c", `command -v ${tool}`], { encoding: "utf8" }).stdout.trim();
     if (found) symlinkSync(realpathSync(found), join(bin, tool));
   }
@@ -102,11 +102,11 @@ describe("secret scan stops the flow", () => {
     const logging = `case "$1" in version) echo 8.24.3;; *) echo "$*" >> ${log}; exit 0;; esac`;
     const zero = "0".repeat(40);
     const input = `refs/heads/a ${head} refs/heads/a ${base}\nrefs/heads/n ${head} refs/heads/n ${zero}\n(delete) ${zero} refs/heads/d ${head}\n`;
-    expect(runIn(repo, ".githooks/pre-push", [], pathWith(logging), input).status).toBe(0);
+    expect(runIn(repo, ".githooks/pre-push", ["origin"], pathWith(logging), input).status).toBe(0);
     const calls = readFileSync(log, "utf8").trim().split("\n");
     expect(calls).toHaveLength(2);
-    expect(calls[0]).toContain(`${base}..${head}`);
-    expect(calls[1]).toContain(`${head} --not --remotes`);
+    expect(calls[0]).toContain(`-m ${base}..${head}`);
+    expect(calls[1]).toContain(`-m ${head} --not --remotes=origin`);
   });
 
   it.each([["refs/agents/s1/checkpoints/turn/1"], ["refs/codex/turn-diffs/checkpoints/x"]])("the push hook refuses the checkpoint ref %s", (ref) => {
@@ -151,6 +151,183 @@ describe("secret scan stops the flow", () => {
   });
 
   const realScanner = spawnSync("bash", ["-c", "command -v gitleaks"], { encoding: "utf8" }).stdout.trim();
+  const stage = (git: ReturnType<typeof repoWithTools>["git"], repo: string, name: string, body = "x\n") => {
+    mkdirSync(dirname(join(repo, name)), { recursive: true });
+    writeFileSync(join(repo, name), body);
+    git("add", "-f", name);
+  };
+  const names = (repo: string, mode = "--staged", extra: string[] = []) =>
+    runIn(repo, "scripts/security/check-tracked-sensitive-files.sh", [mode, ...extra], pathWith(CLEAN));
+
+  it("H1: every hook is stored as executable (mode 100755) in git", () => {
+    const listing = spawnSync("git", ["ls-files", "-s", ".githooks"], { cwd: REPO, encoding: "utf8", env: { ...process.env, GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: "safe.directory", GIT_CONFIG_VALUE_0: "*" } }).stdout.trim().split("\n");
+    expect(listing.length).toBeGreaterThanOrEqual(2);
+    for (const line of listing) expect(line.startsWith("100755 "), line).toBe(true);
+  });
+
+  it("H2: umlauts and special characters in a path do not hide a sensitive name (commit and push)", () => {
+    const { repo, git, head } = repoWithTools();
+    for (const name of ["geheim-schl\u00fcssel.pem", "Zug\u00e4nge/.env", "Zug\u00e4nge/id_ed25519", "sicherung-gr\u00f6\u00dfe.sql", 'quote".pem', "tab\tname.key"]) {
+      stage(git, repo, name);
+      expect(names(repo).status, name).toBe(1);
+      git("rm", "-q", "--cached", "-f", name);
+    }
+    stage(git, repo, "Zug\u00e4nge/.env");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "umlaut");
+    const tip = git("rev-parse", "HEAD").stdout.trim();
+    expect(runIn(repo, ".githooks/pre-push", ["origin"], pathWith(CLEAN), `refs/heads/a ${tip} refs/heads/a ${head}\n`).status).toBe(1);
+  });
+
+  it("H3/M1/M2: real counterparts of templates, other cases and further secret files are blocked; templates of env files pass", () => {
+    const { repo, git } = repoWithTools();
+    for (const ok of [".env.example", "deploy/production/alert.env.example", "env.local.example", ".env.production.template", "x.env.sample"]) {
+      stage(git, repo, ok);
+    }
+    expect(names(repo).status).toBe(0);
+    git("rm", "-q", "--cached", "-f", ".env.example", "deploy/production/alert.env.example", "env.local.example", ".env.production.template", "x.env.sample");
+    const bad = [
+      "deploy/production/alert.env", "deploy/staging-ops.env", "env.local", "env.production.local", ".envrc", ".env-production", ".env_backup", "prod.env",
+      ".ENV", ".Env.production", "X.PEM", "dump.SQL", "ID_RSA", "Backups/x.txt", "User-Credentials.CSV",
+      "a.kdbx", "app-secrets.json", "my-credential.json", "notes-secret.txt", "id_dsa", "x.ppk", "k.p8", ".npmrc", ".netrc", ".pgpass", ".htpasswd", "a.sqlite", "a.sqlite3", "d.sql.zip", "d.sql.bz2", "terraform.tfstate", "deploy/backups/x.txt", "b.backup.1",
+      "id_rsa.example", "prod-dump.sql.sample", "server.pem.template",
+    ];
+    for (const name of bad) {
+      stage(git, repo, name);
+      expect(names(repo).status, name).toBe(1);
+      git("rm", "-q", "--cached", "-f", name);
+    }
+  }, 120_000);
+
+  it("M3: a merge commit that brings in a sensitive file is found in the range", () => {
+    const { repo, git, base } = repoWithTools();
+    git("checkout", "-q", "-b", "side", base);
+    writeFileSync(join(repo, "side.txt"), "s\n");
+    git("add", "side.txt");
+    git("commit", "-qm", "side");
+    git("checkout", "-q", "-");
+    git("merge", "-q", "--no-ff", "--no-commit", "side");
+    stage(git, repo, "evil/dump.sql");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "merge");
+    const tip = git("rev-parse", "HEAD").stdout.trim();
+    const result = names(repo, "--range", [`${base}..${tip}`]);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("evil/dump.sql");
+  });
+
+  it("M5: exceptions come from the base state; an exception added in the same change does not approve itself", () => {
+    const { repo, git, head } = repoWithTools();
+    writeFileSync(join(repo, ".msc-secret-ausnahmen"), `${readFileSync(join(repo, ".msc-secret-ausnahmen"), "utf8")}data/*.sql   test\n`);
+    stage(git, repo, "data/kunden.sql");
+    git("add", ".msc-secret-ausnahmen");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "self-approved");
+    const tip = git("rev-parse", "HEAD").stdout.trim();
+    expect(names(repo, "--range", [`${head}..${tip}`]).status).toBe(1);
+    // an uncommitted line in the working tree does not count either
+    writeFileSync(join(repo, ".msc-secret-ausnahmen"), "data/*.sql   x\n");
+    expect(names(repo, "--range", [`${head}..${tip}`]).status).toBe(1);
+    // once the exception is in the base, it applies
+    expect(names(repo, "--range", [`${tip}..${tip}`]).status).toBe(0);
+  });
+
+  it("M5/N4: too broad patterns are refused, a star does not cross a slash, a last line without newline counts", () => {
+    const { repo, git } = repoWithTools();
+    writeFileSync(join(repo, ".msc-secret-ausnahmen"), "*   alles\n");
+    git("add", ".msc-secret-ausnahmen");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "broad");
+    expect(names(repo).status).toBe(2);
+    writeFileSync(join(repo, ".msc-secret-ausnahmen"), "prisma/migrations/*/migration.sql   ok");
+    git("add", ".msc-secret-ausnahmen");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "ok");
+    stage(git, repo, "prisma/migrations/a/migration.sql");
+    expect(names(repo).status).toBe(0);
+    git("rm", "-q", "--cached", "-f", "prisma/migrations/a/migration.sql");
+    stage(git, repo, "prisma/migrations/a/b/c/migration.sql");
+    expect(names(repo).status).toBe(1);
+  });
+
+  it("N1/N2: deleting a checkpoint ref on the remote is allowed; a tag on a blob or tree is refused", () => {
+    const { repo, git, head } = repoWithTools();
+    const zero = "0".repeat(40);
+    expect(runIn(repo, ".githooks/pre-push", ["origin"], pathWith(CLEAN), `(delete) ${zero} refs/agents/s1/cp ${head}\n`).status).toBe(0);
+    const blob = git("hash-object", "-w", "a.txt").stdout.trim();
+    git("tag", "blobtag", blob);
+    const refused = runIn(repo, ".githooks/pre-push", ["origin"], pathWith(CLEAN), `refs/tags/blobtag ${blob} refs/tags/blobtag ${zero}\n`);
+    expect(refused.status).toBe(1);
+    expect(refused.stderr).toContain("not a commit");
+  });
+
+  it("N3: replacing a file by a symlink-to-file change (type change) of a sensitive name is checked", () => {
+    const { repo, git } = repoWithTools();
+    symlinkSync("a.txt", join(repo, "server.key"));
+    git("add", "-f", "server.key");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "link");
+    rmSync(join(repo, "server.key"));
+    writeFileSync(join(repo, "server.key"), "real\n");
+    git("add", "-f", "server.key");
+    expect(names(repo).status).toBe(1);
+  });
+
+  it("M6: the CI runs on every branch and tag and reads exceptions from the base", () => {
+    const workflow = readFileSync(join(REPO, ".github/workflows/security-secrets.yml"), "utf8");
+    expect(workflow).toContain('branches: ["**"]');
+    expect(workflow).toContain('tags: ["**"]');
+    expect(workflow).toContain("MSC_EXCEPTIONS_REF");
+    expect(workflow).toContain("-m --full-history --all");
+  });
+
+  const realScanner0 = spawnSync("bash", ["-c", "command -v gitleaks"], { encoding: "utf8" }).stdout.trim();
+  it.runIf(realScanner0)("H3: content rules find real-looking values in env files and templates, placeholders pass (synthetic values)", () => {
+    const { repo, git } = repoWithTools();
+    const scan = () => spawnSync(BASH, [join(repo, "scripts/security/check-secrets.sh"), "--staged"], { cwd: repo, env: { ...process.env, GIT_CONFIG_COUNT: "0" }, encoding: "utf8" });
+    // built at runtime so that this file stays clean; none of them is real
+    const b64 = ["q83Zx", "9Lm2Vb", "7Nc4Rt", "1Yu6Ip", "0Oa5Sd", "8Fg3H"].join("");
+    const pw = ["Som", "mer2026", "!Wasi", "yya"].join("");
+    const bad: Array<[string, string]> = [
+      ["deploy/production/alert.env", `AMANAH_DATA_KEYS=k1:${b64}=\n`],
+      ["deploy/production/alert.env", `DATABASE_URL=postgresql://amanah:${pw}@db:5432/amanah\n`],
+      ["deploy/staging-ops.env", `POSTGRES_PASSWORD=${pw}\n`],
+      ["deploy/staging-ops.env", `ADMIN_PASSWORD="${pw}"\n`],
+      ["env.local.example", `SMTP_PASS=${pw}\n`],
+      ["docker/prod.env.example", `AMANAH_DATA_KEYS=k1:${b64}\n`],
+    ];
+    for (const [file, body] of bad) {
+      git("rm", "-q", "--cached", "-f", "--ignore-unmatch", file);
+      stage(git, repo, file, body);
+      const result = scan();
+      expect(result.status, `${file}: ${body.split("=")[0]}`).not.toBe(0);
+      expect(`${result.stdout}${result.stderr}`).not.toContain(pw);
+      git("rm", "-q", "--cached", "-f", file);
+    }
+    const good = [
+      "SESSION_SECRET=REPLACE_WITH_64_HEX_CHARS\nAMANAH_DATA_KEYS=k2026a:REPLACE_WITH_BASE64_32_BYTE_KEY\nPOSTGRES_PASSWORD=change-me-in-production\n",
+      "DATABASE_URL=postgresql://amanah:REPLACE_WITH_STRONG_DB_PASSWORD@db:5432/amanah\nOPENAI_API_KEY=\nSMTP_PASSWORD=<set on the server>\nAUTH_SECRET=${AUTH_SECRET}\n",
+    ];
+    for (const body of good) {
+      stage(git, repo, ".env.production.example", body);
+      const result = scan();
+      expect(result.status, body).toBe(0);
+      git("rm", "-q", "--cached", "-f", ".env.production.example");
+    }
+  }, 120_000);
+
+  it.runIf(realScanner0)("M3: gitleaks finds a token that only a merge commit introduces", () => {
+    const { repo, git, base } = repoWithTools();
+    git("checkout", "-q", "-b", "side", base);
+    writeFileSync(join(repo, "side.txt"), "s\n");
+    git("add", "side.txt");
+    git("commit", "-qm", "side");
+    git("checkout", "-q", "-");
+    git("merge", "-q", "--no-ff", "--no-commit", "side");
+    const fake = ["ghp", "_", "Zx9", "Qw3Rt7Yu1Io5Pa8Sd2Fg6Hj0Kl4Mn7Bv3Cx1"].join("");
+    writeFileSync(join(repo, "merged.ts"), `export const t = "${fake}";\n`);
+    git("add", "merged.ts");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "merge");
+    const tip = git("rev-parse", "HEAD").stdout.trim();
+    const run2 = spawnSync(BASH, [join(repo, "scripts/security/check-secrets.sh"), "--range", `${base}..${tip}`], { cwd: repo, env: { ...process.env, GIT_CONFIG_COUNT: "0" }, encoding: "utf8" });
+    expect(run2.status).not.toBe(0);
+    expect(`${run2.stdout}${run2.stderr}`).not.toContain(fake);
+  }, 60_000);
+
   it.runIf(realScanner)("real scanner, real git: the commit with a token does not happen, a clean one does", () => {
     const { repo, git } = repoWithTools();
 
