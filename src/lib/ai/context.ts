@@ -1,6 +1,7 @@
 import type { AmanahOrdnerData, ModuleId } from "@/lib/domain/types";
 import { getAllModuleProgress, getCriticalMissing, getRecommendedNextStep } from "@/lib/domain/validation";
 import { pickDataFields } from "@/lib/store/store-utils";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 
 const SENSITIVE_KEYS = new Set([
   "passwordHash", "token", "tokenHash", "session", "saveStatus", "saveError",
@@ -32,7 +33,9 @@ export function buildCompletionReviewContext(data: AmanahOrdnerData) {
   };
 }
 
-export function buildFamilyMessageContext(data: AmanahOrdnerData) {
+/** Fable N27: texts leave the server only cleaned (same step as every output). */
+export function buildFamilyMessageContext(raw: AmanahOrdnerData) {
+  const data = sanitizeForOutput(raw);
   return sanitizeForAi({
     name: data.emergencyCard.name || data.userProfile.name,
     emergencyContact: data.emergencyCard.emergencyContact1.name,
@@ -42,7 +45,8 @@ export function buildFamilyMessageContext(data: AmanahOrdnerData) {
   });
 }
 
-export function buildExtractContext(data: AmanahOrdnerData, freeText: string) {
+export function buildExtractContext(raw: AmanahOrdnerData, freeText: string) {
+  const data = sanitizeForOutput(raw);
   return {
     freeText: freeText.slice(0, 2000),
     existingEmergencyContact: data.emergencyCard.emergencyContact1.name || null,

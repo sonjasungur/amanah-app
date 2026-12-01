@@ -6,7 +6,8 @@ import type {
   DigitalTreatment,
   LegacyDigitalType,
 } from "@/lib/domain/types";
-import { SECRET_WITHHELD, findSecretLike, isSecretLike, type SecretFinding } from "@/lib/validation/secret-like";
+import { findSecretLike, isSecretLike, type SecretFinding } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 
 /**
  * AP22 EA-18.1: digital legacy, one entry per account. Structure after
@@ -226,7 +227,7 @@ export function digitalEntryHasSecrets(item: DigitalLegacyItem): boolean {
   return [item.provider?.name, item.description, item.locationHint, item.treatmentNote, item.secureAccessNote].some((t) => isSecretLike(t)) || isSecretLike(item.reference, { maxDigitsInRow: 4 });
 }
 
-const safe = (v: string | undefined, options?: { maxDigitsInRow?: number }) => (v?.trim() ? (isSecretLike(v, options) ? SECRET_WITHHELD : v.trim()) : "");
+const safe = (v: string | undefined, options?: { maxDigitsInRow?: number }) => (printSafe(v, options) ?? "");
 
 /**
  * One entry for outputs (PDF, emergency package, export): kind, title and a detail line. Texts that

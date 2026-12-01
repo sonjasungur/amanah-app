@@ -296,3 +296,34 @@ describe("S1 / N24 / N25 / S7: server check", () => {
     expect((await write("PUT", d, cookie)).status).toBe(422);
   });
 });
+
+describe("S7 / N27: every output and the AI context are cleaned for all sections", () => {
+  function oldEverywhere(): AmanahOrdnerData {
+    const d = fresh();
+    d.documents = [{ id: "doc1", type: "other", title: "Testament", location: `Tresor, ${PIN}` } as unknown as AmanahOrdnerData["documents"][number]];
+    d.emergencyCard = { ...d.emergencyCard, name: "Fatima Test", allergies: PIN, illnesses: PIN, medications: PIN };
+    d.medicalWishes = Object.fromEntries(Object.entries(d.medicalWishes).map(([k, v]) => [k, typeof v === "string" ? PIN : v])) as AmanahOrdnerData["medicalWishes"];
+    d.inheritanceProfile = Object.fromEntries(Object.entries(d.inheritanceProfile).map(([k, v]) => [k, typeof v === "string" ? PIN : v])) as AmanahOrdnerData["inheritanceProfile"];
+    d.janazahWishes = { ...d.janazahWishes, preferredFuneralDirector: PIN, messageToFamily: PIN };
+    d.familyMessage = { ...d.familyMessage, keyWishesSummary: PIN };
+    return d;
+  }
+
+  it("no document, package or export contains the value", () => {
+    const d = oldEverywhere();
+    const outputs: string[] = [];
+    for (const doc of DOCUMENTS) outputs.push(JSON.stringify(doc.build(d, { includeHealth: true })));
+    const all = new Set(PACKAGE_ITEMS.map((i) => i.id));
+    outputs.push(JSON.stringify(buildPackage(d, all, all)));
+    outputs.push(buildReadableEmergencyMarkdown(d));
+    outputs.push(JSON.stringify(createEmergencyExportBundle(d)));
+    outputs.push(JSON.stringify(sanitizeForOutput(d)));
+    for (const out of outputs) expect(out.includes("4711"), "value in an output").toBe(false);
+  });
+
+  it("N27: the AI context holds no value", () => {
+    const d = oldEverywhere();
+    expect(JSON.stringify(buildFamilyMessageContext(d)).includes("4711")).toBe(false);
+    expect(JSON.stringify(buildExtractContext(d, "Hallo")).includes("4711")).toBe(false);
+  });
+});

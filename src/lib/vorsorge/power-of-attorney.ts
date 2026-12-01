@@ -1,4 +1,4 @@
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
 import type { AmanahOrdnerData, PoaAreaChoice, PoaAreaId, PoaHolder, PowerOfAttorney, PowerOfAttorneyWishes } from "@/lib/domain/types";
 
@@ -172,7 +172,7 @@ export function describeAreaChoice(data: Pick<AmanahOrdnerData, "powerOfAttorney
 export function powerOfAttorneyRows(data: Pick<AmanahOrdnerData, "powerOfAttorney" | "familyMembers">): [string, string | null][] {
   const poa = data.powerOfAttorney;
   const wishes = powerOfAttorneyWishes(poa);
-  const value = (v: string) => (v.trim() ? (isSecretLike(v) ? SECRET_WITHHELD : v.trim()) : null);
+  const value = (v: string) => printSafe(v);
   const hasPerson = Boolean(poa.authorizedPerson.trim());
   const rows: [string, string | null][] = [
     ["Vorgesehene Person", value(poa.authorizedPerson)],
