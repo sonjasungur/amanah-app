@@ -2,7 +2,13 @@ import { spawnSync } from "child_process";
 import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { dirname, join } from "path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+// Every test here starts real git and hook processes (about 2 s each when run alone). In the full
+// parallel suite (integration probe 01.12.2026) the default of 5 s was exceeded although nothing
+// failed. The assertions stay as they are; only the time allowed per test is raised. Tests with
+// their own timeout keep it.
+vi.setConfig({ testTimeout: 60_000 });
 
 const REPO = process.cwd();
 const dirs: string[] = [];
