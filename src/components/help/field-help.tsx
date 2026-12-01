@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Info, X } from "lucide-react";
-import { REVIEW_LABEL, type FieldHelpId, type FieldHelpView } from "@/lib/help/types";
+import { AREA_NOTE, REVIEW_LABEL, isFieldHelpId, type FieldHelpId, type FieldHelpSource, type FieldHelpView } from "@/lib/help/types";
 
 /** Help texts change only with a release, so one request per text and page load is enough. */
 const cache = new Map<string, Promise<FieldHelpView | null>>();
@@ -11,7 +11,7 @@ const cache = new Map<string, Promise<FieldHelpView | null>>();
 export function loadFieldHelp(id: FieldHelpId): Promise<FieldHelpView | null> {
   let pending = cache.get(id);
   if (!pending) {
-    pending = fetch(`/api/help/${id}`)
+    pending = fetch(`/api/help/${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((body) => (body?.help as FieldHelpView | undefined) ?? null)
       .catch(() => null);
@@ -27,6 +27,25 @@ export function loadFieldHelp(id: FieldHelpId): Promise<FieldHelpView | null> {
 /** For tests. */
 export function clearFieldHelpCache() {
   cache.clear();
+}
+
+/** One source: the place (linked where the research gives a link), its kind and grading, and the sense in German. */
+function SourceLine({ q }: { q: FieldHelpSource }) {
+  const label = q.href ? (
+    <a href={q.href} className="underline text-primary" target={q.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+      {q.text}
+    </a>
+  ) : (
+    q.text
+  );
+  const meta = [q.art, q.bewertung ? `Bewertung: ${q.bewertung}` : undefined].filter(Boolean).join(" · ");
+  return (
+    <span className="block" data-testid="field-help-quelle">
+      {label}
+      {meta && <span className="block text-xs text-muted">{meta}</span>}
+      {q.sinngemaess && <span className="block text-xs">Sinngemäß: {q.sinngemaess}</span>}
+    </span>
+  );
 }
 
 function Part({ title, children, testId }: { title: string; children?: React.ReactNode; testId: string }) {
@@ -49,6 +68,10 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [help, setHelp] = useState<FieldHelpView | null | undefined>(undefined);
+
+  // An id the registry does not know (e.g. a field the research merged or dropped) shows no button at all:
+  // no request, no error message, no dead link.
+  if (!isFieldHelpId(id)) return null;
 
   const toggle = () => {
     const next = !open;
@@ -100,30 +123,40 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
           {help === null && <span className="mt-1 block text-muted">Die Erklärung konnte gerade nicht geladen werden. Bitte später noch einmal öffnen.</span>}
           {help && (
             <>
-              <span className="mt-1 block" data-testid="field-help-begriff">{help.begriff}</span>
+              {help.begriff && (
+                <span className="mt-1 block" data-testid="field-help-begriff">
+                  {help.begriff}
+                </span>
+              )}
               <Part title="Islamische Vorgabe" testId="field-help-vorgabe">{help.vorgabe}</Part>
               <Part title="Auffassungen" testId="field-help-auffassungen">{help.auffassungen}</Part>
               <Part title="Spielraum" testId="field-help-spielraum">{help.spielraum}</Part>
               <Part title="Was du entscheidest" testId="field-help-entscheidung">{help.entscheidung}</Part>
+              {help.beispiele && help.beispiele.length > 0 && (
+                <span className="mt-2 block" data-testid="field-help-beispiele">
+                  <b>Beispiele:</b>
+                  {help.beispiele.map((b) => (
+                    <span key={b} className="mt-1 block pl-3 italic">
+                      {b}
+                    </span>
+                  ))}
+                </span>
+              )}
+              <Part title="Mit einer Fachperson klären" testId="field-help-fachauskunft">{help.fachauskunft}</Part>
+              <Part title="Wichtig" testId="field-help-hinweis">{help.hinweis}</Part>
               {help.restricted && (
                 <span className="mt-2 block text-muted" data-testid="field-help-restricted">
-                  Die religiöse Erklärung mit Quellen erscheint hier nach der fachlichen Prüfung.
+                  {help.begriff || help.entscheidung
+                    ? "Die ausführliche Erklärung mit Quellen erscheint hier nach der fachlichen Prüfung."
+                    : "Die Erklärung zu diesem Feld erscheint hier nach der fachlichen Prüfung."}
                 </span>
               )}
               {help.quellen.length > 0 && (
                 <span className="mt-2 block" data-testid="field-help-quellen">
                   <b>Quellen:</b>
-                  <span className="mt-1 block">
+                  <span className="mt-1 block space-y-1">
                     {help.quellen.map((q) => (
-                      <span key={q.text} className="block">
-                        {q.href ? (
-                          <a href={q.href} className="underline text-primary" target={q.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                            {q.text}
-                          </a>
-                        ) : (
-                          q.text
-                        )}
-                      </span>
+                      <SourceLine key={q.text} q={q} />
                     ))}
                   </span>
                 </span>
@@ -135,13 +168,22 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
                   </Link>
                 </span>
               )}
+              {help.bereiche.filter((b) => b !== "islamisch").map((b) => (
+                <span key={b} className="mt-2 block text-xs font-semibold text-warning" data-testid={`field-help-bereich-${b}`}>
+                  {AREA_NOTE[b as keyof typeof AREA_NOTE]}
+                </span>
+              ))}
             </>
           )}
           {/* Always visible, also while loading: until a documented review the text counts as unreviewed. */}
           <span className="mt-2 block text-xs font-semibold text-foreground" data-testid="field-help-pruefstatus">
             {REVIEW_LABEL[help?.pruefstatus ?? "ungeprueft"]}
           </span>
-          <span className="mt-1 block text-xs text-muted">Allgemeine Orientierung, keine Rechts- oder Fatwa-Beratung.</span>
+          <span className="mt-1 block text-xs text-muted">
+            {help?.bereiche.includes("medizinisch")
+              ? "Allgemeine Orientierung, keine ärztliche Beratung, keine Rechts- oder Fatwa-Beratung."
+              : "Allgemeine Orientierung, keine Rechts- oder Fatwa-Beratung."}
+          </span>
         </span>
       )}
     </span>
