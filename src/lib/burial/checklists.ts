@@ -1,11 +1,13 @@
-import raw from "./checklisten-bestattung.json";
-
 /**
  * AP22 EA-13.2/13.3: document checklists for a burial in Germany (per federal state) and for a
  * repatriation (per destination country and transport). Source: recherche/checklisten-bestattung.json
  * (unreviewed draft of 27.11.2026, copied unchanged). Never shown as one universal list: without a
  * federal state or a destination country nothing is listed (the research's own rule).
  * Wasiyya prepares and records; it applies for nothing and carries nothing out.
+ *
+ * This module is client-safe: constants, types and pure filters. The entries themselves are an
+ * unreviewed legal draft and stay on the server (lib/burial/checklist-data.ts, /api/bestattung/checkliste);
+ * they are sent only with the preview switch.
  */
 
 export const BUNDESLAENDER: Record<string, string> = {
@@ -75,16 +77,8 @@ export interface ChecklistEntry {
   beleg?: string;
 }
 
-interface ChecklistFile {
-  _kopf: string;
-  eintraege: ChecklistEntry[];
-}
-
-const FILE = raw as unknown as ChecklistFile;
-
-/** "UNGEPRÜFT – Entwurf, Stand 27.11.2026" */
-export const CHECKLIST_STATUS = FILE._kopf;
-export const CHECKLIST_ENTRIES: readonly ChecklistEntry[] = FILE.eintraege;
+/** Header of the research file (recherche/checklisten-bestattung.json, "_kopf"). */
+export const CHECKLIST_STATUS = "UNGEPRÜFT – Entwurf, Stand 27.11.2026";
 
 export const CHECKLIST_NOTICE =
   "Ungeprüfter Entwurf zur Orientierung, keine Rechtsberatung. Welche Unterlagen wirklich nötig sind, sagen Bestatter, Standesamt und Konsulat. Wasiyya beantragt nichts und führt nichts selbst durch.";
@@ -107,29 +101,59 @@ export interface ChecklistResult {
   missing: string[];
 }
 
+/** Why there is no (complete) list yet, in plain words. Needs no checklist data. */
+export function checklistMissing(target: ChecklistTarget): string[] {
+  if (target.kind === "germany") return BUNDESLAENDER[target.bundesland] ? [] : ["Bundesland wählen, damit die Unterlagen für Deutschland erscheinen."];
+  if (!target.country) return ["Zielland wählen, damit die Unterlagen für die Überführung erscheinen."];
+  if (target.country === "other" || !REPATRIATION_COUNTRIES[target.country]) return ["Für dieses Land gibt es noch keine Liste: offen – beim Konsulat oder Bestatter erfragen."];
+  const missing = BUNDESLAENDER[target.bundesland] ? [] : ["Bundesland wählen: Davon hängt ab, wer den Leichenpass ausstellt."];
+  if (!target.transport) missing.push("Transportart wählen: Für Flug oder Straße können weitere Unterlagen gelten.");
+  return missing;
+}
+
 /**
- * The entries for one target. Germany needs a federal state. A repatriation needs a known destination
- * country; the transport defaults to "unknown" (only entries that also apply then), and the burial
- * permit (Leichenpass) depends on the federal state where the transport starts.
+ * The entries for one target, from the given list. Germany needs a federal state. A repatriation needs
+ * a known destination country; the transport defaults to "unknown" (only entries that also apply then),
+ * and the burial permit (Leichenpass) depends on the federal state where the transport starts.
  */
-export function checklistFor(target: ChecklistTarget): ChecklistResult {
+export function filterChecklist(all: readonly ChecklistEntry[], target: ChecklistTarget): ChecklistResult {
+  const missing = checklistMissing(target);
   if (target.kind === "germany") {
-    if (!BUNDESLAENDER[target.bundesland]) return { entries: [], missing: ["Bundesland wählen, damit die Unterlagen für Deutschland erscheinen."] };
-    return { entries: CHECKLIST_ENTRIES.filter((e) => e.gilt_fuer === "deutschland" && e.bundesland?.includes(target.bundesland)), missing: [] };
+    if (!BUNDESLAENDER[target.bundesland]) return { entries: [], missing };
+    return { entries: all.filter((e) => e.gilt_fuer === "deutschland" && e.bundesland?.includes(target.bundesland)), missing };
   }
-  if (!target.country) return { entries: [], missing: ["Zielland wählen, damit die Unterlagen für die Überführung erscheinen."] };
-  if (target.country === "other" || !REPATRIATION_COUNTRIES[target.country]) {
-    return { entries: [], missing: ["Für dieses Land gibt es noch keine Liste: offen – beim Konsulat oder Bestatter erfragen."] };
-  }
+  if (!target.country || target.country === "other" || !REPATRIATION_COUNTRIES[target.country]) return { entries: [], missing };
   const transport: Transport = target.transport || "unbekannt";
   const hasState = Boolean(BUNDESLAENDER[target.bundesland]);
-  const entries = CHECKLIST_ENTRIES.filter((e) => {
+  const entries = all.filter((e) => {
     if (e.gilt_fuer !== "ueberfuehrung" || !e.zielland?.includes(target.country)) return false;
     if (e.transportart && !e.transportart.includes(transport)) return false;
     if (e.abgangs_bundesland) return hasState && e.abgangs_bundesland.includes(target.bundesland);
     return true;
   });
-  const missing = hasState ? [] : ["Bundesland wählen: Davon hängt ab, wer den Leichenpass ausstellt."];
-  if (!target.transport) missing.push("Transportart wählen: Für Flug oder Straße können weitere Unterlagen gelten.");
   return { entries, missing };
+}
+
+/** The query string of a target for /api/bestattung/checkliste. */
+export function checklistQuery(target: ChecklistTarget): string {
+  const p = new URLSearchParams({ kind: target.kind, bundesland: target.bundesland });
+  if (target.kind === "repatriation") {
+    p.set("country", target.country);
+    p.set("transport", target.transport);
+  }
+  return p.toString();
+}
+
+/** Parses a target from a query string; null for anything unknown. */
+export function parseChecklistTarget(params: URLSearchParams): ChecklistTarget | null {
+  const kind = params.get("kind");
+  const bundesland = params.get("bundesland") ?? "";
+  if (bundesland && !BUNDESLAENDER[bundesland]) return null;
+  if (kind === "germany") return { kind, bundesland };
+  if (kind !== "repatriation") return null;
+  const country = params.get("country") ?? "";
+  const transport = (params.get("transport") ?? "") as Transport | "";
+  if (country && !REPATRIATION_COUNTRIES[country]) return null;
+  if (transport && !(transport in TRANSPORT_LABELS)) return null;
+  return { kind, country, transport, bundesland };
 }

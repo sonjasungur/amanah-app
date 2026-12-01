@@ -9,11 +9,9 @@ import {
   NOTIFY_GROUP_LABELS,
   NOTIFY_WAY_LABELS,
   PRAYER_PLACE_NOTE,
-  PRAYER_RULES,
   PRAYER_WISH_LABELS,
   SCHOOL_LABELS,
   WOMEN_LABELS,
-  WOMEN_RULES,
   clearedLegacyValue,
   janazahStructured,
   legacyJanazahEntries,
@@ -151,7 +149,7 @@ export function JanazahPrayerEditor() {
   const { w, save } = useJanazahWishes();
   return (
     <div className="space-y-6" data-testid="janazah-prayer-editor">
-      <RuleInfo title="Was feststeht" rules={PRAYER_RULES} testId="janazah-prayer-rules" />
+      <RuleInfo title="Was feststeht" set="prayer" testId="janazah-prayer-rules" />
 
       <IslamicBurialConfirmation />
 
@@ -185,7 +183,7 @@ export function JanazahPrayerEditor() {
       <PersonMultiSelect legend="Personen, die ausdrücklich einbezogen werden sollen" help={<ResearchHelp helpKey="janazah.peopleToInclude" label="Personen, die einbezogen werden sollen" />} value={w.includePeople} onChange={(includePeople) => save({ includePeople })} testId="janazah-include-people" />
 
       <div className="space-y-3">
-        <RuleInfo title="Frauen beim Totengebet und am Grab" rules={WOMEN_RULES} testId="janazah-women-rules" />
+        <RuleInfo title="Frauen beim Totengebet und am Grab" set="women" testId="janazah-women-rules" />
         <RadioChoice legend="Teilnahme der Frauen meiner Familie und Freundinnen" help={<ResearchHelp helpKey="neu.frauenTeilnahme" label="Teilnahme der Frauen" />} options={WOMEN_LABELS} value={w.womenParticipation} onChange={(womenParticipation) => save({ womenParticipation })} testId="janazah-women" />
       </div>
 

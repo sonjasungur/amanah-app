@@ -9,7 +9,7 @@ import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
-import { CHECKLIST_NOTICE, CHECKLIST_STATUS } from "@/lib/burial/checklists";
+import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
 import { OBLIGATION_GROUPS, assetDetail, centralObligationRows, debtDetail, debtTitle } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
@@ -133,6 +133,11 @@ export interface DocOptions {
   includeHealth?: boolean;
   /** Only for the (locked) inheritance hints. */
   inheritanceHints?: boolean;
+  /**
+   * EA-13.3: loaded burial checklists by target (the server sends them only with the preview switch).
+   * Without them no checklist is printed.
+   */
+  burialChecklist?: (target: ChecklistTarget) => ChecklistResult | undefined;
 }
 
 type Raw = string | number | boolean | null | undefined;
@@ -425,8 +430,9 @@ export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {
 }
 
 /** EA-13.3: one checklist per chosen target, marked unreviewed; never a universal list. */
-function burialChecklistSections(data: AmanahOrdnerData): (DocSection | null)[] {
-  return burialChecklists(data).map(({ label, entries, missing }) =>
+function burialChecklistSections(data: AmanahOrdnerData, options: DocOptions): (DocSection | null)[] {
+  if (!options.burialChecklist) return [];
+  return burialChecklists(data, options.burialChecklist).map(({ label, entries, missing }) =>
     section(
       `Unterlagen – ${label}`,
       [
@@ -440,7 +446,7 @@ function burialChecklistSections(data: AmanahOrdnerData): (DocSection | null)[] 
 }
 
 /** Sections of the Janazah wishes that hold the person's own entries. */
-function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
+function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (DocSection | null)[] {
   const j = data.janazahWishes;
   const w = janazahStructured(j);
   const b = data.burialPreference;
@@ -457,7 +463,7 @@ function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
     section("Janazah-Gebet", [rows(janazahEditorRows(data, "prayer").slice(2))], { icon: "prayer" }),
     // AP22 EA-13: first wish and alternative; contradictions "bitte prüfen"; old answers "früher eingetragen".
     section("Bestattung oder Überführung", [rows(janazahEditorRows(data, "burial"))], { icon: "place" }),
-    ...burialChecklistSections(data),
+    ...burialChecklistSections(data, options),
     section("Persönliche Wünsche und Nachricht", [
       docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
       rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
@@ -506,7 +512,7 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
 }
 
 /** Personal wishes for washing, prayer and burial, with the people to call and the next steps. */
-export function buildJanazah(data: AmanahOrdnerData): DocModel {
+export function buildJanazah(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
   const j = data.janazahWishes;
   return finish({
     id: "janazah",
@@ -526,7 +532,7 @@ export function buildJanazah(data: AmanahOrdnerData): DocModel {
         return a && b && a !== b ? [`Geburtsdatum unterscheidet sich: Notfallkarte ${a}, Janazah-Wünsche ${b}.`] : [];
       })(),
     ],
-    sections: janazahOwnSections(data),
+    sections: janazahOwnSections(data, options),
     derived: [janazahSteps(data), janazahOpen(data)],
   });
 }
@@ -762,10 +768,10 @@ export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): D
   const care = data.careDirective;
   const name = docValue(c.name) ?? docValue(data.userProfile?.name);
   const birth = dateForDocument(c.birthDate).display;
-  const parts = [buildNotfallinfo(data, options), buildJanazah(data), buildErbprofil(data), buildSchulden(data), buildVermoegen(data), buildFamilienbrief(data)];
+  const parts = [buildNotfallinfo(data, options), buildJanazah(data, options), buildErbprofil(data), buildSchulden(data), buildVermoegen(data), buildFamilienbrief(data)];
   const places = DOCUMENT_CHECKLIST.map((d) => [d.title, documentPlace(data, d.type)] as [string, string | null]);
   const emergencyPeople = peopleContacts(data, ["notfallkontakt", "vertrauensperson"]).filter((p) => p.name !== docValue(c.emergencyContact1.name) && p.name !== docValue(c.emergencyContact2.name));
-  const janazahBlocks = janazahOwnSections(data)
+  const janazahBlocks = janazahOwnSections(data, options)
     .filter((s): s is DocSection => s !== null)
     .flatMap((s) => grouped([[s.title, s.blocks]]));
   const erbBlocks = erbprofilSections(data)

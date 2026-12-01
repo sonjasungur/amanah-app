@@ -25,8 +25,7 @@ describe("P2.5-B document structure", () => {
       "Ghusl und Kafan",
       "Janazah-Gebet",
       "Bestattung oder Überführung",
-      // AP22 Welle 2 B: checklist per chosen target (EA-13.3) and debts/donations read centrally (D-14, D-16).
-      "Unterlagen – Erster Wunsch: In Deutschland",
+      // AP22 Welle 2 B: debts/donations read centrally (D-14, D-16). Burial checklists are printed only with the preview switch.
       "Persönliche Wünsche und Nachricht",
       "Schulden, Amanah und Spenden",
       "Nächste Schritte für die Familie",

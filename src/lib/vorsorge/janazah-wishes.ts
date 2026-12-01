@@ -23,20 +23,6 @@ import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
 /** EA-12.1: always shown below the prayer wishes. */
 export const PRAYER_PLACE_NOTE = "Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang.";
 
-/** Fixed rules (JGK-C01, C04, C05) – information only. */
-export const PRAYER_RULES: readonly string[] = [
-  "Für jeden verstorbenen Muslim wird das Totengebet gesprochen. Das ist Aufgabe der Gemeinschaft.",
-  "Wie gebetet wird, richtet sich nach der Gemeinde vor Ort.",
-  "Eine zügige Bestattung ist empfohlen. Gefragt wird nur, was dir wichtiger ist, wenn abgewogen werden muss.",
-];
-
-/** JGK-D01–D03: women may attend the prayer; procession and grave visit are disputed, but no general ban is established. */
-export const WOMEN_RULES: readonly string[] = [
-  "Frauen dürfen am Totengebet teilnehmen.",
-  "Ob Frauen den Leichenzug begleiten und mit zum Grab gehen, beurteilen die Rechtsschulen unterschiedlich. Ein allgemeines Verbot ist nicht belegt.",
-  "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort.",
-];
-
 export const ISLAMIC_BURIAL_CONFIRMATION = "Ich bin Muslim/Muslima und wünsche eine Bestattung nach islamischen Regeln.";
 
 export const DELAY_LABELS: Record<JanazahDelayPriority, string> = {

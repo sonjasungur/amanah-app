@@ -1,8 +1,7 @@
-import raw from "@/lib/digital-letters/schreibvorlagen-digital.json";
 import type { AmanahOrdnerData, DigitalCategory, DigitalLegacyItem } from "@/lib/domain/types";
 import { formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 import { isSecretLike } from "@/lib/validation/secret-like";
-import { digitalCategoryOf, digitalTitle } from "@/lib/vorsorge/digital-legacy";
+import { digitalTitle } from "@/lib/vorsorge/digital-legacy";
 
 /**
  * AP22 EA-18.3: prefilled letters and e-mail drafts for the digital legacy
@@ -10,6 +9,10 @@ import { digitalCategoryOf, digitalTitle } from "@/lib/vorsorge/digital-legacy";
  *
  * Wasiyya sends nothing and cancels nothing. Contract, customer, phone, policy and membership numbers
  * are typed by the relatives when the letter is made and are never stored in the folder.
+ *
+ * Client-safe: types and pure functions. The templates are an unreviewed legal draft and stay on the
+ * server (lib/vorsorge/digital-letter-templates.ts, /api/digitaler-nachlass/vorlagen); they are sent
+ * only with the preview switch.
  */
 
 export interface LetterTemplate {
@@ -28,21 +31,20 @@ export interface LetterTemplate {
   quelle: string[];
 }
 
-interface TemplateFile {
-  hinweis: string;
-  stand: string;
-  grundregel: string;
-  briefkopf: { absender: string; empfaenger: string };
-  vorlagen: LetterTemplate[];
+export interface LetterHead {
+  absender: string;
+  empfaenger: string;
 }
 
-const FILE = raw as unknown as TemplateFile;
-
-export const LETTER_TEMPLATES: readonly LetterTemplate[] = FILE.vorlagen;
-/** "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026." */
-export const LETTER_STATUS = FILE.hinweis;
-/** "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch." */
-export const LETTER_RULE = FILE.grundregel;
+/** What /api/digitaler-nachlass/vorlagen sends with the preview switch. */
+export interface LetterTemplateSet {
+  /** "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung …" */
+  status: string;
+  /** "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch." */
+  rule: string;
+  briefkopf: LetterHead;
+  vorlagen: LetterTemplate[];
+}
 
 /** Typed when the letter is made, never stored (schreibvorlagen-digital.json, platzhalter_definition). */
 export const NOT_STORED_FIELDS = ["vertragsnummer", "kundennummer", "rufnummer", "versicherungsscheinnummer", "mitgliedsnummer"] as const;
@@ -79,9 +81,9 @@ export const SENDER_ROLES = [
 ] as const;
 
 /** Templates that fit the category of an entry; the general cancellation letter as fallback. */
-export function templatesFor(category: DigitalCategory): LetterTemplate[] {
-  const fitting = LETTER_TEMPLATES.filter((t) => t.kategorie.includes(category));
-  const general = LETTER_TEMPLATES.filter((t) => t.id === "kuendigung-todesfall-allgemein" && !fitting.includes(t));
+export function templatesFor(all: readonly LetterTemplate[], category: DigitalCategory): LetterTemplate[] {
+  const fitting = all.filter((t) => t.kategorie.includes(category));
+  const general = all.filter((t) => t.id === "kuendigung-todesfall-allgemein" && !fitting.includes(t));
   return [...fitting, ...general];
 }
 
@@ -108,10 +110,10 @@ export function prefillValues(data: Pick<AmanahOrdnerData, "emergencyCard" | "us
 }
 
 /** The placeholders of a template, plus the letterhead for letters. */
-export function placeholdersOf(t: LetterTemplate): string[] {
+export function placeholdersOf(t: LetterTemplate, head: LetterHead): string[] {
   const own = new Set(t.platzhalter);
   for (const m of `${t.betreff}\n${t.text}`.matchAll(/\{\{([^}]+)\}\}/g)) own.add(m[1]);
-  if (t.art !== "hinweis_formular") for (const m of `${FILE.briefkopf.absender}\n${FILE.briefkopf.empfaenger}`.matchAll(/\{\{([^}]+)\}\}/g)) own.add(m[1]);
+  if (t.art !== "hinweis_formular") for (const m of `${head.absender}\n${head.empfaenger}`.matchAll(/\{\{([^}]+)\}\}/g)) own.add(m[1]);
   return [...own];
 }
 
@@ -128,9 +130,9 @@ export interface FilledLetter {
 }
 
 /** Fills a template. Missing values stay visible as "[…]", so nothing is sent half-finished by accident. */
-export function fillLetter(t: LetterTemplate, values: Record<string, string>): FilledLetter {
+export function fillLetter(t: LetterTemplate, letterHead: LetterHead, values: Record<string, string>): FilledLetter {
   const subject = t.betreff ? fill(t.betreff, values) : "";
-  const head = t.art === "hinweis_formular" ? "" : `${fill(FILE.briefkopf.absender, values)}\n\n${fill(FILE.briefkopf.empfaenger, values)}`;
+  const head = t.art === "hinweis_formular" ? "" : `${fill(letterHead.absender, values)}\n\n${fill(letterHead.empfaenger, values)}`;
   const body = fill(t.text, values);
   const full = [head, subject && `Betreff: ${subject}`, body].filter(Boolean).join("\n\n");
   return { subject, head, body, full };
@@ -149,8 +151,4 @@ export function mailtoHref(letter: FilledLetter): string | null {
 export function providerLink(t: LetterTemplate, item: DigitalLegacyItem): string | null {
   const id = item.provider?.knownId;
   return (id && t.anbieter_links?.[id]) || null;
-}
-
-export function defaultTemplateFor(item: DigitalLegacyItem): LetterTemplate {
-  return templatesFor(digitalCategoryOf(item))[0];
 }

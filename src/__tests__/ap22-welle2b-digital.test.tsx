@@ -1,12 +1,26 @@
 /**
  * AP22 Welle 2 Teil B, Punkt 6: Schreibvorlagen für den digitalen Nachlass (EA-18.3).
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { serveUnreviewed } from "./unreviewed-fetch";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData, DigitalLegacyItem } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
-import { LETTER_RULE, LETTER_STATUS, LETTER_TEMPLATES, MAILTO_MAX, fillLetter, mailtoHref, prefillValues, providerLink, templatesFor } from "@/lib/vorsorge/digital-letters";
+import { MAILTO_MAX, fillLetter, mailtoHref, prefillValues, providerLink, templatesFor as templatesForAll } from "@/lib/vorsorge/digital-letters";
+import { LETTER_TEMPLATE_SET } from "@/lib/vorsorge/digital-letter-templates";
+import type { DigitalCategory } from "@/lib/domain/types";
+
+const LETTER_TEMPLATES = LETTER_TEMPLATE_SET.vorlagen;
+const LETTER_STATUS = LETTER_TEMPLATE_SET.status;
+const LETTER_RULE = LETTER_TEMPLATE_SET.rule;
+const HEAD = LETTER_TEMPLATE_SET.briefkopf;
+const templatesFor = (c: DigitalCategory) => templatesForAll(LETTER_TEMPLATES, c);
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 const fresh = (): AmanahOrdnerData => structuredClone(defaultAmanahData);
 const netflix: DigitalLegacyItem = { id: "n1", description: "", locationHint: "", category: "subscription", provider: { knownId: "netflix", name: "Netflix" }, reference: "Familienabo", treatments: ["cancel"], trustedPersonId: "p1" };
@@ -32,7 +46,7 @@ describe("Templates", () => {
     const d = folder();
     const values = prefillValues(d, netflix, new Date("2026-12-01T10:00:00Z"));
     expect(values).toMatchObject({ "verstorbene_person.name": "Fatima Test", "verstorbene_person.geburtsdatum": "15.03.1978", "anbieter.name": "Netflix", konto_bezeichnung: "Familienabo", "absender.name": "Amina", "absender.telefon": "0170 1111" });
-    const letter = fillLetter(templatesFor("subscription")[0], values);
+    const letter = fillLetter(templatesFor("subscription")[0], HEAD, values);
     expect(letter.full).toContain("Fatima Test");
     expect(letter.full).toContain("[Vertrags- oder Kundennummer]");
     expect(letter.full).toContain("[Todestag]");
@@ -43,7 +57,7 @@ describe("Templates", () => {
     const t = templatesFor("social")[0];
     const social = folder().digitalLegacy[1];
     expect(providerLink(t, social)).toMatch(/^https:\/\/www\.facebook\.com\//);
-    const short = fillLetter(t, {});
+    const short = fillLetter(t, HEAD, {});
     expect(mailtoHref(short)).toMatch(/^mailto:\?subject=/);
     expect(mailtoHref({ ...short, body: "x".repeat(MAILTO_MAX) })).toBeNull();
   });
@@ -54,10 +68,12 @@ describe("Page", () => {
     const d = folder();
     useAmanahStore.setState({ ...d, saveStatus: "idle" });
     const before = JSON.stringify(useAmanahStore.getState().digitalLegacy);
+    await serveUnreviewed(true);
     const { default: Page } = await import("@/app/dashboard/digitaler-nachlass/page");
     render(<Page />);
+    const open = await screen.findAllByTestId("digital-letter-open");
     act(() => {
-      fireEvent.click(screen.getAllByTestId("digital-letter-open")[0]);
+      fireEvent.click(open[0]);
     });
     expect(screen.getByTestId("digital-letter-rule").textContent).toContain("Keine automatische Kündigung");
     expect(screen.getByTestId("digital-letter-status").textContent).toContain("UNGEPRÜFT");
@@ -69,5 +85,28 @@ describe("Page", () => {
     expect(JSON.stringify(useAmanahStore.getState())).not.toContain("K-99887766");
     expect(JSON.stringify(useAmanahStore.getState().digitalLegacy)).toBe(before);
     expect(screen.getByTestId("digital-letter-mailto").getAttribute("href")).toMatch(/^mailto:\?subject=/);
+  });
+});
+
+describe("Owner rule: no unreviewed legal templates in production", () => {
+  it("without the preview switch the route sends nothing and no letter is offered", async () => {
+    useAmanahStore.setState({ ...folder(), saveStatus: "idle" });
+    await serveUnreviewed(false);
+    const { GET } = await import("@/app/api/digitaler-nachlass/vorlagen/route");
+    expect(await (await GET()).json()).toEqual({ preview: false });
+    const { default: Page } = await import("@/app/dashboard/digitaler-nachlass/page");
+    render(<Page />);
+    await screen.findAllByTestId("digital-entry");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.queryByTestId("digital-letter-open")).toBeNull();
+  });
+
+  it("with the preview switch the route sends the 8 templates with status and rule", async () => {
+    await serveUnreviewed(true);
+    const { GET } = await import("@/app/api/digitaler-nachlass/vorlagen/route");
+    const body = await (await GET()).json();
+    expect(body.preview).toBe(true);
+    expect(body.vorlagen).toHaveLength(8);
+    expect(body.status).toContain("UNGEPRÜFT");
   });
 });

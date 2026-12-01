@@ -25,6 +25,11 @@ const FORBIDDEN = [
   "lib/knowledge/patientenverfuegung.ts",
   // AP22 EA-01.3: field help texts are served by /api/help/[id], never bundled.
   "lib/help/registry.ts",
+  // AP22 Welle 2 B: unreviewed rule boxes, burial checklists and letter templates are served by API
+  // routes only with the preview switch (owner rule: nothing unreviewed in production).
+  "lib/vorsorge/rule-texts.ts",
+  "lib/burial/checklist-data.ts",
+  "lib/vorsorge/digital-letter-templates.ts",
 ];
 
 const walk = (dir: string): string[] =>

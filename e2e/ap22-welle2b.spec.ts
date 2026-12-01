@@ -1,7 +1,9 @@
 /**
  * AP22 Welle 2 Teil B, local mode: Janazah/Ghusl/Kafan/Gebet (EA-11/12/14), Bestattung mit
  * Checklisten (EA-13), Schulden & Amanah zentral (EA-16), Schreiben zum digitalen Nachlass (EA-18.3).
- * Old free texts stay visible; nothing is lost.
+ * Old free texts stay visible; nothing is lost. The e2e server runs without the knowledge preview,
+ * like production: unreviewed rule boxes, checklists and letter templates are not sent (owner rule);
+ * the form choices stay usable. The preview state is covered by the unit tests (route handlers).
  */
 import { test, expect, type Page } from "@playwright/test";
 
@@ -31,7 +33,8 @@ test("EA-11: Ghusl & Kafan – rules as information, choice saved, old text kept
   await seed(page);
   await page.goto("/dashboard/ghusl-kafan");
   await page.waitForLoadState("networkidle");
-  await expect(page.getByTestId("ghusl-rules")).toContainText("gleichen Geschlechts");
+  await expect(page.getByTestId("ghusl-rules-restricted")).toBeVisible();
+  await expect(page.getByTestId("ghusl-rules")).toHaveCount(0);
   await expect(page.getByTestId("ghusl-legacy")).toContainText("Nach Sunna");
   await expect(page.getByTestId("ghusl-legacy")).toContainText("Meine Schwester");
   await expect(async () => {
@@ -46,7 +49,8 @@ test("EA-12/14: prayer step with fixed hint, women never banned, contacts to not
   await page.goto("/dashboard/janazah?schritt=3");
   await page.waitForLoadState("networkidle");
   await expect(page.getByTestId("janazah-prayer-place-note")).toHaveText("Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang.");
-  await expect(page.getByTestId("janazah-women-rules")).toContainText("Ein allgemeines Verbot ist nicht belegt");
+  await expect(page.getByTestId("janazah-women-rules-restricted")).toBeVisible();
+  await expect(page.getByTestId("janazah-women")).toBeVisible();
   await page.goto("/dashboard/janazah?schritt=1");
   await expect(page.getByTestId("janazah-notify-legacy")).toContainText("Ahmed, Sarah");
   await expect(async () => {
@@ -55,7 +59,7 @@ test("EA-12/14: prayer step with fixed hint, women never banned, contacts to not
   }).toPass();
 });
 
-test("EA-13: contradiction shown, checklist only after a selection, unreviewed", async ({ page }) => {
+test("EA-13: contradiction shown; without preview no checklist entries are sent", async ({ page }) => {
   await seed(page);
   await page.goto("/dashboard/bestattung");
   await page.waitForLoadState("networkidle");
@@ -66,8 +70,8 @@ test("EA-13: contradiction shown, checklist only after a selection, unreviewed",
     await expect(page.getByTestId("burial-bundesland")).toBeVisible({ timeout: 1000 });
   }).toPass();
   await page.getByTestId("burial-bundesland").selectOption("NW");
-  await expect(page.getByTestId("burial-checklist-entry").first()).toBeVisible();
-  await expect(page.getByTestId("burial-checklist-unverified").first()).toHaveText("ungeprüft");
+  await expect(page.getByTestId("burial-checklist-restricted")).toBeVisible();
+  await expect(page.getByTestId("burial-checklist-entry")).toHaveCount(0);
   await expect(page.getByTestId("burial-legacy")).toContainText("Überführung bevorzugt?");
 });
 
@@ -85,18 +89,14 @@ test("EA-16/15.2: Janazah reads debts centrally; debts page edits structured ent
   await expect(page.getByTestId("debt-save")).toBeDisabled();
 });
 
-test("EA-18.3: letter prefilled; the contract number is not stored", async ({ page }) => {
+test("EA-18.3: without preview no letter templates are offered", async ({ page }) => {
   await seed(page);
   await page.goto("/dashboard/digitaler-nachlass");
   await page.waitForLoadState("networkidle");
-  await expect(async () => {
-    await page.getByTestId("digital-letter-open").first().click();
-    await expect(page.getByTestId("digital-letter")).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await page.getByTestId("digital-letter-field-vertragsnummer").fill("K-99887766");
-  await expect(page.getByTestId("digital-letter-preview")).toHaveValue(/K-99887766/);
-  await expect(page.getByTestId("digital-letter-preview")).toHaveValue(/Fatima Beispiel/);
-  await expect(page.getByTestId("digital-letter-rule")).toContainText("Keine automatische Kündigung");
-  const raw = await page.evaluate((key) => localStorage.getItem(key) ?? "", KEY);
-  expect(raw).not.toContain("K-99887766");
+  await expect(page.getByTestId("digital-entry")).toHaveCount(1);
+  await expect(page.getByTestId("digital-letter-open")).toHaveCount(0);
+  const res = await page.request.get("/api/digitaler-nachlass/vorlagen");
+  expect(await res.json()).toEqual({ preview: false });
+  const rules = await page.request.get("/api/vorsorge/regeln");
+  expect(await rules.json()).toEqual({ preview: false });
 });

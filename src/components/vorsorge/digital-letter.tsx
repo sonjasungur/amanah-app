@@ -7,8 +7,6 @@ import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { digitalCategoryOf } from "@/lib/vorsorge/digital-legacy";
 import {
   FIELD_LABELS,
-  LETTER_RULE,
-  LETTER_STATUS,
   NOT_STORED_FIELDS,
   SENDER_ROLES,
   fillLetter,
@@ -17,6 +15,7 @@ import {
   prefillValues,
   providerLink,
   templatesFor,
+  type LetterTemplateSet,
 } from "@/lib/vorsorge/digital-letters";
 import { findSecretLike } from "@/lib/validation/secret-like";
 import { Button } from "@/components/ui/button";
@@ -46,17 +45,20 @@ const EDITABLE_ORDER = [
  * only in this dialog (component state): they are never written to the folder. Print, text file,
  * e-mail draft (mailto, no recipient) or copy – the relatives check and send it themselves.
  */
-export function DigitalLetter({ item, onClose }: { item: DigitalLegacyItem; onClose: () => void }) {
+export function DigitalLetter({ item, set: templateSet, onClose }: { item: DigitalLegacyItem; set: LetterTemplateSet; onClose: () => void }) {
   const uid = useId();
   const store = useAmanahStore();
-  const templates = templatesFor(digitalCategoryOf(item));
+  const LETTER_STATUS = templateSet.status;
+  const LETTER_RULE = templateSet.rule;
+  const head = templateSet.briefkopf;
+  const templates = templatesFor(templateSet.vorlagen, digitalCategoryOf(item));
   const [templateId, setTemplateId] = useState(templates[0].id);
   const template = templates.find((t) => t.id === templateId) ?? templates[0];
   const [values, setValues] = useState<Record<string, string>>(() => ({ ...prefillValues(store, item), "absender.rolle": SENDER_ROLES[0] }));
   const [copied, setCopied] = useState(false);
-  const own = new Set(placeholdersOf(template));
+  const own = new Set(placeholdersOf(template, head));
   const fields = EDITABLE_ORDER.filter((k) => own.has(k));
-  const letter = fillLetter(template, values);
+  const letter = fillLetter(template, head, values);
   const mailto = mailtoHref(letter);
   const link = providerLink(template, item);
   const set = (key: string, value: string) => setValues((v) => ({ ...v, [key]: value }));

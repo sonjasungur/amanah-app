@@ -6,10 +6,8 @@ import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import {
   FAMILY_FAREWELL_LABEL,
   GHUSL_PRESENCE_LABELS,
-  GHUSL_RULES,
   GHUSL_WASHER_LABELS,
   KAFAN_CLOTH_LABELS,
-  KAFAN_RULES,
   KAFAN_SCENT_LABELS,
   ghuslKafanStructured,
   legacyGhuslKafanEntries,
@@ -58,7 +56,7 @@ export function GhuslKafanEditor() {
           Waschung (Ghusl)
           <HelpTip topic="ghusl-personen" />
         </h3>
-        <RuleInfo title="Was feststeht" rules={GHUSL_RULES} testId="ghusl-rules" />
+        <RuleInfo title="Was feststeht" set="ghusl" testId="ghusl-rules" />
         <div>
           <RadioChoice
             legend="Wer soll die Waschung übernehmen?"
@@ -115,7 +113,7 @@ export function GhuslKafanEditor() {
           Leichentuch (Kafan)
           <HelpTip topic="kafan" />
         </h3>
-        <RuleInfo title="Was feststeht" rules={KAFAN_RULES} testId="kafan-rules" />
+        <RuleInfo title="Was feststeht" set="kafan" testId="kafan-rules" />
         <RadioChoice legend="Leichentuch" help={<ResearchHelp helpKey="janazah.kafan" label="Leichentuch" />} options={KAFAN_CLOTH_LABELS} value={w.cloth} onChange={(cloth) => save({ cloth })} testId="kafan-cloth" />
         {w.cloth === "own_prepared" && (
           <div className="ml-8">

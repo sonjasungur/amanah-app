@@ -4,7 +4,8 @@ import { useId } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 import type { BurialDecision, BurialPreference, JanazahWishes } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
-import { BUNDESLAENDER, CHECKLIST_NOTICE, CHECKLIST_STATUS, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistFor, type Transport } from "@/lib/burial/checklists";
+import { BUNDESLAENDER, CHECKLIST_NOTICE, CHECKLIST_STATUS, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistMissing, checklistQuery, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
+import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 import {
   ALTERNATIVE_KIND_LABELS,
   BURIAL_KIND_LABELS,
@@ -49,15 +50,27 @@ function CountrySelect({ value, other, onChange, testId }: { value?: string; oth
   );
 }
 
-/** EA-13.3: the checklist for one target, never universal; every entry marked unreviewed with source and date. */
-export function BurialChecklist({ label, target }: { label: string; target: Parameters<typeof checklistFor>[0] }) {
-  const { entries, missing } = checklistFor(target);
+/**
+ * EA-13.3: the checklist for one target, never universal; every entry marked unreviewed with source
+ * and date. The entries come from the server and only with the preview switch (owner rule: no
+ * unreviewed legal content in production); otherwise a neutral pointer stands in their place.
+ */
+export function BurialChecklist({ label, target }: { label: string; target: ChecklistTarget }) {
+  const missing = checklistMissing(target);
+  const result = useUnreviewed<ChecklistResult>(`/api/bestattung/checkliste?${checklistQuery(target)}`);
+  const entries = result && result.preview ? result.entries : [];
   return (
     <section className="rounded-xl border border-border p-3" data-testid="burial-checklist" aria-label={`Unterlagen – ${label}`}>
       <h4 className="font-semibold text-sm">Unterlagen – {label}</h4>
-      <p className="text-xs text-muted mt-1" data-testid="burial-checklist-status">
-        {CHECKLIST_STATUS}. {CHECKLIST_NOTICE}
-      </p>
+      {result && !result.preview ? (
+        <p className="text-sm mt-1" data-testid="burial-checklist-restricted">
+          Die Liste der Unterlagen ist ein Entwurf und erscheint hier nach der rechtlichen Prüfung. Bis dahin sagen Bestatter, Standesamt und Konsulat, welche Unterlagen nötig sind.
+        </p>
+      ) : (
+        <p className="text-xs text-muted mt-1" data-testid="burial-checklist-status">
+          {CHECKLIST_STATUS}. {CHECKLIST_NOTICE}
+        </p>
+      )}
       {missing.map((m) => (
         <p key={m} className="text-sm mt-2" data-testid="burial-checklist-missing">{m}</p>
       ))}

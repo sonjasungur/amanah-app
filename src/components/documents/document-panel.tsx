@@ -10,6 +10,7 @@ import { DateDraftExportBlock } from "@/components/storage/date-drafts";
 import { DOCUMENTS, documentFileTitle, type DocumentId } from "@/lib/documents/model";
 import { DocumentView, WalletCard, variantFor, type DocVariant } from "@/components/documents/document-view";
 import { Button } from "@/components/ui/button";
+import { useBurialChecklistLookup } from "@/components/vorsorge/use-burial-checklists";
 
 /**
  * Preview and print of one document, right where the details are entered. Prints only the document
@@ -26,7 +27,9 @@ export function DocumentPanel({ id, variant: chosenVariant, previewOpen = true }
   const [includeHealth, setIncludeHealth] = useState(false);
   const [askHealth, setAskHealth] = useState(false);
   const [showPreview, setShowPreview] = useState(previewOpen);
-  const model = info.build(data, { includeHealth });
+  // EA-13.3: burial checklists are added only when the server sends them (preview switch).
+  const burialChecklist = useBurialChecklistLookup(data);
+  const model = info.build(data, { includeHealth, burialChecklist });
   const variant = chosenVariant ?? variantFor(id);
   const createdAt = new Date();
 

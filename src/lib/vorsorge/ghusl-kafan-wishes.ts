@@ -21,21 +21,6 @@ import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs"
  * deletes them on purpose.
  */
 
-/** Fixed rules (JGK-A01, A02, A03, A08, A09) – information only. Unreviewed draft (EA-01.4). */
-export const GHUSL_RULES: readonly string[] = [
-  "Ein verstorbener Muslim wird gewaschen. Das ist Aufgabe der Gemeinschaft, keine Wahl.",
-  "Gewaschen wird grundsätzlich von Personen gleichen Geschlechts. Eine Ehefrau darf ihren Ehemann waschen.",
-  "Die Scham bleibt bedeckt (zwischen Nabel und Knien); die Waschung geschieht ruhig und diskret, nur mit den Helfenden.",
-  "Den genauen Ablauf bestimmen das Waschteam und seine Rechtsschule.",
-];
-
-/** Fixed rules (JGK-B01–B04) – information only. */
-export const KAFAN_RULES: readonly string[] = [
-  "Das Leichentuch ist Pflicht und wird aus dem Nachlass bezahlt, noch vor Schulden.",
-  "Es ist weiß, schlicht und würdig.",
-  "Die Zahl der Tücher richtet sich nach der Rechtsschule: bei Männern meist drei, bei Frauen meist fünf.",
-];
-
 export const GHUSL_WASHER_LABELS: Record<GhuslWasher, string> = {
   team: "Das Waschteam meiner Moschee/Gemeinde oder des Bestatters",
   same_gender_person: "Bestimmte Person(en) gleichen Geschlechts",

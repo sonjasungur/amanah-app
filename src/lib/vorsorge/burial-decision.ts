@@ -1,6 +1,6 @@
 import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
 import type { AmanahOrdnerData, BurialChoice, BurialCriterion, BurialDecision, BurialPlaceKind, BurialPreference, JanazahWishes } from "@/lib/domain/types";
-import { BELEG_LABELS, BUNDESLAENDER, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistFor, type ChecklistEntry, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
+import { BELEG_LABELS, BUNDESLAENDER, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, type ChecklistEntry, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
 import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
 
 /**
@@ -242,9 +242,19 @@ export function checklistEntryDetail(e: ChecklistEntry): string {
     .join(" · ");
 }
 
-/** Checklists for print: per target the entries, or why there is no list yet. */
-export function burialChecklists(data: Data): { label: string; entries: ChecklistEntry[]; missing: string[] }[] {
-  return burialChecklistTargets(burialDecision(data)).map(({ label, target }) => ({ label, ...checklistFor(target) }));
+export interface PrintedChecklist extends ChecklistResult {
+  label: string;
+}
+
+/**
+ * Checklists for print: per target the entries the server sent (only with the preview switch), or
+ * nothing. `lookup` returns the loaded result of a target, or undefined when none was loaded.
+ */
+export function burialChecklists(data: Data, lookup: (target: ChecklistTarget) => ChecklistResult | undefined): PrintedChecklist[] {
+  return burialChecklistTargets(burialDecision(data)).flatMap(({ label, target }) => {
+    const result = lookup(target);
+    return result ? [{ label, ...result }] : [];
+  });
 }
 
 /** Something on burial is entered (new or old). */

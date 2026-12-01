@@ -2,8 +2,10 @@
  * AP22 Welle 2 Teil B, Punkt 1: Janazah, Ghusl, Kafan, Janazah-Gebet, Frauen (EA-11, EA-12, EA-14).
  * Fixed rules as information, room for wishes as choices, old free texts kept and printed (no data loss).
  */
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { serveUnreviewed } from "./unreviewed-fetch";
+import { WOMEN_RULES } from "@/lib/vorsorge/rule-texts";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { migrateRawData, normalizeData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
@@ -16,7 +18,6 @@ import {
   normalizeJanazahStructured,
   PRAYER_PLACE_NOTE,
   WOMEN_LABELS,
-  WOMEN_RULES,
 } from "@/lib/vorsorge/janazah-wishes";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
@@ -28,6 +29,11 @@ import { FLOW_STEPS } from "@/lib/vorsorge/flow";
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/ghusl-kafan", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 
 const fresh = (): AmanahOrdnerData => structuredClone(defaultAmanahData);
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 /** A folder as it was before Welle 2 B: only free texts and yes/no answers. */
 function legacyFolder(): AmanahOrdnerData {
@@ -156,11 +162,12 @@ describe("Page Ghusl & Kafan", () => {
   it("fixed rules as information, choices where there is room, old texts kept and deletable on purpose", async () => {
     const d = legacyFolder();
     useAmanahStore.setState({ ...d, saveStatus: "idle" });
+    await serveUnreviewed(true);
     const { default: Page } = await import("@/app/dashboard/ghusl-kafan/page");
     render(<Page />);
-    expect(screen.getByTestId("ghusl-rules").textContent).toContain("gleichen Geschlechts");
+    expect((await screen.findByTestId("ghusl-rules")).textContent).toContain("gleichen Geschlechts");
     expect(screen.getByTestId("ghusl-rules-review").textContent).toContain("Noch nicht fachlich geprüft");
-    expect(screen.getByTestId("kafan-rules").textContent).toContain("weiß, schlicht");
+    expect((await screen.findByTestId("kafan-rules")).textContent).toContain("weiß, schlicht");
 
     act(() => {
       fireEvent.click(screen.getByTestId("ghusl-washer-same_gender_person"));
@@ -200,6 +207,7 @@ describe("Prayer and notification editors", () => {
     const d = legacyFolder();
     d.janazahWishes.islamicBurialDesired = null;
     useAmanahStore.setState({ ...d, saveStatus: "idle" });
+    await serveUnreviewed(true);
     const { JanazahPrayerEditor, JanazahNotifyEditor } = await import("@/components/vorsorge/janazah-wishes-editors");
     render(
       <>
@@ -208,7 +216,7 @@ describe("Prayer and notification editors", () => {
       </>,
     );
     expect(screen.getByTestId("janazah-prayer-place-note").textContent).toBe(PRAYER_PLACE_NOTE);
-    expect(screen.getByTestId("janazah-women-rules").textContent).toContain("Frauen dürfen am Totengebet teilnehmen");
+    expect((await screen.findByTestId("janazah-women-rules")).textContent).toContain("Frauen dürfen am Totengebet teilnehmen");
     act(() => {
       fireEvent.click(screen.getByTestId("janazah-islamic-confirmation-input"));
     });
@@ -232,5 +240,32 @@ describe("Prayer and notification editors", () => {
     expect(useAmanahStore.getState().janazahWishes.peopleToNotify).toBe("Ahmed, Sarah");
     expect(screen.getByTestId("janazah-notify-legacy").textContent).toContain("Ahmed, Sarah");
     expect(screen.getByTestId("janazah-prayer-legacy").textContent).toContain("In der Mevlana Moschee");
+  });
+});
+
+describe("Owner rule: no unreviewed religious statements in production", () => {
+  it("without the preview switch the rule boxes are not sent; the choices stay usable", async () => {
+    const d = legacyFolder();
+    useAmanahStore.setState({ ...d, saveStatus: "idle" });
+    await serveUnreviewed(false);
+    const route = await import("@/app/api/vorsorge/regeln/route");
+    expect(await (await route.GET()).json()).toEqual({ preview: false });
+    const { default: Page } = await import("@/app/dashboard/ghusl-kafan/page");
+    const { container } = render(<Page />);
+    expect(await screen.findByTestId("ghusl-rules-restricted")).toBeTruthy();
+    expect(screen.queryByTestId("ghusl-rules")).toBeNull();
+    expect(container.textContent).not.toContain("gleichen Geschlechts. Eine Ehefrau");
+    act(() => {
+      fireEvent.click(screen.getByTestId("ghusl-washer-team"));
+    });
+    expect(useAmanahStore.getState().ghuslKafan.wishes!.washer).toBe("team");
+  });
+
+  it("with the preview switch the route sends all four rule sets", async () => {
+    await serveUnreviewed(true);
+    const route = await import("@/app/api/vorsorge/regeln/route");
+    const body = await (await route.GET()).json();
+    expect(body.preview).toBe(true);
+    expect(Object.keys(body.rules)).toEqual(["ghusl", "kafan", "prayer", "women"]);
   });
 });

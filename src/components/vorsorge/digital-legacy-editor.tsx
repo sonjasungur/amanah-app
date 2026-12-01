@@ -26,6 +26,8 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { AlertTriangle, FileText, Pencil, Plus, Trash2 } from "lucide-react";
 import { DigitalLetter } from "@/components/vorsorge/digital-letter";
+import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
+import type { LetterTemplateSet } from "@/lib/vorsorge/digital-letters";
 
 interface FormState extends DigitalDraft {
   category: DigitalCategory;
@@ -73,6 +75,9 @@ export function DigitalLegacyEditor() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [letterFor, setLetterFor] = useState<string | null>(null);
+  // EA-18.3: the unreviewed templates come from the server, only with the preview switch.
+  const letters = useUnreviewed<LetterTemplateSet>("/api/digitaler-nachlass/vorlagen");
+  const letterSet = letters && letters.preview ? letters : null;
 
   const findings = digitalEntryFindings(form);
   const blocked = Object.keys(findings).length > 0;
@@ -330,10 +335,12 @@ export function DigitalLegacyEditor() {
                       </Button>
                     </div>
                   </div>
-                  <Button size="sm" variant="outline" className="mt-3" onClick={() => setLetterFor(letterFor === item.id ? null : item.id)} data-testid="digital-letter-open">
-                    <FileText size={14} className="mr-1" aria-hidden /> Schreiben vorbereiten
-                  </Button>
-                  {letterFor === item.id && <DigitalLetter item={item} onClose={() => setLetterFor(null)} />}
+                  {letterSet && (
+                    <Button size="sm" variant="outline" className="mt-3" onClick={() => setLetterFor(letterFor === item.id ? null : item.id)} data-testid="digital-letter-open">
+                      <FileText size={14} className="mr-1" aria-hidden /> Schreiben vorbereiten
+                    </Button>
+                  )}
+                  {letterSet && letterFor === item.id && <DigitalLetter item={item} set={letterSet} onClose={() => setLetterFor(null)} />}
                   {confirmDelete === item.id && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-sm" role="alertdialog" aria-label="Eintrag löschen?">
                       <span>Eintrag wirklich löschen?</span>

@@ -3,13 +3,15 @@
  * Guided decision with first wish and alternative, contradictions shown, checklists only per
  * federal state or destination country, old answers kept.
  */
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { serveUnreviewed } from "./unreviewed-fetch";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { migrateRawData, normalizeData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
-import { BUNDESLAENDER, CHECKLIST_ENTRIES, CHECKLIST_STATUS, REPATRIATION_COUNTRIES, checklistFor } from "@/lib/burial/checklists";
+import { BUNDESLAENDER, CHECKLIST_STATUS, REPATRIATION_COUNTRIES } from "@/lib/burial/checklists";
+import { CHECKLIST_ENTRIES, CHECKLIST_FILE_STATUS, checklistFor } from "@/lib/burial/checklist-data";
 import {
   NOT_CARRIED_OUT,
   burialChecklists,
@@ -28,6 +30,11 @@ import { getArea, getAreaState } from "@/lib/vorsorge/areas";
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/bestattung", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 
 const fresh = (): AmanahOrdnerData => structuredClone(defaultAmanahData);
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 function withAnswers(j: Partial<AmanahOrdnerData["janazahWishes"]>, b: Partial<AmanahOrdnerData["burialPreference"]> = {}): AmanahOrdnerData {
   const d = fresh();
@@ -83,6 +90,7 @@ describe("EA-13.1 decision derived from the old answers (D-22)", () => {
 describe("EA-13.2/13.3 checklists – never universal", () => {
   it("the data is the unreviewed research draft with all required fields", () => {
     expect(CHECKLIST_STATUS).toContain("UNGEPRÜFT");
+    expect(CHECKLIST_FILE_STATUS).toBe(CHECKLIST_STATUS);
     expect(CHECKLIST_ENTRIES.length).toBe(69);
     for (const e of CHECKLIST_ENTRIES) {
       for (const k of ["dokument", "behoerde", "bezugsquelle", "verantwortlich", "hinweis", "quelle_link", "stand"] as const) expect(e[k], `${e.id}.${k}`).toBeTruthy();
@@ -122,7 +130,9 @@ describe("Outputs", () => {
   it("Janazah document, emergency package and family letter read the decision; checklist printed per target, unreviewed", () => {
     const d = withAnswers({ repatriationNotes: "Zur Not Bosnien", preferredCemetery: "Friedhof Izmir" });
     d.janazahWishes.burial = { ...deriveBurialDecision(d), first: { kind: "repatriation", country: "TR" }, alternative: { kind: "germany" }, bundesland: "BW", transport: "luft" };
-    const doc = JSON.stringify(buildJanazah(d));
+    // The checklists are printed only when the server sent them (preview); here the server module stands in.
+    expect(JSON.stringify(buildJanazah(d))).not.toContain("Unterlagen – ");
+    const doc = JSON.stringify(buildJanazah(d, { burialChecklist: checklistFor }));
     expect(doc).toContain("Überführung nach Türkei");
     expect(doc).toContain("In Deutschland");
     expect(doc).toContain("Unterlagen – Erster Wunsch: Überführung nach Türkei");
@@ -130,7 +140,7 @@ describe("Outputs", () => {
     expect(doc).toContain("ungeprüft");
     expect(doc).toContain("Zur Not Bosnien");
     expect(doc).toContain("Friedhof Izmir");
-    expect(burialChecklists(d)).toHaveLength(2);
+    expect(burialChecklists(d, checklistFor)).toHaveLength(2);
     const pkg = JSON.stringify(buildPackage(d, new Set(["janazah"]), new Set()));
     expect(pkg).toContain("Überführung nach Türkei");
     expect(buildFamilyLetterTemplate(d)).toContain("Erster Wunsch: Überführung nach Türkei; Alternative: In Deutschland");
@@ -142,6 +152,7 @@ describe("Page Bestattung", () => {
   it("guided choice, contradiction shown, checklists appear only after a selection, old answers kept", async () => {
     const d = withAnswers({ burialGermany: true, burialCountryNotes: "Lieber hier" }, { repatriationPreferred: true });
     useAmanahStore.setState({ ...d, saveStatus: "idle" });
+    await serveUnreviewed(true);
     const { default: Page } = await import("@/app/dashboard/bestattung/page");
     render(<Page />);
     expect(screen.getByTestId("burial-not-carried-out").textContent).toBe(NOT_CARRIED_OUT);
@@ -169,6 +180,8 @@ describe("Page Bestattung", () => {
     });
     const lists = screen.getAllByTestId("burial-checklist");
     expect(lists).toHaveLength(2);
+    await within(lists[0]).findAllByTestId("burial-checklist-entry");
+    await within(lists[1]).findAllByTestId("burial-checklist-entry");
     expect(within(lists[0]).getAllByTestId("burial-checklist-entry").length).toBeGreaterThan(3);
     expect(within(lists[0]).getAllByTestId("burial-checklist-unverified").every((n) => n.textContent === "ungeprüft")).toBe(true);
     expect(within(lists[1]).getAllByTestId("burial-checklist-entry").length).toBeGreaterThan(3);
@@ -186,5 +199,43 @@ describe("Page Bestattung", () => {
       fireEvent.click(screen.getByRole("button", { name: "Löschen" }));
     });
     expect(useAmanahStore.getState().burialPreference.repatriationPreferred).toBeNull();
+  });
+});
+
+describe("Owner rule: no unreviewed legal content in production", () => {
+  it("route: no list without the preview switch; with it, only the requested target; unknown targets refused", async () => {
+    const { GET } = await import("@/app/api/bestattung/checkliste/route");
+    await serveUnreviewed(false);
+    expect(await (await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json()).toEqual({ preview: false });
+    await serveUnreviewed(true);
+    const ok = await (await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json();
+    expect(ok.preview).toBe(true);
+    expect(ok.entries.every((e: { bundesland: string[] }) => e.bundesland.includes("BW"))).toBe(true);
+    expect((await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=XX"))).status).toBe(400);
+    expect((await GET(new Request("http://x/api/bestattung/checkliste?kind=moon"))).status).toBe(400);
+  });
+
+  it("page without preview: decision usable, no entries, neutral pointer instead", async () => {
+    const d = withAnswers({});
+    d.janazahWishes.burial = { ...deriveBurialDecision(d), first: { kind: "germany" }, bundesland: "BW" };
+    useAmanahStore.setState({ ...d, saveStatus: "idle" });
+    await serveUnreviewed(false);
+    const { default: Page } = await import("@/app/dashboard/bestattung/page");
+    render(<Page />);
+    expect(await screen.findByTestId("burial-checklist-restricted")).toBeTruthy();
+    expect(screen.queryAllByTestId("burial-checklist-entry")).toHaveLength(0);
+    act(() => {
+      fireEvent.click(screen.getByTestId("burial-alternative-none"));
+    });
+    expect(useAmanahStore.getState().janazahWishes.burial!.alternative.kind).toBe("none");
+  });
+
+  it("the checklist and letter data are imported only by the server modules", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? (n === "__tests__" ? [] : walk(join(dir, n))) : /\.tsx?$/.test(n) ? [join(dir, n)] : []));
+    const importers = walk("src").filter((f) => /^import .*(checklisten-bestattung|schreibvorlagen-digital)\.json";$/m.test(readFileSync(f, "utf8")));
+    expect(importers.sort()).toEqual(["src/lib/burial/checklist-data.ts", "src/lib/vorsorge/digital-letter-templates.ts"]);
   });
 });
