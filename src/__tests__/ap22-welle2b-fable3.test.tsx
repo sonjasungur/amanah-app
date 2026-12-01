@@ -61,8 +61,11 @@ describe("R2: a secret typed character by character is never stored", () => {
 
 describe("Print: beginnings of secrets are withheld; phone numbers are not", () => {
   // Owner order 01.12.2026: "sicher" and "verdacht" are both withheld in print (IBAN beginning, card form, "…-Code").
+  // Fable S6: a "verdacht" hit replaces only its own part, a "sicher" hit the whole text.
   it.each(["Tresor PIN 471", "Karte 4111 1111 1111 111", "DE89 3704 0044 05", "Tresor-Code 8877", "Passwort: Sonne123"])("withholds case %#", (t) => {
-    expect(printSafe(t)).toBe(SECRET_WITHHELD);
+    const out = printSafe(t) ?? "";
+    expect(out === SECRET_WITHHELD || out.includes("[nicht ausgegeben]"), "withheld").toBe(true);
+    for (const part of ["471", "4111", "3704", "8877", "Sonne123"]) expect(out.includes(part), "printed part").toBe(false);
   });
 
   it("N17: phone numbers in contact notes are allowed (also Luhn-valid ones)", () => {

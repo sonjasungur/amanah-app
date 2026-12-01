@@ -88,7 +88,8 @@ describe("Detection: verdacht, never harmless (owner list)", () => {
   ])("case %# is verdacht", (text, art) => {
     expect(klassen(text)).toEqual([`verdacht:${art}`]);
     expect(hasSicher(text)).toBe(false);
-    expect(printSafe(text)).toBe(SECRET_WITHHELD);
+    // Fable S6: only the suspicious part is replaced in print.
+    expect(printSafe(text)?.includes("[nicht ausgegeben]"), "part withheld").toBe(true);
   });
 });
 
