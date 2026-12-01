@@ -13,6 +13,8 @@ const GUETERSTAENDE: readonly Gueterstand[] = ["zugewinngemeinschaft", "guetertr
 export function pruefeEingabe(input: ErbvergleichInput): { fehler: string[]; fehlend: string[] } {
   const fehler: string[] = [];
   const fehlend: string[] = [];
+  // NP2-4: null, undefined or anything that is not an object is an input error, never a TypeError.
+  if (!input || typeof input !== "object" || Array.isArray(input)) return { fehler: ["Eingabe fehlt oder ist kein Objekt"], fehlend };
   const i = input as Partial<ErbvergleichInput> & Record<string, unknown>;
 
   const istBool = (v: unknown) => v === true || v === false;

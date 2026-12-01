@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
+import { pruefkontextAn, pruefkontextAus } from "./helpers/erbvergleich-pruefkontext";
 import * as oeffentlich from "@/lib/erbvergleich";
 import { erbvergleichFuerNutzer } from "@/lib/erbvergleich";
 import {
   AUSSCHLUSSKRITERIEN,
   darfAngezeigtWerden,
+  freigabeFuer,
   ERBVERGLEICH_PRUEFUNG,
   ERBVERGLEICH_VERSION,
   erbvergleichIntern,
@@ -13,7 +15,8 @@ import {
 } from "@/lib/erbvergleich/intern";
 import { berechneDeutsch } from "@/lib/erbvergleich/intern/deutsch";
 import { berechneFaraidSeite } from "@/lib/erbvergleich/intern/faraid-seite";
-import { nutzeransicht } from "@/lib/erbvergleich/intern/schalter";
+import { nutzeransicht, nutzerfelder } from "@/lib/erbvergleich/intern/schalter";
+import { vergleiche as vergleicheDirekt } from "@/lib/erbvergleich/intern/vergleich";
 import { SONDERUMSTAENDE, type AkId, type Erbvergleich, type ErbvergleichErgebnis, type ErbvergleichInput } from "@/lib/erbvergleich/types";
 import faelle from "./fixtures/erbvergleich-musterfaelle.json";
 import { add, ONE, ZERO, compare, toString as t, type Fraction } from "@/lib/inheritance/fraction";
@@ -243,8 +246,13 @@ describe("NP-3: technische Sperre", () => {
   it("nutzeransicht() liefert im gesperrten Zustand für keinen der 40 Musterfälle Zahlen", () => {
     for (const fall of faelle.faelle) {
       const r = vergleiche(fall.input as unknown as ErbvergleichInput);
-      expect(nutzeransicht(r, { AMANAH_ERBVERGLEICH: "true" }), fall.id).toBeNull();
-      expect(nutzeransicht(r, {}), fall.id).toBeNull();
+      expect(nutzeransicht(r), fall.id).toBeNull();
+    }
+    vi.stubEnv("AMANAH_ERBVERGLEICH", "true");
+    try {
+      for (const fall of faelle.faelle) expect(nutzeransicht(vergleiche(fall.input as unknown as ErbvergleichInput)), fall.id).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
     }
     expect(nutzeransicht({ status: "fehlend", fehlend: ["x"] })).toBeNull();
   });
@@ -257,21 +265,42 @@ describe("NP-3: technische Sperre", () => {
         expect(r, fall.id).toEqual({ gesperrt: true, grund: "gesperrt" });
       }
       expect(erbvergleichFuerNutzer({} as ErbvergleichInput)).toEqual({ gesperrt: true, grund: "fehlende_angaben" });
+      // NP2-4: null, undefined and nonsense never throw.
+      for (const unsinn of [null, undefined, 42, "x", [], true]) {
+        expect(erbvergleichFuerNutzer(unsinn as never), String(unsinn)).toEqual({ gesperrt: true, grund: "eingabefehler" });
+      }
     } finally {
       vi.unstubAllEnvs();
     }
   });
 
-  it("erbvergleichIntern() nur im Prüfkontext und nie in der Produktion außerhalb von Tests", () => {
+  it("erbvergleichIntern() nur mit Prüfkontext UND aktivem Prüf-Token – unabhängig von NODE_ENV und VITEST (NP2-3)", () => {
     const fall = base({ kinder: [kind("s", "m")] });
     expect(() => erbvergleichIntern(fall, undefined as never)).toThrow(/Prüfkontext/);
     expect(() => erbvergleichIntern(fall, { zweck: "anzeige" } as never)).toThrow(/Prüfkontext/);
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("VITEST", "");
+    pruefkontextAus();
+    vi.stubEnv("VITEST", "true"); // VITEST alone must not open anything
     try {
-      expect(() => erbvergleichIntern(fall, { zweck: "pruefung" })).toThrow(/Produktion/);
+      expect(() => erbvergleichIntern(fall, { zweck: "pruefung" })).toThrow(/nicht aktiv/);
     } finally {
       vi.unstubAllEnvs();
+      pruefkontextAn();
+    }
+  });
+
+  it("NP2-1: Direktaufrufe der inneren Rechenfunktionen liefern in der Produktion ohne Prüfkontext keine Zahlen", () => {
+    const fall = base({ kinder: [kind("s", "m")] });
+    pruefkontextAus();
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AMANAH_ERBVERGLEICH", "true");
+    try {
+      expect(() => vergleicheDirekt(fall)).toThrow(/gesperrt/);
+      expect(() => berechneDeutsch(fall)).toThrow(/gesperrt/);
+      expect(() => berechneFaraidSeite(fall)).toThrow(/gesperrt/);
+      expect(erbvergleichFuerNutzer(fall)).toEqual({ gesperrt: true, grund: "gesperrt" });
+    } finally {
+      vi.unstubAllEnvs();
+      pruefkontextAn();
     }
   });
 });
@@ -331,7 +360,7 @@ describe("Schalter und Anzeige (M4)", () => {
     expect(isErbvergleichDisplayable(true)).toBe(false);
     expect(ERBVERGLEICH_PRUEFUNG).toEqual({});
     expect(Object.isFrozen(ERBVERGLEICH_PRUEFUNG)).toBe(true);
-    expect(darfAngezeigtWerden(fall, true)).toBe(false);
+    expect(darfAngezeigtWerden(fall)).toBe(false);
   });
 
   it("verlangt passende Version beider Prüfvermerke und ein geprüftes Regelwerk", () => {
@@ -343,15 +372,18 @@ describe("Schalter und Anzeige (M4)", () => {
   });
 
   it("sperrt je Fall: nur deutsch und islamisch „berechnet“; Nutzeransicht ohne Pflichtteilszahlen", () => {
-    expect(darfAngezeigtWerden(fall, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(true);
+    // Pure check with simulated values; the central functions accept no such parameters (NP2-1).
+    expect(freigabeFuer(fall, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(true);
     const sonderfall = ergebnis(vergleiche(base({ kinder: [kind("s", "m")], ausschlusskriterien: alleAk(["AK-13"]) })));
-    expect(darfAngezeigtWerden(sonderfall, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
+    expect(freigabeFuer(sonderfall, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
     const fehlend = vergleiche({} as ErbvergleichInput);
-    expect(darfAngezeigtWerden(fehlend, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
-    const ansicht = nutzeransicht(fall, { AMANAH_ERBVERGLEICH: "true" }, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)!;
+    expect(freigabeFuer(fehlend, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
+    expect(nutzeransicht.length).toBe(1);
+    expect(darfAngezeigtWerden.length).toBe(1);
+    const ansicht = nutzerfelder(fall);
     expect(Object.keys(ansicht.zeilen[0]).sort()).toEqual(["gesetzlich", "islamisch", "personId", "rolle"]);
-    expect(JSON.stringify(ansicht)).not.toMatch(/pflichtteil"|beiTestament|zusatzpflichtteil|intern/);
-    expect(nutzeransicht(sonderfall, { AMANAH_ERBVERGLEICH: "true" }, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBeNull();
+    expect(JSON.stringify(ansicht)).not.toMatch(/pflichtteil"|beiTestament|zusatzpflichtteil|intern|pruefszenario/);
+    expect(nutzeransicht(sonderfall)).toBeNull();
   });
 });
 

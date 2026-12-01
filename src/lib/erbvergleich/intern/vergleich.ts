@@ -5,7 +5,10 @@ import { berechneFaraidSeite, lebendeAndersglaeubige } from "./faraid-seite";
 import { pruefeEingabe } from "./pruefung";
 import type { Abkoemmling, Bewertung, DeutschesErgebnis, ErbvergleichErgebnis, ErbvergleichInput, FaraidSeite, Konflikt, TestamentFolge, VergleichsZeile } from "../types";
 
-export const ERBVERGLEICH_VERSION = "0.3.0";
+import { ERBVERGLEICH_VERSION } from "./version";
+import { pruefeRechenfreigabe } from "./schalter";
+
+export { ERBVERGLEICH_VERSION };
 
 function rollen(input: ErbvergleichInput): Map<string, string> {
   const r = new Map<string, string>();
@@ -106,7 +109,7 @@ function bewerte(input: ErbvergleichInput, deutsch: DeutschesErgebnis, klein: De
       code: "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG",
       personIds: betroffen.map((z) => z.personId),
       text:
-        "Schlägt der Ehegatte (Zugewinngemeinschaft) aus, steigen die übrigen Pflichtteile (nicht erhöhter Ehegattenerbteil). Diese Personen können dann unter ihrem Pflichtteil liegen – abhängig davon, ob der ausgeschlagene Erbteil einem Ersatzerben zufällt oder den übrigen Erben anwächst (§§ 2094, 2096 BGB) und wie der angewachsene Teil bei § 2305 BGB zählt (Kanzleifrage). " +
+        "Schlägt der Ehegatte (Zugewinngemeinschaft) aus, steigen die übrigen Pflichtteile (nicht erhöhter Ehegattenerbteil). Diese Personen können dann unter ihrem Pflichtteil liegen – abhängig davon, ob der ausgeschlagene Erbteil einem Ersatzerben zufällt oder den übrigen Erben anwächst (§§ 2094, 2096 BGB) und wie der angewachsene Teil bei § 2305 BGB zählt (Kanzleifrage). Ein dritter Weg – Anwachsung ausgeschlossen und kein Ersatzerbe, der Teil fällt an die gesetzlichen Erben – ist für die übrigen günstiger; „ohne Anwachsung“ ist die Untergrenze. " +
         (auchMit.length ? `Auch mit Anwachsung darunter: ${auchMit.join(", ")}.` : "Mit Anwachsung lägen sie darüber."),
       ruleIds: ["R1-017", "R1-016", "R1-032", "R1-047", "R1-048"],
     });
@@ -157,6 +160,8 @@ function bewerte(input: ErbvergleichInput, deutsch: DeutschesErgebnis, klein: De
  * The only path towards users is nutzeransicht() in schalter.ts, which enforces the lock itself (Fable NP-3).
  */
 export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
+  // NP2-1: central runtime lock – computes only in the test review context or when the global lock is open.
+  pruefeRechenfreigabe();
   const { fehler, fehlend } = pruefeEingabe(input);
   if (fehler.length) return { status: "eingabefehler", fehler };
   if (fehlend.length) return { status: "fehlend", fehlend };

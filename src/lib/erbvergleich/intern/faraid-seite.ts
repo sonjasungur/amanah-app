@@ -4,6 +4,7 @@ import { div, frac, type Fraction } from "@/lib/inheritance/fraction";
 import type { FaraidCaseInput, HeirKey } from "@/lib/inheritance/types";
 import { hatErben, MUTTER_ID, VATER_ID } from "./deutsch";
 import { pruefeEingabe } from "./pruefung";
+import { pruefeRechenfreigabe } from "./schalter";
 import type { Abkoemmling, ErbvergleichInput, FachpruefungHinweis, FaraidSeite, Rechenschritt } from "../types";
 
 /**
@@ -123,6 +124,7 @@ const RADD: FachpruefungHinweis = {
 };
 
 export function berechneFaraidSeite(input: ErbvergleichInput): FaraidSeite {
+  pruefeRechenfreigabe(); // NP2-1: central runtime lock
   // NP-3: the partial calculator checks the input itself – no numbers for incomplete or malformed input.
   const pruefung = pruefeEingabe(input);
   if (pruefung.fehler.length || pruefung.fehlend.length) {

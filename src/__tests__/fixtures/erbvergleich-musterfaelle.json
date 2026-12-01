@@ -1,7 +1,7 @@
 {
  "titel": "R4 Musterfälle Erbvergleich (40)",
  "stand": "2026-12-01",
- "version": "0.3.0",
+ "version": "0.3.1",
  "hinweis": "UNGEPRÜFT – Entwurf zur anwaltlichen und fachlichen Prüfung. Erwartungen aus eigener Nachrechnung (Claude Code), nicht von Kanzlei oder Fachperson bestätigt.",
  "annahmen": "Erbfall nach deutschem Erbstatut, soweit kein AK gesetzt; Erblasser muslimisch; Anteile vom Nachlass nach Bestattung, Schulden und Vermächtnissen; keine Waṣiyya; Pflichtteil als Quote ohne Schenkungen.",
  "faelle": [
@@ -248,9 +248,16 @@
      "vater": "nur_durch_testament",
      "mutter": "nur_durch_testament"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter1": "ueber_pflichtteil | ueber_pflichtteil",
+     "tochter2": "ueber_pflichtteil | ueber_pflichtteil",
+     "vater": "nur_durch_testament | nur_durch_testament",
+     "mutter": "nur_durch_testament | nur_durch_testament"
+    }
    },
-   "rechenweg": "DE: Ehemann 1/4 + 1/4 = 1/2; Töchter je 1/4; Eltern durch erste Ordnung ausgeschlossen (§ 1930), kein PT. IS: 1/4 + 2/3 + 1/6 + 1/6 = 15/12 → ʿAwl auf 15: Ehemann 3/15 = 1/5, Töchter 8/15 (je 4/15), Vater 2/15, Mutter 2/15 (R2-063). Testament: Ehemann 1/5 < 1/4 → ZP 1/4 − 1/5 = 1/20. Deckt sich mit Kanzleiunterlage.",
+   "rechenweg": "DE: Ehemann 1/4 + 1/4 = 1/2; Töchter je 1/4; Eltern durch erste Ordnung ausgeschlossen (§ 1930), kein PT. IS: 1/4 + 2/3 + 1/6 + 1/6 = 15/12 → ʿAwl auf 15: Ehemann 3/15 = 1/5, Töchter 8/15 (je 4/15), Vater 2/15, Mutter 2/15 (R2-063). Testament: Ehemann 1/5 < 1/4 → ZP 1/4 − 1/5 = 1/20. Deckt sich mit Kanzleiunterlage. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehemann schlägt aus: kleiner PT 1/2 × 1/4 = 1/8; Töchter gesetzlich je 3/8, PT je 3/16; 4/15 bzw. mit Anwachsung 4/15 ÷ 4/5 = 1/3 – darüber. Eltern ohne PT.",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
   },
   {
@@ -377,7 +384,7 @@
      }
     }
    },
-   "rechenweg": "Ausschlussfall. DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Die Ehefrau erbt wegen Religionsverschiedenheit nicht (R2-070, vier Schulen); dass sie niemanden ausschließt (R2-062), ist je Schule nicht belegt (R2 §3: offen) → Status „Fachprüfung nötig“, keine Anteile. Nur intern (internePruefwerte): Sohn 2/3, Tochter 1/3. Hinweis für die Kanzlei (nur Dokumentation, nicht berechnet): Erhielte die Ehefrau nichts, griffe § 1371 Abs. 2 – Zugewinnausgleich (nicht bezifferbar) und kleiner Pflichtteil 1/8; die Kinder hätten dann je 3/16 Pflichtteil (R1-016). Die Kanzleiunterlage ist dazu in Fassung 1.3 korrigiert (vorher 1/8). Interne Prüfung (NP-6): mit den internen Werten erhält die Ehefrau nichts → GUETERRECHTLICHE_LOESUNG, kleiner Pflichtteil 1/8; Kinderpflichtteil je 3/16 (höchstens 56.250 € bei 300.000 €, weniger nach Abzug des Zugewinnausgleichs); Sohn 2/3 und Tochter 1/3 darüber.",
+   "rechenweg": "Ausschlussfall. DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Die Ehefrau erbt wegen Religionsverschiedenheit nicht (R2-070, vier Schulen); dass sie niemanden ausschließt (R2-062), ist je Schule nicht belegt (R2 §3: offen) → Status „Fachprüfung nötig“, keine Anteile. Nur intern (internePruefwerte): Sohn 2/3, Tochter 1/3. Für die Kanzlei (internes Prüfszenario, Testfall seit 0.3.0): Erhält die Ehefrau nichts, greift § 1371 Abs. 2 – Zugewinnausgleich (nicht bezifferbar) und kleiner Pflichtteil 1/8; die Kinder hätten dann je 3/16 Pflichtteil (R1-016). Die Kanzleiunterlage nennt 3/16 seit Fassung 1.3 (aktuell Fassung 1.4; Fassung 1.2 nannte 1/8). Interne Prüfung (NP-6): mit den internen Werten erhält die Ehefrau nichts → GUETERRECHTLICHE_LOESUNG, kleiner Pflichtteil 1/8; Kinderpflichtteil je 3/16 (höchstens 56.250 € bei 300.000 €, weniger nach Abzug des Zugewinnausgleichs); Sohn 2/3 und Tochter 1/3 darüber.",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
   },
   {
@@ -491,9 +498,14 @@
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "sohn1": "ueber_pflichtteil | ueber_pflichtteil",
+     "sohn2": "ueber_pflichtteil | ueber_pflichtteil"
+    }
    },
-   "rechenweg": "DE: 1/4 + 1/4 = 1/2 Ehefrau, Söhne je 1/4. IS: 1/8; Rest 7/8 zu gleichen Teilen 7/16. ZP Ehefrau 1/4 − 1/8 = 1/8."
+   "rechenweg": "DE: 1/4 + 1/4 = 1/2 Ehefrau, Söhne je 1/4. IS: 1/8; Rest 7/8 zu gleichen Teilen 7/16. ZP Ehefrau 1/4 − 1/8 = 1/8. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehefrau schlägt aus: kleiner PT 1/8; Söhne PT je 3/16; 7/16 bzw. 7/16 ÷ 7/8 = 1/2 – darüber."
   },
   {
    "id": "MF-05",
@@ -944,9 +956,13 @@
     "testament": {
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "sohn": "ueber_pflichtteil | ueber_pflichtteil"
+    }
    },
-   "rechenweg": "DE: 1/4 + 1/4 = 1/2. IS: Ehemann mit Kind 1/4 (R2-030), Sohn Rest 3/4. Ehemann 1/4 = großer PT 1/4 → kein ZP."
+   "rechenweg": "DE: 1/4 + 1/4 = 1/2. IS: Ehemann mit Kind 1/4 (R2-030), Sohn Rest 3/4. Ehemann 1/4 = großer PT 1/4 → kein ZP. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehemann schlägt aus: kleiner PT 1/8; Sohn PT 3/8; 3/4 bzw. 1 – darüber."
   },
   {
    "id": "MF-09",
@@ -1053,9 +1069,14 @@
      "vater": "nur_durch_testament",
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter": "ueber_pflichtteil | ueber_pflichtteil",
+     "vater": "nur_durch_testament | nur_durch_testament"
+    }
    },
-   "rechenweg": "DE: Ehemann 1/2, Tochter 1/2, Vater ausgeschlossen (§ 1930). IS: Ehemann 1/4, Tochter 1/2, Vater 1/6 + Rest 1/12 = 1/4 (R2-035)."
+   "rechenweg": "DE: Ehemann 1/2, Tochter 1/2, Vater ausgeschlossen (§ 1930). IS: Ehemann 1/4, Tochter 1/2, Vater 1/6 + Rest 1/12 = 1/4 (R2-035). Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehemann schlägt aus: kleiner PT 1/8; Tochter PT 3/8; 1/2 bzw. 2/3 – darüber; Vater ohne PT."
   },
   {
    "id": "MF-10",
@@ -1368,9 +1389,13 @@
      "ehegatte": "zusatzpflichtteil 1/8",
      "vater": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/4 | gueterrechtliche_loesung 1/4",
+     "vater": "ueber_pflichtteil | ueber_pflichtteil"
+    }
    },
-   "rechenweg": "DE: Ehefrau neben zweiter Ordnung 1/2 + 1/4 = 3/4; Rest 1/4: Mutter vorverstorben ohne Abkömmlinge → ihre Hälfte an den Vater (§ 1925 Abs. 3 S. 2) → Vater 1/4. PT Ehefrau 3/8, Vater 1/8. IS: Ehefrau ohne Kinder 1/4, Vater Rest 3/4. ZP 3/8 − 1/4 = 1/8."
+   "rechenweg": "DE: Ehefrau neben zweiter Ordnung 1/2 + 1/4 = 3/4; Rest 1/4: Mutter vorverstorben ohne Abkömmlinge → ihre Hälfte an den Vater (§ 1925 Abs. 3 S. 2) → Vater 1/4. PT Ehefrau 3/8, Vater 1/8. IS: Ehefrau ohne Kinder 1/4, Vater Rest 3/4. ZP 3/8 − 1/4 = 1/8. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehefrau schlägt aus: Ehegattenerbteil ohne Erhöhung 1/2 → kleiner PT 1/4; Vater gesetzlich 1/2, PT 1/4; 3/4 bzw. 1 – darüber."
   },
   {
    "id": "MF-13",
@@ -1682,9 +1707,15 @@
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/52"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter1": "ueber_pflichtteil | ueber_pflichtteil",
+     "tochter2": "ueber_pflichtteil | ueber_pflichtteil",
+     "mutter": "nur_durch_testament | nur_durch_testament"
+    }
    },
-   "rechenweg": "IS: 1/4 + 1/6 + 2/3 = 13/12 → ʿAwl: 3/13, 2/13, 8/13 (je 4/13). DE: Ehemann 1/2, großer PT 1/4. ZP 1/4 − 3/13 = 13/52 − 12/52 = 1/52 (vgl. Beispiel in R1-032)."
+   "rechenweg": "IS: 1/4 + 1/6 + 2/3 = 13/12 → ʿAwl: 3/13, 2/13, 8/13 (je 4/13). DE: Ehemann 1/2, großer PT 1/4. ZP 1/4 − 3/13 = 13/52 − 12/52 = 1/52 (vgl. Beispiel in R1-032). Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehemann schlägt aus: kleiner PT 1/8; Töchter PT je 3/16; 4/13 bzw. 4/13 ÷ 10/13 = 2/5 – darüber; Mutter ohne PT."
   },
   {
    "id": "MF-16",
@@ -1923,9 +1954,15 @@
      "tochter": "ueber_pflichtteil",
      "mutter": "nur_durch_testament"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter": "ueber_pflichtteil | ueber_pflichtteil",
+     "vater": "nur_durch_testament | nur_durch_testament",
+     "mutter": "nur_durch_testament | nur_durch_testament"
+    }
    },
-   "rechenweg": "IS: 3/24 + 12/24 + 4/24 + 4/24 = 23/24; Rest 1/24 an den Vater → 5/24. DE: Ehefrau 1/2, Tochter 1/2."
+   "rechenweg": "IS: 3/24 + 12/24 + 4/24 + 4/24 = 23/24; Rest 1/24 an den Vater → 5/24. DE: Ehefrau 1/2, Tochter 1/2. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehefrau schlägt aus: kleiner PT 1/8; Tochter gesetzlich 3/4, PT 3/8; 1/2 bzw. 4/7 – darüber."
   },
   {
    "id": "MF-18",
@@ -2143,9 +2180,14 @@
     "testament": {
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "sohn1": "ueber_pflichtteil | ueber_pflichtteil",
+     "sohn2": "ueber_pflichtteil | ueber_pflichtteil"
+    }
    },
-   "rechenweg": "IS: Ehemann 1/4, Söhne je 3/8. DE: 1/2, je 1/4. Ehemann 1/4 = PT."
+   "rechenweg": "IS: Ehemann 1/4, Söhne je 3/8. DE: 1/2, je 1/4. Ehemann 1/4 = PT. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehemann schlägt aus: kleiner PT 1/8; Söhne PT je 3/16; 3/8 bzw. 1/2 – darüber."
   },
   {
    "id": "MF-20",
@@ -4331,7 +4373,7 @@
      }
     }
    },
-   "rechenweg": "IS: Tochter erbt wegen Religionsverschiedenheit nicht; R2-062 offen → Fachprüfung. Intern: Ehefrau 1/8, Sohn 7/8. DE wie MF-01; bei einem Testament nach den internen Werten hätte die Tochter den vollen Pflichtteil 1/8 (nicht ausgewertet, weil islamisch nicht berechnet)."
+   "rechenweg": "IS: Tochter erbt wegen Religionsverschiedenheit nicht; R2-062 offen → Fachprüfung. Intern: Ehefrau 1/8, Sohn 7/8. DE wie MF-01; nach den internen Prüfwerten (internes Prüfszenario) hätte die Tochter den vollen Pflichtteil 1/8 (ENTERBT_PFLICHTTEIL) und die Ehefrau einen Zusatzpflichtteil von 1/8."
   },
   {
    "id": "MF-40",
@@ -4451,9 +4493,15 @@
      "ehegatte": "zusatzpflichtteil 1/8",
      "vater": "nur_durch_testament"
     },
-    "ausschlagungsvariante": true
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter1": "ueber_pflichtteil | ueber_pflichtteil",
+     "tochter2": "ueber_pflichtteil | ueber_pflichtteil",
+     "vater": "nur_durch_testament | nur_durch_testament"
+    }
    },
-   "rechenweg": "DE: Quoten exakt, aber Werte (Schenkungen § 2325) und Gestaltung (§ 1638) anwaltlich → Status sonderfall. IS: 3/24 + 16/24 + 4/24 = 23/24, Rest 1/24 an Vater → 5/24."
+   "rechenweg": "DE: Quoten exakt, aber Werte (Schenkungen § 2325) und Gestaltung (§ 1638) anwaltlich → Status sonderfall. IS: 3/24 + 16/24 + 4/24 = 23/24, Rest 1/24 an Vater → 5/24. Prüfszenario Ausschlagung (§ 1371 Abs. 3, ohne | mit Anwachsung): Ehefrau schlägt aus: kleiner PT 1/8; Töchter PT je 3/16; 1/3 bzw. 8/21 – darüber; Vater ohne PT."
   }
  ]
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { add, div, frac, isZero, mul, ONE, sub, ZERO, type Fraction } from "@/lib/inheritance/fraction";
 import { akVerhindertQuoten } from "./ausschluss";
 import { pruefeEingabe } from "./pruefung";
+import { pruefeRechenfreigabe } from "./schalter";
 import type { Abkoemmling, AkId, DeutschesErgebnis, ErbvergleichInput, Grosselternpaar, Rechenschritt, Vorfahr } from "../types";
 
 /**
@@ -112,6 +113,7 @@ export function abgeleiteteAusschluesse(input: ErbvergleichInput): AkId[] {
 }
 
 export function berechneDeutsch(input: ErbvergleichInput, opts: DeutschOptionen = {}): DeutschesErgebnis {
+  pruefeRechenfreigabe(); // NP2-1: central runtime lock
   // NP-3: the partial calculator checks the input itself – no numbers for incomplete or malformed input.
   const pruefung = pruefeEingabe(input);
   if (pruefung.fehler.length || pruefung.fehlend.length) {

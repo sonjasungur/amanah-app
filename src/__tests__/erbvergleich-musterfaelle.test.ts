@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import faelle from "./fixtures/erbvergleich-musterfaelle.json";
+import "./helpers/erbvergleich-pruefkontext";
 import { erbvergleichIntern } from "@/lib/erbvergleich/intern";
 import type { ErbvergleichInput, TestamentFolge, VergleichsZeile } from "@/lib/erbvergleich/types";
 import { toString as t, type Fraction } from "@/lib/inheritance/fraction";
