@@ -1,5 +1,8 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
+    // T-2: no AI processing of customer data in production; refuses the start before any request.
+    const { enforceNoAiInProduction } = await import("@/lib/server/ai-production-gate");
+    enforceNoAiInProduction();
     const { enforceDeletionLedger } = await import("@/lib/server/deletion-gate");
     try {
       await enforceDeletionLedger();
