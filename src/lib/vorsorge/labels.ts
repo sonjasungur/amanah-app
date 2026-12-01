@@ -10,6 +10,9 @@ export const debtTypeLabels: Record<DebtAmanahItem["type"], string> = {
   promise: "Offenes Versprechen",
   forgiveness: "Vergebung gewünscht",
   document: "Wichtiges Dokument",
+  // AP22 EA-16.1
+  loan: "Kredit oder Darlehen",
+  hint: "Hinweis (bitte prüfen und zuordnen)",
 };
 
 /** @deprecated first version of the digital legacy; use DIGITAL_CATEGORY_LABELS / digitalKindLabel(). */

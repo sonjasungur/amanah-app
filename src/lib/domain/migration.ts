@@ -9,6 +9,7 @@ import { normalizeDigitalLegacy } from "@/lib/vorsorge/digital-legacy";
 import { normalizeGhuslKafan } from "@/lib/vorsorge/ghusl-kafan-wishes";
 import { normalizeJanazahWishes } from "@/lib/vorsorge/janazah-wishes";
 import { normalizeJanazahBurial } from "@/lib/vorsorge/burial-decision";
+import { normalizeDebts } from "@/lib/vorsorge/estate";
 import { toIsoDate } from "@/lib/utils/date-input";
 
 /** Birth dates typed as TT.MM.JJJJ in earlier versions become ISO; anything else stays as typed. */
@@ -95,7 +96,8 @@ export function normalizeData(data: Partial<AmanahOrdnerData>): AmanahOrdnerData
     testamentPreparation: normalizeTestamentPreparation(merged.testamentPreparation),
     donations: merged.donations ?? [],
     importantInstructions: merged.importantInstructions ?? [],
-    debtsAmanah: merged.debtsAmanah ?? [],
+    // AP22 EA-16: fields of the first version stay; only the new structured fields are checked.
+    debtsAmanah: normalizeDebts(merged.debtsAmanah ?? []),
     // AP22 EA-18.1: old entries keep every field; only values of the wrong type are dropped.
     digitalLegacy: normalizeDigitalLegacy(merged.digitalLegacy ?? []),
     // AP22 EA-07: old free texts stay untouched; the structured wishes are cleaned if present.

@@ -89,28 +89,22 @@ export const inheritanceFields: FieldConfig[] = [
   { key: "companyGmbH", label: "Firma / GmbH?", type: "boolean" },
   { key: "foreignProperty", label: "Auslandseigentum?", type: "boolean" },
   { key: "approximateWealth", label: "Vermögen grob", type: "text" },
-  { key: "debts", label: "Schulden", type: "textarea" },
+  // AP22 D-14: debts are read from "Schulden & Amanah"; the old text is shown as "Früher eingetragen".
   {
     key: "desiredWasiyyah", help: "wasiyya",
     label: "Deine Notizen zur Waṣiyya (unverbindlich)",
     type: "textarea",
     helpText: "Nur eine Notiz für das Gespräch. Sie ist kein Testament und regelt nichts. Ob und wie sich ein Wunsch umsetzen lässt, klären Gelehrte und Anwalt oder Notar.",
   },
-  {
-    key: "desiredSadaqaJariya",
-    label: "Deine Notizen zur Sadaqa Jariya (unverbindlich)",
-    type: "textarea",
-    helpText: "Nur eine Notiz für das Gespräch. Damit wird nichts bestimmt oder angewiesen.",
-  },
+  // AP22 D-16: Sadaqa Jariya is entered on its own page; the old note is shown as "Früher eingetragen".
   { key: "openQuestionsImam", label: "Offene Fragen an Imam", type: "textarea" },
   { key: "openQuestionsLawyer", label: "Offene Fragen an Anwalt/Notar", type: "textarea" },
 ];
 
 export const barzakhFields: FieldConfig[] = [
   { key: "familyFirstCheck", label: "Was Familie zuerst prüfen soll", type: "textarea" },
-  { key: "importantDebtsAmanah", label: "Wichtige Schulden / Amanah", type: "textarea" },
+  // AP22 D-14/D-16: debts and Sadaqa Jariya are read from their central pages (barzakh/page.tsx).
   { key: "desiredDuas", label: "Gewünschte Duas", type: "textarea" },
-  { key: "desiredSadaqaJariya", label: "Gewünschte Sadaqa Jariya", type: "textarea" },
   { key: "culturalExclusions", label: "Kulturelle Praktiken, die ich nicht möchte", type: "textarea" },
   { key: "peopleToContact", label: "Kontaktpersonen", type: "textarea" },
   { key: "messageToFamily", label: "Nachricht an Familie", type: "textarea" },

@@ -10,6 +10,7 @@ import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
 import { CHECKLIST_NOTICE, CHECKLIST_STATUS } from "@/lib/burial/checklists";
+import { OBLIGATION_GROUPS, assetDetail, centralObligationRows, debtDetail, debtTitle } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -459,8 +460,12 @@ function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
     ...burialChecklistSections(data),
     section("Persönliche Wünsche und Nachricht", [
       docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
-      rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Spendenwünsche", docValue(j.donationWishes)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
+      rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
     ], { icon: "message" }),
+    // D-14, D-16: debts, Amanah and donations from their central places; old Janazah texts follow.
+    section("Schulden, Amanah und Spenden", [
+      rows(janazahEditorRows(data, "personal")),
+    ], { icon: "wallet" }),
   ];
 }
 
@@ -490,8 +495,6 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
   for (const c of burialConflicts(data)) items.push({ title: "Bitte prüfen", detail: c });
   if (g.familyFarewell === "") items.push({ title: "Ob die Familie Abschied nehmen kann, ist noch nicht festgelegt." });
   if (!docValue(j.preferredFuneralDirector) && !docValue(j.preferredMosque)) items.push({ title: "Weder Bestatter noch Moschee sind eingetragen." });
-  if (docValue(j.obligationsNotes)) items.push({ title: "Verpflichtungen", detail: j.obligationsNotes.trim() });
-  if (docValue(j.debtsAmanahNotes)) items.push({ title: "Schulden und Anvertrautes", detail: j.debtsAmanahNotes.trim() });
   return {
     title: "Offen und zu klären",
     icon: "question",
@@ -537,8 +540,10 @@ function erbprofilSections(data: AmanahOrdnerData): (DocSection | null)[] {
     section("Familie", [
       rows([["Verheiratet", docValue(p.married)], ["Ehepartner lebt", docValue(p.spouseAlive)], ["Söhne", touched ? docValue(p.sons) : null], ["Töchter", touched ? docValue(p.daughters) : null], ["Eltern leben", docValue(p.parentsAlive)], ["Geschwister", docValue(p.siblings)], ["Stiefkinder", docValue(p.stepchildren)], ["Pflegekinder", docValue(p.fosterChildren)], ["Nicht-muslimische Angehörige", docValue(p.nonMuslimRelatives)]]),
     ], { icon: "people" }),
-    section("Vermögen", [rows([["Immobilien", docValue(p.realEstate)], ["Firma / GmbH", docValue(p.companyGmbH)], ["Eigentum im Ausland", docValue(p.foreignProperty)], ["Vermögen grob", docValue(p.approximateWealth)], ["Schulden", docValue(p.debts)]])], { icon: "wallet" }),
-    section("Notizen (unverbindlich)", [rows([["Notizen zur Waṣiyya", docValue(p.desiredWasiyyah)], ["Notizen zur Sadaqa Jariya", docValue(p.desiredSadaqaJariya)]])], { icon: "book" }),
+    section("Vermögen", [rows([["Immobilien", docValue(p.realEstate)], ["Firma / GmbH", docValue(p.companyGmbH)], ["Eigentum im Ausland", docValue(p.foreignProperty)], ["Vermögen grob", docValue(p.approximateWealth)]])], { icon: "wallet" }),
+    // D-14, D-16: debts and Sadaqa Jariya come from their central places; the old profile texts follow.
+    section("Schulden und Sadaqa Jariya", [rows(centralObligationRows(data, ["inheritanceProfile"]))], { icon: "wallet" }),
+    section("Notizen (unverbindlich)", [rows([["Notizen zur Waṣiyya", docValue(p.desiredWasiyyah)]])], { icon: "book" }),
     section("Fragen für das Gespräch", [pointList, rows([["An den Imam", docValue(p.openQuestionsImam)], ["An Anwalt oder Notar", docValue(p.openQuestionsLawyer)]])], { icon: "question" }),
   ];
 }
@@ -617,17 +622,13 @@ export function buildFamilienbrief(data: AmanahOrdnerData): DocModel {
   });
 }
 
-const PRIORITY: Record<string, string> = { high: "hoch", medium: "mittel", low: "niedrig" };
 
 function debtGroups(data: AmanahOrdnerData): [string, DocBlock][] {
-  const groups = new Map<string, { title: string; detail?: string }[]>();
-  for (const d of data.debtsAmanah) {
-    const key = debtTypeLabels[d.type] ?? "Sonstiges";
-    const list = groups.get(key) ?? [];
-    list.push({ title: d.description, detail: [d.person && `Person/Stelle: ${d.person}`, `Priorität: ${PRIORITY[d.priority] ?? d.priority}`].filter(Boolean).join(" · ") });
-    groups.set(key, list);
-  }
-  return [...groups.entries()].map(([title, items]) => [title, { kind: "list", items }]);
+  // AP22 EA-16: groups of the central list; amounts, counterpart, status and papers in the detail line.
+  return OBLIGATION_GROUPS.flatMap(({ title, kinds }): [string, DocBlock][] => {
+    const items = data.debtsAmanah.filter((d) => kinds.includes(d.type)).map((d) => ({ title: `${debtTypeLabels[d.type] ?? "Eintrag"}: ${debtTitle(d)}`, detail: debtDetail(data, d) || undefined }));
+    return items.length ? [[title, { kind: "list", items }]] : [];
+  });
 }
 
 export function buildSchulden(data: AmanahOrdnerData): DocModel {
@@ -651,8 +652,9 @@ const assetList = (data: AmanahOrdnerData): DocBlock | null =>
     ? {
         kind: "list",
         items: data.assets.map((a) => ({
-          title: `${ASSET_TYPES[a.type]}: ${a.description}`,
-          detail: [a.locationHint && `Unterlagen: ${a.locationHint}`, a.mortgage && `Hypothek oder Kredit: ${MORTGAGE[a.mortgage]}`, a.ownership && `Eigentum: ${OWNERSHIP[a.ownership]}`].filter(Boolean).join(" · ") || undefined,
+          title: `${ASSET_TYPES[a.type] ?? "Sonstiges"}: ${a.description}`,
+          // AP22 EA-16: contact and document reference; amounts are still not printed.
+          detail: [assetDetail(data, a), a.mortgage && `Hypothek oder Kredit: ${MORTGAGE[a.mortgage]}`, a.ownership && `Eigentum: ${OWNERSHIP[a.ownership]}`].filter(Boolean).join(" · ") || undefined,
         })),
       }
     : null;

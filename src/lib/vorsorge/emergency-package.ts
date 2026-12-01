@@ -5,6 +5,8 @@ import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
+import { assetDetail, debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
+import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
 import { formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 
 /**
@@ -141,14 +143,18 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Familienbrief", data.familyMessage.familyLetter],
       ]);
     case "schulden":
-      return data.debtsAmanah.map((d) => ({
-        label: debtTypeLabels[d.type] ?? "Eintrag",
-        value: [d.description, d.person].filter(Boolean).join(" – "),
-      }));
+      // AP22 EA-16: structured entries (amount, counterpart, status, papers); old texts of other areas follow.
+      return [
+        ...data.debtsAmanah.map((d) => ({
+          label: debtTypeLabels[d.type] ?? "Eintrag",
+          value: [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – "),
+        })),
+        ...rows(legacyDebtTexts(data).map((l) => [`${l.label} (früher eingetragen)`, isSecretLike(l.value) ? SECRET_WITHHELD : l.value])),
+      ];
     case "vermoegen":
       return data.assets.map((a) => ({
         label: ASSET_TYPES[a.type] ?? "Vermögen",
-        value: [a.description, a.locationHint && `Unterlagen: ${a.locationHint}`].filter(Boolean).join(" – "),
+        value: [a.description, assetDetail(data, a)].filter(Boolean).join(" – "),
       }));
     case "digital":
       return data.digitalLegacy.map((d) => {

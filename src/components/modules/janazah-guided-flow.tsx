@@ -9,6 +9,18 @@ import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
 import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
 import { JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
 import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
+import { CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
+
+/** D-14, D-16: Janazah reads debts, Amanah and donations from their central places and asks nothing twice. */
+function JanazahCentralReferences() {
+  return (
+    <div className="mt-6 space-y-4" data-testid="janazah-central-references">
+      <ObligationsReference title="Schulden und Amanah, die geklärt werden sollen" />
+      <DonationsReference />
+      <CentralLegacyTexts sections={["janazahWishes"]} testId="janazah-central-legacy" />
+    </div>
+  );
+}
 import type { JanazahEditor } from "@/lib/modules/janazah-sections";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -79,6 +91,8 @@ function StepEditor({ editor }: { editor: JanazahEditor }) {
       return <JanazahPrayerEditor />;
     case "burial":
       return <BurialDecisionEditor />;
+    case "personal":
+      return <JanazahCentralReferences />;
     default:
       return null;
   }
@@ -229,7 +243,7 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
               </Button>
             </div>
           )}
-          {section.editor && section.editor !== "notify" && <StepEditor editor={section.editor} />}
+          {section.editor && section.editor !== "notify" && section.editor !== "personal" && <StepEditor editor={section.editor} />}
           {section.editor === "notify" && (
             <div className="mb-6">
               <StepEditor editor="notify" />
@@ -241,6 +255,7 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
             values={flatValues}
             onChange={handleChange}
           />
+          {section.editor === "personal" && <StepEditor editor="personal" />}
         </Card>
       </div>
 

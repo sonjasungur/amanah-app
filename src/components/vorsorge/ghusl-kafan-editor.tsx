@@ -14,7 +14,7 @@ import {
   ghuslKafanStructured,
   legacyGhuslKafanEntries,
 } from "@/lib/vorsorge/ghusl-kafan-wishes";
-import { FieldHelp } from "@/components/help/field-help";
+import { ResearchHelp } from "@/components/vorsorge/research-help";
 import { HelpTip } from "@/components/ui/help-tip";
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
@@ -62,7 +62,7 @@ export function GhuslKafanEditor() {
         <div>
           <RadioChoice
             legend="Wer soll die Waschung übernehmen?"
-            help={<FieldHelp id="ghusl-waschung" label="Wer soll die Waschung übernehmen?" />}
+            help={<ResearchHelp helpKey="janazah.preferredGhuslPersons" fallback="ghusl-waschung" label="Wer soll die Waschung übernehmen?" />}
             options={GHUSL_WASHER_LABELS}
             value={w.washer}
             onChange={(washer) => save({ washer })}
@@ -77,7 +77,7 @@ export function GhuslKafanEditor() {
         <div>
           <CheckboxChoice
             legend="Wer soll bei der Waschung dabei sein?"
-            help={<FieldHelp id="ghusl-anwesende" label="Wer soll bei der Waschung dabei sein?" />}
+            help={<ResearchHelp helpKey="ghuslKafan.whoMayBePresent" fallback="ghusl-anwesende" label="Wer soll bei der Waschung dabei sein?" />}
             options={GHUSL_PRESENCE_LABELS}
             value={w.presence}
             onChange={(presence) => save({ presence })}
@@ -91,7 +91,10 @@ export function GhuslKafanEditor() {
           )}
         </div>
         <div>
-          <Label htmlFor={`${uid}-ghusl-notes`}>Weitere Hinweise zur Waschung (optional)</Label>
+          <div className="flex flex-wrap items-center">
+            <Label htmlFor={`${uid}-ghusl-notes`}>Weitere Hinweise zur Waschung (optional)</Label>
+            <ResearchHelp helpKey="janazah.ghusl" label="Weitere Hinweise zur Waschung" />
+          </div>
           <p className="text-xs text-muted mb-1.5">Zum Beispiel Verletzungen oder eine Operation, auf die das Waschteam achten sollte.</p>
           <Textarea id={`${uid}-ghusl-notes`} value={w.ghuslNotes} maxLength={2000} onChange={(e) => save({ ghuslNotes: e.target.value })} data-testid="ghusl-notes" />
           <SecretHint value={w.ghuslNotes} />
@@ -99,7 +102,7 @@ export function GhuslKafanEditor() {
         <div>
           <div className="flex flex-wrap items-center">
             <Label htmlFor={`${uid}-dignity`}>Zusätzliche Wünsche zur Würde (optional)</Label>
-            <FieldHelp id="ghusl-wuerde" label="Zusätzliche Wünsche zur Würde" />
+            <ResearchHelp helpKey="ghuslKafan.dignityBoundaries" fallback="ghusl-wuerde" label="Zusätzliche Wünsche zur Würde" />
           </div>
           <p className="text-xs text-muted mb-1.5">Bedeckung und Diskretion sind fest vorgesehen. Hier ist Platz für Persönliches, z. B. „keine Fotos“.</p>
           <Textarea id={`${uid}-dignity`} value={g.dignityBoundaries} onChange={(e) => setField({ dignityBoundaries: e.target.value })} data-testid="ghusl-dignity" />
@@ -113,7 +116,7 @@ export function GhuslKafanEditor() {
           <HelpTip topic="kafan" />
         </h3>
         <RuleInfo title="Was feststeht" rules={KAFAN_RULES} testId="kafan-rules" />
-        <RadioChoice legend="Leichentuch" options={KAFAN_CLOTH_LABELS} value={w.cloth} onChange={(cloth) => save({ cloth })} testId="kafan-cloth" />
+        <RadioChoice legend="Leichentuch" help={<ResearchHelp helpKey="janazah.kafan" label="Leichentuch" />} options={KAFAN_CLOTH_LABELS} value={w.cloth} onChange={(cloth) => save({ cloth })} testId="kafan-cloth" />
         {w.cloth === "own_prepared" && (
           <div className="ml-8">
             <Label htmlFor={`${uid}-cloth-location`}>Wo wird es aufbewahrt?</Label>
@@ -123,7 +126,10 @@ export function GhuslKafanEditor() {
         )}
         <RadioChoice legend="Duft" options={KAFAN_SCENT_LABELS} value={w.scent} onChange={(scent) => save({ scent })} testId="kafan-scent" />
         <div>
-          <Label htmlFor={`${uid}-farewell`}>{FAMILY_FAREWELL_LABEL}</Label>
+          <div className="flex flex-wrap items-center">
+            <Label htmlFor={`${uid}-farewell`}>{FAMILY_FAREWELL_LABEL}</Label>
+            <ResearchHelp helpKey="ghuslKafan.familyFarewell" label="Abschied der Familie" />
+          </div>
           <Select id={`${uid}-farewell`} value={g.familyFarewell} onChange={(e) => setField({ familyFarewell: e.target.value as GhuslKafanWishes["familyFarewell"] })} data-testid="ghusl-farewell">
             <option value="">Noch nicht festgelegt</option>
             <option value="yes">Ja</option>

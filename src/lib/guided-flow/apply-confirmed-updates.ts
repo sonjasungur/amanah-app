@@ -1,9 +1,10 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { getNestedValue } from "@/lib/domain/validation";
-import { DIGITAL_LEGACY_APPEND_PATH, isAllowedFieldPath } from "./config";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, isAllowedFieldPath } from "./config";
 import { isSecretLike } from "@/lib/validation/secret-like";
 import { digitalEntryFromHint } from "@/lib/vorsorge/digital-legacy";
+import { debtEntryFromHint } from "@/lib/vorsorge/estate";
 import type { SuggestedUpdate } from "./types";
 
 function setNestedValue(obj: AmanahOrdnerData, path: string, value: unknown): AmanahOrdnerData {
@@ -63,6 +64,22 @@ export function applyConfirmedUpdates(
       if (!existing.some((d) => (d.provider?.name ?? d.description).trim() === hint)) {
         const id = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `digital-${Date.now()}`;
         result = { ...result, digitalLegacy: [...existing, digitalEntryFromHint(id, hint)] };
+      }
+      applied.push(update.fieldPath);
+      continue;
+    }
+
+    if (update.fieldPath === DEBTS_APPEND_PATH) {
+      // D-14: adds an entry "to be sorted" to the central list; never a Barzakh text. Secret-like text is refused.
+      const hint = typeof update.value === "string" ? update.value.trim() : "";
+      if (!hint || isSecretLike(hint)) {
+        rejected.push(`${update.fieldPath} (enthält möglicherweise Zugangsdaten oder ist leer — nicht übernommen)`);
+        continue;
+      }
+      const existing = Array.isArray(result.debtsAmanah) ? result.debtsAmanah : [];
+      if (!existing.some((d) => d.description.trim() === hint)) {
+        const id = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `debt-${Date.now()}`;
+        result = { ...result, debtsAmanah: [...existing, debtEntryFromHint(id, hint)] };
       }
       applied.push(update.fieldPath);
       continue;

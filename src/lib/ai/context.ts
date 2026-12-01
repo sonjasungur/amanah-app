@@ -66,6 +66,8 @@ const FIELD_LABELS: Record<string, string> = {
   "janazahWishes.preferredFuneralDirector": "Gewünschter Bestatter",
   "powerOfAttorney.authorizedPerson": "Bevollmächtigte Person",
   digitalLegacy: "Digitaler Nachlass (neuer Hinweis)",
+  debtsAmanah: "Schulden & Amanah (neuer Hinweis zum Zuordnen)",
+  "janazahWishes.trustedContact": "Vertrauensperson für die Janazah",
 };
 
 export function labelForField(path: string): string {

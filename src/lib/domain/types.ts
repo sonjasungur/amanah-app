@@ -322,24 +322,62 @@ export interface DocumentEntry {
   reviewStatus?: ReviewStatus;
 }
 
-export interface AssetEntry {
+/** Optional amount (AP22 EA-16.1): a number and a currency, never an account number. */
+export interface EstateAmount {
+  amount?: number;
+  /** ISO 4217, e.g. "EUR", "TRY". */
+  currency?: string;
+}
+
+/**
+ * One asset (free section, Vermögensübersicht). AP22 EA-16: more kinds, a contact, a document
+ * reference and an optional amount; no account numbers, PINs or passwords (shared secret check).
+ */
+export interface AssetEntry extends EstateAmount {
   id: string;
-  type: "real_estate" | "bank" | "investment" | "pension" | "life_insurance" | "gold_silver" | "vehicle" | "business" | "other";
+  type: "real_estate" | "bank" | "cash" | "investment" | "pension" | "life_insurance" | "gold_silver" | "valuables" | "vehicle" | "business" | "receivable" | "other";
+  /** Short name, e.g. "Girokonto bei der Sparkasse". */
   description: string;
+  /** @deprecated first version: free text of the value; kept, not printed. New entries use amount/currency. */
   approximateValue?: string;
   locationHint?: string;
   notes?: string;
   /** Real estate only. */
   mortgage?: "ja" | "nein" | "unsicher";
   ownership?: "allein" | "gemeinsam" | "unsicher";
+  /** Contact for this asset (bank adviser, tenant, debtor …): a person from "Familie & Kontakte" or a typed name. */
+  contactId?: string;
+  contactName?: string;
+  /** Where the papers are described in "Wichtige Dokumente". */
+  documentType?: DocumentType;
 }
 
-export interface DebtAmanahItem {
+export type DebtStatus = "open" | "partial" | "settled";
+
+/**
+ * One debt, Amanah or open obligation (Plus section). AP22 EA-16: structured fields; the first
+ * version's free text stays in `description`, the person as text in `person`.
+ */
+export interface DebtAmanahItem extends EstateAmount {
   id: string;
-  type: "debt_owed" | "debt_owed_to_me" | "borrowed" | "entrusted" | "zakat" | "kaffara" | "promise" | "forgiveness" | "document";
+  /**
+   * debt_owed: own debt · loan: credit/loan · borrowed: borrowed item · entrusted: Amanah · zakat, kaffara,
+   * promise, forgiveness: open obligations · debt_owed_to_me and document: kinds of the first version
+   * (shown, no longer offered: receivables belong to the assets, documents to "Wichtige Dokumente") ·
+   * hint: a note from the filling assistant that still has to be sorted.
+   */
+  type: "debt_owed" | "loan" | "debt_owed_to_me" | "borrowed" | "entrusted" | "zakat" | "kaffara" | "promise" | "forgiveness" | "document" | "hint";
+  /** Short name (new entries) or the free text of the first version. */
   description: string;
+  /** Counterpart as text (fallback when the contact is gone). */
   person: string;
   priority: "high" | "medium" | "low";
+  counterpartyId?: string;
+  documentType?: DocumentType;
+  status?: DebtStatus;
+  /** Where the papers are. Checked, never a code. */
+  locationHint?: string;
+  note?: string;
 }
 
 export type DebtEntry = DebtAmanahItem;

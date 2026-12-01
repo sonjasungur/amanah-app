@@ -165,7 +165,7 @@ describe("EA-01.3 help module", () => {
   it("is attached to three Ghusl/Kafan fields and stays out of the client bundle", () => {
     // AP22 Welle 2 B: the Ghusl/Kafan fields moved into the shared structured editor.
     const fields = readFileSync("src/lib/modules/fields.ts", "utf8") + readFileSync("src/components/vorsorge/ghusl-kafan-editor.tsx", "utf8");
-    for (const id of FIELD_HELP_IDS) expect(fields).toMatch(new RegExp(`fieldHelp: "${id}"|FieldHelp id="${id}"`));
+    for (const id of FIELD_HELP_IDS) expect(fields).toMatch(new RegExp(`fieldHelp: "${id}"|FieldHelp id="${id}"|fallback="${id}"`));
     const client = readFileSync("src/components/help/field-help.tsx", "utf8");
     expect(client).not.toMatch(/lib\/help\/registry|lib\/knowledge\//);
   });

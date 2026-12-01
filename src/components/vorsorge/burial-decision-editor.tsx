@@ -24,6 +24,7 @@ import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group"
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { ResearchHelp } from "@/components/vorsorge/research-help";
 
 function CountrySelect({ value, other, onChange, testId }: { value?: string; other?: string; onChange: (country: string, other: string) => void; testId: string }) {
   const id = useId();
@@ -215,7 +216,7 @@ export function BurialDecisionEditor() {
 
       <CheckboxChoice legend="Was ist dir bei der Entscheidung wichtig?" options={CRITERIA_LABELS} value={d.criteria} onChange={(criteria) => save({ criteria })} testId="burial-criteria" />
 
-      <RadioChoice legend="Muslimisches Grabfeld" options={MUSLIM_GRAVEYARD_LABELS} value={d.muslimGraveyard} onChange={(muslimGraveyard) => save({ muslimGraveyard })} testId="burial-graveyard" />
+      <RadioChoice legend="Muslimisches Grabfeld" help={<ResearchHelp helpKey="janazah.muslimGraveyard" label="Muslimisches Grabfeld" />} options={MUSLIM_GRAVEYARD_LABELS} value={d.muslimGraveyard} onChange={(muslimGraveyard) => save({ muslimGraveyard })} testId="burial-graveyard" />
 
       <div>
         <Label htmlFor={`${uid}-cemetery`}>Gewünschter Friedhof (optional)</Label>

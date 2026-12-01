@@ -25,6 +25,7 @@ import { RuleInfo } from "@/components/vorsorge/rule-info";
 import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Input, Label } from "@/components/ui/input";
 import { HelpTip } from "@/components/ui/help-tip";
+import { ResearchHelp } from "@/components/vorsorge/research-help";
 
 function useJanazahWishes() {
   const store = useAmanahStore();
@@ -62,6 +63,7 @@ function IslamicBurialConfirmation() {
       />
       <span>
         <b>{ISLAMIC_BURIAL_CONFIRMATION}</b>
+        <ResearchHelp helpKey="janazah.islamicBurialDesired" label="Bestattung nach islamischen Regeln" />
         <span className="block text-muted">Eine Bestätigung für Familie und Behörden, keine Wahl zwischen Möglichkeiten.</span>
         {j.islamicBurialDesired === false && <span className="block text-muted mt-1">Früher eingetragen: „Islamische Bestattung gewünscht?“ – Nein.</span>}
       </span>
@@ -72,7 +74,7 @@ function IslamicBurialConfirmation() {
 /** Fast burial is the rule; asked is only what matters more when a choice must be made (JGK-C05). */
 function DelayChoice() {
   const { w, save } = useJanazahWishes();
-  return <RadioChoice legend="Wenn abgewogen werden muss: Was ist dir wichtiger?" options={DELAY_LABELS} value={w.delayPriority} onChange={(delayPriority) => save({ delayPriority })} testId="janazah-delay" />;
+  return <RadioChoice legend="Wenn abgewogen werden muss: Was ist dir wichtiger?" help={<ResearchHelp helpKey="janazah.noUnnecessaryDelay" label="Zügige Bestattung" />} options={DELAY_LABELS} value={w.delayPriority} onChange={(delayPriority) => save({ delayPriority })} testId="janazah-delay" />;
 }
 
 /** EA-12.2: one field for mosque or community; an earlier differing entry can be taken over. */
@@ -84,6 +86,7 @@ function MosqueField() {
       <div className="flex flex-wrap items-center">
         <Label htmlFor={`${uid}-mosque`}>Moschee oder Gemeinde (Totengebet und Ansprechpartner)</Label>
         <HelpTip topic="moschee-bestatter" />
+        <ResearchHelp helpKey="janazah.preferredMosque" label="Moschee oder Gemeinde" />
       </div>
       <p className="text-xs text-muted mb-1.5">Ein Feld für beides. Gebetet wird je nach Gemeinde in der Moschee, auf einem Gebetsplatz oder auf dem Friedhof.</p>
       <Input id={`${uid}-mosque`} value={j.preferredMosque} onChange={(e) => setField({ preferredMosque: e.target.value })} data-testid="janazah-preferredMosque-input" />
@@ -119,7 +122,7 @@ export function JanazahNotifyEditor() {
   const { w, save } = useJanazahWishes();
   return (
     <div className="space-y-5" data-testid="janazah-notify-editor">
-      <PersonMultiSelect legend="Personen, die informiert werden sollen" value={w.notifyPeople} onChange={(notifyPeople) => save({ notifyPeople })} testId="janazah-notify-people" />
+      <PersonMultiSelect legend="Personen, die informiert werden sollen" help={<ResearchHelp helpKey="janazah.peopleToNotify" label="Personen, die informiert werden sollen" />} value={w.notifyPeople} onChange={(notifyPeople) => save({ notifyPeople })} testId="janazah-notify-people" />
       <CheckboxChoice legend="Gruppen, die informiert werden sollen" options={NOTIFY_GROUP_LABELS} value={w.notifyGroups} onChange={(notifyGroups) => save({ notifyGroups })} testId="janazah-notify-groups" />
       <CheckboxChoice
         legend="Wie sollen sie informiert werden?"
@@ -156,6 +159,7 @@ export function JanazahPrayerEditor() {
 
       <RadioChoice
         legend="Nach welcher Rechtsschule sollen Waschung, Leichentuch und Gebet möglichst ausgeführt werden?"
+        help={<ResearchHelp helpKey="neu.rechtsschule" label="Rechtsschule" />}
         options={SCHOOL_LABELS}
         value={w.school}
         onChange={(school) => save({ school })}
@@ -163,7 +167,7 @@ export function JanazahPrayerEditor() {
       />
 
       <div>
-        <CheckboxChoice legend="Wünsche zum Totengebet" help={<HelpTip topic="janazah-gebet" />} options={PRAYER_WISH_LABELS} value={w.prayerWishes} onChange={(prayerWishes) => save({ prayerWishes })} exclusive={["none"]} testId="janazah-prayer-wishes" />
+        <CheckboxChoice legend="Wünsche zum Totengebet" help={<><HelpTip topic="janazah-gebet" /><ResearchHelp helpKey="janazah.janazahPrayer" label="Wünsche zum Totengebet" /></>} options={PRAYER_WISH_LABELS} value={w.prayerWishes} onChange={(prayerWishes) => save({ prayerWishes })} exclusive={["none"]} testId="janazah-prayer-wishes" />
         {w.prayerWishes.includes("leader") && (
           <div className="mt-2 ml-8">
             <Label htmlFor={`${uid}-leader`}>Wer soll das Gebet leiten, falls möglich?</Label>
@@ -178,11 +182,11 @@ export function JanazahPrayerEditor() {
 
       <MosqueField />
 
-      <PersonMultiSelect legend="Personen, die ausdrücklich einbezogen werden sollen" value={w.includePeople} onChange={(includePeople) => save({ includePeople })} testId="janazah-include-people" />
+      <PersonMultiSelect legend="Personen, die ausdrücklich einbezogen werden sollen" help={<ResearchHelp helpKey="janazah.peopleToInclude" label="Personen, die einbezogen werden sollen" />} value={w.includePeople} onChange={(includePeople) => save({ includePeople })} testId="janazah-include-people" />
 
       <div className="space-y-3">
         <RuleInfo title="Frauen beim Totengebet und am Grab" rules={WOMEN_RULES} testId="janazah-women-rules" />
-        <RadioChoice legend="Teilnahme der Frauen meiner Familie und Freundinnen" options={WOMEN_LABELS} value={w.womenParticipation} onChange={(womenParticipation) => save({ womenParticipation })} testId="janazah-women" />
+        <RadioChoice legend="Teilnahme der Frauen meiner Familie und Freundinnen" help={<ResearchHelp helpKey="neu.frauenTeilnahme" label="Teilnahme der Frauen" />} options={WOMEN_LABELS} value={w.womenParticipation} onChange={(womenParticipation) => save({ womenParticipation })} testId="janazah-women" />
       </div>
 
       <JanazahLegacy keys={["noUnnecessaryDelay", "janazahPrayer", "peopleToInclude"]} testId="janazah-prayer-legacy" />

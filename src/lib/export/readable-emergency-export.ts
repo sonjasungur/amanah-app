@@ -1,6 +1,7 @@
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
 import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { createEmergencyExportBundle } from "@/lib/domain/schema";
 
@@ -105,12 +106,12 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     {
       title: "Schulden & Verpflichtungen",
       items: [
+        // AP22 EA-16 / D-14: the central list; old free texts of other areas follow as "früher eingetragen".
         {
           label: "Einträge",
-          value: data.debtsAmanah.length
-            ? data.debtsAmanah.map((d) => `${d.description} (${d.person})`).join("; ")
-            : str(data.barzakhPlan?.importantDebtsAmanah),
+          value: data.debtsAmanah.length ? data.debtsAmanah.map((d) => [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – ")).join("; ") : "—",
         },
+        ...legacyDebtTexts(data).map((l) => ({ label: `${l.label} (früher eingetragen)`, value: isSecretLike(l.value) ? SECRET_WITHHELD : l.value })),
       ],
     },
     {

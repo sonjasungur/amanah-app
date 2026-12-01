@@ -2,7 +2,7 @@ import type { FieldConfig } from "@/components/modules/module-form";
 import { t, type Locale } from "@/lib/i18n/translations";
 
 /** Structured editors (AP22 EA-11–13) shown in a step in addition to the plain fields. */
-export type JanazahEditor = "notify" | "ghuslKafan" | "prayer" | "burial";
+export type JanazahEditor = "notify" | "ghuslKafan" | "prayer" | "burial" | "personal";
 
 export interface JanazahSection {
   id: string;
@@ -74,12 +74,11 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       id: "persoenlich",
       title: t(loc, "janazah.section.persoenlich.title"),
       description: t(loc, "janazah.section.persoenlich.desc"),
+      editor: "personal",
       fields: [
         // "peopleToInclude" is chosen from contacts in the prayer step now (AP22 EA-14.2); the old text stays visible there.
         { key: "messageToFamily", label: t(loc, "janazah.field.messageToFamily"), type: "textarea", testId: "janazah-messageToFamily" },
-        { key: "obligationsNotes", label: t(loc, "janazah.field.obligationsNotes"), type: "textarea", testId: "janazah-obligationsNotes" },
-        { key: "debtsAmanahNotes", help: "schulden-amanah", label: t(loc, "janazah.field.debtsAmanahNotes"), type: "textarea", testId: "janazah-debtsAmanahNotes" },
-        { key: "donationWishes", help: "sadaqa-jariya", label: t(loc, "janazah.field.donationWishes"), type: "textarea", testId: "janazah-donationWishes" },
+        // AP22 EA-15.2 / D-14, D-16: debts, Amanah and donations are read from their central place (editor "personal").
         { key: "culturalExclusions", label: t(loc, "janazah.field.culturalExclusions"), type: "textarea", testId: "janazah-culturalExclusions" },
         { key: "additionalWishes", label: t(loc, "janazah.field.additionalWishes"), type: "textarea", testId: "janazah-additionalWishes" },
       ],

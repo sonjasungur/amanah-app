@@ -1,6 +1,6 @@
 import { moduleText } from "@/lib/content/module-texts";
 import type { GuidedQuestion } from "./types";
-import { DIGITAL_LEGACY_APPEND_PATH } from "./config";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH } from "./config";
 
 export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
@@ -204,7 +204,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-debts-hint",
     moduleId: "schulden-amanah",
-    fieldPath: "barzakhPlan.importantDebtsAmanah",
+    // D-14: the answer becomes an entry in the central list "Schulden & Amanah" (to be sorted), no longer a Barzakh text.
+    fieldPath: DEBTS_APPEND_PATH,
     questionText: "Gibt es laufende Verträge, Schulden oder Verpflichtungen, die bekannt sein sollten?",
     helpText: "Kurze Hinweise — z. B. offene Darlehen, Zakat, anvertraute Gegenstände.",
     sensitivity: "medium",

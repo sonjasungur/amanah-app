@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import type { PersonRef } from "@/lib/domain/types";
@@ -19,12 +19,15 @@ export function PersonMultiSelect({
   onChange,
   testId,
   allowTyped = true,
+  help,
 }: {
   legend: string;
   value: readonly PersonRef[];
   onChange: (value: PersonRef[]) => void;
   testId?: string;
   allowTyped?: boolean;
+  /** E.g. the ⓘ field help next to the question. */
+  help?: ReactNode;
 }) {
   const id = useId();
   const members = useAmanahStore((s) => s.familyMembers);
@@ -40,7 +43,10 @@ export function PersonMultiSelect({
 
   return (
     <fieldset data-testid={testId}>
-      <legend className="font-medium text-sm mb-2">{legend}</legend>
+      <legend className="font-medium text-sm mb-2 flex flex-wrap items-center">
+        {legend}
+        {help}
+      </legend>
       {members.length > 0 ? (
         <div className="grid gap-1 sm:grid-cols-2">
           {members.map((m) => (
