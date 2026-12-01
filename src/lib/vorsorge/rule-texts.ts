@@ -5,8 +5,8 @@
  *
  * Wording after the Opus source check (quellenpruefung/KORREKTURLISTE.md, section fast/b, 01.12.2026):
  * - "belegt": reported wording with a listed source (redaktionell; Fable checks the German rendering).
- * - "zurueckgestellt": not to be delivered until the specialist review; shown only in the preview and
- *   marked there (coordinator order 01.12.2026).
+ * - "zurueckgestellt": the source is not sufficient; shown only in the preview and marked there
+ *   (coordinator order 01.12.2026; source checks are internal, owner decision).
  */
 export type RuleStatus = "belegt" | "zurueckgestellt";
 

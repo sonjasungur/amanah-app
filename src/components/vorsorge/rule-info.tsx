@@ -28,7 +28,7 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
         {result.rules[set].map((r) => (
           <li key={r.id} data-status={r.status}>
             {r.text}
-            {r.status === "zurueckgestellt" && <span className="ml-1 text-xs font-semibold text-warning" data-testid="rule-deferred">(zurückgestellt bis zur Fachprüfung)</span>}
+            {r.status === "zurueckgestellt" && <span className="ml-1 text-xs font-semibold text-warning" data-testid="rule-deferred">(zurückgestellt – Beleg nicht ausreichend)</span>}
           </li>
         ))}
       </ul>
@@ -44,7 +44,7 @@ export function useOptionNotes(): Partial<Record<OptionNoteId, string>> {
   const result = useUnreviewed<RuleResponse>(RULES_URL);
   if (!result || !result.preview) return {};
   return Object.fromEntries(
-    Object.entries(result.notes).map(([k, n]) => [k, n.status === "zurueckgestellt" ? `${n.text} – zurückgestellt bis zur Fachprüfung` : n.text]),
+    Object.entries(result.notes).map(([k, n]) => [k, n.status === "zurueckgestellt" ? `${n.text} – zurückgestellt, Beleg nicht ausreichend` : n.text]),
   ) as Partial<Record<OptionNoteId, string>>;
 }
 
