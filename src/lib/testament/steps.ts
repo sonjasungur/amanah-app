@@ -9,7 +9,7 @@ export interface PreparationStep {
   field: string;
   question: string;
   help?: string;
-  type: "choice" | "text" | "textarea" | "bequests";
+  type: "choice" | "text" | "textarea" | "bequests" | "count";
   options?: { value: string; label: string }[];
 }
 
@@ -51,7 +51,10 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "gender", part: "islamicModel", field: "ownGender", question: "Bist du …", help: "Die Erbanteile des Ehepartners hängen davon ab.", type: "choice", options: [
     { value: "female", label: "eine Frau" }, { value: "male", label: "ein Mann" },
   ] },
-  { id: "hasChildren", part: "islamicModel", field: "hasChildren", question: "Hast du lebende Kinder (Söhne oder Töchter)?", help: "Die Anzahl der Söhne und Töchter trägst du im Erbprofil ein. Ohne klare Antwort wird nichts gerechnet.", type: "choice", options: YES_NO_UNSURE },
+  { id: "hasChildren", part: "islamicModel", field: "hasChildren", question: "Hast du lebende Kinder (Söhne oder Töchter)?", help: "Ohne klare Antwort wird nichts gerechnet.", type: "choice", options: YES_NO_UNSURE },
+  // Owner decision 01.12.2026: the number of sons and daughters is asked here directly (lib/testament/children.ts).
+  { id: "sonsCount", part: "islamicModel", field: "sonsCount", question: "Wie viele lebende Söhne hast du?", help: "Auch 0 ist eine Antwort. Steht im Erbprofil schon eine Zahl, wird sie dir vorgeschlagen.", type: "count" },
+  { id: "daughtersCount", part: "islamicModel", field: "daughtersCount", question: "Wie viele lebende Töchter hast du?", help: "Auch 0 ist eine Antwort. Steht im Erbprofil schon eine Zahl, wird sie dir vorgeschlagen.", type: "count" },
   { id: "father", part: "islamicModel", field: "fatherAlive", question: "Lebt dein Vater?", type: "choice", options: YES_NO_UNSURE },
   { id: "mother", part: "islamicModel", field: "motherAlive", question: "Lebt deine Mutter?", type: "choice", options: YES_NO_UNSURE },
   { id: "grandparents", part: "islamicModel", field: "grandparentsAlive", question: "Lebt einer deiner Großeltern?", type: "choice", options: YES_NO_UNSURE },
@@ -74,7 +77,15 @@ export const PREPARATION_STEPS: PreparationStep[] = [
 ];
 
 export function readStepValue(prep: TestamentPreparation, step: PreparationStep): string {
-  return String((prep[step.part] as Record<string, unknown>)[step.field] ?? "");
+  const value = (prep[step.part] as Record<string, unknown>)[step.field];
+  return value === null || value === undefined ? "" : String(value);
+}
+
+/** Count steps: a whole number 0–30, or null when the field is emptied. */
+export function writeCountValue(prep: TestamentPreparation, step: PreparationStep, raw: string): TestamentPreparation {
+  const n = raw.trim() === "" ? null : Number(raw);
+  const value = n === null || (Number.isInteger(n) && n >= 0 && n <= 30) ? n : null;
+  return { ...prep, [step.part]: { ...prep[step.part], [step.field]: value } };
 }
 
 export function writeStepValue(prep: TestamentPreparation, step: PreparationStep, value: string): TestamentPreparation {
@@ -93,5 +104,10 @@ export function isStepRelevant(prep: TestamentPreparation, step: PreparationStep
   if (step.id === "moreThanOneSpouse") return prep.legalFacts.maritalStatus === "verheiratet";
   if (step.id === "executorPerson") return prep.personalWishes.executorWish === "ja";
   if (step.id === "guardianPerson" || step.id === "guardianExcluded") return prep.legalFacts.minorChildren === "ja";
+  // Dynamic follow-up questions on the children (owner decision 01.12.2026).
+  if (step.id === "sonsCount" || step.id === "daughtersCount") return prep.islamicModel.hasChildren === "ja";
+  if (step.id === "minorChildren") return prep.islamicModel.hasChildren !== "nein";
+  // Male relatives matter only without a son.
+  if (step.id === "otherRelatives") return !(prep.islamicModel.hasChildren === "ja" && (prep.islamicModel.sonsCount ?? 0) > 0);
   return true;
 }

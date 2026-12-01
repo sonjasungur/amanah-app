@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation";
-import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeStepValue } from "@/lib/testament/steps";
+import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeCountValue, writeStepValue, type PreparationStep } from "@/lib/testament/steps";
+import { childCounts } from "@/lib/testament/children";
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
 import { SUNNI_NUCLEAR_FAMILY_V1, calculateFaraid, isRuleSetDisplayable } from "@/lib/inheritance";
@@ -88,6 +89,7 @@ export default function TestamentVorbereitungPage() {
             {step.type === "text" && (
               <Input aria-label={step.question} value={readStepValue(prep, step)} onChange={(e) => save(writeStepValue(prep, step, e.target.value))} />
             )}
+            {step.type === "count" && <CountStep step={step} />}
             {step.type === "textarea" && (
               <Textarea aria-label={step.question} value={readStepValue(prep, step)} onChange={(e) => save(writeStepValue(prep, step, e.target.value))} />
             )}
@@ -104,6 +106,38 @@ export default function TestamentVorbereitungPage() {
       ) : (
         <PreparationSummary onEdit={() => go(0)} />
       )}
+    </div>
+  );
+}
+
+/**
+ * Owner decision 01.12.2026: the number of sons or daughters, asked directly. A profile value is
+ * offered, never copied silently; a contradiction with the profile or the contacts is shown.
+ */
+function CountStep({ step }: { step: PreparationStep }) {
+  const store = useAmanahStore();
+  const data = pickDataFields(store);
+  const prep = data.testamentPreparation;
+  const value = readStepValue(prep, step);
+  const children = childCounts(data);
+  const suggested = children.suggestion ? (step.field === "sonsCount" ? children.suggestion.sons : children.suggestion.daughters) : null;
+  const save = (raw: string) => store.updateField("testamentPreparation", writeCountValue(prep, step, raw));
+  return (
+    <div className="space-y-2" data-testid={`count-step-${step.field}`}>
+      <Input type="number" inputMode="numeric" min={0} max={30} aria-label={step.question} value={value} onChange={(e) => save(e.target.value)} className="max-w-[8rem]" data-testid={`count-input-${step.field}`} />
+      {value === "" && suggested !== null && (
+        <div className="rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm" data-testid="count-suggestion">
+          Im Erbprofil steht: <b>{suggested}</b>{" "}
+          <Button type="button" size="sm" variant="outline" className="ml-2" onClick={() => save(String(suggested))}>
+            Übernehmen
+          </Button>
+        </div>
+      )}
+      {children.contradictions.map((c) => (
+        <p key={c} role="alert" className="text-sm text-warning" data-testid="count-contradiction">
+          {c}. Bitte prüfe beide Angaben.
+        </p>
+      ))}
     </div>
   );
 }
@@ -135,6 +169,11 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
       <Card data-testid="preparation-islamic-model">
         <CardTitle className="text-base">2. Islamische Erbwünsche (Modellinformation)</CardTitle>
         <p className="text-sm">Wunsch nach islamischer Verteilung: {prep.islamicModel.wantsIslamicDistribution || "—"} · Rechtsschule: {prep.islamicModel.preferredSchool || "—"}</p>
+        {prep.islamicModel.hasChildren === "ja" && (
+          <p className="text-sm" data-testid="preparation-children">
+            Kinder: {prep.islamicModel.sonsCount ?? "—"} Söhne, {prep.islamicModel.daughtersCount ?? "—"} Töchter
+          </p>
+        )}
         {prep.islamicModel.wantsIslamicDistribution === "nein" ? (
           <p className="text-sm text-muted mt-2" data-testid="faraid-not-wanted">Du hast keine islamische Verteilung gewünscht. Deshalb wird hier keine Modellrechnung gezeigt.</p>
         ) : (

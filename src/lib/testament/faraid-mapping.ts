@@ -1,5 +1,6 @@
 import type { AmanahOrdnerData, YesNoUnsure } from "@/lib/domain/types";
 import type { FaraidCaseInput } from "@/lib/inheritance";
+import { childCounts } from "@/lib/testament/children";
 
 const answered = (v: YesNoUnsure | undefined): boolean => v === "ja" || v === "nein";
 
@@ -14,18 +15,24 @@ export function toFaraidInput(
   const { islamicModel: i, legalFacts: f } = data.testamentPreparation;
   const p = data.inheritanceProfile;
   const missing: string[] = [];
-  const profileChildren = (Number(p.sons) || 0) + (Number(p.daughters) || 0);
+  // Owner decision 01.12.2026: counts from the preparation first, the profile as fallback; contradictions block.
+  const children = childCounts(data);
+  const sons = children.sons ?? 0;
+  const daughters = children.daughters ?? 0;
+  const profileChildren = sons + daughters;
   const listedChildren = (data.familyMembers ?? []).filter((m) => m.relationType === "kind").length;
   const married = f.maritalStatus === "verheiratet";
 
   if (!i.ownGender) missing.push("Eigenes Geschlecht");
   // The child counts default to 0, so 0 alone never means "no children".
   if (!answered(i.hasChildren)) missing.push("Hast du lebende Kinder?");
-  else if (i.hasChildren === "ja" && profileChildren === 0) missing.push("Anzahl der Söhne und Töchter (im Erbprofil)");
+  else if (i.hasChildren === "ja" && profileChildren === 0) missing.push("Anzahl der Söhne und Töchter (in der Vorbereitung oder im Erbprofil)");
   else if (i.hasChildren === "nein" && profileChildren > 0) missing.push("Widerspruch: im Erbprofil sind Kinder eingetragen, in der Vorbereitung „keine Kinder“");
   if (listedChildren > 0 && profileChildren === 0 && i.hasChildren !== "ja") {
     missing.push(`Widerspruch: in „Familie & Kontakte“ ${listedChildren === 1 ? "ist 1 Kind" : `sind ${listedChildren} Kinder`} eingetragen, im Erbprofil keine`);
   }
+  const familyReported = missing.some((m) => m.startsWith("Widerspruch: in „Familie"));
+  for (const c of children.contradictions) if (!(familyReported && c.startsWith("Widerspruch: in „Familie"))) missing.push(c);
   if (!answered(i.fatherAlive)) missing.push("Lebt der Vater?");
   if (!answered(i.motherAlive)) missing.push("Lebt die Mutter?");
   if (!answered(i.grandparentsAlive)) missing.push("Leben Großeltern?");
@@ -41,7 +48,7 @@ export function toFaraidInput(
   if (!answered(i.halfSiblings)) missing.push("Halbgeschwister?");
   if (!answered(i.adoptedChildren)) missing.push("Adoptierte Kinder?");
   if (married && !answered(i.moreThanOneSpouse)) missing.push("Mehr als eine Ehe?");
-  if (p.sons === 0 && !answered(i.otherRelatives)) missing.push("Weitere männliche Verwandte?");
+  if (sons === 0 && !answered(i.otherRelatives)) missing.push("Weitere männliche Verwandte?");
   if (!answered(i.expectedChild)) missing.push("Wird ein Kind erwartet?");
   if (!answered(i.unclearParentage)) missing.push("Kind außerhalb der Ehe oder ungeklärte Abstammung?");
   if (!answered(i.missingRelative)) missing.push("Verschollene Angehörige?");
@@ -54,8 +61,8 @@ export function toFaraidInput(
       deceasedGender: i.ownGender as "male" | "female",
       wives: i.ownGender === "male" && married ? (severalSpouses ? 2 : 1) : 0,
       husband: i.ownGender === "female" && married,
-      sons: p.sons,
-      daughters: p.daughters,
+      sons,
+      daughters,
       father: i.fatherAlive === "ja",
       mother: i.motherAlive === "ja",
       siblings: p.siblings || i.halfSiblings === "ja" ? 1 : 0,
@@ -67,7 +74,7 @@ export function toFaraidInput(
       // (unborn child, child outside marriage / unclear parentage, missing person, simultaneous death, homicide, khunthā).
       otherSpecialCircumstances:
         (i.ownGender === "female" && severalSpouses) ||
-        (p.sons === 0 && i.otherRelatives === "ja") ||
+        (sons === 0 && i.otherRelatives === "ja") ||
         i.expectedChild === "ja" ||
         i.unclearParentage === "ja" ||
         i.missingRelative === "ja" ||

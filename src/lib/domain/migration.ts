@@ -46,7 +46,13 @@ export function migrateV0ToV1(raw: LegacyRawData): AmanahOrdnerData {
 function normalizeTestamentPreparation(raw: unknown): TestamentPreparation {
   const prep = (isObject(raw) ? raw : defaultAmanahData.testamentPreparation) as unknown as TestamentPreparation;
   const wishes = isObject(prep.personalWishes) ? prep.personalWishes : defaultAmanahData.testamentPreparation.personalWishes;
-  return { ...prep, personalWishes: { ...wishes, bequests: sanitizeBequests(wishes.bequests) } };
+  // Owner decision 01.12.2026: direct child counts; anything but a whole number 0–30 is dropped.
+  const model = isObject(prep.islamicModel) ? { ...prep.islamicModel } : { ...defaultAmanahData.testamentPreparation.islamicModel };
+  for (const key of ["sonsCount", "daughtersCount"] as const) {
+    const v = model[key];
+    if (v !== undefined && v !== null && !(typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 30)) delete model[key];
+  }
+  return { ...prep, islamicModel: model, personalWishes: { ...wishes, bequests: sanitizeBequests(wishes.bequests) } };
 }
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);

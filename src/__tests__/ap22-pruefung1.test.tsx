@@ -68,7 +68,7 @@ describe("B2-1: child count and spouse are never guessed", () => {
   });
 
   it("'yes, children' with counts left at 0 asks for the counts", () => {
-    expect(missingOf(data({ hasChildren: "ja" }, {}, { sons: 0, daughters: 0 }))).toContain("Anzahl der Söhne und Töchter (im Erbprofil)");
+    expect(missingOf(data({ hasChildren: "ja" }, {}, { sons: 0, daughters: 0 }))).toContain("Anzahl der Söhne und Töchter (in der Vorbereitung oder im Erbprofil)");
   });
 
   it("'no children' against counts in the profile is a contradiction", () => {

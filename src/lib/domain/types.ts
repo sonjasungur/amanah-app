@@ -555,6 +555,9 @@ export interface TestamentPreparation {
     otherRelatives: YesNoUnsure;
     /** Explicit answer, so an untouched child count (default 0) is never read as "no children". */
     hasChildren: YesNoUnsure;
+    /** Owner decision 01.12.2026: asked directly when hasChildren is "ja"; null/missing = not answered. */
+    sonsCount?: number | null;
+    daughtersCount?: number | null;
     /** Special circumstances outside the rule set: any "ja" blocks, "unsicher"/empty is missing. */
     expectedChild: YesNoUnsure;
     unclearParentage: YesNoUnsure;
