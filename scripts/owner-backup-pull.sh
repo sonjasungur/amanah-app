@@ -7,6 +7,9 @@
 #   scripts/owner-backup-pull.sh /media/usb/wasiyya   additionally mirror to this folder (e.g. encrypted USB drive)
 #
 # Server: AMANAH_PROD_HOST (default gemeinsam1-prod). Target: WASIYYA_BACKUP_DIR (default ~/wasiyya-backups).
+# 30-day rule (owner T-3, 01.12.2026): with WASIYYA_RETENTION_KEY=<key-file> the copies here (and in the
+# mirror) older than 30 days are removed afterwards by scripts/owner-backup-retention.sh — only after the
+# newest copy was decrypted and checked complete with that key. Without it nothing is deleted locally.
 set -euo pipefail
 
 HOST="${AMANAH_PROD_HOST:-gemeinsam1-prod}"
@@ -36,5 +39,11 @@ if [ -n "$MIRROR" ]; then
   [ -d "$MIRROR" ] || { echo "Ziel fuer die Kopie fehlt: $MIRROR" >&2; exit 1; }
   rsync -a --ignore-existing "$TARGET/" "$MIRROR/"
   ( cd "$MIRROR" && sha256sum -c --quiet SHA256SUMS ) && echo "OK   Kopie geprueft: $MIRROR"
+fi
+if [ -n "${WASIYYA_RETENTION_KEY:-}" ]; then
+  "$(dirname "$0")/owner-backup-retention.sh" --key "$WASIYYA_RETENTION_KEY" "$TARGET" ${MIRROR:+"$MIRROR"}
+else
+  echo "Hinweis: 30-Tage-Regel nicht angewendet (WASIYYA_RETENTION_KEY nicht gesetzt). Kopien ueber 30 Tage selbst entfernen:"
+  echo "         scripts/owner-backup-retention.sh --key <schluesseldatei> \"$TARGET\"${MIRROR:+ \"$MIRROR\"}"
 fi
 echo "Hinweis: Die Dateien sind nur mit deinem privaten Schluessel lesbar. Schluessel nie im selben Ordner oder auf demselben Datentraeger aufbewahren."

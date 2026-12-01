@@ -31,6 +31,20 @@ set +a
 POSTGRES_USER="${POSTGRES_USER:-amanah}"
 POSTGRES_DB="${POSTGRES_DB:-amanah}"
 
+# T-3: a plain restore brings back everything deleted after the backup was taken (accounts, folders,
+# automatically removed unconfirmed registrations). With the deletion ledger on, the only allowed way
+# is restore-with-deletions.sh, which applies those deletions again before the app may start.
+if [[ "${AMANAH_DELETION_LEDGER:-}" == "required" ]]; then
+  echo "Refused: the deletion ledger is on. Use scripts/restore-with-deletions.sh so that deletions since the backup are applied again." >&2
+  exit 1
+fi
+if [[ "${RESTORE_WITHOUT_DELETION_LEDGER:-}" != "I_UNDERSTAND_DELETIONS_RETURN" ]]; then
+  echo "Refused: without the deletion ledger, accounts and data deleted after this backup would come back." >&2
+  echo "Only for an empty or throw-away database: RESTORE_WITHOUT_DELETION_LEDGER=I_UNDERSTAND_DELETIONS_RETURN" >&2
+  echo "For production: switch the ledger on (docs/strategy/39) and use scripts/restore-with-deletions.sh." >&2
+  exit 1
+fi
+
 echo "WARNING: This will overwrite database '$POSTGRES_DB' in container '$CONTAINER'."
 read -r -p "Type RESTORE to continue: " confirm
 if [[ "$confirm" != "RESTORE" ]]; then

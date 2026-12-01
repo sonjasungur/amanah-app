@@ -24,33 +24,20 @@ function backupDir(ages: Record<string, number>): string {
 }
 
 describe("backup retention (start blocker 5)", () => {
-  it("removes only own dumps older than 30 days and leaves everything else", () => {
-    const ages: Record<string, number> = { "other-file.age": 90, "amanah_amanah_x.sql.gz": 90, "notes.txt": 90 };
-    for (let d = 0; d < 40; d++) ages[`amanah_amanah_${String(d).padStart(2, "0")}.sql.gz.age`] = d;
-    const dir = backupDir(ages);
-    try {
-      const out = execFileSync("bash", [RETENTION, dir, "30", "7"], { encoding: "utf8" });
-      const left = readdirSync(dir);
-      for (let d = 0; d <= 30; d++) expect(left, `day ${d}`).toContain(`amanah_amanah_${String(d).padStart(2, "0")}.sql.gz.age`);
-      for (let d = 31; d < 40; d++) expect(left).not.toContain(`amanah_amanah_${String(d).padStart(2, "0")}.sql.gz.age`);
-      expect(left).toEqual(expect.arrayContaining(["other-file.age", "amanah_amanah_x.sql.gz", "notes.txt"]));
-      expect(out).toContain("removed 9");
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it("always keeps the 7 newest, even if all are old, and refuses odd input", () => {
+  // Superseded by owner decision T-3 (01.12.2026): no "keep the 7 newest" rule, exact 30-day limit from the
+  // file name, deletion only with a current restore-proven backup. Behaviour: src/__tests__/t3-backup-retention.test.ts.
+  it("no longer keeps old backups because they are among the newest, and stops without a restore proof", () => {
     const ages: Record<string, number> = {};
-    for (let d = 0; d < 10; d++) ages[`amanah_amanah_${d}.sql.gz.age`] = 100 + d;
+    for (let d = 0; d < 10; d++) ages[`amanah_amanah_2025010${d}_031500.sql.gz.age`] = 100 + d;
     const dir = backupDir(ages);
     try {
-      execFileSync("bash", [RETENTION, dir, "30", "7"], { encoding: "utf8" });
-      expect(readdirSync(dir).sort()).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => `amanah_amanah_${d}.sql.gz.age`));
-      for (const args of [[dir, "3"], [dir, "abc"], [join(dir, "missing"), "30"], [""]]) {
+      // Without a current, restore-proven backup nothing is removed (exit 3).
+      expect(() => execFileSync("bash", [RETENTION, dir, "30"], { stdio: "pipe" })).toThrow();
+      expect(readdirSync(dir)).toHaveLength(10);
+      for (const args of [[dir, "31"], [dir, "abc"], [dir, "30", "7"], [join(dir, "missing"), "30"], [""]]) {
         expect(() => execFileSync("bash", [RETENTION, ...args], { stdio: "pipe" })).toThrow();
       }
-      expect(readdirSync(dir)).toHaveLength(7);
+      expect(readdirSync(dir)).toHaveLength(10);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -60,7 +47,7 @@ describe("backup retention (start blocker 5)", () => {
     const script = readFileSync("deploy/production/backup-encrypted.sh", "utf8");
     expect(script.indexOf('RETENTION="$(dirname "$0")/backup-retention.sh"')).toBeGreaterThan(script.indexOf('mv "$TMP" "$OUT"'));
     expect(script.indexOf('mv "$TMP" "$OUT"')).toBeGreaterThan(0);
-    expect(script).toContain('"${BACKUP_RETENTION_DAYS:-30}" 7');
+    expect(script).toContain('"$RETENTION" "$BACKUP_DIR" "${BACKUP_RETENTION_DAYS:-30}"');
     expect(readFileSync("src/components/storage/account-controls.tsx", "utf8")).toContain("spätestens nach 30 Tagen");
   });
 });

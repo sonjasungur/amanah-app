@@ -22,3 +22,12 @@ f=$(ls -1 "$BASE"/backups/amanah_*_"${day}"_0315??.sql.gz.age 2>/dev/null | tail
 grep -qF "Encrypted backup complete: $(basename "$f")" "$LOG" || { echo "FAIL kein Logeintrag"; exit 1; }
 recipients=$(head -c 2000 "$f" | sed '/^---/q' | grep -ac '^-> X25519')
 echo "OK   $(basename "$f"), $(stat -c %s "$f") Bytes, verschluesselt, Empfaenger: $recipients, Rechte 600, Logeintrag vorhanden"
+# T-3: retention after the backup (at most 30 days; stops without deleting when no restore proof exists).
+if [ -f "$BASE/state-retention.last" ]; then
+  rex=$(grep -m1 '^exit=' "$BASE/state-retention.last" | cut -d= -f2)
+  rdate=$(grep -m1 '^date=' "$BASE/state-retention.last" | cut -d= -f2)
+  if [ "$rex" = 0 ]; then echo "OK   Aufbewahrung (30 Tage) gelaufen: $rdate"
+  else echo "FAIL Aufbewahrung nicht abgeschlossen (exit $rex, $rdate): Wiederherstellungsnachweis fehlt oder Fehler; Backups ueber 30 Tage moeglich"; exit 1; fi
+else
+  echo "INFO noch kein Aufbewahrungslauf mit Status (state-retention.last fehlt)"
+fi
