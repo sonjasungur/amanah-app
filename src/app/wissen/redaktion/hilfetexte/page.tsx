@@ -101,7 +101,8 @@ export default function HelpTextsEditorialPage() {
       <h1 className="text-2xl font-bold text-primary mt-2 mb-2">Redaktion: Hilfetexte zu Formularfeldern ({entries.length})</h1>
       <p className="mb-8 text-sm text-muted" data-testid="help-texts-intro">
         Entwürfe aus der Recherche vom 27.11.2026, alle noch nicht fachlich geprüft (keine Fatwa, keine ärztliche oder Rechtsberatung). Ohne Vorschau zeigt
-        das Formular nur Begriff und „Was du entscheidest“ und auch das nur, wo der Text keine medizinische oder rechtliche Aussage enthält.
+        das Formular keinen Teil eines Hilfetexts mit religiöser, medizinischer oder rechtlicher Aussage, bis er ausdrücklich freigegeben ist
+        (Owner-Entscheidung 01.12.2026).
       </p>
       {(Object.keys(MODULE_TITLES) as (keyof typeof MODULE_TITLES)[]).map((m) => {
         const list = entries.filter((e) => HELP_FIELD_INFO[e.id as HelpFieldId].modul === m);

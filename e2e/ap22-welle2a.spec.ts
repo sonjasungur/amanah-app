@@ -116,7 +116,9 @@ test("EA-01.3: the ⓘ help opens on Ghusl & Kafan and shows the review status",
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByTestId("field-help-pruefstatus")).toHaveText("Noch nicht fachlich geprüft");
-  await expect(page.getByTestId("field-help-begriff")).toBeVisible();
+  // Owner decision 01.12.2026: without the preview no religious text part, only the notice about the review.
+  await expect(page.getByTestId("field-help-restricted")).toBeVisible();
+  await expect(page.getByTestId("field-help-begriff")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(button).toHaveAttribute("aria-expanded", "false");
 });

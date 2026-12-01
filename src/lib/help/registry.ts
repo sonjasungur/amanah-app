@@ -42,7 +42,7 @@ const LEGACY_ENTRIES: Record<LegacyFieldHelpId, FieldHelpEntry> = {
     quellen: GHUSL_SOURCES,
     artikelSlug: CENTRE_ARTICLE,
     bereiche: ["islamisch"],
-    unkritisch: ["begriff", "entscheidung"],
+    unkritisch: [],
     pruefstatus: "ungeprueft",
     herkunft: HERKUNFT,
   },
@@ -55,7 +55,7 @@ const LEGACY_ENTRIES: Record<LegacyFieldHelpId, FieldHelpEntry> = {
     quellen: GHUSL_SOURCES,
     artikelSlug: CENTRE_ARTICLE,
     bereiche: ["islamisch"],
-    unkritisch: ["begriff", "entscheidung"],
+    unkritisch: [],
     pruefstatus: "ungeprueft",
     herkunft: HERKUNFT,
   },
@@ -67,7 +67,7 @@ const LEGACY_ENTRIES: Record<LegacyFieldHelpId, FieldHelpEntry> = {
     quellen: GHUSL_SOURCES,
     artikelSlug: CENTRE_ARTICLE,
     bereiche: ["islamisch"],
-    unkritisch: ["begriff", "entscheidung"],
+    unkritisch: [],
     pruefstatus: "ungeprueft",
     herkunft: HERKUNFT,
   },
@@ -160,7 +160,8 @@ export interface ParsedFieldHelpFile {
 /**
  * Reads a research file (see rawItems for the layouts). Unknown keys are ignored, links must be https or internal,
  * and the review status stays "ungeprueft" unless the entry says "geprueft" explicitly. Invalid entries are skipped
- * and reported. Term and "Was du entscheidest" count as neutral only where the entry has no medical or legal part.
+ * and reported. Term and "Was du entscheidest" count as neutral only where the entry has no religious, medical or legal
+ * part (owner decision 01.12.2026: Islamic content only after the internal source check and an explicit release).
  */
 export function parseFieldHelpFile(raw: unknown, herkunft: string): ParsedFieldHelpFile {
   const found = rawItems(raw);
@@ -176,7 +177,6 @@ export function parseFieldHelpFile(raw: unknown, herkunft: string): ParsedFieldH
     const quellen = (Array.isArray(r.quellen) ? r.quellen : []).flatMap(mapSource);
     const pruefstatus: FieldHelpReview = r.pruefstatus === "geprueft" ? "geprueft" : "ungeprueft";
     const bereiche = areasOf(r);
-    const sensitive = bereiche.includes("medizinisch") || bereiche.includes("rechtlich");
     const artikelKandidaten = articleCandidates(r);
     entries.push({
       id,
@@ -192,7 +192,8 @@ export function parseFieldHelpFile(raw: unknown, herkunft: string): ParsedFieldH
       artikelSlug: artikelKandidaten[0],
       artikelKandidaten,
       bereiche,
-      unkritisch: sensitive ? [] : ["begriff", "entscheidung"],
+      // Owner decision 01.12.2026: without release only parts free of any religious, medical or legal statement.
+      unkritisch: bereiche.length ? [] : ["begriff", "entscheidung"],
       pruefstatus,
       herkunft,
     });

@@ -94,12 +94,14 @@ test.describe("Islamic knowledge centre", () => {
     }
   });
 
-  test("field help without the preview: researched ids answer, only neutral parts, no article link (Strang C)", async ({ request }) => {
+  test("field help without the preview: researched ids answer without any religious text, no article link (Strang C)", async ({ request }) => {
     const ghusl = await request.get("/api/help/janazah.ghusl");
     expect(ghusl.status()).toBe(200);
     const g = (await ghusl.json()).help;
     expect(g).toMatchObject({ id: "janazah.ghusl", restricted: true, quellen: [], pruefstatus: "ungeprueft" });
-    expect(g.begriff).toBeTruthy();
+    // Owner decision 01.12.2026: no Islamic text part without an explicit release.
+    expect(g.begriff).toBeUndefined();
+    expect(g.entscheidung).toBeUndefined();
     expect(g.vorgabe).toBeUndefined();
     expect(g.artikelHref).toBeUndefined();
     const vent = (await (await request.get("/api/help/medicalWishes.ventilation")).json()).help;

@@ -105,10 +105,10 @@ describe("C1: 32 researched help texts in the registry", () => {
     expect(vent.begriff).toBeUndefined();
     expect(vent.entscheidung).toBeUndefined();
     expect(vent.hinweis).toBeUndefined();
-    // Janazah: term and decision as before, nothing religious.
+    // Owner decision 01.12.2026: no Islamic content without an explicit release – not even term and decision.
     const ghusl = off("janazah.ghusl");
-    expect(ghusl.begriff).toBeTruthy();
-    expect(ghusl.entscheidung).toBeTruthy();
+    expect(ghusl.begriff).toBeUndefined();
+    expect(ghusl.entscheidung).toBeUndefined();
     for (const k of ["vorgabe", "auffassungen", "spielraum", "fachauskunft", "beispiele", "hinweis"] as const) expect(ghusl[k], k).toBeUndefined();
     // No medical or legal statement leaves the server without the preview.
     for (const id of HELP_FIELD_IDS) {
@@ -126,6 +126,21 @@ describe("C1: 32 researched help texts in the registry", () => {
     expect(on.artikelHref).toBe("/wissen/zentrum/artikel/p25-b-krankheit-tod");
   });
 
+  it("leak closed: without preview no help text with religious, medical or legal content sends any text part", async () => {
+    const { GET } = await import("@/app/api/help/[id]/route");
+    previewOff();
+    for (const id of ALL_FIELD_HELP_IDS) {
+      const e = getFieldHelp(id);
+      const body = (await (await GET(new Request("http://x"), { params: Promise.resolve({ id }) })).json()).help;
+      const parts = ["begriff", "entscheidung", "vorgabe", "auffassungen", "spielraum", "fachauskunft", "beispiele", "hinweis"].filter((k) => body[k] !== undefined);
+      if (e.bereiche.length) expect(parts, id).toEqual([]);
+      expect(body.quellen, id).toEqual([]);
+    }
+    // Only the three neutral "open questions" fields keep term and decision.
+    const neutral = ALL_FIELD_HELP_IDS.filter((id) => getFieldHelp(id).bereiche.length === 0);
+    expect([...neutral].sort()).toEqual(["medicalWishes.openQuestionsDoctor", "medicalWishes.openQuestionsImam", "medicalWishes.openQuestionsLawyer"]);
+  });
+
   it("API answers the researched ids (dotted form paths) and keeps the old behaviour without the preview", async () => {
     const { GET } = await import("@/app/api/help/[id]/route");
     const call = async (id: string) => GET(new Request("http://x"), { params: Promise.resolve({ id }) });
@@ -133,6 +148,8 @@ describe("C1: 32 researched help texts in the registry", () => {
     previewOff();
     const off = await (await call("janazah.ghusl")).json();
     expect(off.help).toMatchObject({ id: "janazah.ghusl", restricted: true, quellen: [] });
+    expect(off.help.begriff).toBeUndefined();
+    expect(off.help.entscheidung).toBeUndefined();
     expect(off.help.artikelHref).toBeUndefined();
     previewOn();
     const on = await (await call("janazah.ghusl")).json();

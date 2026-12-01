@@ -60,7 +60,7 @@ export interface FieldHelpEntry {
   bereiche: HelpArea[];
   /**
    * Parts that may be shown without review and outside the preview. The term and "Was du entscheidest" only, and
-   * only where they carry no medical or legal statement.
+   * only where the entry carries no religious, medical or legal statement (owner decision 01.12.2026).
    */
   unkritisch: ("begriff" | "entscheidung")[];
   pruefstatus: FieldHelpReview;
