@@ -50,15 +50,17 @@ export const moduleConfigs: ModuleConfig[] = [
     description: "Waschung und Leichentuch — Würde und Wünsche.",
     icon: "🤍",
     path: "/dashboard/ghusl-kafan",
-    criticalFields: ["ghuslKafan.whoMayBePresent"],
+    // AP22 EA-11.2: the structured choice (the old free text is shown as "Früher eingetragen").
+    criticalFields: ["ghuslKafan.wishes.washer"],
   },
   {
     id: "bestattung",
     title: "Bestattung / Überführung",
-    description: "Deutschland oder Heimat — Kriterien festlegen.",
+    description: "Erster Wunsch und Alternative, Unterlagen je Bundesland oder Zielland.",
     icon: "🌍",
     path: "/dashboard/bestattung",
-    criticalFields: ["burialPreference.cityPlz"],
+    // AP22 EA-13: the guided decision.
+    criticalFields: ["janazahWishes.burial.first.kind"],
   },
   {
     id: "testament",

@@ -241,7 +241,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-burial-contact",
     moduleId: "bestattung",
-    fieldPath: "burialPreference.contactPerson",
+    // D-07 / EA-13: the contact for burial questions is the Janazah trusted person (burialPreference.contactPerson is an old field).
+    fieldPath: "janazahWishes.trustedContact",
     questionText: "Wer kann bei Bestattungsfragen als Ansprechpartner dienen?",
     helpText: "Name einer Person, die deine Familie unterstützen kann.",
     sensitivity: "low",

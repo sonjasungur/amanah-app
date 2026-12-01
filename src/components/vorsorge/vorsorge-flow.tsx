@@ -19,6 +19,7 @@ import { DebtsEditor } from "@/components/vorsorge/debts-editor";
 import { DigitalLegacyEditor } from "@/components/vorsorge/digital-legacy-editor";
 import { AssetOverview } from "@/components/testament/asset-overview";
 import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
+import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
 import { JanazahCoreChoices } from "@/components/vorsorge/janazah-wishes-editors";
 import { SaveBar } from "@/components/storage/save-bar";
 
@@ -76,6 +77,8 @@ function StepBody({ step }: { step: FlowStep }) {
       );
     case "ghuslKafan":
       return <GhuslKafanEditor />;
+    case "burial":
+      return <BurialDecisionEditor />;
     case "documents":
       return <DocumentChecklist />;
     case "assets":

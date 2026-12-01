@@ -25,8 +25,9 @@ describe("P2.2 document values", () => {
     d.janazahWishes = { ...d.janazahWishes, islamicBurialDesired: true, repatriation: "no", burialGermany: false };
     d.ghuslKafan = { ...d.ghuslKafan, familyFarewell: "conditional" };
     const t = text(buildJanazah(d));
-    expect(t).toContain('"Überführung","value":"Nein"');
-    expect(t).toContain('"Beisetzung in Deutschland","value":"Nein"');
+    // AP22 Welle 2 B: old yes/no answers are printed as "früher eingetragen" next to the guided decision.
+    expect(t).toContain('"Überführung ins Ausland (früher eingetragen)","value":"Nein"');
+    expect(t).toContain('"Beisetzung in Deutschland? (früher eingetragen)","value":"Nein"');
     expect(t).toContain("Unter Bedingungen");
     expect(t).not.toMatch(/"value":"(no|yes|unsure|conditional)"/);
   });

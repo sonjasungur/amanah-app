@@ -35,7 +35,7 @@ export const ALLOWED_FIELD_PATHS = new Set([
   "janazahWishes.messageToFamily",
   "janazahWishes.islamicBurialDesired",
   "janazahWishes.culturalExclusions",
-  "burialPreference.contactPerson",
+  "janazahWishes.trustedContact",
   "burialPreference.familyNote",
   "barzakhPlan.importantDebtsAmanah",
   "barzakhPlan.messageToFamily",

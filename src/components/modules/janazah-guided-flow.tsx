@@ -8,6 +8,7 @@ import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
 import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
 import { JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
+import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
 import type { JanazahEditor } from "@/lib/modules/janazah-sections";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -76,6 +77,8 @@ function StepEditor({ editor }: { editor: JanazahEditor }) {
       return <GhuslKafanEditor />;
     case "prayer":
       return <JanazahPrayerEditor />;
+    case "burial":
+      return <BurialDecisionEditor />;
     default:
       return null;
   }

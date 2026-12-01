@@ -121,7 +121,6 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
       ]);
     case "janazah": {
       const j = data.janazahWishes;
-      const repatriation = { yes: "Ja", no: "Nein", unsure: "Noch unsicher", "": "" }[j.repatriation];
       // AP22 EA-11/12: structured wishes first, old answers as "früher eingetragen" (nothing entered disappears).
       const prayer = janazahEditorRows(data, "prayer");
       return rows([
@@ -129,9 +128,8 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Vertrauensperson", j.trustedContact],
         ["Moschee", j.preferredMosque || j.mosqueCommunity],
         ["Bestatter", j.preferredFuneralDirector || card.preferredFuneralDirector],
-        ["Beisetzung in Deutschland", yesNo(j.burialGermany)],
-        ["Überführung", repatriation],
-        ["Friedhof", j.preferredCemetery],
+        // AP22 EA-13: first wish and alternative (checklists are in the Janazah document).
+        ...janazahEditorRows(data, "burial"),
         ...janazahEditorRows(data, "ghuslKafan"),
         ...prayer.slice(2).filter(([label]) => label !== "Moschee oder Gemeinde"),
         ...janazahEditorRows(data, "notify"),

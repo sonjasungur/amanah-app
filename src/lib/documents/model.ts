@@ -8,6 +8,8 @@ import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
+import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
+import { CHECKLIST_NOTICE, CHECKLIST_STATUS } from "@/lib/burial/checklists";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -143,7 +145,6 @@ export function docValue(raw: Raw): string | null {
   return text ? text : null;
 }
 
-const YES_NO_UNSURE: Record<string, string> = { yes: "Ja", no: "Nein", unsure: "Noch unsicher", ja: "Ja", nein: "Nein", unsicher: "Noch unsicher", conditional: "Unter Bedingungen" };
 const enumValue = (raw: string | undefined | null, map: Record<string, string>) => (raw ? (map[raw] ?? raw) : null);
 
 function rows(pairs: [string, string | null][]): DocBlock | null {
@@ -422,6 +423,21 @@ export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {
   });
 }
 
+/** EA-13.3: one checklist per chosen target, marked unreviewed; never a universal list. */
+function burialChecklistSections(data: AmanahOrdnerData): (DocSection | null)[] {
+  return burialChecklists(data).map(({ label, entries, missing }) =>
+    section(
+      `Unterlagen – ${label}`,
+      [
+        { kind: "callout", tone: "info", text: `${CHECKLIST_STATUS}. ${CHECKLIST_NOTICE}` },
+        entries.length ? { kind: "list", items: entries.map((e) => ({ title: e.dokument, detail: checklistEntryDetail(e) })) } : null,
+        missing.length ? { kind: "list", items: missing.map((title) => ({ title })) } : null,
+      ],
+      { icon: "documents" },
+    ),
+  );
+}
+
 /** Sections of the Janazah wishes that hold the person's own entries. */
 function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
   const j = data.janazahWishes;
@@ -438,9 +454,9 @@ function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
     section("Ghusl und Kafan", [rows(janazahEditorRows(data, "ghuslKafan"))], { icon: "water" }),
     // The first two prayer rows (confirmation, priority) already stand in "Das Wichtigste zuerst".
     section("Janazah-Gebet", [rows(janazahEditorRows(data, "prayer").slice(2))], { icon: "prayer" }),
-    section("Bestattung oder Überführung", [
-      rows([["Beisetzung in Deutschland", docValue(j.burialGermany)], ["Überführung", enumValue(j.repatriation, YES_NO_UNSURE)], ["Friedhof", docValue(j.preferredCemetery)], ["Muslimisches Gräberfeld", docValue(j.muslimGraveyard)], ["Familiengrab", docValue(j.familyGrave)], ["Ort / PLZ", docValue(b.cityPlz)], ["Hinweise zum Land", docValue(j.burialCountryNotes)], ["Hinweise zur Überführung", docValue(j.repatriationNotes)], ["Unterlagen", docValue(j.documentNotes)]]),
-    ], { icon: "place" }),
+    // AP22 EA-13: first wish and alternative; contradictions "bitte prüfen"; old answers "früher eingetragen".
+    section("Bestattung oder Überführung", [rows(janazahEditorRows(data, "burial"))], { icon: "place" }),
+    ...burialChecklistSections(data),
     section("Persönliche Wünsche und Nachricht", [
       docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
       rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Spendenwünsche", docValue(j.donationWishes)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
@@ -457,7 +473,8 @@ function janazahSteps(data: AmanahOrdnerData): DocSection | null {
   if (docValue(j.trustedContact)) items.push({ title: `Vertrauensperson informieren: ${j.trustedContact.trim()}`, detail: "Sie kennt diese Wünsche und kann die nächsten Schritte abstimmen." });
   items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." });
   items.push(mosque ? { title: `Moschee informieren: ${mosque}`, detail: "Waschung und Janazah-Gebet absprechen." } : { title: "Eine Moschee oder Gemeinde informieren", detail: "Waschung und Janazah-Gebet absprechen." });
-  if (j.repatriation === "yes") items.push({ title: "Überführung ansprechen", detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || "Der Bestatter kennt Ablauf und Unterlagen." });
+  const burial = burialDecision(data);
+  if (burial.first.kind === "repatriation") items.push({ title: `${placeLabel(burial.first)} ansprechen`, detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || "Der Bestatter kennt Ablauf und Unterlagen. Die Liste der Unterlagen steht in diesem Dokument." });
   const notify = [...personRefNames(janazahStructured(j).notifyPeople, data.familyMembers), docValue(j.peopleToNotify)].filter(Boolean).join(" · ");
   if (notify) items.push({ title: "Diese Menschen benachrichtigen", detail: notify });
   return { title: "Nächste Schritte für die Familie", icon: "steps", note: "Eine Orientierung aus meinen Angaben. Fristen und Formalitäten klärt der Bestatter.", blocks: [{ kind: "steps", items }] };
@@ -468,7 +485,9 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
   const g = data.ghuslKafan;
   const items: { title: string; detail?: string }[] = [];
   if (j.islamicBurialDesired === null) items.push({ title: "Ob eine islamische Bestattung gewünscht ist, steht noch nicht fest." });
-  if (j.repatriation === "unsure") items.push({ title: "Ob eine Überführung gewünscht ist, ist noch offen." });
+  const burial = burialDecision(data);
+  if (burial.first.kind === "open") items.push({ title: "Ob Beisetzung in Deutschland oder Überführung, ist noch offen." });
+  for (const c of burialConflicts(data)) items.push({ title: "Bitte prüfen", detail: c });
   if (g.familyFarewell === "") items.push({ title: "Ob die Familie Abschied nehmen kann, ist noch nicht festgelegt." });
   if (!docValue(j.preferredFuneralDirector) && !docValue(j.preferredMosque)) items.push({ title: "Weder Bestatter noch Moschee sind eingetragen." });
   if (docValue(j.obligationsNotes)) items.push({ title: "Verpflichtungen", detail: j.obligationsNotes.trim() });

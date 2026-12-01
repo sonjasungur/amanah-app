@@ -8,7 +8,7 @@ import { getAllAreaStates } from "@/lib/vorsorge/areas";
  * One guided path through the six areas. Every step reuses the fields and editors of the existing
  * pages, so a value entered here is the same value on the page and vice versa. No step is required.
  */
-export type FlowStepKind = "fields" | "people" | "contacts" | "attorney" | "janazah" | "ghuslKafan" | "documents" | "assets" | "debts" | "digital";
+export type FlowStepKind = "fields" | "people" | "contacts" | "attorney" | "janazah" | "ghuslKafan" | "burial" | "documents" | "assets" | "debts" | "digital";
 
 export interface FlowStep {
   id: string;
@@ -98,10 +98,9 @@ export const FLOW_STEPS: readonly FlowStep[] = [
     id: "beisetzung",
     area: "janazah",
     title: "Wo möchtest du beigesetzt werden?",
-    help: "Wenn du dir noch nicht sicher bist, wähle „unsicher“ oder lass das Feld leer.",
-    kind: "fields",
-    section: "janazahWishes",
-    fields: pick(janazahFields, ["burialGermany", "repatriation", "preferredCemetery"]),
+    help: "Erster Wunsch und Alternative. Wenn du dir noch nicht sicher bist, wähle „Noch offen“.",
+    // AP22 EA-13: the same guided decision as on the page "Bestattung" (D-22).
+    kind: "burial",
   },
   {
     id: "ghusl",

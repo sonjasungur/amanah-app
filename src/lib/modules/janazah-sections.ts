@@ -63,29 +63,12 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       fields: [],
     },
     {
+      // AP22 EA-13: guided decision with first wish and alternative, checklists per federal state or country (D-22).
       id: "beisetzung",
       title: t(loc, "janazah.section.beisetzung.title"),
       description: t(loc, "janazah.section.beisetzung.desc"),
-      fields: [
-        { key: "burialGermany", help: "bestattung-ort", label: t(loc, "janazah.field.burialGermany"), type: "boolean", testId: "janazah-burialGermany" },
-        {
-          key: "repatriation", help: "bestattung-ort",
-          label: t(loc, "janazah.field.repatriation"),
-          type: "select",
-          options: [
-            { value: "yes", label: t(loc, "janazah.field.repatriation.yes") },
-            { value: "no", label: t(loc, "janazah.field.repatriation.no") },
-            { value: "unsure", label: t(loc, "janazah.field.repatriation.unsure") },
-          ],
-          testId: "janazah-repatriation",
-        },
-        { key: "preferredCemetery", label: t(loc, "janazah.field.preferredCemetery"), type: "text", testId: "janazah-preferredCemetery" },
-        { key: "muslimGraveyard", label: t(loc, "janazah.field.muslimGraveyard"), type: "boolean", testId: "janazah-muslimGraveyard" },
-        { key: "familyGrave", label: t(loc, "janazah.field.familyGrave"), type: "text", testId: "janazah-familyGrave" },
-        { key: "burialCountryNotes", label: t(loc, "janazah.field.burialCountryNotes"), type: "textarea", testId: "janazah-burialCountryNotes" },
-        { key: "repatriationNotes", label: t(loc, "janazah.field.repatriationNotes"), type: "textarea", testId: "janazah-repatriationNotes" },
-        { key: "documentNotes", label: t(loc, "janazah.field.documentNotes"), type: "textarea", testId: "janazah-documentNotes" },
-      ],
+      editor: "burial",
+      fields: [],
     },
     {
       id: "persoenlich",
