@@ -147,6 +147,34 @@ export const LETTER_PHRASES: Record<LetterRecipient, Record<LetterTopic, readonl
 
 /** Adds a sentence as its own paragraph at the end. The existing text is never replaced. */
 export function appendPhrase(body: string, phrase: string): string {
+  // A sentence that is already in the letter is not added a second time.
+  if (hasPhrase(body, phrase)) return body;
   const trimmed = body.replace(/\s+$/, "");
   return trimmed ? `${trimmed}\n\n${phrase}` : phrase;
+}
+
+export function hasPhrase(body: string, phrase: string): boolean {
+  return body.includes(phrase.trim());
+}
+
+/** EA-17.1 fine-tuning: a salutation per recipient, offered while the salutation is empty. */
+export const LETTER_GREETINGS: Record<LetterRecipient, string> = {
+  ehefrau: "Meine liebe Frau,",
+  ehemann: "Mein lieber Mann,",
+  kinder: "Meine lieben Kinder,",
+  eltern: "Meine lieben Eltern,",
+  geschwister: "Meine lieben Geschwister,",
+  andere: "Meine Lieben,",
+};
+
+/** Shown with the Duʿāʾ examples: general requests in own words, no transmitted texts. */
+export const DUA_NOTE = "Allgemeine Bitten in eigenen Worten, keine überlieferten Bittgebete und ohne Quellenangabe. Überlieferte Duʿāʾ findest du bei einer Fachperson oder in geprüften Quellen.";
+
+/** The recipient groups that exist in "Familie & Kontakte" (by relation), to start with. */
+export function recipientFromContacts(members: readonly { relationType?: string }[]): LetterRecipient | null {
+  const types = new Set(members.map((m) => m.relationType));
+  if (types.has("kind")) return "kinder";
+  if (types.has("elternteil")) return "eltern";
+  if (types.has("geschwister")) return "geschwister";
+  return null;
 }
