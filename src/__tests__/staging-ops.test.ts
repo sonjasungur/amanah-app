@@ -1,7 +1,7 @@
 import { chmodSync, mkdtempSync, readFileSync, utimesSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -10,6 +10,23 @@ const ALERT = join(ROOT, "scripts/staging-alert.sh");
 const HEALTH = join(ROOT, "scripts/staging-healthcheck.sh");
 
 let dir: string;
+
+/**
+ * A temporary base directory with no Git repository above it. The owner helper refuses to write a key
+ * below any `.git` (scripts/owner-backup-key.sh, unchanged); on some machines the system temp directory
+ * itself lies below one (e.g. an empty /tmp/.git that must not be removed). null when no candidate fits.
+ */
+function gitFreeBase(): string | null {
+  const insideGit = (path: string): boolean => {
+    for (let d = path; ; d = dirname(d)) {
+      if (existsSync(join(d, ".git"))) return true;
+      if (dirname(d) === d) return false;
+    }
+  };
+  const candidates = [process.env.AMANAH_TEST_GIT_FREE_DIR, tmpdir(), "/dev/shm", "/var/tmp", homedir()].filter((c): c is string => Boolean(c));
+  return candidates.find((c) => existsSync(c) && !insideGit(c)) ?? null;
+}
+const GIT_FREE_BASE = gitFreeBase();
 
 // curl stand-in: records arguments and the stdin config, never touches the network.
 function fakeCurl(): string {
@@ -280,7 +297,9 @@ describe("owner backup key and alert channel setup", () => {
     expect(en.stderr).toContain("No e-mail channel configured");
   });
 
-  it("owner helper creates the key with mode 600 outside repositories and sends only the public key", () => {
+  // Environment-independent: runs in a directory without a Git repository above it.
+  it.skipIf(!GIT_FREE_BASE)("owner helper creates the key with mode 600 outside repositories and sends only the public key", () => {
+    dir = mkdtempSync(join(GIT_FREE_BASE!, "amanah-owner-"));
     const bin = join(dir, "ownerbin");
     spawnSync("mkdir", ["-p", bin]);
     // age-keygen stand-in: -o writes a fake identity, -y prints the matching public key.
@@ -313,6 +332,8 @@ describe("owner backup key and alert channel setup", () => {
     expect(calls).toContain("/opt/amanah-staging/scripts/staging-set-recipient.sh");
     expect(calls).toContain(PUB);
     expect(calls).not.toContain("AGE-SECRET-KEY");
+    // The directory holds a (fake) key: remove it, it lies outside the system temp directory.
+    rmSync(dir, { recursive: true, force: true });
   });
 });
 
