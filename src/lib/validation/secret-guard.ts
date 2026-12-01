@@ -56,17 +56,38 @@ export const ART_LABELS: Record<SecretArt, string> = {
 const SEP_CLASS = "[\\s./\\-_,·•‐‑‒–—―]";
 const SEP_ONE = new RegExp(`^${SEP_CLASS}$`, "u");
 
-/** Same-length normalisation (UTF-16 code units): other digit scripts and full-width forms to ASCII. */
+/** First code unit ("0") of the decimal digit blocks of the Basic Multilingual Plane. */
+const DIGIT_ZEROS = [
+  0x0660, 0x06f0, 0x07c0, 0x0966, 0x09e6, 0x0a66, 0x0ae6, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66, 0x0de6, 0x0e50, 0x0ed0, 0x0f20,
+  0x1040, 0x1090, 0x17e0, 0x1810, 0x1946, 0x19d0, 0x1a80, 0x1a90, 0x1b50, 0x1bb0, 0x1c40, 0x1c50, 0xa620, 0xa8d0, 0xa900, 0xa9d0,
+  0xa9f0, 0xaa50, 0xabf0, 0xff10,
+];
+/** Format characters (Fable N29): zero width, soft hyphen, direction marks; they count as a separator. */
+const isFormatChar = (c: number) =>
+  c === 0x00ad || c === 0x061c || c === 0x180e || (c >= 0x200b && c <= 0x200f) || (c >= 0x202a && c <= 0x202e) || (c >= 0x2060 && c <= 0x2069) || c === 0xfeff;
+
+/**
+ * Same-length normalisation (UTF-16 code units): digits of other scripts (Arabic-Indic, Persian,
+ * Devanagari, Bengali …) and full-width forms to ASCII, format characters to a space.
+ */
 export function normalizeForCheck(text: string): string {
   let changed = false;
   const out = new Array<string>(text.length);
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
     let r: string | null = null;
-    if (c >= 0x0660 && c <= 0x0669) r = String(c - 0x0660);
-    else if (c >= 0x06f0 && c <= 0x06f9) r = String(c - 0x06f0);
-    else if (c >= 0xff01 && c <= 0xff5e) r = String.fromCharCode(c - 0xff01 + 0x21);
-    else if (c === 0x3000) r = " ";
+    if (c >= 0x0660) {
+      for (const zero of DIGIT_ZEROS) {
+        if (c >= zero && c <= zero + 9) {
+          r = String(c - zero);
+          break;
+        }
+      }
+    }
+    if (r !== null) {
+      // digit of another script
+    } else if (c >= 0xff01 && c <= 0xff5e) r = String.fromCharCode(c - 0xff01 + 0x21);
+    else if (c === 0x3000 || isFormatChar(c)) r = " ";
     if (r !== null) changed = true;
     out[i] = r ?? text[i];
   }
@@ -133,27 +154,29 @@ function endsWithWord(text: string, pos: number, re: RegExp): boolean {
 // ---------------------------------------------------------------------------------------------
 // IBAN
 
-const IBAN_RE = new RegExp(`(?<![\\p{L}\\d])([A-Za-z]{2})${SEP_CLASS}{0,3}(\\d)${SEP_CLASS}{0,3}(\\d)((?:${SEP_CLASS}{0,3}[A-Za-z0-9]){8,36})`, "gu");
+// "IBANDE89…" without a separator counts too (Fable N29).
+const IBAN_RE = new RegExp(`(?<![\\p{L}\\d])(IBAN|iban)?([A-Za-z]{2})${SEP_CLASS}{0,6}(\\d)${SEP_CLASS}{0,6}(\\d)((?:${SEP_CLASS}{0,6}[A-Za-z0-9]){8,36})`, "gu");
 const SEP_GLOBAL = new RegExp(SEP_CLASS, "gu");
 
 function ibanHits(text: string, hits: SecretHit[]) {
   IBAN_RE.lastIndex = 0;
   for (const m of text.matchAll(IBAN_RE)) {
-    const country = m[1].toUpperCase();
-    const c = m[0].replace(SEP_GLOBAL, "").toUpperCase();
+    const prefix = m[1]?.length ?? 0;
+    const country = m[2].toUpperCase();
+    const c = m[0].slice(prefix).replace(SEP_GLOBAL, "").toUpperCase();
     const length = IBAN_LENGTHS[country];
     const candidate = c.slice(0, length ?? 34);
     const bban = candidate.slice(4);
     const digits = bban.replace(/\D/g, "").length;
     // Words after a short number ("AZ12 3456 beim Amtsgericht") are no IBAN: the account part is mostly digits.
     if (digits < Math.min(8, bban.length) || bban.length - digits > 8) continue;
-    const start = m.index!;
+    const start = m.index! + prefix;
     if (length && candidate.length === length && /^[A-Z0-9]+$/.test(candidate)) {
       hits.push({ klasse: mod97(candidate) ? "sicher" : "verdacht", art: "iban", start, ende: endAfter(text, start, length) });
     } else if (length && candidate.length >= 12) {
       // The beginning of an IBAN (country, check digits, 8+ digits): suspicious, never harmless.
       hits.push({ klasse: "verdacht", art: "iban", start, ende: endAfter(text, start, candidate.length) });
-    } else if (!length && m[1] === country && candidate.length >= 15 && digits >= 11) {
+    } else if (!length && m[2] === country && candidate.length >= 15 && digits >= 11) {
       // Country not in the table, written like an IBAN (capital letters, mostly digits): suspicious.
       hits.push({ klasse: "verdacht", art: "iban", start, ende: endAfter(text, start, candidate.length) });
     }
@@ -172,8 +195,9 @@ const REFERENCE_BEFORE =
 const AMOUNT_AFTER = /^\s*(?:€|%|m²|(?:euro|eur|stück|stk|mal|jahre|tage|kg|km|qm)(?!\p{L}))/iu;
 /** Map coordinates such as "41.0082 28.9784". */
 const COORDINATES = /^-?\d{1,3}\.\d{4,8}[\s,]{1,3}-?\d{1,3}\.\d{4,8}$/;
-const DATE_IN_RUN = /(?:^|\D)\d{1,2}\.\d{1,2}\.\d{2,4}(?!\d)/;
-const DIGIT_RUN = new RegExp(`\\d(?:${SEP_CLASS}{0,3}\\d)*`, "gu");
+/** A date inside a run of digits; it is taken out of the run (Fable U1), the rest is checked. */
+const DATE_IN_RUN = /(?<!\d)\d{1,2}\.\d{1,2}\.\d{2,4}(?!\d)/g;
+const DIGIT_RUN = new RegExp(`\\d(?:${SEP_CLASS}{0,6}\\d)*`, "gu");
 /** Group lengths of card numbers written in groups (Visa/Mastercard/Maestro, Amex, Diners). */
 const CARD_GROUPS = [[4, 4, 4, 4, 3], [4, 4, 4, 4], [4, 6, 5], [4, 6, 4]];
 
@@ -203,21 +227,62 @@ function digitRunHits(text: string, hits: SecretHit[], options: DetectOptions) {
       for (const piece of run.split(/[^\d ./-]+/)) longest = Math.max(longest, piece.replace(/\D/g, "").length);
       if (longest > options.maxDigitsInRow) hits.push({ klasse: "verdacht", art: "lange-ziffernfolge", start, ende });
     }
+    // Dates are taken out of the run; every part between them is checked on its own (Fable U1).
+    let from = 0;
+    for (const d of run.matchAll(DATE_IN_RUN)) {
+      checkRun(text, run.slice(from, d.index), start + from, hits);
+      from = d.index! + d[0].length;
+    }
+    checkRun(text, from ? run.slice(from) : run, start + from, hits);
+  }
+}
+
+/** A card number written in groups (or in one block) inside a longer run: its position, or null. */
+function cardWindow(groups: Group[]): { start: number; ende: number } | null {
+  for (let i = 0; i < groups.length; i++) {
+    const candidates: Group[][] = groups[i].digits.length >= 13 && groups[i].digits.length <= 19 ? [[groups[i]]] : [];
+    for (const pattern of CARD_GROUPS) {
+      if (i + pattern.length > groups.length) continue;
+      const window = groups.slice(i, i + pattern.length);
+      if (window.every((g, k) => g.digits.length === pattern[k])) candidates.push(window);
+    }
+    for (const window of candidates) {
+      const digits = window.map((g) => g.digits).join("");
+      if (!sameDigit(digits) && luhn(digits)) return { start: window[0].start, ende: window[window.length - 1].ende };
+    }
+  }
+  return null;
+}
+
+/** One run of digits (without dates): card number, long number. */
+function checkRun(text: string, raw: string, offset: number, hits: SecretHit[]) {
+  {
+    const lead = raw.search(/\d/);
+    if (lead < 0) return;
+    const run = raw.slice(lead, raw.search(/\d[^\d]*$/) + 1);
+    const start = offset + lead;
+    const ende = start + run.length;
     const groups = groupsOf(run, start);
     let total = 0;
     for (const g of groups) total += g.digits.length;
-    if (total < 12) continue;
-    if (isLetter(text[start - 1]) || /[A-Za-z]/.test(text[start - 1] ?? "")) continue; // part of a word or IBAN
-    if (groups.every((g) => /^(19|20)\d\d$/.test(g.digits)) || DATE_IN_RUN.test(run)) continue; // years, dates
-    const phone = /\+\s*\(?$/.test(text.slice(Math.max(0, start - 3), start)) || run[0] === "0" || endsWithWord(text, start, PHONE_BEFORE);
+    if (total < 12) return;
+    if (groups.every((g) => /^(19|20)\d\d$/.test(g.digits))) return; // a list of years
+    // Glued to a word ("Nr4111…", "VISA4111…"): a valid card check sum is suspicious; IBANs are found above.
+    const glued = isLetter(text[start - 1]);
+    const plus = /\+\s*\(?$/.test(text.slice(Math.max(0, start - 3), start));
+    const phone = plus || run[0] === "0" || endsWithWord(text, start, PHONE_BEFORE);
     const reference = endsWithWord(text, start, REFERENCE_BEFORE) || AMOUNT_AFTER.test(text.slice(ende, ende + 12));
 
     if (total <= 19) {
       const digits = groups.map((g) => g.digits).join("");
       const valid = !sameDigit(digits) && luhn(digits);
-      if (phone) {
-        // A phone number has at most 15 digits; a Luhn-valid 16–19-digit number stays suspicious.
-        if (valid && total >= 16 && digits[0] !== "0") hits.push({ klasse: "verdacht", art: "karte", start, ende });
+      if (glued) {
+        const window = valid && total >= 15 ? { start, ende } : cardWindow(groups);
+        if (window) hits.push({ klasse: "verdacht", art: "karte", start: window.start, ende: window.ende });
+      } else if (phone) {
+        // A phone number has at most 15 digits with the country code ("+"), fewer without: a Luhn-valid
+        // number beyond that stays suspicious (Fable U1: "Tel 3782 822463 10005").
+        if (valid && total >= (plus ? 16 : 15) && digits[0] !== "0") hits.push({ klasse: "verdacht", art: "karte", start, ende });
       } else if (reference) {
         // Never fully exempt (Fable S2): a valid card check sum after a reference word is suspicious.
         if (valid && total >= 13) hits.push({ klasse: "verdacht", art: "karte", start, ende });
@@ -227,28 +292,14 @@ function digitRunHits(text: string, hits: SecretHit[], options: DetectOptions) {
         // 12 digits: no card number, but suspicious without a reference word (as before, 5ab975f).
         hits.push({ klasse: "verdacht", art: valid ? "karte" : "lange-ziffernfolge", start, ende });
       }
-      continue;
+      return;
     }
 
     // More than 19 digits: look for a card number written in groups (or in one block) inside the run.
-    let found = false;
-    for (let i = 0; i < groups.length; i++) {
-      const single = groups[i].digits.length >= 13 && groups[i].digits.length <= 19 ? [groups[i]] : null;
-      const candidates = single ? [single] : [];
-      for (const pattern of CARD_GROUPS) {
-        if (i + pattern.length > groups.length) continue;
-        const window = groups.slice(i, i + pattern.length);
-        if (window.every((g, k) => g.digits.length === pattern[k])) candidates.push(window);
-      }
-      for (const window of candidates) {
-        const digits = window.map((g) => g.digits).join("");
-        if (sameDigit(digits) || !luhn(digits)) continue;
-        hits.push({ klasse: phone || reference ? "verdacht" : "sicher", art: "karte", start: window[0].start, ende: window[window.length - 1].ende });
-        found = true;
-        break;
-      }
-    }
-    if (!found && !phone && !reference && groups.some((g) => g.digits.length >= 4)) {
+    const window = cardWindow(groups);
+    if (window) hits.push({ klasse: phone || reference || glued ? "verdacht" : "sicher", art: "karte", start: window.start, ende: window.ende });
+    const found = window !== null;
+    if (!found && !phone && !reference && !glued && groups.some((g) => g.digits.length >= 4)) {
       hits.push({ klasse: "verdacht", art: "lange-ziffernfolge", start, ende });
     }
   }
@@ -329,7 +380,7 @@ const KEYWORD_RE = new RegExp(
   `(?<![\\p{L}_])(${[...KEYWORDS.map(([k]) => k)]
     .sort((a, b) => b.length - a.length)
     .map((k) => k.replace(/[-\s]/g, "[-\\s]{0,2}"))
-    .join("|")})(?![\\p{L}_\\-])`,
+    .join("|")})(?![\\p{L}_]|-\\p{L})`,
   "giu",
 );
 
@@ -342,8 +393,9 @@ const HINT_WORDS = /^(?:im|in|beim|bei|liegt|steht|ist|sind|hat|weiß|kennt|bitt
 
 /** Upper bounds for reading after a keyword (Fable S1). */
 const LOOK_AHEAD = 200;
-const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|nummer|is|est)\s*)?([:=])?\s*/i;
-const DIGITS_VALUE = new RegExp(`^\\d(?:${SEP_CLASS}{0,2}\\d){2,24}`, "u");
+// "PIN - 4711", "PIN-4711": a dash before digits is a separator, not part of a word (Fable U1).
+const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|nummer|is|est)\s*)?(?:([:=])|[-‐‑–—](?=\s*\d))?\s*/i;
+const DIGITS_VALUE = new RegExp(`^\\d(?:${SEP_CLASS}{0,4}\\d){2,24}`, "u");
 
 function keywordHits(text: string, hits: SecretHit[]) {
   KEYWORD_RE.lastIndex = 0;
@@ -375,6 +427,12 @@ function keywordHits(text: string, hits: SecretHit[]) {
       continue;
     }
     if (rule.strict && !hasColon) continue; // "PW", "Pwd", "mdp" only with ":" or "="
+    // Digits with separators ("Passwort: 4 7 1 1") are a value too.
+    const spaced = rest.match(DIGITS_VALUE);
+    if (spaced && /\s/.test(spaced[0])) {
+      hits.push({ klasse: "sicher", art: rule.art, start, ende: valueStart + spaced[0].length });
+      continue;
+    }
     const token = rest.match(/^\S{2,80}/);
     if (!token) continue;
     const value = token[0].replace(/[.,;!?)]+$/, "");

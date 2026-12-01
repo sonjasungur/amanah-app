@@ -391,3 +391,65 @@ describe("N22 / N23 / N26", () => {
     for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d|al-Muġnī, Bd\. \d|Bidāya(t al-muǧtahid)?, Bd\. \d/);
   });
 });
+
+describe("Fable review 5: U1 and N29", () => {
+  it.each(["PIN - 4711", "PIN-4711", "EC-Karte PIN - 4711", "PIN – 4711"])("dash between keyword and value %#: sicher", (text) => {
+    expect(klassen(text)).toEqual(["sicher:pin"]);
+  });
+
+  it.each(["Karte 4111 1111 1111 1111, 12.03.2027", "01.12.2026 4111 1111 1111 1111 Abbuchung"])("a date next to a card number does not hide it %#", (text) => {
+    expect(klassen(text)).toEqual(["sicher:karte"]);
+  });
+
+  it.each(["Nr4111111111111111", "VISA4111111111111111", "Tel 3782 822463 10005"])("glued or after a phone word %#: verdacht", (text) => {
+    expect(klassen(text)).toEqual(["verdacht:karte"]);
+  });
+
+  it("the word Passwort-Manager and dates stay harmless", () => {
+    for (const t of ["Passwort-Manager liegt im Safe", "Am 12.11.2026 - 15.11.2026", "Imam +49 170 12345678", "PIN-Code liegt bei der Bank"]) expect(looksSecret(t), "harmless").toBe(false);
+  });
+
+  it.each([
+    ["4111    1111    1111    1111", "karte"],
+    ["4111​1111​1111​1111", "karte"],
+    ["4111­1111­1111­1111", "karte"],
+    ["PIN‏ 4711", "pin"],
+    ["PIN⁦ 4711", "pin"],
+    ["IBANDE89370400440532013000", "iban"],
+    ["PIN ४७११", "pin"],
+    ["Karte ৪১১১ ১১১১ ১১১১ ১১১১", "karte"],
+  ])("N29: format characters, wide gaps and other digit scripts %#", (text, art) => {
+    expect(klassen(text)).toEqual([`sicher:${art}`]);
+  });
+
+  /** Generated variants: keyword × separator × value × prefix, cards and IBANs × separator × glued prefix × tail. */
+  function variants(): string[] {
+    const out: string[] = [];
+    const keywords = ["PIN", "Pin", "pin", "PUK", "TAN", "Code", "PIN-Nr.", "Tresor-Code", "Kombination", "Zahlenschloss", "Passwort", "Kennwort", "password"];
+    const seps = [" ", "-", " - ", "–", " – ", ":", ": ", " : ", "=", " = ", "  ", " ist ", " lautet "];
+    const values = ["4711", "123456", "47 11", "4 7 1 1", "Sonne123", "Xy7!abc9"];
+    const prefixes = ["", "EC-Karte ", "Tresor ", "Notiz: ", "(", "Bank "];
+    for (const k of keywords) for (const sep of seps) for (const v of values) for (const p of prefixes) out.push(`${p}${k}${sep}${v}`);
+    const cards = ["4111 1111 1111 1111", "4000 0566 5566 5556", "5500 0000 0000 0004", "3782 822463 10005"];
+    const cardSeps = [" ", "-", ".", "", "  ", "    ", "–", "·", ", ", "/"];
+    const glued = ["", "Nr", "VISA", "Karte ", "Nr. ", "Kreditkarte: ", "Hotel ", "Zahlungsmittel: ", "01.12.2026 "];
+    const tails = ["", ", 12.03.2027", " 12/27", " gültig bis 12.03.2027", " Eurocard", ".", " 123"];
+    for (const c of cards) for (const sep of cardSeps) for (const g of glued) for (const t of tails) out.push(`${g}${c.replace(/ /g, sep)}${t}`);
+    for (const i of ["DE89 3704 0044 0532 0130 00", "TR33 0006 1005 1978 6457 8413 26"]) {
+      for (const sep of cardSeps) for (const g of ["", "IBAN ", "IBAN", "Konto: "]) for (const t of ["", " bei der Bank", ", 12.03.2027"]) out.push(`${g}${i.replace(/ /g, sep)}${t}`);
+    }
+    return out;
+  }
+
+  it("U1: every generated variant the rule of 5ab975f recognised is still recognised", () => {
+    let compared = 0;
+    let missed = 0;
+    for (const t of variants()) {
+      if (!oldFindings(t).length) continue;
+      compared++;
+      if (!looksSecret(t)) missed++;
+    }
+    expect(compared).toBeGreaterThan(2500);
+    expect(missed, "generated texts the old rule recognised and the new one does not").toBe(0);
+  });
+});
