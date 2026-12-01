@@ -141,7 +141,7 @@ export function AssetOverview() {
         </div>
         <div>
           <ContactChoice
-            label="Ansprechpartner (optional)"
+            label="Ansprechperson oder Stelle (optional)"
             id={draft.contactId}
             name={draft.contactName}
             onChange={({ id, name }) => set({ contactId: id, contactName: name })}

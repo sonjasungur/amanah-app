@@ -159,7 +159,7 @@ export function DebtsEditor() {
           </div>
           <div>
             <ContactChoice
-              label="Gegenüber / Ansprechpartner"
+              label="Gegenüber (Person oder Stelle)"
               id={draft.counterpartyId}
               name={draft.person}
               onChange={({ id, name }) => set({ counterpartyId: id, person: name })}
