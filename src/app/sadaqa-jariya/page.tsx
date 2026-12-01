@@ -9,7 +9,7 @@ export default function SadaqaJariyaPage() {
     <GatedAreaPage
       eyebrow={"Islamische Vorsorge"}
       title={"Sadaqa Jariya"}
-      intro={"Islamisches Wissen zu fortwirkender Wohltätigkeit und wohltätigen Vermächtnissen — veröffentlicht erst nach fachlicher Prüfung."}
+      intro={"Islamisches Wissen zu fortwirkender Wohltätigkeit und wohltätigen Vermächtnissen — veröffentlicht erst nach redaktioneller Quellenprüfung."}
       image="sadaqa"
       actions={[
         { href: "/dashboard/sadaqa-jariya", label: "Sadaqa Jariya", text: "Was nach dir weiterwirken soll – Projekte und Wünsche." },

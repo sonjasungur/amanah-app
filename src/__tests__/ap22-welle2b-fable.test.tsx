@@ -162,7 +162,8 @@ describe("M6 neutral labels; remarks only with preview", () => {
     await serveUnreviewed(true);
     const on = render(<GhuslKafanEditor />);
     await screen.findByTestId("ghusl-rules");
-    expect(on.container.textContent).toContain("möglich nach allen Schulen");
+    // Quellenprüfung v3: washerWife names its source instead of "möglich nach allen Schulen".
+    expect(on.container.textContent).toContain("nach Ibn al-Munḏir Konsens (al-Muġnī, Bd. 2, S. 390)");
     expect(on.container.textContent).toContain("Kampfer – wie überliefert (Ṣaḥīḥ al-Buḫārī 1253)");
   });
 });

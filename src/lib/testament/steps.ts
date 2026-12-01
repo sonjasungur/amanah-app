@@ -42,13 +42,13 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "abroad", part: "legalFacts", field: "assetsAbroad", question: "Hast du Vermögen oder Immobilien im Ausland?", type: "choice", options: YES_NO_UNSURE },
   { id: "abroadCountries", part: "legalFacts", field: "assetsAbroadCountries", question: "In welchen Ländern?", type: "text" },
   { id: "business", part: "legalFacts", field: "businessInterests", question: "Bist du an einem Unternehmen beteiligt?", type: "choice", options: YES_NO_UNSURE },
-  { id: "religion", part: "legalFacts", field: "differentReligionRelatives", question: "Gibt es nahe Angehörige mit anderer Religion?", help: "Das kann islamrechtlich und nach deutschem Recht unterschiedliche Folgen haben.", type: "choice", options: YES_NO_UNSURE },
+  { id: "religion", part: "legalFacts", field: "differentReligionRelatives", question: "Gibt es nahe Angehörige mit anderer Religion?", help: "Das kann islamrechtlich und nach deutschem Recht unterschiedliche Folgen haben. Ṣaḥīḥ al-Buḫārī 6764: Der Muslim beerbt nicht den Nichtmuslim und der Nichtmuslim nicht den Muslim.", type: "choice", options: YES_NO_UNSURE },
   { id: "minorChildren", part: "legalFacts", field: "minorChildren", question: "Hast du minderjährige Kinder?", type: "choice", options: YES_NO_UNSURE },
   { id: "islamicWish", part: "islamicModel", field: "wantsIslamicDistribution", question: "Möchtest du, dass dein Nachlass nach islamischen Erbgrundsätzen verteilt wird?", help: "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist. Diese Frage hilft, das Gespräch mit Anwalt oder Notar vorzubereiten.", type: "choice", options: YES_NO_UNSURE },
   { id: "school", part: "islamicModel", field: "preferredSchool", question: "Folgst du einer Rechtsschule?", type: "choice", options: [
     { value: "hanafi", label: "Hanafitisch" }, { value: "maliki", label: "Malikitisch" }, { value: "shafii", label: "Schafiitisch" }, { value: "hanbali", label: "Hanbalitisch" }, { value: "unsicher", label: "Weiß ich nicht" },
   ] },
-  { id: "gender", part: "islamicModel", field: "ownGender", question: "Bist du …", help: "Die Erbanteile des Ehepartners hängen davon ab.", type: "choice", options: [
+  { id: "gender", part: "islamicModel", field: "ownGender", question: "Bist du …", help: "Die Erbanteile des Ehepartners hängen davon ab (Qurʾān 4:12).", type: "choice", options: [
     { value: "female", label: "eine Frau" }, { value: "male", label: "ein Mann" },
   ] },
   { id: "hasChildren", part: "islamicModel", field: "hasChildren", question: "Hast du lebende Kinder (Söhne oder Töchter)?", help: "Ohne klare Antwort wird nichts gerechnet.", type: "choice", options: YES_NO_UNSURE },

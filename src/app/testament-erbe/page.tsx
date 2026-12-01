@@ -9,7 +9,7 @@ export default function TestamentErbePage() {
     <GatedAreaPage
       eyebrow={"Wissen & Orientierung"}
       title={"Testament & Erbe"}
-      intro={"Islamisches Erbrecht und deutsches Recht — getrennt erklärt, veröffentlicht erst nach fachlicher und juristischer Prüfung."}
+      intro={"Islamisches Erbrecht und deutsches Recht — getrennt erklärt, veröffentlicht erst nach redaktioneller Quellenprüfung und juristischer Prüfung."}
       image="testament"
       actions={[
         { href: "/dashboard/testament", label: "Testament und Erbe", text: "Hinweise und Fragen, die du mit Notar oder Kanzlei klären kannst." },

@@ -388,6 +388,6 @@ describe("N22 / N23 / N26", () => {
       "form:rule-texts:PRAYER_RULES.2",
       "form:rule-texts:WOMEN_RULES.3",
     ]);
-    for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d/);
+    for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d|al-Muġnī, Bd\. \d|Bidāya(t al-muǧtahid)?, Bd\. \d/);
   });
 });

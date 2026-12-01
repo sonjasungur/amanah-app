@@ -17,7 +17,7 @@ export default function GhuslKafanPage() {
           Ghusl &amp; Kafan
           <HelpTip topic="ghusl" />
         </h1>
-        <p className="text-muted mb-6">Waschung und Leichentuch: Du wählst, wo es Spielraum gibt. Feste Regeln erscheinen nach der fachlichen Prüfung als Information.</p>
+        <p className="text-muted mb-6">Waschung und Leichentuch: Du wählst, wo es Spielraum gibt. Feste Regeln erscheinen nach der redaktionellen Quellenprüfung als Information, jeweils mit Quelle.</p>
         <Disclaimer type="islamic" className="mb-6" />
         <Card>
           <CardTitle>Deine Angaben</CardTitle>
