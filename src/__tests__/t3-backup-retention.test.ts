@@ -59,7 +59,7 @@ function proof(dir: string, backup: string, dateEpoch: number): string {
 
 function retention(dir: string, env: Record<string, string> = {}, args: string[] = []) {
   return spawnSync("bash", [RETENTION, dir, ...args], {
-    env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), ...env },
+    env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), ...env } as unknown as NodeJS.ProcessEnv,
     encoding: "utf8",
   });
 }
@@ -246,7 +246,7 @@ describe("T-3 scripts/owner-backup-retention.sh (owner computer)", () => {
   }
   const run = (args: string[]) =>
     spawnSync("bash", [OWNER, ...args], {
-      env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), AGE_BIN: fakeAge(), HOME: scratch("t3-home-") },
+      env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), AGE_BIN: fakeAge(), HOME: scratch("t3-home-") } as unknown as NodeJS.ProcessEnv,
       encoding: "utf8",
     });
 
@@ -300,7 +300,7 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
     writeFileSync(backup, gzipSync("-- dump\n"));
     const env = { PATH: `${bin}:${process.env.PATH}`, TZ: "UTC", RESTORE_CONFIRM: "RESTORE", DATABASE_URL: "postgresql://test@127.0.0.1:1/test" };
     const run = (script = "restore-with-deletions.sh", extra: Record<string, string> = {}) =>
-      spawnSync("bash", [join(root, "scripts", script), backup], { cwd: root, env: { ...env, ...extra }, encoding: "utf8", input: "" });
+      spawnSync("bash", [join(root, "scripts", script), backup], { cwd: root, env: { ...env, ...extra } as unknown as NodeJS.ProcessEnv, encoding: "utf8", input: "" });
     const calls = () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n") : []);
     return { run, calls };
   }

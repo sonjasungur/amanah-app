@@ -18,15 +18,16 @@ function routeFiles(dir: string): string[] {
 const ROUTES = routeFiles(AI_DIR).map((p) => relative(process.cwd(), p));
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
 
-const prodBase: NodeJS.ProcessEnv = { NODE_ENV: "production" };
-const aiOn: NodeJS.ProcessEnv = { AMANAH_AI_ENABLED: "true", AMANAH_AI_PROVIDER: "mock", NEXT_PUBLIC_AMANAH_AI_ENABLED: "true" };
+type Env = Record<string, string | undefined>;
+const prodBase = { NODE_ENV: "production" } as unknown as NodeJS.ProcessEnv;
+const aiOn: Env = { AMANAH_AI_ENABLED: "true", AMANAH_AI_PROVIDER: "mock", NEXT_PUBLIC_AMANAH_AI_ENABLED: "true" };
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
 });
 
-function stub(env: NodeJS.ProcessEnv) {
+function stub(env: Env) {
   for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v ?? "");
 }
 
@@ -44,7 +45,7 @@ describe("T-2 start gate", () => {
   it("lets a clean production start, and leaves staging and development alone", () => {
     expect(decideAiAtStart({ ...prodBase, AMANAH_AI_PROVIDER: "rules", AMANAH_AI_ENABLED: "false" }, true).decision).toBe("ok");
     expect(decideAiAtStart({ ...prodBase, ...aiOn, AMANAH_DEPLOYMENT_ENV: "staging" }, true).decision).toBe("ok");
-    expect(decideAiAtStart({ NODE_ENV: "development", ...aiOn }, true).decision).toBe("ok");
+    expect(decideAiAtStart({ ...aiOn, NODE_ENV: "development" } as unknown as NodeJS.ProcessEnv, true).decision).toBe("ok");
   });
 
   it("calls exit(1) on refusal and never logs a key value", () => {
@@ -98,7 +99,7 @@ describe("T-2 every /api/ai route answers 404 in production", () => {
   });
 
   it("outside production the status route still answers", async () => {
-    stub({ NODE_ENV: "test", ...aiOn });
+    stub({ ...aiOn, NODE_ENV: "test" });
     const mod = await import("@/app/api/ai/status/route");
     const res = await mod.GET();
     expect(res.status).toBe(200);

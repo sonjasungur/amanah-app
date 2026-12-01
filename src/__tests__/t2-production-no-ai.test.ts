@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { validateProductionEnv as validateTs } from "@/lib/server/production-config";
-// @ts-expect-error -- plain ESM script without type declarations
 import { validateProductionEnv as validateMjs } from "../../scripts/validate-production-env.mjs";
 
 // T-2 (Owner 01.12.2026): keine KI-Verarbeitung von Kundendaten in Produktion.
@@ -33,7 +32,8 @@ const validators: Array<[string, Validator]> = [
   ["validate-production-env.mjs", validateMjs as Validator],
 ];
 
-const rejected: Array<[string, NodeJS.ProcessEnv]> = [
+type Env = Record<string, string | undefined>;
+const rejected: Array<[string, Env]> = [
   ["provider openai with key", { AMANAH_AI_PROVIDER: "openai", OPENAI_API_KEY: "test-not-a-key" }],
   ["provider openai without key", { AMANAH_AI_PROVIDER: "openai" }],
   ["provider mock", { AMANAH_AI_PROVIDER: "mock" }],
