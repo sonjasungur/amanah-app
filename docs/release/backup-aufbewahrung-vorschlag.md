@@ -1,5 +1,7 @@
 # Vorschlag: Backup-Fristen und Altbestand (Stand 03.11.2026)
 
+> **Überholt durch Owner-Entscheidung T-3 (01.12.2026):** höchstens 30 Tage für reguläre Backups und externe Kopien, keine „7 neueste“-Regel, Löschung nur mit aktueller, wiederherstellungsgeprüfter Sicherung; `AMANAH_BACKUP_MAX_RETENTION_DAYS=30` (Löschprotokoll 37 Tage). Umsetzung: `deploy/production/backup-retention.sh`, `scripts/owner-backup-retention.sh`. Der Abschnitt „Altbestand“ unten gilt weiter (nur Inventar, keine Löschung ohne Owner-Freigabe).
+
 **Für:** Owner und Datenschutzprüfung. **Vorschlag, keine rechtliche Bewertung und nichts umgesetzt.** Bis zur Entscheidung wird nichts gelöscht; es läuft keine automatische Löschung.
 
 ## Fristen für neue Backups
