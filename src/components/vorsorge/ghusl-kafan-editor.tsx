@@ -36,7 +36,7 @@ export function GhuslKafanEditor() {
   const notes = useOptionNotes();
   const washerLabels = withNote(withNote(GHUSL_WASHER_LABELS, "wife", notes.washerWife, true), "husband", notes.washerHusband, true);
   const presenceLabels = withNote(GHUSL_PRESENCE_LABELS, "spouse", notes.presenceSpouse);
-  const scentLabels = withNote(KAFAN_SCENT_LABELS, "camphor", notes.scentCamphor);
+  const scentLabels = withNote(KAFAN_SCENT_LABELS, "camphor", notes.scentCamphor, true);
 
   const save = (patch: Partial<GhuslKafanStructured>) => {
     const current = useAmanahStore.getState().ghuslKafan;

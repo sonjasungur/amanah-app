@@ -151,10 +151,12 @@ describe("Form structure", () => {
   });
 
   it("women: never a general ban; the hint on place and fast burial is fixed", () => {
-    const text = [...WOMEN_RULES, ...Object.values(WOMEN_LABELS)].join(" ");
-    expect(text).toContain("Ein allgemeines Verbot ist nicht belegt");
+    // Source check 01.12.2026: reported wording with sources (B1278, M938a, M973b, M974), no own conclusion.
+    const text = [...WOMEN_RULES.map((r) => r.text), ...Object.values(WOMEN_LABELS)].join(" ");
+    expect(text).toContain("Ṣaḥīḥ al-Buḫārī 1278");
+    expect(text).not.toContain("Ein allgemeines Verbot ist nicht belegt");
     expect(text).not.toMatch(/dürfen nicht|ist verboten|verboten ist/i);
-    expect(PRAYER_PLACE_NOTE).toBe("Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang.");
+    expect(PRAYER_PLACE_NOTE).toBe("Ort und Umstände können abweichen.");
   });
 });
 
@@ -167,7 +169,7 @@ describe("Page Ghusl & Kafan", () => {
     render(<Page />);
     expect((await screen.findByTestId("ghusl-rules")).textContent).toContain("gleichen Geschlechts");
     expect(screen.getByTestId("ghusl-rules-review").textContent).toContain("Noch nicht fachlich geprüft");
-    expect((await screen.findByTestId("kafan-rules")).textContent).toContain("weiß, schlicht");
+    expect((await screen.findByTestId("kafan-rules")).textContent).toContain("Ṣaḥīḥ al-Buḫārī 1264");
 
     act(() => {
       fireEvent.click(screen.getByTestId("ghusl-washer-same_gender_person"));
@@ -267,5 +269,50 @@ describe("Owner rule: no unreviewed religious statements in production", () => {
     const body = await (await route.GET()).json();
     expect(body.preview).toBe(true);
     expect(Object.keys(body.rules)).toEqual(["ghusl", "kafan", "prayer", "women"]);
+  });
+});
+
+describe("Opus source check 01.12.2026 (KORREKTURLISTE, fast/b)", () => {
+  it("no religious classification without source in ungated form texts", async () => {
+    const { t } = await import("@/lib/i18n/translations");
+    const { PREPARATION_STEPS } = await import("@/lib/testament/steps");
+    for (const loc of ["de", "en"] as const) {
+      expect(t(loc, "janazah.field.fullName.help")).not.toMatch(/schlicht|simple grave|Islam/);
+      expect(t(loc, "janazah.section.gebet.desc")).not.toMatch(/findet statt|takes place/);
+    }
+    expect(PRAYER_PLACE_NOTE).not.toMatch(/Vorrang/);
+    const help = PREPARATION_STEPS.map((s) => s.help ?? "").join(" ");
+    expect(help).not.toContain("Ein ungeborenes Kind kann erben");
+    expect(help).not.toContain("behandeln solche Kinder unterschiedlich");
+  });
+
+  it("rule texts: every 'belegt' statement names a source; deferred ones are marked and only in the preview", async () => {
+    const rules = await import("@/lib/vorsorge/rule-texts");
+    const all = [...Object.values(rules.RULE_SETS).flat(), ...Object.values(rules.OPTION_NOTES), rules.PRAYER_PLACE_SOURCE];
+    const deferred = all.filter((r) => r.status === "zurueckgestellt").map((r) => r.id).sort();
+    expect(deferred).toEqual([
+      "form:rule-texts:GHUSL_RULES.2",
+      "form:rule-texts:GHUSL_RULES.3",
+      "form:rule-texts:KAFAN_RULES.1",
+      "form:rule-texts:KAFAN_RULES.3",
+      "form:rule-texts:OPTION_NOTES.dignity",
+      "form:rule-texts:OPTION_NOTES.presenceSpouse",
+      "form:rule-texts:OPTION_NOTES.washerHusband",
+      "form:rule-texts:OPTION_NOTES.washerWife",
+    ]);
+    const corrected = ["GHUSL_RULES.1", "KAFAN_RULES.2", "PRAYER_RULES.1", "PRAYER_RULES.3", "WOMEN_RULES.1", "WOMEN_RULES.2", "OPTION_NOTES.scentCamphor", "OPTION_NOTES.notify"];
+    for (const id of corrected) expect(all.find((r) => r.id === `form:rule-texts:${id}`)!.text, id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d/);
+    await serveUnreviewed(false);
+    const route = await import("@/app/api/vorsorge/regeln/route");
+    expect(await (await route.GET()).json()).toEqual({ preview: false });
+  });
+
+  it("preview: deferred statements are marked", async () => {
+    useAmanahStore.setState({ ...legacyFolder(), saveStatus: "idle" });
+    await serveUnreviewed(true);
+    const { GhuslKafanEditor } = await import("@/components/vorsorge/ghusl-kafan-editor");
+    render(<GhuslKafanEditor />);
+    await screen.findByTestId("ghusl-rules");
+    expect(screen.getAllByTestId("rule-deferred").length).toBeGreaterThan(0);
   });
 });

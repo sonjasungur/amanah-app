@@ -19,7 +19,7 @@ import {
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
-import { RuleInfo, useOptionNotes } from "@/components/vorsorge/rule-info";
+import { RuleInfo, useOptionNotes, usePrayerPlaceSource } from "@/components/vorsorge/rule-info";
 import { GuardedInput } from "@/components/vorsorge/guarded-text";
 import { Label } from "@/components/ui/input";
 import { HelpTip } from "@/components/ui/help-tip";
@@ -148,6 +148,7 @@ export function JanazahNotifyEditor() {
 export function JanazahPrayerEditor() {
   const uid = useId();
   const { w, save } = useJanazahWishes();
+  const placeSource = usePrayerPlaceSource();
   return (
     <div className="space-y-6" data-testid="janazah-prayer-editor">
       <RuleInfo title="Was feststeht" set="prayer" testId="janazah-prayer-rules" />
@@ -175,6 +176,7 @@ export function JanazahPrayerEditor() {
         )}
         <p className="mt-2 rounded-lg bg-warning/5 border border-warning/30 px-3 py-2 text-sm" role="note" data-testid="janazah-prayer-place-note">
           {PRAYER_PLACE_NOTE}
+          {placeSource && <span className="block mt-1 text-xs text-muted" data-testid="janazah-prayer-place-source">{placeSource}</span>}
         </p>
       </div>
 

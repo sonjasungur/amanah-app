@@ -48,7 +48,7 @@ test("EA-12/14: prayer step with fixed hint, women never banned, contacts to not
   await seed(page);
   await page.goto("/dashboard/janazah?schritt=3");
   await page.waitForLoadState("networkidle");
-  await expect(page.getByTestId("janazah-prayer-place-note")).toHaveText("Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang.");
+  await expect(page.getByTestId("janazah-prayer-place-note")).toHaveText("Ort und Umstände können abweichen.");
   await expect(page.getByTestId("janazah-women-rules-restricted")).toBeVisible();
   await expect(page.getByTestId("janazah-women")).toBeVisible();
   await page.goto("/dashboard/janazah?schritt=1");

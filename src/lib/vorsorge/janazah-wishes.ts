@@ -20,8 +20,11 @@ import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
  * Old free texts stay in their fields and are shown and printed as "früher eingetragen".
  */
 
-/** EA-12.1: always shown below the prayer wishes. */
-export const PRAYER_PLACE_NOTE = "Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang.";
+/**
+ * EA-12.1, after the Opus source check (KORREKTURLISTE, form:janazah-wishes:PRAYER_PLACE_NOTE): only the
+ * neutral sentence is shown everywhere; the hadith on hastening comes with the preview (rule-texts.ts).
+ */
+export const PRAYER_PLACE_NOTE = "Ort und Umstände können abweichen.";
 
 export const ISLAMIC_BURIAL_CONFIRMATION = "Ich bin Muslim/Muslima und wünsche eine Bestattung nach islamischen Regeln.";
 

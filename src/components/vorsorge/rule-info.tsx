@@ -26,7 +26,10 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-foreground">
         {result.rules[set].map((r) => (
-          <li key={r}>{r}</li>
+          <li key={r.id} data-status={r.status}>
+            {r.text}
+            {r.status === "zurueckgestellt" && <span className="ml-1 text-xs font-semibold text-warning" data-testid="rule-deferred">(zurückgestellt bis zur Fachprüfung)</span>}
+          </li>
         ))}
       </ul>
       <p className="mt-2 text-xs text-muted" data-testid={testId ? `${testId}-review` : undefined}>
@@ -36,10 +39,19 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
   );
 }
 
-/** Unreviewed remarks on options (Fable M6): only with the preview switch, otherwise nothing. */
+/** Remarks on options (Fable M6): only with the preview switch; deferred ones are marked. */
 export function useOptionNotes(): Partial<Record<OptionNoteId, string>> {
   const result = useUnreviewed<RuleResponse>(RULES_URL);
-  return result && result.preview ? result.notes : {};
+  if (!result || !result.preview) return {};
+  return Object.fromEntries(
+    Object.entries(result.notes).map(([k, n]) => [k, n.status === "zurueckgestellt" ? `${n.text} – zurückgestellt bis zur Fachprüfung` : n.text]),
+  ) as Partial<Record<OptionNoteId, string>>;
+}
+
+/** The source of the prayer place note (preview only). */
+export function usePrayerPlaceSource(): string | null {
+  const result = useUnreviewed<RuleResponse>(RULES_URL);
+  return result && result.preview ? result.prayerPlaceSource.text : null;
 }
 
 /** Adds a remark to a neutral label, e.g. "Kampfer" → "Kampfer (wie überliefert)". */

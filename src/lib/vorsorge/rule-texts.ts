@@ -1,49 +1,67 @@
 /**
- * SERVER ONLY (knowledge-client-bundle test): fixed religious rules shown as information in the
- * Janazah forms (recherche/JANAZAH-GHUSL-KAFAN-FRAUEN.md, unreviewed draft). They reach the browser
- * only through /api/vorsorge/regeln and only with the preview switch (owner rule: no unreviewed
- * religious statements in production). The form choices themselves stay usable without them.
+ * SERVER ONLY (knowledge-client-bundle test): religious statements of the Janazah forms. They reach
+ * the browser only through /api/vorsorge/regeln and only with the preview switch (owner rule: no
+ * unreviewed religious statements in production). The form choices stay usable without them.
+ *
+ * Wording after the Opus source check (quellenpruefung/KORREKTURLISTE.md, section fast/b, 01.12.2026):
+ * - "belegt": reported wording with a listed source (redaktionell; Fable checks the German rendering).
+ * - "zurueckgestellt": not to be delivered until the specialist review; shown only in the preview and
+ *   marked there (coordinator order 01.12.2026).
  */
+export type RuleStatus = "belegt" | "zurueckgestellt";
 
-/** Fixed rules (JGK-A01, A02, A03, A08, A09) – information only. Unreviewed draft (EA-01.4). */
-export const GHUSL_RULES: readonly string[] = [
-  "Ein verstorbener Muslim wird gewaschen. Das ist Aufgabe der Gemeinschaft, keine Wahl.",
-  "Gewaschen wird grundsätzlich von Personen gleichen Geschlechts. Eine Ehefrau darf ihren Ehemann waschen.",
-  "Die Scham bleibt bedeckt (zwischen Nabel und Knien); die Waschung geschieht ruhig und diskret, nur mit den Helfenden.",
-  "Den genauen Ablauf bestimmen das Waschteam und seine Rechtsschule.",
+export interface RuleText {
+  /** Id in quellenpruefung/aussagen.csv. */
+  id: string;
+  text: string;
+  status: RuleStatus;
+}
+
+const rule = (id: string, text: string, status: RuleStatus = "belegt"): RuleText => ({ id, text, status });
+
+export const GHUSL_RULES: readonly RuleText[] = [
+  rule("form:rule-texts:GHUSL_RULES.1", "Der Prophet ﷺ ordnete an, Verstorbene zu waschen (Ṣaḥīḥ al-Buḫārī 1253, 1265)."),
+  rule("form:rule-texts:GHUSL_RULES.2", "Gewaschen wird grundsätzlich von Personen gleichen Geschlechts. Eine Ehefrau darf ihren Ehemann waschen.", "zurueckgestellt"),
+  rule("form:rule-texts:GHUSL_RULES.3", "Die Scham bleibt bedeckt (zwischen Nabel und Knien); die Waschung geschieht ruhig und diskret, nur mit den Helfenden.", "zurueckgestellt"),
+  rule("form:rule-texts:GHUSL_RULES.4", "Den genauen Ablauf bestimmen das Waschteam und seine Rechtsschule."),
 ];
 
-/** Fixed rules (JGK-B01–B04) – information only. */
-export const KAFAN_RULES: readonly string[] = [
-  // Fable N12: "noch vor Schulden" removed until the specialist review (only Ḥanbalī position documented; touches German inheritance law).
-  "Das Leichentuch ist Pflicht und wird aus dem Nachlass bezahlt.",
-  "Es ist weiß, schlicht und würdig.",
-  "Die Zahl der Tücher richtet sich nach der Rechtsschule: bei Männern meist drei, bei Frauen meist fünf.",
+export const KAFAN_RULES: readonly RuleText[] = [
+  rule("form:rule-texts:KAFAN_RULES.1", "Das Leichentuch ist Pflicht und wird aus dem Nachlass bezahlt.", "zurueckgestellt"),
+  rule("form:rule-texts:KAFAN_RULES.2", "Der Prophet ﷺ wurde in drei weiße jemenitische Baumwolltücher gehüllt, ohne Hemd und ohne Turban (Ṣaḥīḥ al-Buḫārī 1264)."),
+  rule("form:rule-texts:KAFAN_RULES.3", "Die Zahl der Tücher richtet sich nach der Rechtsschule: bei Männern meist drei, bei Frauen meist fünf.", "zurueckgestellt"),
 ];
 
-/** Fixed rules (JGK-C01, C04, C05) – information only. */
-export const PRAYER_RULES: readonly string[] = [
-  "Für jeden verstorbenen Muslim wird das Totengebet gesprochen. Das ist Aufgabe der Gemeinschaft.",
-  "Wie gebetet wird, richtet sich nach der Gemeinde vor Ort.",
-  "Eine zügige Bestattung ist empfohlen. Gefragt wird nur, was dir wichtiger ist, wenn abgewogen werden muss.",
+export const PRAYER_RULES: readonly RuleText[] = [
+  rule("form:rule-texts:PRAYER_RULES.1", "Der Prophet ﷺ betete über Verstorbene und forderte seine Gefährten dazu auf (Ṣaḥīḥ al-Buḫārī 1245, 2289)."),
+  rule("form:rule-texts:PRAYER_RULES.2", "Wie gebetet wird, richtet sich nach der Gemeinde vor Ort."),
+  rule("form:rule-texts:PRAYER_RULES.3", "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam …“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a). Gefragt wird nur, was dir wichtiger ist, wenn abgewogen werden muss."),
 ];
 
-/** JGK-D01–D03: women may attend the prayer; procession and grave visit are disputed, but no general ban is established. */
-export const WOMEN_RULES: readonly string[] = [
-  "Frauen dürfen am Totengebet teilnehmen.",
-  "Ob Frauen den Leichenzug begleiten und mit zum Grab gehen, beurteilen die Rechtsschulen unterschiedlich. Ein allgemeines Verbot ist nicht belegt.",
-  "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort.",
+export const WOMEN_RULES: readonly RuleText[] = [
+  rule("form:rule-texts:WOMEN_RULES.1", "Frauen dürfen am Totengebet teilnehmen: Die Frauen des Propheten ﷺ beteten über Saʿd ibn Abī Waqqāṣ (Ṣaḥīḥ Muslim 973b)."),
+  rule(
+    "form:rule-texts:WOMEN_RULES.2",
+    "Umm ʿAṭiyya berichtet: „Uns (Frauen) wurde untersagt, Leichenzügen zu folgen, doch wurde es uns nicht streng auferlegt.“ (Ṣaḥīḥ al-Buḫārī 1278; Ṣaḥīḥ Muslim 938a). Der Prophet ﷺ lehrte ʿĀʾiša, was sie beim Besuch der Gräber sagen soll (Ṣaḥīḥ Muslim 974).",
+  ),
+  rule("form:rule-texts:WOMEN_RULES.3", "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort."),
 ];
 
-/** Unreviewed remarks on single options (Fable M6), added to the neutral labels only with the preview switch. */
+/** Remarks on single options, added to the neutral labels only with the preview switch. */
 export const OPTION_NOTES = {
-  washerWife: "möglich nach allen Schulen",
-  washerHusband: "nur soweit nach meiner Rechtsschule zulässig",
-  presenceSpouse: "soweit nach meiner Schule zulässig",
-  scentCamphor: "wie überliefert",
-  notify: "Dass viele vom Tod erfahren, damit sie beten, ist erlaubt und erwünscht. Lautes öffentliches Ausrufen ist nicht gemeint.",
-  dignity: "Bedeckung und Diskretion sind fest vorgesehen.",
+  washerWife: rule("form:rule-texts:OPTION_NOTES.washerWife", "möglich nach allen Schulen", "zurueckgestellt"),
+  washerHusband: rule("form:rule-texts:OPTION_NOTES.washerHusband", "nur soweit nach meiner Rechtsschule zulässig", "zurueckgestellt"),
+  presenceSpouse: rule("form:rule-texts:OPTION_NOTES.presenceSpouse", "soweit nach meiner Schule zulässig", "zurueckgestellt"),
+  scentCamphor: rule("form:rule-texts:OPTION_NOTES.scentCamphor", "wie überliefert (Ṣaḥīḥ al-Buḫārī 1253)"),
+  notify: rule("form:rule-texts:OPTION_NOTES.notify", "Der Prophet ﷺ gab den Tod an-Naǧāšīs am Tag seines Todes bekannt und betete mit den Leuten über ihn (Ṣaḥīḥ al-Buḫārī 1245)."),
+  dignity: rule("form:rule-texts:OPTION_NOTES.dignity", "Bedeckung und Diskretion sind fest vorgesehen.", "zurueckgestellt"),
 } as const;
+
+/** The prayer place note with its source (preview only); without preview the neutral sentence stands alone. */
+export const PRAYER_PLACE_SOURCE = rule(
+  "form:janazah-wishes:PRAYER_PLACE_NOTE",
+  "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam …“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a).",
+);
 
 export const RULE_SETS = {
   ghusl: GHUSL_RULES,

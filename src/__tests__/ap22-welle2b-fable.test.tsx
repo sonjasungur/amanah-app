@@ -163,7 +163,7 @@ describe("M6 neutral labels; remarks only with preview", () => {
     const on = render(<GhuslKafanEditor />);
     await screen.findByTestId("ghusl-rules");
     expect(on.container.textContent).toContain("möglich nach allen Schulen");
-    expect(on.container.textContent).toContain("Kampfer (wie überliefert)");
+    expect(on.container.textContent).toContain("Kampfer – wie überliefert (Ṣaḥīḥ al-Buḫārī 1253)");
   });
 });
 

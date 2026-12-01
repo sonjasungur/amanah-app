@@ -10,9 +10,17 @@ export type RuleSetId = "ghusl" | "kafan" | "prayer" | "women";
 export type OptionNoteId = "washerWife" | "washerHusband" | "presenceSpouse" | "scentCamphor" | "notify" | "dignity";
 
 /** What /api/vorsorge/regeln sends with the preview switch. */
+/** A religious statement after the source check: "belegt" (with source) or "zurueckgestellt" (preview only, marked). */
+export interface RuleText {
+  id: string;
+  text: string;
+  status: "belegt" | "zurueckgestellt";
+}
+
 export interface RuleResponse {
-  rules: Record<RuleSetId, readonly string[]>;
-  notes: Record<OptionNoteId, string>;
+  rules: Record<RuleSetId, readonly RuleText[]>;
+  notes: Record<OptionNoteId, RuleText>;
+  prayerPlaceSource: RuleText;
 }
 
 export const RULES_URL = "/api/vorsorge/regeln";
