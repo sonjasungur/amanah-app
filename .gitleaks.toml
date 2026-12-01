@@ -4,9 +4,9 @@ title = "MSC Engineering gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Documented placeholders (never a real value): REPLACE_WITH_..., change-me..."
+description = "Documented placeholders (never a real value): REPLACE_WITH_..., change-me... (anchored on the value, length-bounded)"
 regexes = [
-  '''(?i)^(replace[-_]with[-_a-z0-9]*|change[-_]?me[-_a-z0-9]*)$''',
+  '''(?i)^(replace[-_]with[-_a-z0-9]{0,60}|change[-_]?me[-_a-z0-9]{0,40})$''',
 ]
 
 # Example templates (.env*.example) are scanned like everything else: a real value in a template must be found.
@@ -38,7 +38,8 @@ description = "Cloud service account private key material in JSON"
 path = '''(?i).*service[-_]?account.*\.json$'''
 regex = '''"private_key"\s*:\s*"-----BEGIN'''
 
-# Assignments in env-like files, templates included. Placeholders (REPLACE_WITH_..., change-me, <...>, ${...}) are allowed.
+# Assignments in env-like files, templates included. The allowlists below look at the captured VALUE only (a comment or
+# other text in the same line cannot excuse a real value). Placeholders: REPLACE_WITH_..., change-me..., your-..., xxxx, todo.
 [[rules]]
 id = "msc-env-secret-assignment"
 description = "Secret-like assignment with a real-looking value in an env-like file"
@@ -46,9 +47,8 @@ path = '''(?i)(^|/)(\.env[^/]*|[^/]*\.env(\.[^/]*)?|env\.[^/]*|\.envrc)$'''
 regex = '''(?im)^\s*(?:export\s+)?[A-Z0-9_]*(?:PASSWORD|PASSWD|SECRET|TOKEN|API[_-]?KEY|ACCESS[_-]?KEY|PRIVATE[_-]?KEY|SMTP[_-]?PASS|WEBHOOK[A-Z_]*|ALERT_EXTERNAL)[A-Z0-9_]*[ \t]*=[ \t]*["']?([^\s"'#$<{][^\s"'#]{5,})'''
 secretGroup = 1
 [[rules.allowlists]]
-regexTarget = "line"
 regexes = [
-  '''(?i)(change[-_ ]?me|replace[-_]?with|<[^>]+>|\$\{[^}]*\}|your[-_]|placeholder|xxxx|dev-only|local-only|in-production|amanah_dev_password|todo)''',
+  '''(?i)^(change[-_]?me|replace[-_]?with|your[-_]|xxxx|todo|dev-only|local-only|in-production|amanah_dev_password|placeholder)[-_a-z0-9]{0,60}$''',
 ]
 
 [[rules]]
@@ -57,8 +57,7 @@ description = "AMANAH_DATA_KEYS with a real-looking key (id:base64)"
 regex = '''(?i)AMANAH_DATA_KEYS\s*[=:]\s*["']?[A-Za-z0-9_.-]+:([A-Za-z0-9+/_-]{32,}={0,2})'''
 secretGroup = 1
 [[rules.allowlists]]
-regexTarget = "line"
-regexes = ['''(?i)(replace[-_]?with|change[-_ ]?me|<[^>]+>|\$\{[^}]*\}|placeholder)''']
+regexes = ['''(?i)^(replace[-_]?with|change[-_ ]?me|placeholder)[-_a-z0-9]{0,60}$''']
 
 [[rules]]
 id = "msc-database-url-password"
@@ -66,8 +65,8 @@ description = "Database or broker URL with an embedded password"
 regex = '''(?i)(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|amqps?)://[^:\s/@"']+:([^@\s"'/]{6,})@'''
 secretGroup = 1
 [[rules.allowlists]]
-regexTarget = "line"
-regexes = ['''(?i)(replace[-_]?with|change[-_ ]?me|<[^>]+>|\$\{[^}]*\}|placeholder|amanah_dev_password|your[-_]|://(test|user):)''']
-[[rules.allowlists]]
-description = "Throwaway credentials of tests and rehearsal scripts against disposable databases"
-paths = ['''^src/__tests__/''', '''^scripts/testing/''']
+description = "Placeholders and the known, throwaway test values of the test suite and rehearsal scripts (exact values, not paths)"
+regexes = [
+  '''(?i)^(replace[-_]?with[-_a-z0-9]{0,60}|change[-_]?me[-_a-z0-9]{0,40}|your[-_][-_a-z0-9]{0,40}|placeholder|amanah_dev_password)$''',
+  '''^(pw-7f3a9c|supersecretlongpass|testonly|secret)$''',
+]

@@ -105,8 +105,8 @@ describe("secret scan stops the flow", () => {
     expect(runIn(repo, ".githooks/pre-push", ["origin"], pathWith(logging), input).status).toBe(0);
     const calls = readFileSync(log, "utf8").trim().split("\n");
     expect(calls).toHaveLength(2);
-    expect(calls[0]).toContain(`-m ${base}..${head}`);
-    expect(calls[1]).toContain(`-m ${head} --not --remotes=origin`);
+    expect(calls[0]).toContain(`--remerge-diff ${base}..${head}`);
+    expect(calls[1]).toContain(`--remerge-diff ${head} --not --remotes=origin`);
   });
 
   it.each([["refs/agents/s1/checkpoints/turn/1"], ["refs/codex/turn-diffs/checkpoints/x"]])("the push hook refuses the checkpoint ref %s", (ref) => {
@@ -272,7 +272,8 @@ describe("secret scan stops the flow", () => {
     expect(workflow).toContain('branches: ["**"]');
     expect(workflow).toContain('tags: ["**"]');
     expect(workflow).toContain("MSC_EXCEPTIONS_REF");
-    expect(workflow).toContain("-m --full-history --all");
+    expect(workflow).toContain("--remerge-diff --full-history --all");
+    expect(workflow).not.toContain('log-opts="-m ');
   });
 
   const realScanner0 = spawnSync("bash", ["-c", "command -v gitleaks"], { encoding: "utf8" }).stdout.trim();
@@ -327,6 +328,54 @@ describe("secret scan stops the flow", () => {
     expect(run2.status).not.toBe(0);
     expect(`${run2.stdout}${run2.stderr}`).not.toContain(fake);
   }, 60_000);
+
+  it.runIf(realScanner0)("R1: a finding approved by fingerprint is not reported again under the merge commit; a token only in the merge is still found", () => {
+    const { repo, git, base } = repoWithTools();
+    const pw = ["Som", "mer2026", "!Wasi", "yya"].join("");
+    git("checkout", "-q", "-b", "side", base);
+    mkdirSync(join(repo, "config"), { recursive: true });
+    writeFileSync(join(repo, "config/db.txt"), `postgresql://amanah:${pw}@db:5432/amanah\n`);
+    git("add", "config/db.txt");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "approved finding");
+    const report = join(scratch(), "r.json");
+    spawnSync("gitleaks", ["detect", "--source", repo, "--config", join(repo, ".gitleaks.toml"), "--report-format", "json", "--report-path", report, "--redact", "--no-banner", "--exit-code", "0"], { encoding: "utf8", env: { ...process.env, GIT_CONFIG_COUNT: "0" } });
+    const fingerprints = (JSON.parse(readFileSync(report, "utf8")) as Array<{ Fingerprint: string }>).map((f) => f.Fingerprint);
+    expect(fingerprints.length).toBe(1);
+    writeFileSync(join(repo, ".gitleaksignore"), `${fingerprints.join("\n")}\n`);
+    git("checkout", "-q", "-");
+    writeFileSync(join(repo, "other.txt"), "o\n");
+    git("add", "other.txt");
+    git("-c", "core.hooksPath=/dev/null", "commit", "-qm", "main moves");
+    git("merge", "-q", "--no-ff", "-m", "merge", "side");
+    const tip = git("rev-parse", "HEAD").stdout.trim();
+    const scan = (range: string) => spawnSync(BASH, [join(repo, "scripts/security/check-secrets.sh"), "--range", range], { cwd: repo, env: { ...process.env, GIT_CONFIG_COUNT: "0" }, encoding: "utf8" });
+    expect(scan(`${base}..${tip}`).status).toBe(0);
+    expect(spawnSync(BASH, [join(repo, "scripts/security/check-secrets.sh"), "--history"], { cwd: repo, env: { ...process.env, GIT_CONFIG_COUNT: "0" }, encoding: "utf8" }).status).toBe(0);
+  }, 60_000);
+
+  it.runIf(realScanner0)("R2: allowlists look at the value, not the line; known test values pass, other database passwords in tests do not", () => {
+    const { repo, git } = repoWithTools();
+    const scan = () => spawnSync(BASH, [join(repo, "scripts/security/check-secrets.sh"), "--staged"], { cwd: repo, env: { ...process.env, GIT_CONFIG_COUNT: "0" }, encoding: "utf8" });
+    const pw = ["Som", "mer2026", "!Wasi", "yya"].join("");
+    const hex = ["9f86d081884c7d659a2f", "eaa0c55ad015a3bf4f1b", "2b0b822cd15d6c15b0f0", "0a08"].join("");
+    const bad: Array<[string, string]> = [
+      ["deploy/staging-ops.env.example", `POSTGRES_PASSWORD=${pw} # TODO rotate\n`],
+      ["deploy/staging-ops.env.example", `POSTGRES_PASSWORD=${pw} # placeholder in-production\n`],
+      ["deploy/staging-ops.env.example", `POSTGRES_PASSWORD=ChangeMe${hex}\n`],
+      ["deploy/staging-ops.env.example", `AMANAH_DATA_KEYS=k1:${["q83Zx", "9Lm2Vb", "7Nc4Rt", "1Yu6Ip", "0Oa5Sd", "8Fg3H"].join("")} # placeholder\n`],
+      ["src/__tests__/x.test.ts", `const u = "postgresql://user:${pw}@db/x";\n`],
+      ["scripts/testing/x.sh", `URL=postgresql://amanah:${pw}@db/x # your-db\n`],
+    ];
+    for (const [file, body] of bad) {
+      stage(git, repo, file, body);
+      const result = scan();
+      expect(result.status, `${file}: ${body.slice(0, 24)}`).not.toBe(0);
+      expect(`${result.stdout}${result.stderr}`).not.toContain(pw);
+      git("rm", "-q", "--cached", "-f", file);
+    }
+    stage(git, repo, "src/__tests__/ok.test.ts", 'const a = "postgresql://test:testonly@db/x"; const b = "postgres://user:secret@h/x";\n');
+    expect(scan().status).toBe(0);
+  }, 120_000);
 
   it.runIf(realScanner)("real scanner, real git: the commit with a token does not happen, a clean one does", () => {
     const { repo, git } = repoWithTools();
