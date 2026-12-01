@@ -50,8 +50,8 @@ export const moduleConfigs: ModuleConfig[] = [
     description: "Waschung und Leichentuch — Würde und Wünsche.",
     icon: "🤍",
     path: "/dashboard/ghusl-kafan",
-    // AP22 EA-11.2: the structured choice (the old free text is shown as "Früher eingetragen").
-    criticalFields: ["ghuslKafan.wishes.washer"],
+    // AP22 EA-11.2 / Fable M4: new structure or old texts, same rule as the area status (areas.ts).
+    criticalFields: ["computed:ghuslKafan"],
   },
   {
     id: "bestattung",
@@ -59,8 +59,8 @@ export const moduleConfigs: ModuleConfig[] = [
     description: "Erster Wunsch und Alternative, Unterlagen je Bundesland oder Zielland.",
     icon: "🌍",
     path: "/dashboard/bestattung",
-    // AP22 EA-13: the guided decision.
-    criticalFields: ["janazahWishes.burial.first.kind"],
+    // AP22 EA-13 / Fable M4: the guided decision (derived from old answers until saved), as in areas.ts.
+    criticalFields: ["computed:burial"],
   },
   {
     id: "testament",

@@ -31,6 +31,7 @@ import { buildReadableEmergencySections } from "@/lib/export/readable-emergency-
 import { applyConfirmedUpdates } from "@/lib/guided-flow/apply-confirmed-updates";
 import { getQuestionById } from "@/lib/guided-flow/question-plan";
 import { getJanazahSections } from "@/lib/modules/janazah-sections";
+import { janazahStructured } from "@/lib/vorsorge/janazah-wishes";
 import { barzakhFields, inheritanceFields } from "@/lib/modules/fields";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/schulden-amanah", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
@@ -148,6 +149,9 @@ describe("Outputs", () => {
     expect(schulden).toContain(SECRET_WITHHELD);
     expect(schulden).not.toContain("1234");
     expect(schulden).toContain("Ali schuldet mir 300 €"); // old kind still printed
+    // Fable M3: debts and donations of other areas only with the switch (the document goes to mosque and funeral director).
+    expect(JSON.stringify(buildJanazah(d))).not.toContain("Darlehen von Yusuf");
+    d.janazahWishes.wishes = { ...janazahStructured(d.janazahWishes), includeEstateInPrint: true };
     const janazah = JSON.stringify(buildJanazah(d));
     expect(janazah).toContain("Darlehen von Yusuf");
     expect(janazah).toContain("Zakat 2024 offen");

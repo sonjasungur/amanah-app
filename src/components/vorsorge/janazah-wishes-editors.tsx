@@ -19,7 +19,7 @@ import {
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
-import { RuleInfo } from "@/components/vorsorge/rule-info";
+import { RuleInfo, useOptionNotes } from "@/components/vorsorge/rule-info";
 import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Input, Label } from "@/components/ui/input";
 import { HelpTip } from "@/components/ui/help-tip";
@@ -118,6 +118,7 @@ export function JanazahCoreChoices() {
  */
 export function JanazahNotifyEditor() {
   const { w, save } = useJanazahWishes();
+  const notes = useOptionNotes();
   return (
     <div className="space-y-5" data-testid="janazah-notify-editor">
       <PersonMultiSelect legend="Personen, die informiert werden sollen" help={<ResearchHelp helpKey="janazah.peopleToNotify" label="Personen, die informiert werden sollen" />} value={w.notifyPeople} onChange={(notifyPeople) => save({ notifyPeople })} testId="janazah-notify-people" />
@@ -130,7 +131,7 @@ export function JanazahNotifyEditor() {
         exclusive={["inner_circle"]}
         testId="janazah-notify-ways"
       />
-      <p className="text-xs text-muted">Dass viele vom Tod erfahren, damit sie beten, ist erlaubt und erwünscht. Lautes öffentliches Ausrufen ist nicht gemeint.</p>
+      {notes.notify && <p className="text-xs text-muted" data-testid="janazah-notify-note">{notes.notify}</p>}
       <JanazahLegacy keys={["peopleToNotify"]} testId="janazah-notify-legacy" />
     </div>
   );
@@ -189,5 +190,30 @@ export function JanazahPrayerEditor() {
 
       <JanazahLegacy keys={["noUnnecessaryDelay", "janazahPrayer", "peopleToInclude"]} testId="janazah-prayer-legacy" />
     </div>
+  );
+}
+
+/**
+ * Fable M3: the Janazah document often goes to mosque and funeral director. Debts, Amanah and
+ * donation wishes from other areas are printed there only when the person switches this on (off by default).
+ */
+export function EstatePrintChoice() {
+  const { w, save } = useJanazahWishes();
+  return (
+    <label className="flex items-start gap-3 min-h-[44px] text-sm rounded-xl border border-border p-3" data-testid="janazah-estate-print">
+      <input
+        type="checkbox"
+        className="mt-1 h-5 w-5 shrink-0"
+        checked={w.includeEstateInPrint === true}
+        onChange={(e) => save({ includeEstateInPrint: e.target.checked })}
+        data-testid="janazah-estate-print-input"
+      />
+      <span>
+        <b>Schulden und Spenden ins Janazah-Dokument aufnehmen</b>
+        <span className="block text-muted">
+          Das Janazah-Dokument geht oft an Moschee und Bestatter. Ohne diese Auswahl steht dort nur ein Verweis auf die eigenen Dokumente.
+        </span>
+      </span>
+    </label>
   );
 }

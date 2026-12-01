@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { RULE_SETS } from "@/lib/vorsorge/rule-texts";
+import { OPTION_NOTES, RULE_SETS } from "@/lib/vorsorge/rule-texts";
 
 /** The preview switch is read at request time (staging may turn it on behind its password). */
 export const dynamic = "force-dynamic";
@@ -8,5 +8,5 @@ export const dynamic = "force-dynamic";
 /** Unreviewed rule boxes of the Janazah forms: only with the preview switch. No personal data. */
 export async function GET() {
   if (!isKnowledgePreviewEnabled()) return NextResponse.json({ preview: false });
-  return NextResponse.json({ preview: true, rules: RULE_SETS });
+  return NextResponse.json({ preview: true, rules: RULE_SETS, notes: OPTION_NOTES });
 }

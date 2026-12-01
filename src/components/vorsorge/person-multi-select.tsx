@@ -6,6 +6,8 @@ import { X } from "lucide-react";
 import type { PersonRef } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { personRefName, toggleMemberRef } from "@/lib/vorsorge/person-refs";
+import { isSecretLike } from "@/lib/validation/secret-like";
+import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 
@@ -34,9 +36,10 @@ export function PersonMultiSelect({
   const [typed, setTyped] = useState("");
   const typedRefs = value.filter((r) => !r.id || !members.some((m) => m.id === r.id));
 
+  const typedSecret = isSecretLike(typed);
   const addTyped = () => {
     const name = typed.trim();
-    if (!name || value.some((r) => !r.id && r.name.toLowerCase() === name.toLowerCase())) return;
+    if (!name || typedSecret || value.some((r) => !r.id && r.name.toLowerCase() === name.toLowerCase())) return;
     onChange([...value, { name: name.slice(0, 200) }]);
     setTyped("");
   };
@@ -104,8 +107,9 @@ export function PersonMultiSelect({
               }}
               data-testid={testId ? `${testId}-typed` : undefined}
             />
+            <SecretHint value={typed} />
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={addTyped} disabled={!typed.trim()}>
+          <Button type="button" variant="outline" size="sm" onClick={addTyped} disabled={!typed.trim() || typedSecret}>
             Hinzufügen
           </Button>
         </div>

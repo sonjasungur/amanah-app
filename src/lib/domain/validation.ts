@@ -1,5 +1,16 @@
 import { moduleConfigs } from "@/lib/modules/config";
 import type { AmanahOrdnerData, InheritanceProfile, ModuleId } from "./types";
+import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { burialDecision } from "@/lib/vorsorge/burial-decision";
+
+/**
+ * Fields whose state is computed from the new structure and the old answers together (Fable M4),
+ * with the same rules as the area status of the guided Vorsorge (lib/vorsorge/areas.ts).
+ */
+export const COMPUTED_FIELDS: Record<string, { label: string; filled: (d: AmanahOrdnerData) => boolean }> = {
+  "computed:ghuslKafan": { label: "Wünsche zu Ghusl und Kafan", filled: (d) => hasGhuslKafanContent(d) },
+  "computed:burial": { label: "Ort der Beisetzung", filled: (d) => burialDecision(d).first.kind !== "" || Boolean(d.burialPreference?.cityPlz?.trim()) },
+};
 
 export interface ValidationResult {
   valid: boolean;
@@ -58,8 +69,8 @@ export function getModuleProgress(data: AmanahOrdnerData, moduleId: ModuleId): M
 
   let filled = 0;
   for (const field of requiredFields) {
-    const value = getNestedValue(data, field);
-    if (isFieldFilled(value)) {
+    const computed = COMPUTED_FIELDS[field];
+    if (computed ? computed.filled(data) : isFieldFilled(getNestedValue(data, field))) {
       filled++;
     } else {
       missingRequired.push(field);

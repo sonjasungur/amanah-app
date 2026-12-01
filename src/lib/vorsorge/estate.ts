@@ -27,6 +27,16 @@ export const OBLIGATION_GROUPS: readonly { title: string; kinds: readonly DebtAm
   { title: "Aus früheren Einträgen", kinds: ["debt_owed_to_me", "document", "hint"] },
 ];
 
+/** Fable N7: entries of an unknown kind (only from imports) stay visible under "Sonstige Einträge". */
+export const OTHER_DEBTS_TITLE = "Sonstige Einträge";
+
+export function groupDebts(debts: readonly DebtAmanahItem[]): { title: string; items: DebtAmanahItem[] }[] {
+  const known = OBLIGATION_GROUPS.flatMap((g) => g.kinds);
+  const groups = OBLIGATION_GROUPS.map((g) => ({ title: g.title, items: debts.filter((d) => g.kinds.includes(d.type)) }));
+  groups.push({ title: OTHER_DEBTS_TITLE, items: debts.filter((d) => !known.includes(d.type)) });
+  return groups.filter((g) => g.items.length > 0);
+}
+
 export const ASSET_GROUPS: readonly { title: string; kinds: readonly AssetEntry["type"][] }[] = [
   { title: "Konten und Geld", kinds: ["bank", "cash", "investment", "pension", "life_insurance"] },
   { title: "Immobilien und Werte", kinds: ["real_estate", "gold_silver", "valuables", "vehicle", "business"] },
@@ -75,6 +85,9 @@ export function normalizeDebts(raw: unknown): DebtAmanahItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.filter(isObject).map((entry) => {
     const e = { ...entry } as Record<string, unknown>;
+    // The editor and the outputs read these as text (Fable N7).
+    if (typeof e.description !== "string") e.description = e.description === undefined || e.description === null ? "" : String(e.description);
+    if (typeof e.person !== "string") e.person = e.person === undefined || e.person === null ? "" : String(e.person);
     if (e.counterpartyId !== undefined && !(typeof e.counterpartyId === "string" && e.counterpartyId)) delete e.counterpartyId;
     if (e.documentType !== undefined && !DOCUMENT_TYPES.includes(e.documentType as DocumentType)) delete e.documentType;
     if (e.status !== undefined && !(typeof e.status === "string" && e.status in DEBT_STATUS_LABELS)) delete e.status;

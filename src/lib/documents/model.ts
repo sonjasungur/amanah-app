@@ -10,7 +10,7 @@ import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
 import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
-import { OBLIGATION_GROUPS, assetDetail, centralObligationRows, debtDetail, debtTitle } from "@/lib/vorsorge/estate";
+import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -468,14 +468,21 @@ function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (
       docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
       rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
     ], { icon: "message" }),
-    // D-14, D-16: debts, Amanah and donations from their central places; old Janazah texts follow.
-    section("Schulden, Amanah und Spenden", [
-      rows(janazahEditorRows(data, "personal")),
-    ], { icon: "wallet" }),
+    // D-14, D-16 with Fable M3: debts, Amanah and donations of other areas only when switched on
+    // (the document goes to mosque and funeral director); the person's own old Janazah texts always.
+    section("Schulden, Amanah und Spenden", [rows(janazahEstateRows(data))], { icon: "wallet" }),
   ];
 }
 
-function janazahSteps(data: AmanahOrdnerData): DocSection | null {
+function janazahEstateRows(data: AmanahOrdnerData): [string, string | null][] {
+  const rows = janazahEditorRows(data, "personal");
+  if (janazahStructured(data.janazahWishes).includeEstateInPrint) return rows;
+  const own = rows.filter(([label]) => label.endsWith("(früher eingetragen)"));
+  const hasCentral = rows.some(([label, v]) => !label.endsWith("(früher eingetragen)") && v !== null);
+  return hasCentral ? [["Schulden, Amanah und Spenden", "Stehen in den eigenen Dokumenten „Schulden und Amanah“ und „Sadaqa Jariya“."], ...own] : own;
+}
+
+function janazahSteps(data: AmanahOrdnerData, options: DocOptions = {}): DocSection | null {
   const j = data.janazahWishes;
   const c = data.emergencyCard;
   const funeral = docValue(j.preferredFuneralDirector) ?? docValue(c.preferredFuneralDirector);
@@ -485,7 +492,7 @@ function janazahSteps(data: AmanahOrdnerData): DocSection | null {
   items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." });
   items.push(mosque ? { title: `Moschee informieren: ${mosque}`, detail: "Waschung und Janazah-Gebet absprechen." } : { title: "Eine Moschee oder Gemeinde informieren", detail: "Waschung und Janazah-Gebet absprechen." });
   const burial = burialDecision(data);
-  if (burial.first.kind === "repatriation") items.push({ title: `${placeLabel(burial.first)} ansprechen`, detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || "Der Bestatter kennt Ablauf und Unterlagen. Die Liste der Unterlagen steht in diesem Dokument." });
+  if (burial.first.kind === "repatriation") items.push({ title: `${placeLabel(burial.first)} ansprechen`, detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || (options.burialChecklist ? "Der Bestatter kennt Ablauf und Unterlagen. Die Liste der Unterlagen steht in diesem Dokument." : "Der Bestatter kennt Ablauf und Unterlagen.") });
   const notify = [...personRefNames(janazahStructured(j).notifyPeople, data.familyMembers), docValue(j.peopleToNotify)].filter(Boolean).join(" · ");
   if (notify) items.push({ title: "Diese Menschen benachrichtigen", detail: notify });
   return { title: "Nächste Schritte für die Familie", icon: "steps", note: "Eine Orientierung aus meinen Angaben. Fristen und Formalitäten klärt der Bestatter.", blocks: [{ kind: "steps", items }] };
@@ -533,7 +540,7 @@ export function buildJanazah(data: AmanahOrdnerData, options: DocOptions = {}): 
       })(),
     ],
     sections: janazahOwnSections(data, options),
-    derived: [janazahSteps(data), janazahOpen(data)],
+    derived: [janazahSteps(data, options), janazahOpen(data)],
   });
 }
 
@@ -631,10 +638,10 @@ export function buildFamilienbrief(data: AmanahOrdnerData): DocModel {
 
 function debtGroups(data: AmanahOrdnerData): [string, DocBlock][] {
   // AP22 EA-16: groups of the central list; amounts, counterpart, status and papers in the detail line.
-  return OBLIGATION_GROUPS.flatMap(({ title, kinds }): [string, DocBlock][] => {
-    const items = data.debtsAmanah.filter((d) => kinds.includes(d.type)).map((d) => ({ title: `${debtTypeLabels[d.type] ?? "Eintrag"}: ${debtTitle(d)}`, detail: debtDetail(data, d) || undefined }));
-    return items.length ? [[title, { kind: "list", items }]] : [];
-  });
+  return groupDebts(data.debtsAmanah).map(({ title, items }): [string, DocBlock] => [
+    title,
+    { kind: "list", items: items.map((d) => ({ title: `${debtTypeLabels[d.type] ?? "Eintrag"}: ${debtTitle(d)}`, detail: debtDetail(data, d) || undefined })) },
+  ]);
 }
 
 export function buildSchulden(data: AmanahOrdnerData): DocModel {

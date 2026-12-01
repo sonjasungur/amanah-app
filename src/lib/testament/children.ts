@@ -21,13 +21,17 @@ export interface ChildCounts {
   /** Profile values to offer as a suggestion while the preparation has none. */
   suggestion: { sons: number; daughters: number } | null;
   contradictions: string[];
+  /** Fable M5a: only one of the two numbers is given in the preparation; nothing is calculated. */
+  incomplete: boolean;
 }
 
 export function childCounts(data: Data): ChildCounts {
   const i = data.testamentPreparation.islamicModel;
   const p = data.inheritanceProfile;
-  const prepSons = count(i.sonsCount);
-  const prepDaughters = count(i.daughtersCount);
+  // Fable M5b: numbers are only read while "Hast du lebende Kinder?" is "ja" (hidden answers do not count).
+  const asked = i.hasChildren === "ja";
+  const prepSons = asked ? count(i.sonsCount) : null;
+  const prepDaughters = asked ? count(i.daughtersCount) : null;
   const profileSons = profileCount(p.sons);
   const profileDaughters = profileCount(p.daughters);
   const profileHasAny = profileSons + profileDaughters > 0;
@@ -43,8 +47,10 @@ export function childCounts(data: Data): ChildCounts {
     contradictions.push(`Widerspruch: in „Familie & Kontakte“ ${listed === 1 ? "ist 1 Kind" : `sind ${listed} Kinder`} eingetragen, angegeben ${total === 1 ? "ist 1 Kind" : `sind ${total} Kinder`}`);
   }
 
-  if (prepComplete) return { sons: prepSons, daughters: prepDaughters, source: "preparation", suggestion: null, contradictions };
+  if (prepComplete) return { sons: prepSons, daughters: prepDaughters, source: "preparation", suggestion: null, contradictions, incomplete: false };
   const suggestion = profileHasAny ? { sons: profileSons, daughters: profileDaughters } : null;
-  if (profileHasAny) return { sons: profileSons, daughters: profileDaughters, source: "profile", suggestion, contradictions };
-  return { sons: null, daughters: null, source: "none", suggestion, contradictions };
+  // Fable M5a: one number given → the other is missing; never fall back to the profile then.
+  if (prepSons !== null || prepDaughters !== null) return { sons: prepSons, daughters: prepDaughters, source: "preparation", suggestion, contradictions, incomplete: true };
+  if (profileHasAny) return { sons: profileSons, daughters: profileDaughters, source: "profile", suggestion, contradictions, incomplete: false };
+  return { sons: null, daughters: null, source: "none", suggestion, contradictions, incomplete: false };
 }

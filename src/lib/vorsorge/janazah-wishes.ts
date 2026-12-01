@@ -10,7 +10,7 @@ import type {
   MadhhabChoice,
   WomenParticipation,
 } from "@/lib/domain/types";
-import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
+import { applyExclusive, normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
 import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
 
 /**
@@ -102,9 +102,10 @@ export function normalizeJanazahStructured(raw: unknown): JanazahStructuredWishe
     prayerLeader: text(raw.prayerLeader).slice(0, 200),
     notifyPeople: normalizePersonRefs(raw.notifyPeople),
     notifyGroups: pickMany(raw.notifyGroups, keys(NOTIFY_GROUP_LABELS)),
-    notifyWays: pickMany(raw.notifyWays, keys(NOTIFY_WAY_LABELS)),
+    notifyWays: applyExclusive(pickMany(raw.notifyWays, keys(NOTIFY_WAY_LABELS)), ["inner_circle"]),
     includePeople: normalizePersonRefs(raw.includePeople),
     womenParticipation: pick(raw.womenParticipation, keys(WOMEN_LABELS)),
+    ...(raw.includeEstateInPrint === true ? { includeEstateInPrint: true } : {}),
   };
 }
 
@@ -172,5 +173,9 @@ export function janazahPrayerRows(data: Pick<AmanahOrdnerData, "janazahWishes" |
 
 /** Old prayer and notification answers for outputs, as "früher eingetragen". */
 export function janazahLegacyRows(j: JanazahWishes): [string, string | null][] {
-  return legacyJanazahEntries(j).map((e) => [`${e.label} (früher eingetragen)`, safe(e.value)]);
+  // Once a priority is chosen, the old yes/no "Keine unnötige Verzögerung?" is no longer printed next to it (Fable M1).
+  const replaced = janazahStructured(j).delayPriority ? ["noUnnecessaryDelay"] : [];
+  return legacyJanazahEntries(j)
+    .filter((e) => !replaced.includes(e.key))
+    .map((e) => [`${e.label} (früher eingetragen)`, safe(e.value)]);
 }

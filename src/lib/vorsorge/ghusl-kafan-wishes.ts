@@ -9,7 +9,7 @@ import type {
   KafanCloth,
   KafanScent,
 } from "@/lib/domain/types";
-import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
+import { applyExclusive, normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
 
 /**
  * AP22 EA-11.2: Ghusl and Kafan in one place (D-20, D-21). Fixed rules are information, never a choice;
@@ -21,18 +21,22 @@ import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs"
  * deletes them on purpose.
  */
 
+/**
+ * Neutral labels (Fable M6). Religious remarks on the options (e.g. what the schools allow) are
+ * unreviewed and come from /api/vorsorge/regeln with the preview switch only (rule-texts.ts, OPTION_NOTES).
+ */
 export const GHUSL_WASHER_LABELS: Record<GhuslWasher, string> = {
   team: "Das Waschteam meiner Moschee/Gemeinde oder des Bestatters",
   same_gender_person: "Bestimmte Person(en) gleichen Geschlechts",
-  wife: "Meine Ehefrau (bei Männern) – möglich nach allen Schulen",
-  husband: "Mein Ehemann (bei Frauen) – nur soweit nach meiner Rechtsschule zulässig",
+  wife: "Meine Ehefrau (bei Männern)",
+  husband: "Mein Ehemann (bei Frauen)",
   undecided: "Keine Festlegung",
 };
 
 export const GHUSL_PRESENCE_LABELS: Record<GhuslPresence, string> = {
   team_only: "Nur das Waschteam",
   trusted_helper: "Zusätzlich eine vertraute Person gleichen Geschlechts, die mithilft",
-  spouse: "Meine Ehefrau / mein Ehemann (soweit nach meiner Schule zulässig)",
+  spouse: "Meine Ehefrau / mein Ehemann",
   family_decides: "Das soll meine Familie mit dem Waschteam entscheiden",
 };
 
@@ -42,7 +46,7 @@ export const KAFAN_CLOTH_LABELS: Record<KafanCloth, string> = {
 };
 
 export const KAFAN_SCENT_LABELS: Record<KafanScent, string> = {
-  camphor: "Kampfer (wie überliefert)",
+  camphor: "Kampfer",
   musk: "Moschus",
   no_preference: "Keine Vorgabe",
 };
@@ -71,7 +75,7 @@ export function normalizeGhuslKafanStructured(raw: unknown): GhuslKafanStructure
     version: 1,
     washer: pick(raw.washer, WASHERS),
     washerPeople: normalizePersonRefs(raw.washerPeople),
-    presence: pickMany(raw.presence, PRESENCES),
+    presence: applyExclusive(pickMany(raw.presence, PRESENCES), ["team_only", "family_decides"]),
     presencePeople: normalizePersonRefs(raw.presencePeople),
     cloth: pick(raw.cloth, CLOTHS),
     clothLocation: text(raw.clothLocation).slice(0, 300),

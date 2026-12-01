@@ -30,6 +30,8 @@ const FORBIDDEN = [
   "lib/vorsorge/rule-texts.ts",
   "lib/burial/checklist-data.ts",
   "lib/vorsorge/digital-letter-templates.ts",
+  "lib/burial/checklisten-bestattung.json",
+  "lib/digital-letters/schreibvorlagen-digital.json",
 ];
 
 const walk = (dir: string): string[] =>
@@ -42,6 +44,8 @@ const walk = (dir: string): string[] =>
 function resolveImport(from: string, spec: string): string | null {
   const base = spec.startsWith("@/") ? join(SRC, spec.slice(2)) : spec.startsWith(".") ? resolve(dirname(from), spec) : null;
   if (!base) return null;
+  // Data files count as well (Fable N14b): a client import of an unreviewed JSON file must be found.
+  if (base.endsWith(".json")) return existsSync(base) ? base : null;
   return [`${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")].find(existsSync) ?? null;
 }
 
@@ -50,6 +54,8 @@ const importCache = new Map<string, string[]>();
 function importsOf(file: string): string[] {
   const cached = importCache.get(file);
   if (cached) return cached;
+  // JSON files have no imports of their own.
+  if (file.endsWith(".json")) return [];
   const code = readFileSync(file, "utf8");
   const specs = [...code.matchAll(/^\s*(?:import|export)\s+(?!type\b)[^;]*?from\s+"([^"]+)"/gm)].map((m) => m[1]);
   const imports = specs.map((s) => resolveImport(file, s)).filter((f): f is string => Boolean(f));

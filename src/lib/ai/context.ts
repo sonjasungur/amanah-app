@@ -68,6 +68,8 @@ const FIELD_LABELS: Record<string, string> = {
   digitalLegacy: "Digitaler Nachlass (neuer Hinweis)",
   debtsAmanah: "Schulden & Amanah (neuer Hinweis zum Zuordnen)",
   "janazahWishes.trustedContact": "Vertrauensperson für die Janazah",
+  "computed:ghuslKafan": "Wünsche zu Ghusl und Kafan",
+  "computed:burial": "Ort der Beisetzung",
 };
 
 export function labelForField(path: string): string {

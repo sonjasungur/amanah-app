@@ -44,9 +44,9 @@ export const FAMILY_GRAVE_LABELS: Record<NonNullable<Exclude<BurialDecision["fam
 export const NOT_CARRIED_OUT =
   "Wasiyya hält deine Wünsche und die Unterlagen fest. Beantragen, überführen und bestatten tun Angehörige, Bestatter und Behörden; Wasiyya führt nichts selbst durch.";
 
-/** JGK-C05: a repatriation delays the burial; the weighing is a question for scholars. */
+/** Practical note only (Fable M6): no religious weighing in the label. */
 export const REPATRIATION_NOTE =
-  "Eine Überführung dauert meist mehrere Tage und kostet deutlich mehr. Ob das gegenüber einer zügigen Bestattung vertretbar ist, besprich mit einem Imam oder Gelehrten.";
+  "Eine Überführung dauert meist mehrere Tage und kostet deutlich mehr. Besprich die Abwägung mit deiner Familie und einem Imam.";
 
 const KINDS = Object.keys(BURIAL_KIND_LABELS) as BurialPlaceKind[];
 const CRITERIA = Object.keys(CRITERIA_LABELS) as BurialCriterion[];
@@ -79,9 +79,13 @@ export function normalizeBurialDecision(raw: unknown): BurialDecision | undefine
     criteria: Array.isArray(raw.criteria) ? CRITERIA.filter((c) => (raw.criteria as unknown[]).includes(c)) : [],
     muslimGraveyard: pick(raw.muslimGraveyard, ["wanted", "if_possible", "not_important"] as const),
     familyGraveStatus: pick(raw.familyGraveStatus, ["exists", "none", "unknown"] as const),
-    notes: text(raw.notes).slice(0, 5000),
+    notes: text(raw.notes).slice(0, NOTES_MAX),
+    ...(raw.firstConfirmed === true ? { firstConfirmed: true } : {}),
   };
 }
+
+/** Longer notes are refused in the form (maxLength) instead of being cut silently. */
+export const NOTES_MAX = 5000;
 
 type Data = Pick<AmanahOrdnerData, "janazahWishes" | "burialPreference">;
 
@@ -111,12 +115,22 @@ export function deriveBurialDecision(data: Data): BurialDecision {
   const j = data.janazahWishes;
   if (j.muslimGraveyard === true) result.muslimGraveyard = "wanted";
   if (j.muslimGraveyard === false) result.muslimGraveyard = "not_important";
-  if (text(j.familyGrave).trim()) result.familyGraveStatus = "exists";
+  // The free text "Familiengrab" is not interpreted (it may say "keins"); it stays as it is.
   return result;
 }
 
 export function hasSavedBurialDecision(j: JanazahWishes): boolean {
   return normalizeBurialDecision(j.burial) !== undefined;
+}
+
+/** The person chose the first wish themselves (not only saved a derived one while changing something else). */
+export function isFirstWishConfirmed(j: JanazahWishes): boolean {
+  return normalizeBurialDecision(j.burial)?.firstConfirmed === true;
+}
+
+/** The alternative only counts while there is a first wish other than "open" (the form hides it otherwise). */
+export function effectiveAlternative(d: BurialDecision): BurialDecision["alternative"] {
+  return d.first.kind && d.first.kind !== "open" ? d.alternative : { kind: "" };
 }
 
 /** The saved decision, or the one derived from the old answers (read fallback, §7 R-5). */
@@ -127,22 +141,26 @@ export function burialDecision(data: Data): BurialDecision {
 /** Contradictions the person should check. Never resolved automatically. */
 export function burialConflicts(data: Data): string[] {
   const conflicts: string[] = [];
-  if (!hasSavedBurialDecision(data.janazahWishes)) {
+  if (!isFirstWishConfirmed(data.janazahWishes)) {
     const w = legacyWishes(data);
     if (w.germany && w.repatriation) conflicts.push("Früher wurde sowohl „Beisetzung in Deutschland“ als auch „Überführung“ mit Ja beantwortet. Bitte lege fest, was dein erster Wunsch ist.");
   }
   const d = burialDecision(data);
-  if (d.first.kind && d.first.kind !== "open" && d.alternative.kind === d.first.kind && (d.first.kind === "germany" || d.alternative.country === d.first.country)) {
+  const alt = effectiveAlternative(d);
+  if (d.first.kind && d.first.kind !== "open" && alt.kind === d.first.kind && (d.first.kind === "germany" || alt.country === d.first.country)) {
     conflicts.push("Die Alternative ist dieselbe wie der erste Wunsch.");
   }
   return conflicts;
 }
 
+/** Old yes/no answers that the guided decision replaces (D-22). */
+const LEGACY_DECISION_KEYS: readonly string[] = ["burialGermany", "repatriation", "muslimGraveyard", "burialGermanyPreferred", "repatriationPreferred"];
+
 export function placeLabel(choice: { kind: BurialPlaceKind | "none" | ""; country?: string; countryOther?: string }): string | null {
   if (!choice.kind) return null;
   if (choice.kind === "none") return ALTERNATIVE_KIND_LABELS.none;
   if (choice.kind !== "repatriation") return BURIAL_KIND_LABELS[choice.kind];
-  const country = choice.country === "other" ? choice.countryOther?.trim() || "anderes Land" : choice.country ? REPATRIATION_COUNTRIES[choice.country] : null;
+  const country = choice.country === "other" ? (choice.countryOther?.trim() ? safe(choice.countryOther) : null) || "anderes Land" : choice.country ? REPATRIATION_COUNTRIES[choice.country] : null;
   return country ? `Überführung nach ${country}` : "Überführung (Land noch nicht gewählt)";
 }
 
@@ -195,12 +213,14 @@ const safe = (v: string): string | null => (v.trim() ? (isSecretLike(v) ? SECRET
 export function burialRows(data: Data): [string, string | null][] {
   const d = burialDecision(data);
   const j = data.janazahWishes;
-  const derived = !hasSavedBurialDecision(j) && Boolean(d.first.kind);
+  const confirmed = isFirstWishConfirmed(j);
+  const derived = !confirmed && Boolean(d.first.kind);
+  const alt = effectiveAlternative(d);
   const rows: [string, string | null][] = [
     ["Erster Wunsch", placeLabel(d.first) ? `${placeLabel(d.first)}${derived ? " (aus früheren Angaben abgeleitet, bitte prüfen)" : ""}` : null],
-    ["Alternative", placeLabel(d.alternative)],
+    ["Alternative", placeLabel(alt)],
     ["Bundesland", BUNDESLAENDER[d.bundesland] ?? null],
-    ["Transport bei Überführung", d.transport && (d.first.kind === "repatriation" || d.alternative.kind === "repatriation") ? TRANSPORT_LABELS[d.transport] : null],
+    ["Transport bei Überführung", d.transport && (d.first.kind === "repatriation" || alt.kind === "repatriation") ? TRANSPORT_LABELS[d.transport] : null],
     ["Wichtig bei der Entscheidung", d.criteria.length ? d.criteria.map((c) => CRITERIA_LABELS[c]).join("; ") : null],
     ["Muslimisches Grabfeld", d.muslimGraveyard ? MUSLIM_GRAVEYARD_LABELS[d.muslimGraveyard] : null],
     ["Gewünschter Friedhof", safe(text(j.preferredCemetery))],
@@ -208,7 +228,12 @@ export function burialRows(data: Data): [string, string | null][] {
     ["Zusätzliche Hinweise", safe(d.notes)],
   ];
   for (const c of burialConflicts(data)) rows.push(["Bitte prüfen", c]);
-  for (const legacy of legacyBurialEntries(data)) rows.push([`${legacy.label} (früher eingetragen)`, safe(legacy.value)]);
+  // Once the person chose the first wish, the old yes/no answers to the same question are no longer
+  // printed (they would contradict it); the form still shows them. Old free texts are always printed.
+  for (const legacy of legacyBurialEntries(data)) {
+    if (confirmed && LEGACY_DECISION_KEYS.includes(legacy.key)) continue;
+    rows.push([`${legacy.label} (früher eingetragen)`, safe(legacy.value)]);
+  }
   return rows;
 }
 
@@ -222,7 +247,7 @@ export function burialChecklistTargets(d: BurialDecision): { label: string; targ
     }
   };
   add(d.first, "Erster Wunsch");
-  add(d.alternative, "Alternative");
+  add(effectiveAlternative(d), "Alternative");
   return targets;
 }
 

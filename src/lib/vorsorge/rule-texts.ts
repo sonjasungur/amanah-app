@@ -15,7 +15,8 @@ export const GHUSL_RULES: readonly string[] = [
 
 /** Fixed rules (JGK-B01–B04) – information only. */
 export const KAFAN_RULES: readonly string[] = [
-  "Das Leichentuch ist Pflicht und wird aus dem Nachlass bezahlt, noch vor Schulden.",
+  // Fable N12: "noch vor Schulden" removed until the specialist review (only Ḥanbalī position documented; touches German inheritance law).
+  "Das Leichentuch ist Pflicht und wird aus dem Nachlass bezahlt.",
   "Es ist weiß, schlicht und würdig.",
   "Die Zahl der Tücher richtet sich nach der Rechtsschule: bei Männern meist drei, bei Frauen meist fünf.",
 ];
@@ -33,6 +34,16 @@ export const WOMEN_RULES: readonly string[] = [
   "Ob Frauen den Leichenzug begleiten und mit zum Grab gehen, beurteilen die Rechtsschulen unterschiedlich. Ein allgemeines Verbot ist nicht belegt.",
   "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort.",
 ];
+
+/** Unreviewed remarks on single options (Fable M6), added to the neutral labels only with the preview switch. */
+export const OPTION_NOTES = {
+  washerWife: "möglich nach allen Schulen",
+  washerHusband: "nur soweit nach meiner Rechtsschule zulässig",
+  presenceSpouse: "soweit nach meiner Schule zulässig",
+  scentCamphor: "wie überliefert",
+  notify: "Dass viele vom Tod erfahren, damit sie beten, ist erlaubt und erwünscht. Lautes öffentliches Ausrufen ist nicht gemeint.",
+  dignity: "Bedeckung und Diskretion sind fest vorgesehen.",
+} as const;
 
 export const RULE_SETS = {
   ghusl: GHUSL_RULES,

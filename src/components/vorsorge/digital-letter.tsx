@@ -52,10 +52,12 @@ export function DigitalLetter({ item, set: templateSet, onClose }: { item: Digit
   const LETTER_RULE = templateSet.rule;
   const head = templateSet.briefkopf;
   const templates = templatesFor(templateSet.vorlagen, digitalCategoryOf(item));
-  const [templateId, setTemplateId] = useState(templates[0].id);
+  const [templateId, setTemplateId] = useState(templates[0]?.id ?? "");
   const template = templates.find((t) => t.id === templateId) ?? templates[0];
   const [values, setValues] = useState<Record<string, string>>(() => ({ ...prefillValues(store, item), "absender.rolle": SENDER_ROLES[0] }));
   const [copied, setCopied] = useState(false);
+  // Fable N14c: an empty list from the server must not break the dialog.
+  if (!template) return null;
   const own = new Set(placeholdersOf(template, head));
   const fields = EDITABLE_ORDER.filter((k) => own.has(k));
   const letter = fillLetter(template, head, values);

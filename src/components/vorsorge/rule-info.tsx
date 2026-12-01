@@ -1,7 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
-import type { RuleSetId } from "@/lib/vorsorge/unreviewed";
+import { RULES_URL, type OptionNoteId, type RuleResponse, type RuleSetId } from "@/lib/vorsorge/unreviewed";
 import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 
 /**
@@ -10,7 +10,7 @@ import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
  * Without it, a short neutral line stands in their place; the choices below stay usable.
  */
 export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId; testId?: string }) {
-  const result = useUnreviewed<{ rules: Record<RuleSetId, readonly string[]> }>("/api/vorsorge/regeln");
+  const result = useUnreviewed<RuleResponse>(RULES_URL);
   if (result === undefined || result === null) return null;
   if (!result.preview) {
     return (
@@ -34,4 +34,15 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
       </p>
     </div>
   );
+}
+
+/** Unreviewed remarks on options (Fable M6): only with the preview switch, otherwise nothing. */
+export function useOptionNotes(): Partial<Record<OptionNoteId, string>> {
+  const result = useUnreviewed<RuleResponse>(RULES_URL);
+  return result && result.preview ? result.notes : {};
+}
+
+/** Adds a remark to a neutral label, e.g. "Kampfer" → "Kampfer (wie überliefert)". */
+export function withNote<T extends string>(labels: Record<T, string>, key: NoInfer<T>, note: string | undefined, dash = false): Record<T, string> {
+  return note ? { ...labels, [key]: dash ? `${labels[key]} – ${note}` : `${labels[key]} (${note})` } : labels;
 }

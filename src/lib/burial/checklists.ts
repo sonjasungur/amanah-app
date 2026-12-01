@@ -91,6 +91,9 @@ export const BELEG_LABELS: Record<string, string> = {
   offen: "offen – beim Konsulat/Bestatter erfragen",
 };
 
+/** Own keys only: "constructor", "__proto__" or "toString" are no federal state or country (Fable N14a). */
+const has = (o: object, key: string): boolean => Object.hasOwn(o, key);
+
 export type ChecklistTarget =
   | { kind: "germany"; bundesland: string }
   | { kind: "repatriation"; country: string; transport: Transport | ""; bundesland: string };
@@ -103,10 +106,10 @@ export interface ChecklistResult {
 
 /** Why there is no (complete) list yet, in plain words. Needs no checklist data. */
 export function checklistMissing(target: ChecklistTarget): string[] {
-  if (target.kind === "germany") return BUNDESLAENDER[target.bundesland] ? [] : ["Bundesland wählen, damit die Unterlagen für Deutschland erscheinen."];
+  if (target.kind === "germany") return has(BUNDESLAENDER, target.bundesland) ? [] : ["Bundesland wählen, damit die Unterlagen für Deutschland erscheinen."];
   if (!target.country) return ["Zielland wählen, damit die Unterlagen für die Überführung erscheinen."];
-  if (target.country === "other" || !REPATRIATION_COUNTRIES[target.country]) return ["Für dieses Land gibt es noch keine Liste: offen – beim Konsulat oder Bestatter erfragen."];
-  const missing = BUNDESLAENDER[target.bundesland] ? [] : ["Bundesland wählen: Davon hängt ab, wer den Leichenpass ausstellt."];
+  if (target.country === "other" || !has(REPATRIATION_COUNTRIES, target.country)) return ["Für dieses Land gibt es noch keine Liste: offen – beim Konsulat oder Bestatter erfragen."];
+  const missing = has(BUNDESLAENDER, target.bundesland) ? [] : ["Bundesland wählen: Davon hängt ab, wer den Leichenpass ausstellt."];
   if (!target.transport) missing.push("Transportart wählen: Für Flug oder Straße können weitere Unterlagen gelten.");
   return missing;
 }
@@ -119,12 +122,12 @@ export function checklistMissing(target: ChecklistTarget): string[] {
 export function filterChecklist(all: readonly ChecklistEntry[], target: ChecklistTarget): ChecklistResult {
   const missing = checklistMissing(target);
   if (target.kind === "germany") {
-    if (!BUNDESLAENDER[target.bundesland]) return { entries: [], missing };
+    if (!has(BUNDESLAENDER, target.bundesland)) return { entries: [], missing };
     return { entries: all.filter((e) => e.gilt_fuer === "deutschland" && e.bundesland?.includes(target.bundesland)), missing };
   }
-  if (!target.country || target.country === "other" || !REPATRIATION_COUNTRIES[target.country]) return { entries: [], missing };
+  if (!target.country || target.country === "other" || !has(REPATRIATION_COUNTRIES, target.country)) return { entries: [], missing };
   const transport: Transport = target.transport || "unbekannt";
-  const hasState = Boolean(BUNDESLAENDER[target.bundesland]);
+  const hasState = Boolean(has(BUNDESLAENDER, target.bundesland));
   const entries = all.filter((e) => {
     if (e.gilt_fuer !== "ueberfuehrung" || !e.zielland?.includes(target.country)) return false;
     if (e.transportart && !e.transportart.includes(transport)) return false;
@@ -148,12 +151,12 @@ export function checklistQuery(target: ChecklistTarget): string {
 export function parseChecklistTarget(params: URLSearchParams): ChecklistTarget | null {
   const kind = params.get("kind");
   const bundesland = params.get("bundesland") ?? "";
-  if (bundesland && !BUNDESLAENDER[bundesland]) return null;
+  if (bundesland && !has(BUNDESLAENDER, bundesland)) return null;
   if (kind === "germany") return { kind, bundesland };
   if (kind !== "repatriation") return null;
   const country = params.get("country") ?? "";
   const transport = (params.get("transport") ?? "") as Transport | "";
-  if (country && !REPATRIATION_COUNTRIES[country]) return null;
-  if (transport && !(transport in TRANSPORT_LABELS)) return null;
+  if (country && !has(REPATRIATION_COUNTRIES, country)) return null;
+  if (transport && !has(TRANSPORT_LABELS, transport)) return null;
   return { kind, country, transport, bundesland };
 }

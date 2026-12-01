@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation";
-import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeCountValue, writeStepValue, type PreparationStep } from "@/lib/testament/steps";
+import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, stepIndexAfter, writeCountValue, writeStepValue, type PreparationStep, type StepContext } from "@/lib/testament/steps";
+import { janazahStructured, SCHOOL_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { childCounts } from "@/lib/testament/children";
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
@@ -19,6 +20,15 @@ import { SUNNI_NUCLEAR_FAMILY_V1, calculateFaraid, isRuleSetDisplayable } from "
 import { FaraidModelResult } from "@/components/testament/faraid-model-result";
 import { BequestEditor, BequestSummary } from "@/components/testament/bequest-editor";
 import { AssetPrintEntries, ASSET_PRINT_NOTICE } from "@/components/print/asset-print-view";
+
+/**
+ * Fable N8: the legal school is asked once. A school chosen in the Janazah wishes is used here and the
+ * question is skipped; "Gemeinde" or "weiß ich nicht" there does not answer it.
+ */
+function stepContext(janazahWishes: Parameters<typeof janazahStructured>[0]): StepContext {
+  const school = janazahStructured(janazahWishes).school;
+  return ["hanafi", "maliki", "shafii", "hanbali"].includes(school) ? { knownSchool: school } : {};
+}
 
 function LockedNotice() {
   return (
@@ -38,7 +48,8 @@ function LockedNotice() {
 export default function TestamentVorbereitungPage() {
   const store = useAmanahStore();
   const prep = store.testamentPreparation;
-  const steps = useMemo(() => PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s)), [prep]);
+  const ctx = stepContext(store.janazahWishes);
+  const steps = useMemo(() => PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s, ctx)), [prep, ctx]);
 
   if (!isTestamentPreparationEnabled()) return <LockedNotice />;
 
@@ -75,7 +86,10 @@ export default function TestamentVorbereitungPage() {
                   type="button"
                   variant={readStepValue(prep, step) === o.value ? "primary" : "outline"}
                   className="w-full justify-start"
-                  onClick={() => save({ ...writeStepValue(prep, step, o.value), currentStep: index + 1 })}
+                  onClick={() => {
+                    const next = writeStepValue(prep, step, o.value);
+                    save({ ...next, currentStep: stepIndexAfter(next, step.id, 1, ctx) });
+                  }}
                 >
                   {o.label}
                 </Button>
@@ -149,6 +163,7 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
   const mapping = toFaraidInput(data);
   const model = "input" in mapping ? calculateFaraid(mapping.input) : null;
   const facts = PREPARATION_STEPS.filter((s) => s.part === "legalFacts" && isStepRelevant(prep, s));
+  const known = stepContext(data.janazahWishes).knownSchool as keyof typeof SCHOOL_LABELS | undefined;
 
   return (
     <div className="space-y-4" data-testid="preparation-summary">
@@ -168,7 +183,7 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
 
       <Card data-testid="preparation-islamic-model">
         <CardTitle className="text-base">2. Islamische Erbwünsche (Modellinformation)</CardTitle>
-        <p className="text-sm">Wunsch nach islamischer Verteilung: {prep.islamicModel.wantsIslamicDistribution || "—"} · Rechtsschule: {prep.islamicModel.preferredSchool || "—"}</p>
+        <p className="text-sm">Wunsch nach islamischer Verteilung: {prep.islamicModel.wantsIslamicDistribution || "—"} · Rechtsschule: {known ? `${SCHOOL_LABELS[known]} (aus den Janazah-Wünschen)` : prep.islamicModel.preferredSchool || "—"}</p>
         {prep.islamicModel.hasChildren === "ja" && (
           <p className="text-sm" data-testid="preparation-children">
             Kinder: {prep.islamicModel.sonsCount ?? "—"} Söhne, {prep.islamicModel.daughtersCount ?? "—"} Töchter

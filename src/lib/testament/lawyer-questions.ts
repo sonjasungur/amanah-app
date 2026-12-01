@@ -1,4 +1,5 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
+import { childCounts } from "@/lib/testament/children";
 import { toIsoDate } from "@/lib/utils/date-input";
 
 /**
@@ -14,7 +15,9 @@ export interface LawyerQuestion {
 export function buildLawyerQuestions(data: Pick<AmanahOrdnerData, "testamentPreparation" | "inheritanceProfile" | "familyMembers">): LawyerQuestion[] {
   const { legalFacts: f, islamicModel: i } = data.testamentPreparation;
   const p = data.inheritanceProfile;
-  const hasChildren = p.sons + p.daughters > 0 || data.familyMembers.some((m) => m.relationType === "kind");
+  // Owner decision 01.12.2026: the direct counts of the preparation count as well (Fable M5).
+  const counted = childCounts(data);
+  const hasChildren = (counted.sons ?? 0) + (counted.daughters ?? 0) > 0 || p.sons + p.daughters > 0 || data.familyMembers.some((m) => m.relationType === "kind");
   const minorChildren = data.familyMembers.some((m) => m.relationType === "kind" && isMinor(m.birthDate));
   const w = data.testamentPreparation.personalWishes;
   const q: LawyerQuestion[] = [];

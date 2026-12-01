@@ -17,7 +17,7 @@ import { HelpTip } from "@/components/ui/help-tip";
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
-import { RuleInfo } from "@/components/vorsorge/rule-info";
+import { RuleInfo, useOptionNotes, withNote } from "@/components/vorsorge/rule-info";
 import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 
@@ -32,6 +32,10 @@ export function GhuslKafanEditor() {
   const store = useAmanahStore();
   const g = store.ghuslKafan;
   const w = ghuslKafanStructured(g);
+  const notes = useOptionNotes();
+  const washerLabels = withNote(withNote(GHUSL_WASHER_LABELS, "wife", notes.washerWife, true), "husband", notes.washerHusband, true);
+  const presenceLabels = withNote(GHUSL_PRESENCE_LABELS, "spouse", notes.presenceSpouse);
+  const scentLabels = withNote(KAFAN_SCENT_LABELS, "camphor", notes.scentCamphor);
 
   const save = (patch: Partial<GhuslKafanStructured>) => {
     const current = useAmanahStore.getState().ghuslKafan;
@@ -61,7 +65,7 @@ export function GhuslKafanEditor() {
           <RadioChoice
             legend="Wer soll die Waschung übernehmen?"
             help={<ResearchHelp helpKey="janazah.preferredGhuslPersons" fallback="ghusl-waschung" label="Wer soll die Waschung übernehmen?" />}
-            options={GHUSL_WASHER_LABELS}
+            options={washerLabels}
             value={w.washer}
             onChange={(washer) => save({ washer })}
             testId="ghusl-washer"
@@ -76,7 +80,7 @@ export function GhuslKafanEditor() {
           <CheckboxChoice
             legend="Wer soll bei der Waschung dabei sein?"
             help={<ResearchHelp helpKey="ghuslKafan.whoMayBePresent" fallback="ghusl-anwesende" label="Wer soll bei der Waschung dabei sein?" />}
-            options={GHUSL_PRESENCE_LABELS}
+            options={presenceLabels}
             value={w.presence}
             onChange={(presence) => save({ presence })}
             exclusive={["team_only", "family_decides"]}
@@ -102,7 +106,7 @@ export function GhuslKafanEditor() {
             <Label htmlFor={`${uid}-dignity`}>Zusätzliche Wünsche zur Würde (optional)</Label>
             <ResearchHelp helpKey="ghuslKafan.dignityBoundaries" fallback="ghusl-wuerde" label="Zusätzliche Wünsche zur Würde" />
           </div>
-          <p className="text-xs text-muted mb-1.5">Bedeckung und Diskretion sind fest vorgesehen. Hier ist Platz für Persönliches, z. B. „keine Fotos“.</p>
+          <p className="text-xs text-muted mb-1.5">{notes.dignity ? `${notes.dignity} ` : ""}Hier ist Platz für Persönliches, z. B. „keine Fotos“.</p>
           <Textarea id={`${uid}-dignity`} value={g.dignityBoundaries} onChange={(e) => setField({ dignityBoundaries: e.target.value })} data-testid="ghusl-dignity" />
           <SecretHint value={g.dignityBoundaries} />
         </div>
@@ -122,7 +126,7 @@ export function GhuslKafanEditor() {
             <SecretHint value={w.clothLocation} />
           </div>
         )}
-        <RadioChoice legend="Duft" options={KAFAN_SCENT_LABELS} value={w.scent} onChange={(scent) => save({ scent })} testId="kafan-scent" />
+        <RadioChoice legend="Duft" options={scentLabels} value={w.scent} onChange={(scent) => save({ scent })} testId="kafan-scent" />
         <div>
           <div className="flex flex-wrap items-center">
             <Label htmlFor={`${uid}-farewell`}>{FAMILY_FAREWELL_LABEL}</Label>

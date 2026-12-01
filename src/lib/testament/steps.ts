@@ -89,13 +89,38 @@ export function writeCountValue(prep: TestamentPreparation, step: PreparationSte
 }
 
 export function writeStepValue(prep: TestamentPreparation, step: PreparationStep, value: string): TestamentPreparation {
-  return { ...prep, [step.part]: { ...prep[step.part], [step.field]: value } };
+  const next = { ...prep, [step.part]: { ...prep[step.part], [step.field]: value } } as TestamentPreparation;
+  // Fable M5b: after "nein"/"weiß ich nicht" the hidden child counts are cleared, so nothing stale is read.
+  if (step.id === "hasChildren" && value !== "ja") next.islamicModel = { ...next.islamicModel, sonsCount: null, daughtersCount: null };
+  return next;
+}
+
+/**
+ * Fable M5c: the step list changes with the answers. The position is kept by step id: after an answer
+ * the next shown step is the one after `fromId` in the new list (offset 1) or `fromId` itself (offset 0).
+ */
+export function stepIndexAfter(prep: TestamentPreparation, fromId: string, offset: 0 | 1, extra?: StepContext): number {
+  const order = PREPARATION_STEPS.map((s) => s.id);
+  const relevant = PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s, extra));
+  const from = order.indexOf(fromId);
+  const at = relevant.findIndex((s) => s.id === fromId);
+  if (at >= 0) return Math.min(at + offset, relevant.length);
+  // The step itself is no longer shown: continue with the first shown step after it.
+  const nextShown = relevant.findIndex((s) => order.indexOf(s.id) > from);
+  return nextShown >= 0 ? nextShown : relevant.length;
+}
+
+/** Facts from other areas that decide whether a step is asked (Fable N8: legal school asked once). */
+export interface StepContext {
+  /** A legal school already chosen in the Janazah wishes (hanafi, maliki, shafii, hanbali). */
+  knownSchool?: string;
 }
 
 const JOINT_WILL_STATUSES: string[] = ["verheiratet", "verwitwet", "geschieden"];
 
 /** Steps that do not apply are skipped (e.g. property regime when not married). */
-export function isStepRelevant(prep: TestamentPreparation, step: PreparationStep): boolean {
+export function isStepRelevant(prep: TestamentPreparation, step: PreparationStep, extra?: StepContext): boolean {
+  if (step.id === "school" && extra?.knownSchool) return false;
   if (step.id === "regime") return prep.legalFacts.maritalStatus === "verheiratet";
   // A joint will also binds after the spouse's death (§ 2271 Abs. 2 BGB) and may lapse on divorce (§ 2268 BGB).
   if (step.id === "jointWill") return JOINT_WILL_STATUSES.includes(prep.legalFacts.maritalStatus);
@@ -106,7 +131,8 @@ export function isStepRelevant(prep: TestamentPreparation, step: PreparationStep
   if (step.id === "guardianPerson" || step.id === "guardianExcluded") return prep.legalFacts.minorChildren === "ja";
   // Dynamic follow-up questions on the children (owner decision 01.12.2026).
   if (step.id === "sonsCount" || step.id === "daughtersCount") return prep.islamicModel.hasChildren === "ja";
-  if (step.id === "minorChildren") return prep.islamicModel.hasChildren !== "nein";
+  // Fable M5d: hidden after "keine Kinder" only while it is not answered "ja" (then it stays visible as a contradiction).
+  if (step.id === "minorChildren") return prep.islamicModel.hasChildren !== "nein" || prep.legalFacts.minorChildren === "ja";
   // Male relatives matter only without a son.
   if (step.id === "otherRelatives") return !(prep.islamicModel.hasChildren === "ja" && (prep.islamicModel.sonsCount ?? 0) > 0);
   return true;

@@ -7,6 +7,16 @@
 
 export type RuleSetId = "ghusl" | "kafan" | "prayer" | "women";
 
+export type OptionNoteId = "washerWife" | "washerHusband" | "presenceSpouse" | "scentCamphor" | "notify" | "dignity";
+
+/** What /api/vorsorge/regeln sends with the preview switch. */
+export interface RuleResponse {
+  rules: Record<RuleSetId, readonly string[]>;
+  notes: Record<OptionNoteId, string>;
+}
+
+export const RULES_URL = "/api/vorsorge/regeln";
+
 export type Unreviewed<T> = { preview: false } | ({ preview: true } & T);
 
 const cache = new Map<string, Promise<unknown>>();

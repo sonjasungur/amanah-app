@@ -1,4 +1,5 @@
 import type { FamilyMember, PersonRef } from "@/lib/domain/types";
+import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
 
 /**
  * Several people from "Familie & Kontakte" for one wish (D-08, D-31). Each reference keeps the name
@@ -35,9 +36,18 @@ export function personRefName(ref: PersonRef, members: readonly FamilyMember[]):
   return (member?.name.trim() || ref.name.trim()) ?? "";
 }
 
-/** Names for outputs, in order, without empty ones. */
+/** Names for outputs, in order, without empty ones. A typed "name" that looks like a secret is withheld. */
 export function personRefNames(refs: readonly PersonRef[] | undefined, members: readonly FamilyMember[]): string[] {
-  return (refs ?? []).map((r) => personRefName(r, members)).filter(Boolean);
+  return (refs ?? [])
+    .map((r) => personRefName(r, members))
+    .filter(Boolean)
+    .map((n) => (isSecretLike(n) ? SECRET_WITHHELD : n));
+}
+
+/** Exclusive options ("only …", "decide later") stand alone, also in imported data. */
+export function applyExclusive<T extends string>(values: T[], exclusive: readonly T[]): T[] {
+  const ex = values.find((v) => exclusive.includes(v));
+  return ex ? [ex] : values;
 }
 
 export function toggleMemberRef(refs: readonly PersonRef[], member: FamilyMember): PersonRef[] {

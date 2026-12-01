@@ -59,14 +59,14 @@ describe("EA-13.1 decision derived from the old answers (D-22)", () => {
     expect(burialConflicts(d)).toHaveLength(1);
     expect(burialRows(d).some(([l, v]) => l === "Bitte prüfen" && v!.includes("sowohl"))).toBe(true);
     // Once the person decides, the old conflict is no longer reported, the old answers stay.
-    d.janazahWishes.burial = { ...deriveBurialDecision(d), first: { kind: "germany" } };
+    d.janazahWishes.burial = { ...deriveBurialDecision(d), first: { kind: "germany" }, firstConfirmed: true };
     expect(burialConflicts(d)).toEqual([]);
     expect(legacyBurialEntries(d).map((e) => e.key)).toEqual(["burialGermany", "repatriationPreferred"]);
   });
 
-  it("muslim grave field and family grave are taken over where clear", () => {
-    const d = deriveBurialDecision(withAnswers({ muslimGraveyard: true, familyGrave: "Friedhof Izmir" }));
-    expect(d).toMatchObject({ muslimGraveyard: "wanted", familyGraveStatus: "exists" });
+  it("muslim grave field is taken over; the family-grave free text is not interpreted (Fable N5)", () => {
+    const d = deriveBurialDecision(withAnswers({ muslimGraveyard: true, familyGrave: "Nein, keins" }));
+    expect(d).toMatchObject({ muslimGraveyard: "wanted", familyGraveStatus: "" });
   });
 
   it("migration keeps every old answer and text; normalisation is repeatable and drops wrong values", () => {

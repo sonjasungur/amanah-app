@@ -7,7 +7,7 @@ import { ModuleForm } from "@/components/modules/module-form";
 import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
 import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
-import { JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
+import { EstatePrintChoice, JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
 import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
 import { CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
 
@@ -17,6 +17,7 @@ function JanazahCentralReferences() {
     <div className="mt-6 space-y-4" data-testid="janazah-central-references">
       <ObligationsReference title="Schulden und Amanah, die geklärt werden sollen" />
       <DonationsReference />
+      <EstatePrintChoice />
       <CentralLegacyTexts sections={["janazahWishes"]} testId="janazah-central-legacy" />
     </div>
   );

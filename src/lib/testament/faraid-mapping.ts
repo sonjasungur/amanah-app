@@ -26,6 +26,7 @@ export function toFaraidInput(
   if (!i.ownGender) missing.push("Eigenes Geschlecht");
   // The child counts default to 0, so 0 alone never means "no children".
   if (!answered(i.hasChildren)) missing.push("Hast du lebende Kinder?");
+  else if (i.hasChildren === "ja" && children.incomplete) missing.push(children.sons === null ? "Anzahl der Söhne (in der Vorbereitung)" : "Anzahl der Töchter (in der Vorbereitung)");
   else if (i.hasChildren === "ja" && profileChildren === 0) missing.push("Anzahl der Söhne und Töchter (in der Vorbereitung oder im Erbprofil)");
   else if (i.hasChildren === "nein" && profileChildren > 0) missing.push("Widerspruch: im Erbprofil sind Kinder eingetragen, in der Vorbereitung „keine Kinder“");
   if (listedChildren > 0 && profileChildren === 0 && i.hasChildren !== "ja") {

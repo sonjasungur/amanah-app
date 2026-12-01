@@ -152,6 +152,11 @@ export interface JanazahStructuredWishes {
   notifyWays: JanazahNotifyWay[];
   includePeople: PersonRef[];
   womenParticipation: WomenParticipation | "";
+  /**
+   * Fable M3 (privacy default): the Janazah document often goes to mosque and funeral director. Debts,
+   * Amanah and donation wishes from other areas are printed there only when the person switches this on.
+   */
+  includeEstateInPrint?: boolean;
 }
 
 export type BurialPlaceKind = "germany" | "repatriation" | "open";
@@ -183,6 +188,11 @@ export interface BurialDecision {
   familyGraveStatus: "exists" | "none" | "unknown" | "";
   /** The only free text: additional notes. */
   notes: string;
+  /**
+   * Set when the person chose the first wish themselves. Until then the decision may be derived from
+   * old answers, and a contradiction among them stays visible as "bitte prüfen" (Fable M1).
+   */
+  firstConfirmed?: boolean;
 }
 
 export interface JanazahWishes {

@@ -18,7 +18,9 @@ import {
   burialConflicts,
   burialDecision,
   clearedBurialValue,
-  hasSavedBurialDecision,
+  NOTES_MAX,
+  effectiveAlternative,
+  isFirstWishConfirmed,
   legacyBurialEntries,
 } from "@/lib/vorsorge/burial-decision";
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
@@ -123,7 +125,7 @@ export function BurialDecisionEditor() {
   const store = useAmanahStore();
   const j = store.janazahWishes;
   const d = burialDecision(store);
-  const saved = hasSavedBurialDecision(j);
+  const confirmed = isFirstWishConfirmed(j);
   const conflicts = burialConflicts(store);
 
   const save = (patch: Partial<BurialDecision>) => {
@@ -141,8 +143,9 @@ export function BurialDecisionEditor() {
     if (section === "burialPreference") store.updateField("burialPreference", { ...state.burialPreference, [key]: value } as BurialPreference);
   };
   const legacy = legacyBurialEntries(store).map((e) => ({ id: `${e.section}.${e.key}`, label: e.label, value: e.value }));
-  const repatriationChosen = d.first.kind === "repatriation" || d.alternative.kind === "repatriation";
-  const germanyChosen = d.first.kind === "germany" || d.alternative.kind === "germany";
+  const alt = effectiveAlternative(d);
+  const repatriationChosen = d.first.kind === "repatriation" || alt.kind === "repatriation";
+  const germanyChosen = d.first.kind === "germany" || alt.kind === "germany";
   // Prefilled hint from the region the person already entered (Datenlandkarte §4.3).
   const cemeteryHint = j.locationRegion.trim();
 
@@ -161,7 +164,7 @@ export function BurialDecisionEditor() {
           ))}
         </div>
       )}
-      {!saved && d.first.kind && (
+      {!confirmed && d.first.kind && (
         <p className="text-xs text-muted" data-testid="burial-derived-note">
           Die Auswahl wurde aus deinen früheren Antworten abgeleitet. Bitte prüfe sie; gespeichert wird sie, sobald du etwas auswählst.
         </p>
@@ -172,11 +175,11 @@ export function BurialDecisionEditor() {
           legend="Wo möchtest du beigesetzt werden? (erster Wunsch)"
           options={BURIAL_KIND_LABELS}
           value={d.first.kind}
-          onChange={(kind) => save({ first: kind === "repatriation" ? { kind, country: d.first.country, countryOther: d.first.countryOther } : { kind } })}
+          onChange={(kind) => save({ firstConfirmed: kind !== "", first: kind === "repatriation" ? { kind, country: d.first.country, countryOther: d.first.countryOther } : { kind } })}
           testId="burial-first"
         />
         {d.first.kind === "repatriation" && (
-          <CountrySelect value={d.first.country} other={d.first.countryOther} onChange={(country, countryOther) => save({ first: { kind: "repatriation", country, countryOther } })} testId="burial-first-country" />
+          <CountrySelect value={d.first.country} other={d.first.countryOther} onChange={(country, countryOther) => save({ firstConfirmed: true, first: { kind: "repatriation", country, countryOther } })} testId="burial-first-country" />
         )}
       </div>
 
@@ -248,7 +251,10 @@ export function BurialDecisionEditor() {
 
       <div>
         <Label htmlFor={`${uid}-notes`}>Zusätzliche Hinweise</Label>
-        <Textarea id={`${uid}-notes`} value={d.notes} onChange={(e) => save({ notes: e.target.value })} data-testid="burial-notes" />
+        <Textarea id={`${uid}-notes`} value={d.notes} maxLength={NOTES_MAX} onChange={(e) => save({ notes: e.target.value })} data-testid="burial-notes" />
+        <p className="text-xs text-muted mt-1">
+          {d.notes.length} von {NOTES_MAX} Zeichen
+        </p>
         <SecretHint value={d.notes} />
       </div>
 

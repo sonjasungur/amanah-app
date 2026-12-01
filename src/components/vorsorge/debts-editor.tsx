@@ -17,6 +17,7 @@ import {
   debtDetail,
   debtTitle,
   estateTextFindings,
+  groupDebts,
   parseAmount,
 } from "@/lib/vorsorge/estate";
 import { ContactChoice } from "@/components/vorsorge/contact-choice";
@@ -150,6 +151,9 @@ export function DebtsEditor() {
                   </optgroup>
                 ) : null;
               })}
+              {editing && !OBLIGATION_GROUPS.some((g) => g.kinds.includes(editing.type)) && (
+                <option value={editing.type}>{debtTypeLabels[editing.type] ?? "Unbekannte Art (aus einem Import)"}</option>
+              )}
             </Select>
           </div>
           <div>
@@ -239,9 +243,8 @@ export function DebtsEditor() {
           <p className="text-sm text-muted mt-4">Noch keine Einträge. Füge Schulden, Amanah und offene Pflichten hinzu.</p>
         ) : (
           <div className="mt-4 space-y-5">
-            {OBLIGATION_GROUPS.map((g) => {
-              const items = debtsAmanah.filter((d) => g.kinds.includes(d.type));
-              if (!items.length) return null;
+            {groupDebts(debtsAmanah).map((g) => {
+              const items = g.items;
               return (
                 <section key={g.title} aria-label={g.title}>
                   <h3 className="text-sm font-semibold mb-2">{g.title}</h3>
