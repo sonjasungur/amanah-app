@@ -269,7 +269,8 @@ describe("EA-07 power-of-attorney wishes", () => {
     expect(screen.getByTestId("poa-legacy-burial").textContent).toContain("Bruder kümmert sich");
     // Derived from the old texts: split, health = preferred person.
     expect((screen.getByTestId("poa-scope-split") as HTMLInputElement).checked).toBe(true);
-    expect(screen.getAllByRole("textbox")).toHaveLength(1); // only "Zusätzliche Hinweise"
+    // Only free text: "Zusätzliche Hinweise"; the other input is a name for "Wer soll NICHT entscheiden" (Welle 2 B).
+    expect(screen.getAllByRole("textbox").filter((el) => el.tagName === "TEXTAREA")).toHaveLength(1);
 
     // Choose a person from "Familie & Kontakte".
     const select = screen.getByTestId("poa-person-authorizedPerson").querySelector("select")!;

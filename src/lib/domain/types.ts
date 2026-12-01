@@ -84,6 +84,8 @@ export interface PowerOfAttorneyWishes {
   beyondDeath: "ja" | "nein" | "offen" | "";
   /** The only free text: additional notes. */
   additionalNotes: string;
+  /** "Wer soll NICHT entscheiden?": people from "Familie & Kontakte" (or typed). Missing in wishes saved before. */
+  excludedPeople?: PersonRef[];
 }
 
 export interface PowerOfAttorney {

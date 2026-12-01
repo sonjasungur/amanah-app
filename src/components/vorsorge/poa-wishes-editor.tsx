@@ -11,6 +11,7 @@ import {
   POA_AREAS,
   POA_CHOICE_LABELS,
   POA_HOLDER_LABELS,
+  POA_LEGAL_REVIEW_NOTE,
   hasSavedPoaWishes,
   legacyPoaEntries,
   powerOfAttorneyWishes,
@@ -19,6 +20,7 @@ import { isSecretLike } from "@/lib/validation/secret-like";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
 
 const OTHER = "__other";
 
@@ -275,6 +277,15 @@ export function PoaWishesEditor() {
           </Select>
           <p className="text-xs text-muted mt-1">Nur dein Wunsch. Ob und wie das wirkt, klärst du mit einem Notar oder Anwalt.</p>
         </div>
+        <p className="rounded-lg border border-warning/30 bg-warning/5 px-3 py-2 text-sm" role="note" data-testid="poa-legal-review">
+          {POA_LEGAL_REVIEW_NOTE}
+        </p>
+        <PersonMultiSelect
+          legend="Wer soll NICHT für dich entscheiden? (optional)"
+          value={wishes.excludedPeople ?? []}
+          onChange={(excludedPeople) => save({ excludedPeople })}
+          testId="poa-excluded"
+        />
         <div>
           <Label htmlFor={`${uid}-notes`}>Zusätzliche Hinweise</Label>
           <Textarea
