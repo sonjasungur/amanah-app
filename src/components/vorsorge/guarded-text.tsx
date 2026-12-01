@@ -11,7 +11,9 @@ type Common = { value: string; onSave: (value: string) => void; testId?: string;
  * Fable R5/N19/S3: a protected free text is saved when the person leaves the field (blur), when the
  * page is hidden or closed (visibilitychange, pagehide, beforeunload) and when the field goes away
  * (navigation in the app) – never on every key. Each time the whole text is checked first
- * (lib/validation/secret-guard.ts):
+ * (lib/validation/secret-guard.ts). While the tab is only hidden, a text with any hit is not saved
+ * in between; if a change is refused later, a state saved in between goes back to the value before
+ * the editing began (Fable U2):
  * - "block" (IBAN, card number, PIN, password …): nothing of this change is saved; the text stays in
  *   the field with a clear warning until the number or code is removed.
  * - "warn": saved, with the note that it will not be printed.
@@ -67,53 +69,86 @@ function useGuard(value: string, onSave: (v: string) => void) {
     return () => setRefusedField(fieldId, false);
   }, [fieldId, pending]);
 
+  // Fable U2: one editing session from the first change to a successful save. It remembers the stored
+  // value at its start and whether a harmless intermediate state was saved on the way (tab switch).
+  const session = useRef<{ start: string; interim: boolean } | null>(null);
+  /** A refused text stays in the field; a state saved during this session goes back to its start. */
+  const refuse = (text: string, current: string, save: (v: string) => void): string => {
+    const s = session.current;
+    const base = s?.interim && current !== s.start ? s.start : current;
+    if (base !== current) {
+      save(base);
+      s!.interim = false;
+    }
+    setDraft({ base, text });
+    setRefused({ base, text });
+    return base;
+  };
+
   // Fable S3: the latest state for the page events below, which outlive a render.
-  const latest = useRef({ draft, value, onSave });
+  const latest = useRef({ draft, value, onSave, refuse });
   useEffect(() => {
-    latest.current = { draft, value, onSave };
+    latest.current = { draft, value, onSave, refuse };
   });
   useEffect(() => {
-    /** Saves an open change after the check. False when a change is open and refused. */
-    const flush = () => {
-      const { draft: d, value: v, onSave: save } = latest.current;
+    /**
+     * Saves an open change after the check. `final`: the page or the field goes away (a "verdacht" text
+     * is saved then, as on leaving the field); otherwise (tab hidden) only a text without any hit is
+     * saved in between, so no beginning of a number stays stored (Fable U2). False when refused.
+     */
+    const settle = (final: boolean) => {
+      const { draft: d, value: v, onSave: save, refuse: refuseNow } = latest.current;
       if (!d || d.base !== v || d.text === v) return true;
-      if (assessSecret(d.text).level === "block") return false;
+      const level = assessSecret(d.text).level;
+      if (level === "block") {
+        const base = refuseNow(d.text, v, save);
+        latest.current = { ...latest.current, value: base, draft: { base, text: d.text } };
+        return false;
+      }
+      if (!final && level !== "none") return true;
       latest.current = { ...latest.current, value: d.text };
       save(d.text);
+      if (final) session.current = null;
+      else if (session.current) session.current.interim = true;
       return true;
     };
     // Owner order: warn when leaving the page with a change that cannot be saved.
     const beforeUnload = (e: BeforeUnloadEvent) => {
-      if (flush()) return;
+      if (settle(true)) return;
       e.preventDefault();
       e.returnValue = "";
     };
+    const pageHide = () => settle(false);
     const hidden = () => {
-      if (document.visibilityState === "hidden") flush();
+      if (document.visibilityState === "hidden") settle(false);
     };
     // Capture: before the store sends what is pending while the page goes away (use-amanah-store.ts).
     window.addEventListener("beforeunload", beforeUnload, true);
-    window.addEventListener("pagehide", flush, true);
+    window.addEventListener("pagehide", pageHide, true);
     document.addEventListener("visibilitychange", hidden, true);
     return () => {
       window.removeEventListener("beforeunload", beforeUnload, true);
-      window.removeEventListener("pagehide", flush, true);
+      window.removeEventListener("pagehide", pageHide, true);
       document.removeEventListener("visibilitychange", hidden, true);
       // The field goes away (navigation in the app, closing a step): save what passes the check.
-      flush();
+      settle(true);
     };
   }, []);
 
-  const change = (next: string) => setDraft({ base: value, text: next });
+  const change = (next: string) => {
+    session.current ??= { start: value, interim: false };
+    setDraft({ base: value, text: next });
+  };
   const save = (text: string) => {
     setDraft(null);
     setRefused(null);
+    session.current = null;
     onSave(text);
   };
   const commit = () => {
     if (!draft || draft.base !== value || draft.text === value) return;
     if (assessSecret(draft.text).level === "block") {
-      setRefused({ base: value, text: draft.text });
+      refuse(draft.text, value, onSave);
       return;
     }
     save(draft.text);

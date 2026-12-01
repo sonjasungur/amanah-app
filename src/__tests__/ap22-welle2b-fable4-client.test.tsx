@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { I18nProvider } from "@/lib/i18n/context";
@@ -94,6 +95,68 @@ describe("S3: a typed text is saved without leaving the field, only after the ch
     view.unmount();
     expect(onSave).not.toHaveBeenCalled();
     link.remove();
+  });
+});
+
+describe("Fable review 5, U2: no beginning of a number stays stored", () => {
+  /** The real component with a parent that stores like the folder does. */
+  function Stored({ initial, log }: { initial: string; log: string[] }) {
+    const [value, setValue] = useState(initial);
+    return (
+      <GuardedTextarea
+        value={value}
+        onSave={(v) => {
+          log.push(v);
+          setValue(v);
+        }}
+        testId="f"
+      />
+    );
+  }
+  const stored = (log: string[], initial: string) => (log.length ? log[log.length - 1] : initial);
+  const hide = () => {
+    setHidden(true);
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    setHidden(false);
+  };
+
+  it("'Tresor PIN 47' → tab switch → '…4711': the stored value is the value before editing; the text stays, refused", () => {
+    const log: string[] = [];
+    render(<Stored initial="Notiz" log={log} />);
+    const el = screen.getByTestId("f") as HTMLTextAreaElement;
+    fireEvent.change(el, { target: { value: "Tresor PIN 47" } });
+    hide();
+    expect(stored(log, "Notiz"), "harmless intermediate state saved").toBe("Tresor PIN 47");
+    fireEvent.change(el, { target: { value: "Tresor PIN 4711" } });
+    fireEvent.blur(el);
+    expect(stored(log, "Notiz")).toBe("Notiz");
+    expect((screen.getByTestId("f") as HTMLTextAreaElement).value).toBe("Tresor PIN 4711");
+    expect(screen.getByTestId("guarded-text-blocked").textContent).toContain("Nicht gespeichert");
+    expect(screen.getByTestId("guarded-text-save-without")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("guarded-text-save-without"));
+    expect(stored(log, "Notiz")).toBe("Tresor [entfernt]");
+  });
+
+  it("the same on tab switch twice: the refused state is never saved, the start comes back", () => {
+    const log: string[] = [];
+    render(<Stored initial="" log={log} />);
+    const el = screen.getByTestId("f") as HTMLTextAreaElement;
+    fireEvent.change(el, { target: { value: "Tresor PIN 47" } });
+    hide();
+    fireEvent.change(el, { target: { value: "Tresor PIN 4711" } });
+    hide();
+    expect(stored(log, "")).toBe("");
+    expect(log.some((v) => v.includes("4711"))).toBe(false);
+    expect((screen.getByTestId("f") as HTMLTextAreaElement).value).toBe("Tresor PIN 4711");
+  });
+
+  it.each(["Karte 4111 1111 1111 111", "TR33 0006 1005 1978 6457 84"])("a suspicious beginning %# is not saved on a tab switch", (text) => {
+    const log: string[] = [];
+    render(<Stored initial="" log={log} />);
+    fireEvent.change(screen.getByTestId("f"), { target: { value: text } });
+    hide();
+    act(() => void window.dispatchEvent(new Event("pagehide")));
+    expect(log).toEqual([]);
   });
 });
 
