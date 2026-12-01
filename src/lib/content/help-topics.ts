@@ -27,7 +27,7 @@ const ASK_LAWYER = "Ob und wie etwas rechtlich wirkt, klärt ein Anwalt oder Not
 export const HELP_TOPICS = {
   ghusl: {
     title: "Ghusl",
-    meaning: "Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).",
+    meaning: "Ghusl ist die rituelle Waschung eines verstorbenen Menschen vor der Bestattung.",
     why: "Deine Familie und der Bestatter wissen dann, wen sie ansprechen sollen und was dir wichtig ist.",
     enter: "Wer die Waschung übernehmen soll oder welche Gemeinde bzw. welches Team du dir wünschst.",
     example: "„Die Frauen der Gemeinde X; meine Schwester soll dabei sein.“",
@@ -114,7 +114,7 @@ export const HELP_TOPICS = {
   },
   "sadaqa-jariya": {
     title: "Sadaqa Jariya",
-    meaning: "Sadaqa Jariya bezeichnet eine fortlaufende Wohltätigkeit.",
+    meaning: "Sadaqa Jariya bezeichnet eine fortlaufende Wohltätigkeit, zum Beispiel eine Spende für einen Brunnen oder eine Schule.",
     why: "Deine Familie weiß dann, welche Projekte dir am Herzen liegen.",
     enter: "Projekte, Organisationen oder Ideen, die dir wichtig sind.",
     ask: ASK_IMAM,

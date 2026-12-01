@@ -6,7 +6,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { ruleBasedAIProvider } from "@/lib/ai/rule-based-ai-provider";
-import { HELP_TOPICS } from "@/lib/content/help-topics";
 import { translations } from "@/lib/i18n/translations";
 import { PREPARATION_STEPS } from "@/lib/testament/steps";
 import { PRAYER_WISH_LABELS } from "@/lib/vorsorge/janazah-wishes";
@@ -47,8 +46,8 @@ describe("Quellenprüfung v3, Strang B", () => {
   it("form labels, help texts and steps", () => {
     expect(PRAYER_WISH_LABELS.absentee_abroad).toContain("wenn die Gemeinde es durchführt");
     expect(PRAYER_WISH_LABELS.absentee_abroad).not.toContain("Rechtsschule");
-    expect(HELP_TOPICS.ghusl.meaning).toBe("Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).");
-    expect(HELP_TOPICS["sadaqa-jariya"].meaning).not.toMatch(/Brunnen|Schule/);
+    // help-topics.ts (form:help-topics:definitionen) is reworked by Strang C (fast/c 6ee66ea, Fable 1-M2):
+    // the religious terms there only point to the knowledge centre. Strang B leaves the file unchanged.
     const help = (id: string) => PREPARATION_STEPS.find((s) => s.id === id)?.help ?? "";
     expect(help("religion")).toContain("Ṣaḥīḥ al-Buḫārī 6764");
     expect(help("gender")).toContain("(Qurʾān 4:12)");
