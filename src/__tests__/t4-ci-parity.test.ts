@@ -102,7 +102,7 @@ describe("T-4 version check behaves like the real image (Fable H1)", () => {
       writeFileSync(join(dir, "gitleaks"), `#!/bin/sh\necho "${printed}"\n`);
       chmodSync(join(dir, "gitleaks"), 0o755);
       return spawnSync("sh", ["-c", versionCheckLine()], {
-        env: { PATH: `${dir}:${process.env.PATH}`, GITLEAKS_VERSION: gitlabVersion() },
+        env: { PATH: `${dir}:${process.env.PATH}`, GITLEAKS_VERSION: gitlabVersion() } as unknown as NodeJS.ProcessEnv,
         encoding: "utf8",
       }).status;
     } finally {

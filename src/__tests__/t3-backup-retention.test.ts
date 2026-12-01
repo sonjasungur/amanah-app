@@ -431,7 +431,7 @@ describe("T-3 retention is monitored (Fable H2): deploy/production/check-retenti
     mkdirSync(join(b, "backups"));
     for (const f of files) writeFileSync(join(b, "backups", f), AGE_BODY);
     if (state !== undefined) writeFileSync(join(b, "state-retention.last"), state);
-    return spawnSync("bash", [CHECK], { env: { PATH: process.env.PATH ?? "", TZ: "UTC", BASE: b, RETENTION_NOW: String(NOW) }, encoding: "utf8" });
+    return spawnSync("bash", [CHECK], { env: { PATH: process.env.PATH ?? "", TZ: "UTC", BASE: b, RETENTION_NOW: String(NOW) } as unknown as NodeJS.ProcessEnv, encoding: "utf8" });
   }
 
   it("OK when the last run completed and no backup is 30 days old", () => {
