@@ -24,16 +24,26 @@ if [[ -f "$state" ]]; then
 else
   echo "INFO  noch kein Aufbewahrungslauf mit Status (state-retention.last fehlt)"
 fi
-old=0; oldest=""
+# A missing or unreadable folder is no "OK" (Fable NP-N1).
+if [[ ! -d "$DIR" || ! -r "$DIR" || ! -x "$DIR" ]]; then
+  echo "FAIL  Backup-Ordner fehlt oder ist nicht lesbar: $DIR"
+  exit 1
+fi
+old=0; oldest=""; invalid=0
 while IFS= read -r -d '' f; do
   n="$(basename "$f")"
   [[ "$n" =~ ^amanah_${DB}_([0-9]{8})_([0-9]{6})\.sql\.gz\.age$ ]] || continue
   d="${BASH_REMATCH[1]}"; t="${BASH_REMATCH[2]}"
-  ts="$(date -d "${d:0:4}-${d:4:2}-${d:6:2} ${t:0:2}:${t:2:2}:${t:4:2}" +%s 2>/dev/null)" || continue
+  if ! ts="$(date -d "${d:0:4}-${d:4:2}-${d:6:2} ${t:0:2}:${t:2:2}:${t:4:2}" +%s 2>/dev/null)"; then
+    invalid=$((invalid + 1)); continue
+  fi
   if (( NOW - ts >= DAYS * 86400 )); then
     old=$((old + 1)); if [[ -z "$oldest" || "$n" < "$oldest" ]]; then oldest="$n"; fi
   fi
 done < <(find "$DIR" -mindepth 1 -maxdepth 1 -type f -print0 2>/dev/null)
+if (( invalid > 0 )); then
+  echo "FAIL  $invalid Sicherung(en) mit ungueltigem Zeitstempel im Namen (werden nie geloescht)"; rc=1
+fi
 if (( old > 0 )); then
   echo "FAIL  $old Sicherung(en) ${DAYS} Tage oder aelter (aelteste: $oldest)"; rc=1
 else

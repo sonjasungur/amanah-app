@@ -37,7 +37,7 @@ const FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "Was passiert mit meinen Angaben, wenn die Pakete kommen?",
-    a: "Was du gespeichert hast, bleibt lesbar. Export und Löschen bleiben immer kostenlos. Kostenlos bleiben Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und das Wissenszentrum. Welche weiteren Bereiche zu einem Paket gehören, nennen wir, bevor die Pakete buchbar sind.",
+    a: "Was du gespeichert hast, bleibt lesbar. Export und Löschen bleiben immer kostenlos. Kostenlos bleiben Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und islamisches Wissen. Welche weiteren Bereiche zu einem Paket gehören, nennen wir, bevor die Pakete buchbar sind.",
   },
   {
     q: "Kann ich später ein größeres Paket wählen?",

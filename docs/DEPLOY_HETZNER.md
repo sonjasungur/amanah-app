@@ -70,7 +70,7 @@ Operational notes:
 - run DB migrations before app start (`prisma migrate deploy` is executed on app startup)
 - create a backup before every production update (`./scripts/backup-postgres.sh`)
 - run health/smoke checks after startup (`/api/health`, `./scripts/prod-smoke-test.sh`)
-- rollback via previous commit checkout and rebuild; restore DB via `./scripts/restore-postgres.sh` if needed
+- rollback via previous commit checkout and rebuild; restore the DB only via `./scripts/restore-with-deletions.sh` (deletion ledger on); `restore-postgres.sh` refuses production
 - create review user access outside git (never commit passwords, tokens, or `.env` values)
 
 Set in `deploy/Caddyfile`:
@@ -145,7 +145,9 @@ Backups are stored in `backups/` (gitignored).
 ### Restore (disaster recovery)
 
 ```bash
-./scripts/restore-postgres.sh backups/amanah_amanah_YYYYMMDD_HHMMSS.sql.gz
+# Production: only with the deletion ledger switched on (docs 39), app stopped:
+ENV_FILE=.env.production POSTGRES_CONTAINER=amanah-postgres APP_CONTAINER=amanah-app BACKUP_AGE_IDENTITY=<key> \
+  ./scripts/restore-with-deletions.sh backups/amanah_amanah_YYYYMMDD_HHMMSS.sql.gz.age
 ```
 
 ## 10. Updates / redeploy
@@ -165,7 +167,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 1. Stop stack: `docker compose -f docker-compose.prod.yml down` (does **not** remove Postgres volume by default)
 2. Checkout previous commit: `git checkout <previous-tag>`
 3. Rebuild: `docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build`
-4. If DB migration failed, restore from backup: `./scripts/restore-postgres.sh ...`
+4. If DB migration failed, restore from backup: `./scripts/restore-with-deletions.sh ...` (see above; `restore-postgres.sh` refuses production)
 
 ## Shared server (existing Caddy on 80/443)
 

@@ -58,3 +58,18 @@ fi
 for v in AMANAH_DEPLOYMENT_ENV NEXT_PUBLIC_AMANAH_ENVIRONMENT; do
   if grep -qE "^$v=[\"']?staging" "$NEXT"; then echo "FAIL $v=staging in der Produktion"; fi
 done
+# Fable Nachpruefung 1: a FAIL line must also fail the command.
+FAILS=0
+for v in AMANAH_DATA_KEYS AMANAH_DATA_KEY_ACTIVE AMANAH_DATA_ENCRYPTION; do grep -q "^$v=." "$NEXT" || FAILS=$((FAILS + 1)); done
+grep -qx 'AMANAH_AI_ENABLED=false' "$NEXT" || FAILS=$((FAILS + 1))
+if grep -qE '^(OPENAI|AZURE_OPENAI|ANTHROPIC|CLAUDE|GEMINI|GOOGLE_AI|GOOGLE_GENERATIVE_AI|MISTRAL|COHERE|GROQ|HUGGINGFACE|HF|TOGETHER|PERPLEXITY|DEEPSEEK|XAI|AMANAH_AI|AI)_(API_)?(KEY|TOKEN|SECRET)=.' "$NEXT"; then FAILS=$((FAILS + 1)); fi
+for v in AI_ENABLED NEXT_PUBLIC_AMANAH_AI_ENABLED; do
+  val="$(grep -m1 "^$v=" "$NEXT" | cut -d= -f2- | tr -d "\"'" || true)"
+  case "$val" in ""|false|0|off|no) ;; *) FAILS=$((FAILS + 1)) ;; esac
+done
+for v in AMANAH_AI_PROVIDER AI_PROVIDER; do
+  val="$(grep -m1 "^$v=" "$NEXT" | cut -d= -f2- | tr -d "\"'" || true)"
+  case "$val" in ""|rules|none|disabled|off) ;; *) FAILS=$((FAILS + 1)) ;; esac
+done
+if grep -qE "^(AMANAH_DEPLOYMENT_ENV|NEXT_PUBLIC_AMANAH_ENVIRONMENT)=[\"']?staging" "$NEXT"; then FAILS=$((FAILS + 1)); fi
+[ "$FAILS" -eq 0 ] || { echo "FAIL $FAILS Pruefung(en) nicht bestanden"; exit 1; }

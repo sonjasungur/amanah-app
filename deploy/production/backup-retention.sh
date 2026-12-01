@@ -10,7 +10,9 @@
 #
 # Exact limit: the age is taken from the time stamp in the file name (written by the backup script
 # in the server's local time, read back in the same time zone), not from the file's mtime. A file
-# is removed once it is <days> * 24 h old or older.
+# is removed once it is <days> * 24 h minus RETENTION_RESERVE_HOURS (default 24 = one daily run) old.
+# The reserve keeps the promise "at most <days> days" although the job runs only once a day (Fable NP-M1):
+# with 30 days nothing is older than 30 days at any moment.
 #
 # Deletes nothing unless BOTH hold (otherwise it stops with exit 3 and removes nothing):
 #   1. a current backup exists: a matching file younger than RETENTION_FRESH_HOURS (default 26),
@@ -25,6 +27,7 @@
 #   RETENTION_PROOFS      restore proof files, colon-separated (no default: without proof nothing goes)
 #   RETENTION_FRESH_HOURS current-backup window in hours (default 26)
 #   RETENTION_DRY_RUN=1   only report what would be removed
+#   RETENTION_RESERVE_HOURS  reserve before the limit (default 24, one run interval; 0..47 and below <days>*24)
 #   RETENTION_TZ          time zone of the time stamps (default: this machine's; set it where the files
 #                         were written elsewhere, e.g. Europe/Berlin for the server's files)
 #   RETENTION_NOW         "now" in epoch seconds (tests only)
@@ -43,12 +46,17 @@ DB="${RETENTION_DB:-amanah}"
 FRESH_HOURS="${RETENTION_FRESH_HOURS:-26}"
 [[ "$FRESH_HOURS" =~ ^[0-9]+$ && "$FRESH_HOURS" -ge 1 && "$FRESH_HOURS" -le 48 ]] || { echo "retention: RETENTION_FRESH_HOURS must be 1..48" >&2; exit 2; }
 if [[ -n "${RETENTION_TZ:-}" ]]; then
-  [[ "$RETENTION_TZ" =~ ^[A-Za-z0-9_+/-]+$ ]] || { echo "retention: RETENTION_TZ invalid" >&2; exit 2; }
+  # An unknown zone name would silently be read as UTC (Fable N5): refused instead.
+  [[ "$RETENTION_TZ" =~ ^[A-Za-z0-9_+/-]+$ && "$RETENTION_TZ" != *..* && -f "/usr/share/zoneinfo/$RETENTION_TZ" ]] \
+    || { echo "retention: RETENTION_TZ is no known time zone" >&2; exit 2; }
   export TZ="$RETENTION_TZ"
 fi
+RESERVE_HOURS="${RETENTION_RESERVE_HOURS:-24}"
+[[ "$RESERVE_HOURS" =~ ^[0-9]+$ && "$RESERVE_HOURS" -le 47 && "$RESERVE_HOURS" -lt $(( DAYS * 24 )) ]] \
+  || { echo "retention: RETENTION_RESERVE_HOURS must be 0..47 and below days*24" >&2; exit 2; }
 NOW="${RETENTION_NOW:-$(date +%s)}"
 [[ "$NOW" =~ ^[0-9]+$ ]] || { echo "retention: RETENTION_NOW invalid" >&2; exit 2; }
-LIMIT=$(( DAYS * 86400 ))
+LIMIT=$(( DAYS * 86400 - ${RETENTION_RESERVE_HOURS:-24} * 3600 ))
 FRESH=$(( FRESH_HOURS * 3600 ))
 NAME_RE="^amanah_${DB}_([0-9]{8})_([0-9]{6})\\.sql\\.gz\\.age\$"
 DRY="${RETENTION_DRY_RUN:-0}"

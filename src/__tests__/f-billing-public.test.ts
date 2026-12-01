@@ -86,7 +86,8 @@ describe("6-M2 no package lock and no price text in production", () => {
 });
 
 describe("6-M4 / 4-M2 free scope as in Leistungsmatrix v2", () => {
-  const FREE = "Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und";
+  // Fable NP-N5: the approved wording of Leistungsmatrix v2 is "islamisches Wissen" (the knowledge centre is public only after review)
+  const FREE = "Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und islamisches Wissen";
   it("/preise names the free scope instead of a promise to existing accounts", () => {
     const preise = readFileSync("src/app/preise/page.tsx", "utf8");
     expect(preise).not.toContain("Bestehende Konten behalten");
@@ -96,6 +97,7 @@ describe("6-M4 / 4-M2 free scope as in Leistungsmatrix v2", () => {
     const topic = readFileSync("src/components/marketing/topic-page.tsx", "utf8");
     expect(topic).not.toContain("Kostenlos mit einem Konto.");
     expect(topic).toContain(FREE);
+    expect(topic).not.toContain("das Wissenszentrum");
     expect(topic).toContain("andere Bereiche können später zu einem Paket gehören");
   });
 });
