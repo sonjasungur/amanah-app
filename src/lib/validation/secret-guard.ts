@@ -141,14 +141,14 @@ function cardHits(text: string, taken: SecretHit[]): SecretHit[] {
 
 type KeywordRule = { re: RegExp; art: SecretArt; kind: "digits" | "value" };
 
-/** Not a letter or hyphen before the keyword, so "Zip-Code", "QR-Code", "Spinat" or "Pinnwand" do not count. */
-const B = "(?<![\\p{L}\\-])";
+/** No letter before or after the keyword, so "Spinat", "Pinnwand" or enum values like "password_manager" do not count. */
+const B = "(?<![\\p{L}_])"; // "Tresor-PIN", "WLAN-Passwort" count; "password_manager" does not
 const KEYWORDS: KeywordRule[] = [
-  { re: new RegExp(`${B}(?:pin|puk)(?![\\p{L}])`, "giu"), art: "pin", kind: "digits" },
-  { re: new RegExp(`${B}tan(?![\\p{L}])`, "giu"), art: "tan", kind: "digits" },
-  { re: new RegExp(`${B}(?:master-?passwort|master-?password|passwort|password|passwd|kennwort|passcode|passphrase)(?![\\p{L}])`, "giu"), art: "passwort", kind: "value" },
-  { re: new RegExp(`${B}(?:zugangscode|zugangsdaten|login-?code|sicherheitscode)(?![\\p{L}])`, "giu"), art: "zugangscode", kind: "value" },
-  { re: new RegExp(`${B}(?:wiederherstellungs(?:code|schlüssel|phrase)|recovery[- ]?(?:code|key|phrase)|seed(?:[- ]?phrase)?)(?![\\p{L}])`, "giu"), art: "wiederherstellungscode", kind: "value" },
+  { re: new RegExp(`${B}(?:pin|puk)(?![\\p{L}_\\-])`, "giu"), art: "pin", kind: "digits" },
+  { re: new RegExp(`${B}tan(?![\\p{L}_\\-])`, "giu"), art: "tan", kind: "digits" },
+  { re: new RegExp(`${B}(?:master-?passwort|master-?password|passwort|password|passwd|kennwort|passcode|passphrase)(?![\\p{L}_\\-])`, "giu"), art: "passwort", kind: "value" },
+  { re: new RegExp(`${B}(?:zugangscode|zugangsdaten|login-?code|sicherheitscode)(?![\\p{L}_\\-])`, "giu"), art: "zugangscode", kind: "value" },
+  { re: new RegExp(`${B}(?:wiederherstellungs(?:code|schlüssel|phrase)|recovery[- ]?(?:code|key|phrase)|seed(?:[- ]?phrase)?)(?![\\p{L}_\\-])`, "giu"), art: "wiederherstellungscode", kind: "value" },
 ];
 
 /** Words that introduce a place or a hint, not a value ("Passwort: im Passwort-Manager"). */

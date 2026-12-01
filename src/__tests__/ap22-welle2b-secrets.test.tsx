@@ -64,6 +64,8 @@ describe("Detection: sicher (R3, N20, owner list)", () => {
     ["PIN 47 11", "pin"],
     ["PIN 4.711", "pin"],
     [PIN, "pin"],
+    ["Tresor-PIN 4711", "pin"],
+    ["WLAN-Passwort: abc123", "passwort"],
     ["TAN: 123456", "tan"],
     ["Passwort: Xy7!abc9", "passwort"],
     ["Passwort Sonne123", "passwort"],
@@ -110,6 +112,9 @@ describe("Detection: never sicher (R5 false alarms and more)", () => {
     "Passwort: im Passwort-Manager",
     "Spinat und Pinnwand",
     "Rechnung 2024-0001-77",
+    "password_manager",
+    "Hinweise im Passwort-Manager",
+    "Master-Passwort im Banksafe, Schließfach 42",
   ])("harmless case %# raises nothing", (text) => {
     expect(detectSecrets(text).length).toBe(0);
   });
@@ -246,6 +251,11 @@ describe("Server refuses new sicher texts (owner order 2)", () => {
     const stored = (await (await amanahGET(browserRequest(`${BASE}/api/amanah`, {}, cookie))).json()).data as AmanahOrdnerData;
     expect(stored.ghuslKafan.notes).toBe(PIN);
     expect(stored.ghuslKafan.dignityBoundaries).toBe("keine Fotos");
+  });
+
+  it("the demo folder (enum values like password_manager) is not refused", async () => {
+    const { demoAmanahData } = await import("@/lib/domain/demo-data");
+    expect(newSecretFindings(demoAmanahData, null)).toEqual([]);
   });
 
   it("verdacht is not refused; only sicher", () => {
