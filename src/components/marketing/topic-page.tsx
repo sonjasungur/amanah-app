@@ -53,7 +53,7 @@ export function TopicFunctionLinks({ actions, title = "In deinem Vorsorgeordner 
   return (
     <section className="mt-12" aria-labelledby="topic-functions" data-testid="topic-functions">
       <h2 id="topic-functions" className="text-section-title text-primary-dark">{title}</h2>
-      <p className="text-body text-muted mt-2">Kostenlos mit einem Konto. Du entscheidest, was du festhältst; jede Angabe ist freiwillig.</p>
+      <p className="text-body text-muted mt-2">Mit einem Konto. Kostenlos sind Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und das Wissenszentrum; andere Bereiche können später zu einem Paket gehören. Du entscheidest, was du festhältst; jede Angabe ist freiwillig.</p>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {actions.map((a) => (
           <li key={a.href}>

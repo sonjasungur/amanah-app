@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { formatPrice, getTestPriceCents } from "@/lib/billing/products";
 
 interface BillingStatus {
   enforced: boolean;
@@ -15,7 +14,8 @@ async function fetchBillingStatus(): Promise<BillingStatus> {
   try {
     const res = await fetch("/api/billing/status");
     if (!res.ok) return { enforced: false, entitlements: [] };
-    return (await res.json()) as BillingStatus;
+    const body = (await res.json()) as Partial<BillingStatus>;
+    return { ...body, enforced: body.enforced === true, entitlements: body.entitlements ?? [] };
   } catch {
     return { enforced: false, entitlements: [] };
   }
@@ -44,7 +44,8 @@ export function PlusGate({ feature, children }: { feature: string; children: Rea
   if (!status || !status.enforced || allowed || status.entitlements.includes("vorsorge_plus")) return children;
   return (
     <div className="rounded-xl border border-border bg-accent-soft p-4 text-sm" data-testid={`plus-gate-${feature}`}>
-      <p className="font-semibold mb-1">Teil von Vorsorge Plus ({formatPrice(getTestPriceCents())} einmalig)</p>
+      {/* Fable 6-M2: no price and no old package name here; prices are named before packages can be booked. */}
+      <p className="font-semibold mb-1">Dieser Bereich gehört zu einem Wasiyya-Paket</p>
       <p className="text-muted mb-2">Alle kostenlosen Bereiche, dein Datenexport und das Löschen bleiben immer nutzbar.</p>
       <Link href="/dashboard/einstellungen" className="text-primary font-semibold hover:underline">Paket ansehen</Link>
     </div>

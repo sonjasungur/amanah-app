@@ -51,6 +51,11 @@ export function withProductionAiBlock<A extends unknown[]>(
   return async (...args: A) => (isAiBlockedByDeployment() ? aiNotAvailableResponse() : handler(...args));
 }
 
+/** Production at runtime (same rule): also used to switch off test payments and the Plus lock in production. */
+export function isProductionRuntime(env: NodeJS.ProcessEnv = process.env): boolean {
+  return isAiBlockedByDeployment(env);
+}
+
 /** /api/ai and everything below it. */
 export function isAiApiPath(pathname: string): boolean {
   return pathname === "/api/ai" || pathname.startsWith("/api/ai/");

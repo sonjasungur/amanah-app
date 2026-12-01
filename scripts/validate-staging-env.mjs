@@ -102,6 +102,9 @@ export function validateStagingEnv(env = process.env) {
   if (env.AMANAH_BILLING_ENFORCE === "true") {
     errors.push("AMANAH_BILLING_ENFORCE must stay off until the owner approves the Plus split");
   }
+  if ((env.AMANAH_BILLING_MODE === "sandbox" || env.AMANAH_BILLING_MODE === "stripe_test") && env.AMANAH_BILLING_TEST_APPROVED !== "true") {
+    warnings.push("AMANAH_BILLING_MODE is a test mode, but AMANAH_BILLING_TEST_APPROVED is not true: the server keeps payments disabled");
+  }
   if (env.AMANAH_BILLING_MODE === "sandbox" && (env.AMANAH_SANDBOX_WEBHOOK_SECRET?.trim().length ?? 0) < 32) {
     errors.push("AMANAH_SANDBOX_WEBHOOK_SECRET (32+ chars) is required for sandbox billing");
   }

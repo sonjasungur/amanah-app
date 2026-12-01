@@ -119,6 +119,10 @@ export function validateProductionEnv(env = process.env) {
       errors.push(`${name} is a Stripe live key — only test mode is implemented`);
     }
   }
+  // Fable 6-M2: nothing can be bought in production, so nothing may be locked behind a package.
+  if (env.AMANAH_BILLING_ENFORCE === "true") {
+    errors.push("AMANAH_BILLING_ENFORCE=true is not allowed in production (no purchase is possible)");
+  }
   if (env.AMANAH_BILLING_ENFORCE === "true" && !env.AMANAH_PLUS_LAUNCH_AT?.trim()) {
     errors.push("AMANAH_BILLING_ENFORCE=true needs AMANAH_PLUS_LAUNCH_AT so existing accounts keep their features");
   }

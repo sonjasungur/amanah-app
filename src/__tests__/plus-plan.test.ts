@@ -71,7 +71,9 @@ describe("Plus access without surprise removal", () => {
 
   it("public texts promise only the pre-launch scope and offer no purchase", () => {
     const preise = readFileSync("src/app/preise/page.tsx", "utf8");
-    expect(preise).toContain("die vor der Einführung der Pakete verfügbar waren");
+    // Fable 6-M4: no promise beyond Leistungsmatrix v2; the free scope is named instead.
+    expect(preise).not.toContain("die vor der Einführung der Pakete verfügbar waren");
+    expect(preise).toContain("Kostenlos bleiben Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und das Wissenszentrum");
     expect(preise).not.toMatch(/behalten alle Funktionen/);
     const notice = readFileSync("src/components/billing/plus-area-notice.tsx", "utf8");
     expect(notice).not.toMatch(/<Button|checkout|kaufen/i);
