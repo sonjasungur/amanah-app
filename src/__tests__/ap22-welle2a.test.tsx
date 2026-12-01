@@ -82,19 +82,22 @@ describe("Shared secret check (Datenlandkarte §5)", () => {
 
 // ---------------------------------------------------------------------------------------------
 describe("EA-01.3 help module", () => {
-  it("uses only the existing Ghusl texts, word for word, and is unreviewed", () => {
+  it("uses only the existing Ghusl texts, as corrected by the source check (01.12.2026), and is unreviewed", () => {
     const ghusl = ghuslKafanArticles.find((a) => a.id === "gk-ghusl")!;
     const source = islamicSources["fiqh-ghusl-kafan"];
     const anwesende = getFieldHelp("ghusl-anwesende");
-    expect(anwesende.vorgabe).toBe(ghusl.content);
-    expect(anwesende.auffassungen).toBe(source.note);
+    // The unsourced guidance (gk-ghusl, fiqh-ghusl-kafan) is withheld by the Opus source check, never delivered.
+    expect(anwesende.vorgabe).toBeUndefined();
+    expect(anwesende.auffassungen).toBeUndefined();
+    expect(JSON.stringify(allFieldHelp())).not.toContain(ghusl.content);
+    expect(JSON.stringify(allFieldHelp())).not.toContain(source.note!);
     expect(anwesende.begriff).toBe(HELP_TOPICS["ghusl-personen"].meaning);
     expect(anwesende.entscheidung).toBe(HELP_TOPICS["ghusl-personen"].enter);
-    expect(getFieldHelp("ghusl-waschung").vorgabe).toContain(source.translationDe!);
+    expect(getFieldHelp("ghusl-waschung").begriff).toContain("Buḫārī 1253");
+    expect(getFieldHelp("ghusl-waschung").quellen.map((q) => q.href)).toEqual(["https://sunnah.com/bukhari:1253"]);
     for (const entry of allFieldHelp()) {
       expect(entry.pruefstatus).toBe("ungeprueft");
       expect(entry.spielraum).toBeUndefined(); // no existing text, nothing invented
-      expect(entry.quellen.length).toBeGreaterThan(0);
     }
     expect(allFieldHelp().map((e) => e.id)).toEqual([...FIELD_HELP_IDS]);
   });
@@ -112,7 +115,8 @@ describe("EA-01.3 help module", () => {
     expect(off.artikelHref).toBeUndefined();
     const on = toFieldHelpView(entry, { preview: true, availableArticles: new Set(["p25-c-ghusl-kafan"]) });
     expect(on.restricted).toBe(false);
-    expect(on.vorgabe).toBeTruthy();
+    expect(on.begriff).toBeTruthy();
+    expect(on.quellen.length).toBeGreaterThan(0);
     expect(on.artikelHref).toBe("/wissen/zentrum/artikel/p25-c-ghusl-kafan");
     // No dead link: an article that is not reachable is not linked.
     expect(toFieldHelpView(entry, { preview: true, availableArticles: new Set() }).artikelHref).toBeUndefined();
@@ -154,7 +158,7 @@ describe("EA-01.3 help module", () => {
     fireEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByTestId("field-help-pruefstatus").textContent).toBe("Noch nicht fachlich geprüft");
-    await waitFor(() => expect(screen.getByTestId("field-help-vorgabe")).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId("field-help-begriff")).toBeTruthy());
     expect(screen.getByTestId("field-help-entscheidung").textContent).toContain("Was du entscheidest");
     expect(screen.getByTestId("field-help-artikel").getAttribute("href")).toBe("/wissen/zentrum/artikel/p25-c-ghusl-kafan");
     expect(fetchMock).toHaveBeenCalledWith("/api/help/ghusl-anwesende");

@@ -33,7 +33,7 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
     for (const a of FULL_ARTICLES) {
       expect(a.status, a.id).toBe("DRAFT");
       // Fast Track 01.12.2026: articles corrected after the R3 list carry one version more.
-      expect([2, 3, 4], a.id).toContain(a.version);
+      expect([2, 3, 4, 5], a.id).toContain(a.version);
       expect(a.reviews, a.id).toEqual([]);
       expect(fullArticleReviewsComplete(a), a.id).toBe(false);
       expect(isFullArticlePublishable(a), a.id).toBe(false);
@@ -78,7 +78,8 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
       const src = readFileSync(f, "utf8");
       expect(src, f).not.toMatch(/^["']use client["']/m);
       if (f.startsWith("src/app/")) {
-        expect(src, f).toMatch(/if \(!(isInternalToolsEnabled|isKnowledgePreviewEnabled|isEditorialPreviewEnabled)\(\)\) notFound\(\);/);
+        // Owner decision 01.12.2026: the centre pages may also open for editorially released articles (isCentreOpen).
+        expect(src, f).toMatch(/if \(!(isInternalToolsEnabled|isKnowledgePreviewEnabled|isEditorialPreviewEnabled)\(\)\) notFound\(\);|if \(!preview && !isCentreOpen\(preview\)\) notFound\(\);/);
         expect(src, f).toContain("index: false");
       }
     }

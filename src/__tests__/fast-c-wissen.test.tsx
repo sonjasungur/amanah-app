@@ -8,11 +8,16 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import janazahResearch from "@/lib/help/content/hilfetexte-janazah.json";
 import krankheitResearch from "@/lib/help/content/hilfetexte-krankheit.json";
-import { allFieldHelpEntries, allResearchFieldHelp, getFieldHelp, parseFieldHelpFile, toFieldHelpView } from "@/lib/help/registry";
+import { allFieldHelpEntries, allResearchFieldHelp, getFieldHelp, HELP_TEXT_VERSION, isHelpReleased, parseFieldHelpFile, toFieldHelpView } from "@/lib/help/registry";
+import sourceCheck from "@/lib/help/content/korrekturen-quellenpruefung-20261201.json";
 import { ALL_FIELD_HELP_IDS, HELP_FIELD_IDS, HELP_FIELD_INFO, isFieldHelpId } from "@/lib/help/types";
 import { knowledgeArticleIdFor, knowledgeLinkFor, TOPIC_ARTICLES } from "@/lib/knowledge/context-links";
 import { getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
-import { FULL_ARTICLES, ENTRY_ARTICLE } from "@/modules/islamic-knowledge/full-articles";
+import { FULL_ARTICLES, ENTRY_ARTICLE, FULL_ARTICLES_STORED, ENTRY_ARTICLE_STORED, isFullArticlePublishable } from "@/modules/islamic-knowledge/full-articles";
+import { RESOLVED_OWNER_QUESTIONS, isActiveWithhold } from "@/modules/islamic-knowledge/full-articles/withheld";
+import { RELEASE_ENTRIES, isEditoriallyReleased, publicArticle } from "@/modules/islamic-knowledge/full-articles/release";
+import { deliveredSourceViolations, fatwaRuleViolations, hadithRuleViolations } from "@/modules/islamic-knowledge/full-articles/source-rules";
+import { isCentreOpen, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
 import { normaliseSearch, searchCentre } from "@/modules/islamic-knowledge/full-articles/centre";
 import {
   archiveBySuccessor,
@@ -62,25 +67,41 @@ describe("C1: 32 researched help texts in the registry", () => {
     expect(k.entries).toHaveLength(17);
   });
 
-  it("every entry has term, decision, review status 'ungeprueft' and its origin; the parts come from the files unchanged", () => {
+  it("every entry has term (unless withheld), review status 'ungeprueft' and its origin; parts as in the files plus the source check", () => {
     for (const e of allResearchFieldHelp()) {
-      expect(e.begriff, e.id).toBeTruthy();
-      expect(e.entscheidung, e.id).toBeTruthy();
+      const begriffWithheld = e.zurueckgestellt?.some((z) => z.teil === "begriff" && !z.partial);
+      if (!begriffWithheld) expect(e.begriff, e.id).toBeTruthy();
       expect(e.pruefstatus, e.id).toBe("ungeprueft");
+      expect(e.version, e.id).toBe(HELP_TEXT_VERSION);
       expect(e.herkunft, e.id).toMatch(/^recherche\/hilfetexte-(janazah|krankheit)\.json$/);
       for (const q of e.quellen) if (q.href) expect(q.href, e.id).toMatch(/^https:\/\//);
     }
+    // janazah.ghusl: term and guidance corrected (Opus), withheld parts cut out, the views withheld until K-Q3.
     const ghusl = getFieldHelp("janazah.ghusl");
-    const raw = janazahResearch.felder["janazah.ghusl"].hilfebaustein!;
-    expect(ghusl).toMatchObject({ begriff: raw.begriff, vorgabe: raw.islamischeVorgabe, auffassungen: raw.auffassungen, spielraum: raw.spielraum, entscheidung: raw.wasDuEntscheidest, fachauskunft: raw.fachauskunft });
-    expect(ghusl.quellen[0]).toMatchObject({ text: raw.quellen[0].stelle, href: raw.quellen[0].link, art: raw.quellen[0].art });
+    const ov = sourceCheck.felder["janazah.ghusl"];
+    expect(ghusl.begriff).toBe(ov.replace.begriff.new);
+    expect(ghusl.vorgabe).toContain("Buḫārī 1253, 1255, 1263");
+    expect(ghusl.vorgabe).not.toContain("Männer waschen Männer");
+    expect(ghusl.auffassungen).toBeUndefined();
+    expect(ghusl.quellen.some((q) => /al-Muġnī|Bidāyat/.test(q.text))).toBe(false);
+    // Unchanged parts stay word for word.
     const vent = getFieldHelp("medicalWishes.ventilation");
     const rawVent = krankheitResearch.felder.find((f) => f.id === "medicalWishes.ventilation")!;
-    expect(vent).toMatchObject({ begriff: rawVent.begriff, vorgabe: rawVent.islamischeGrundlagen, hinweis: rawVent.hinweis, beispiele: rawVent.beispiele });
-    // Janazah texts all carry Islamic guidance and sources.
+    expect(vent).toMatchObject({ begriff: rawVent.begriff, hinweis: rawVent.hinweis, beispiele: rawVent.beispiele });
+    // Every delivered Islamic guidance names at least one source.
     for (const id of JANAZAH_WITH_BLOCK) {
-      expect(getFieldHelp(id as (typeof HELP_FIELD_IDS)[number]).vorgabe, id).toBeTruthy();
-      expect(getFieldHelp(id as (typeof HELP_FIELD_IDS)[number]).quellen.length, id).toBeGreaterThan(0);
+      const e = getFieldHelp(id as (typeof HELP_FIELD_IDS)[number]);
+      if (e.vorgabe) expect(e.quellen.length, id).toBeGreaterThan(0);
+    }
+  });
+
+  it("source check: every Opus id of the help texts is implemented, withheld or open, nothing withheld is sent", () => {
+    const status = Object.values(sourceCheck.felder).flatMap((f) => Object.values(f.status ?? {}));
+    expect(status.length).toBe(86);
+    expect(new Set(status)).toEqual(new Set(["umgesetzt", "zurueckgestellt", "offen"]));
+    for (const id of HELP_FIELD_IDS) {
+      const view = JSON.stringify(toFieldHelpView(getFieldHelp(id), { preview: true, availableArticles: new Set() }));
+      for (const w of (sourceCheck.felder as Record<string, { withheldParts?: { text: string }[] }>)[id]?.withheldParts ?? []) expect(view, `${id}: ${w.text}`).not.toContain(w.text);
     }
   });
 
@@ -161,7 +182,7 @@ describe("C1: 32 researched help texts in the registry", () => {
   it("field-ids.ts is client-safe: no help text, no JSON, no server module", () => {
     const src = readFileSync("src/lib/help/field-ids.ts", "utf8");
     expect(src).not.toMatch(/^import /m);
-    for (const e of allResearchFieldHelp()) expect(src, e.id).not.toContain(e.begriff.slice(0, 40));
+    for (const e of allResearchFieldHelp()) if (e.begriff) expect(src, e.id).not.toContain(e.begriff.slice(0, 40));
     // Generated from the research files: the proposed labels are the short descriptions.
     expect(HELP_FIELD_INFO["janazah.ghusl"].kurz).toBe(janazahResearch.felder["janazah.ghusl"].label_neu);
     expect(HELP_FIELD_INFO["medicalWishes.ventilation"].kurz).toBe(krankheitResearch.felder.find((f) => f.id === "medicalWishes.ventilation")!.labelVorschlag);
@@ -363,71 +384,142 @@ describe("C4/C5: search over every article; unreviewed statements marked", () =>
 });
 
 // ---------------------------------------------------------------------------------------------
-describe("R3 corrections (Korrekturliste Wissenszentrum, 01.12.2026)", () => {
-  const a = (id: string) => getCentreArticle(id)!;
-  const para = (id: string, key: string, i: number) => a(id).sections.find((s) => s.key === key)!.paragraphs[i].text;
+describe("R3 corrections (Korrekturliste Wissenszentrum, 01.12.2026), as delivered after the source check", () => {
+  // Readers see the article without the editors' open questions (those quote the old wording on purpose).
+  const delivered = (id: string) => JSON.stringify({ ...getCentreArticle(id), openQuestions: [] });
+  const stored = (id: string) => FULL_ARTICLES_STORED.find((x) => x.id === id)!;
 
-  it("raises the version of every corrected article; all stay unreviewed drafts", () => {
-    const corrected = {
-      "p27-f-fatwas": 4,
-      "p27-c-bestattungswuensche": 4,
-      "p27-a-gesetzliche-erbfolge": 4,
-      "p27-b-quran-tod": 4,
-      "p25-a-wasiyya": 4,
-      "p25-e-testament-form-international": 4,
-      "p25-a-missverstaendnisse-rechtsschulen": 3,
-      "p25-a-schulden": 3,
-      "p25-c-vorbereitung": 3,
-      "p25-d-persoenliche-wuensche": 3,
-      "p25-d-verantwortung-kinder": 3,
-    };
-    for (const [id, v] of Object.entries(corrected)) expect({ id, v: a(id).version, status: a(id).status, reviews: a(id).reviews }).toEqual({ id, v, status: "DRAFT", reviews: [] });
-  });
-
-  it("states no school difference as consensus and gives fatwas as the view of their authors (Nr. 1, 2, 6, 7, 12, 20, 22)", () => {
-    const intro = para("p27-f-fatwas", "einleitung", 0);
-    expect(intro).not.toMatch(/stimmen sie überein|einhellig/);
-    expect(intro).toContain("nach mālikitischer Lehre nur, wenn sie angeordnet wurde");
-    expect(intro).toContain("eine Minderheit sieht darin nur eine Schenkung");
-    expect(para("p27-f-fatwas", "beispiel", 0)).toContain("§ 1975 BGB");
-    expect(para("p27-f-fatwas", "beispiel", 0)).not.toContain("stimmen Fatwas und deutsches Recht überein");
-    expect(para("p27-f-fatwas", "fatwa", 6)).not.toContain("einhellig");
-    expect(para("p27-c-bestattungswuensche", "auffassungen", 0)).toContain("hanafitische Auffassung");
-    expect(para("p25-a-missverstaendnisse-rechtsschulen", "thema", 2)).toContain("Minderheit hält es auch dann für nichtig");
-    expect(para("p25-a-schulden", "praxis", 2)).toContain("islamisch geboten");
-    expect(para("p25-d-persoenliche-wuensche", "auffassungen", 1)).not.toContain("einer Pflicht wie der zügigen Bestattung");
-    expect(a("p25-c-vorbereitung").summary).not.toContain("zügiges Handeln empfohlen ist");
-    expect(a("p25-d-persoenliche-wuensche").openQuestions.some((q) => q.question.startsWith("R3 Nr. 22"))).toBe(true);
-  });
-
-  it("source rule: Abū Dāwūd with grading and grader, at-Tirmiḏī only marked as supplementary (Nr. 4, 9, 10, 11, 23)", () => {
-    for (const art of FULL_ARTICLES) {
-      for (const h of art.sources.hadith) {
-        if (h.collection === "abudawud") expect(h.grading?.length, `${art.id} ${h.ref}`).toBeGreaterThan(0);
-        if (h.collection === "tirmidhi") {
-          const citing = art.sections.flatMap((s) => s.paragraphs).filter((p) => p.kind === "hadith" && p.refs?.includes(h.ref));
-          for (const p of citing) expect(p.text, `${art.id} ${h.ref}`).toContain("ergänzend angeführt, außerhalb der Quellenstrategie");
-        }
-      }
+  it("raised versions; all stay unreviewed drafts", () => {
+    const atLeast = { "p27-f-fatwas": 4, "p27-c-bestattungswuensche": 4, "p27-a-gesetzliche-erbfolge": 4, "p27-b-quran-tod": 4, "p25-a-wasiyya": 4, "p25-a-schulden": 3, "p25-d-persoenliche-wuensche": 3 };
+    for (const [id, v] of Object.entries(atLeast)) {
+      const a = stored(id);
+      expect(a.version, id).toBeGreaterThanOrEqual(v);
+      expect({ status: a.status, reviews: a.reviews }, id).toEqual({ status: "DRAFT", reviews: [] });
     }
-    expect(para("p25-a-wasiyya", "einleitung", 1)).toContain("al-Albānī: ḥasan ṣaḥīḥ");
-    // 2121 is the ʿAmr ibn Ḫāriǧa narration (R2-020's 2120 is the Abū Umāma parallel): number kept, question recorded.
-    expect(a("p25-a-wasiyya").sources.hadith.find((h) => h.ref === "TI2121")?.narrator).toBe("ʿAmr ibn Ḫāriǧa");
-    expect(a("p25-a-wasiyya").openQuestions.some((q) => q.question.startsWith("R3 Nr. 11"))).toBe(true);
   });
 
-  it("ʿawl as majority view and § 1371 Abs. 2 / § 1930 BGB in p27-a-gesetzliche-erbfolge (Nr. 16, 19)", () => {
-    expect(para("p27-a-gesetzliche-erbfolge", "auffassungen", 2)).toContain("nach der Mehrheit der Gelehrten alle Anteile verhältnismäßig gekürzt");
-    expect(para("p27-a-gesetzliche-erbfolge", "recht", 6)).toContain("§ 1371 Abs. 2 BGB");
-    expect(para("p27-a-gesetzliche-erbfolge", "recht", 6)).toContain("§ 1930 BGB");
+  it("delivers no school difference as consensus (Nr. 1, 2, 6, 7, 12, 20, 22)", () => {
+    expect(delivered("p27-f-fatwas")).not.toMatch(/In mehreren Punkten stimmen sie überein|nach einhelliger Auffassung verpönt|darin stimmen Fatwas und deutsches Recht überein/);
+    expect(delivered("p25-a-schulden")).not.toContain("Islamisch empfohlenes Begleichen");
+    expect(delivered("p25-d-persoenliche-wuensche")).not.toContain("einer Pflicht wie der zügigen Bestattung");
+    expect(getCentreArticle("p25-c-vorbereitung")!.summary).not.toContain("zügiges Handeln empfohlen ist");
+    expect(stored("p25-d-persoenliche-wuensche").openQuestions.some((q) => q.question.startsWith("R3 Nr. 22"))).toBe(true);
+  });
+
+  it("§ 1371 Abs. 2 / § 1930 BGB in p27-a-gesetzliche-erbfolge (Nr. 19)", () => {
+    expect(delivered("p27-a-gesetzliche-erbfolge")).toContain("§ 1371 Abs. 2 BGB");
+    expect(delivered("p27-a-gesetzliche-erbfolge")).toContain("§ 1930 BGB");
   });
 
   it("the hadith card marks at-Tirmiḏī as supplementary and names the source of the gradings", async () => {
     const { HadithCard } = await import("@/components/knowledge/zentrum/article-view");
-    const h = a("p27-b-quran-tod").sources.hadith.find((x) => x.collection === "tirmidhi")!;
+    const h = stored("p27-b-quran-tod").sources.hadith.find((x) => x.collection === "tirmidhi")!;
     const { container } = render(<HadithCard h={h} />);
     expect(container.querySelector('[data-testid="hadith-supplementary"]')?.textContent).toContain("ergänzend");
-    expect(container.querySelector('[data-testid="hadith-meta"]')?.textContent).toContain("al-Albānī: ḥasan ṣaḥīḥ");
     expect(container.querySelector('[data-testid="hadith-meta"]')?.textContent).toContain("nicht gegen eine Druckausgabe geprüft");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+describe("Opus source check (owner decision 01.12.2026): corrections, withheld statements, release", () => {
+  const all = () => [...FULL_ARTICLES, ENTRY_ARTICLE!];
+  const edits = (["G1", "G2", "G3", "G4", "G5"] as const).flatMap((g) =>
+    JSON.parse(readFileSync(`scripts/knowledge/edits/quellenpruefung-20261201-artikel-${g}.json`, "utf8")) as { opusIds: string[]; status: string; withhold: boolean; withholdParts: string[]; new?: string; articleId: string; withheldUntil: string | null }[],
+  );
+
+  it("covers every Opus id for the articles exactly once (380 entries)", () => {
+    const ids = edits.flatMap((e) => e.opusIds);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(edits.length).toBe(380);
+  });
+
+  it("delivers nothing withheld: no withheld part and no withheld paragraph text reaches a delivered article", () => {
+    const text = JSON.stringify(all().map((a) => ({ ...a, openQuestions: [] })));
+    for (const e of edits) {
+      for (const part of e.withholdParts) expect(text, `${e.opusIds[0]}`).not.toContain(part);
+    }
+    for (const a of FULL_ARTICLES_STORED) {
+      for (const s of a.sections) for (const p of s.paragraphs) if (p.withheld) expect(text, `${a.id} ${s.key}`).not.toContain(p.text);
+    }
+    // Items waiting for K-Q1/K-Q3 stay withheld until the addendum (KORREKTURLISTE-NACHTRAG-KQ1-KQ3) is applied.
+    expect(RESOLVED_OWNER_QUESTIONS.size).toBe(0);
+    expect(isActiveWithhold("K-Q1")).toBe(true);
+    expect(edits.some((e) => e.withheldUntil?.includes("K-Q1"))).toBe(true);
+  });
+
+  it("H1–H5: delivered hadith outside Buḫārī/Muslim need a documented ṣaḥīḥ grading without differing grades", () => {
+    for (const a of all()) expect(deliveredSourceViolations(a), a.id).toEqual([]);
+    const base = { ref: "AD1", collection: "abudawud" as const, number: "1", narrator: "x", summary: "Zusammenfassung (Entwurf): x", sunnahComUrl: "https://sunnah.com/abudawud:1", status: { level: "stelle_gefunden" as const, method: "x", checkedAt: "2026-12-01", by: "t" } };
+    expect(hadithRuleViolations({ ...base, grading: [{ by: "al-Albānī", grade: "ḥasan", where: "x" }] }).length).toBeGreaterThan(0);
+    expect(hadithRuleViolations({ ...base, grading: [{ by: "at-Tirmiḏī", grade: "ḥasan ṣaḥīḥ", where: "x" }] }).length).toBeGreaterThan(0);
+    expect(hadithRuleViolations({ ...base, grading: [{ by: "al-Albānī", grade: "ṣaḥīḥ", where: "x" }, { by: "Zubair ʿAlī Zaī", grade: "ḥasan", where: "x" }] }).length).toBeGreaterThan(0);
+    expect(hadithRuleViolations({ ...base, grading: [] }).length).toBeGreaterThan(0);
+    expect(hadithRuleViolations({ ...base, grading: [{ by: "al-Albānī", grade: "ṣaḥīḥ", where: "x", work: "Ṣaḥīḥ Sunan Abī Dāwūd", locator: "Nr. 1" }] })).toEqual([]);
+  });
+
+  it("K-Q4: IslamQA/Islamweb links are rejected as sole evidence; a named scholar with official source passes", () => {
+    const f = { ref: "F-x", type: "gelehrter" as const, author: "Ibn Bāz", work: "Maǧmūʿ Fatāwā Ibn Bāz", locator: "Bd. 13, S. 1", url: "https://binbaz.org.sa/fatwas/1", question: "q", summary: "Zusammenfassung (Entwurf): s", status: { level: "stelle_gefunden" as const, method: "x", checkedAt: "2026-12-01", by: "t" } };
+    expect(fatwaRuleViolations(f)).toEqual([]);
+    expect(fatwaRuleViolations({ ...f, url: "https://islamqa.info/ar/answers/1" }).length).toBeGreaterThan(0);
+    expect(fatwaRuleViolations({ ...f, url: "https://www.islamweb.net/ar/fatwa/1" }).length).toBeGreaterThan(0);
+    expect(fatwaRuleViolations({ ...f, type: "gremium" as const, author: "al-Laǧna ad-Dāʾima", fatwaNumber: "1234" })).toEqual([]);
+  });
+
+  it("release list: every article and help text listed in its current version, nothing active yet", () => {
+    const articles = [...FULL_ARTICLES_STORED, ENTRY_ARTICLE_STORED!];
+    for (const a of articles) {
+      const r = RELEASE_ENTRIES.find((x) => x.art === "artikel" && x.id === a.id);
+      expect(r, a.id).toBeTruthy();
+      expect(String(r!.version), a.id).toBe(String(a.version));
+    }
+    for (const id of ALL_FIELD_HELP_IDS) expect(RELEASE_ENTRIES.find((x) => x.art === "hilfetext" && x.id === id)?.version, id).toBe(HELP_TEXT_VERSION);
+    expect(RELEASE_ENTRIES.filter((r) => r.aktiv)).toEqual([]);
+    for (const a of articles) expect(isFullArticlePublishable(a), a.id).toBe(false);
+  });
+
+  it("release logic: only active + checked + same version + both reports; rechenbeispiele and worked cases never public", () => {
+    const a = FULL_ARTICLES.find((x) => x.id === "p25-c-ghusl-kafan")!;
+    const entry = { id: a.id, art: "artikel" as const, version: a.version, pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o.md", fableBericht: "f.md", datum: "2026-12-02", aktiv: true };
+    expect(isEditoriallyReleased(a, [entry])).toBe(true);
+    expect(isEditoriallyReleased(a, [{ ...entry, aktiv: false }])).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, version: a.version - 1 }])).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, fableBericht: null }])).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, pruefung: "ausstehend" }])).toBe(false);
+    const calc = FULL_ARTICLES.find((x) => x.subtopicIds.includes("rechenbeispiele"))!;
+    expect(isEditoriallyReleased(calc, [{ ...entry, id: calc.id, version: calc.version }])).toBe(false);
+    const withExample = FULL_ARTICLES.find((x) => x.sections.some((s) => s.paragraphs.some((p) => p.kind === "beispiel")))!;
+    expect(publicArticle(withExample).sections.flatMap((s) => s.paragraphs).some((p) => p.kind === "beispiel")).toBe(false);
+    // Outside the preview nothing is visible while nothing is released.
+    expect(visibleCentreArticles(false)).toEqual([]);
+    expect(isCentreOpen(false)).toBe(false);
+    expect(isCentreOpen(true)).toBe(true);
+  });
+
+  it("help texts: a release opens the full text only for the released version", () => {
+    const e = getFieldHelp("janazah.ghusl");
+    expect(isHelpReleased(e)).toBe(false);
+    expect(toFieldHelpView(e, { preview: false, availableArticles: new Set() }).restricted).toBe(true);
+  });
+});
+
+describe("Opus source check: older stock withheld, release check in validate-release", () => {
+  it("withholds the whole older catalog, the old topic pages and the unreviewed entries", async () => {
+    const { WITHHELD_LEGACY, isWithheldLegacy } = await import("@/lib/knowledge/withheld-legacy");
+    expect(WITHHELD_LEGACY.altkatalog.length).toBe(44);
+    for (const a of KNOWLEDGE_CATALOG) expect(isWithheldLegacy(a.id), a.id).toBe(true);
+    const { getPublicWissenTopics, wissenTopics } = await import("@/lib/knowledge/wissen-topics");
+    for (const t of wissenTopics) expect(isWithheldLegacy(t.id), t.id).toBe(true);
+    expect(getPublicWissenTopics()).toEqual([]);
+    const { getProductionEntries } = await import("@/lib/knowledge/entries");
+    for (const e of getProductionEntries()) expect(isWithheldLegacy(e.id), e.id).toBe(false);
+    // A released copy of a withheld catalog entry is still not delivered.
+    const released = { ...KNOWLEDGE_CATALOG.find((x) => x.id === "ik-kultur-traueressen")!, status: "PUBLISHED" as const };
+    expect(getPublishedArticles([released]).length).toBe(0);
+  });
+
+  it("validate-release refuses an active Islamic release without the owner's entry religion-redaktionell", () => {
+    const src = readFileSync("scripts/validate-release.mjs", "utf8");
+    expect(src).toContain("src/lib/release/islamische-inhalte.json");
+    expect(src).toContain('f.id === "religion-redaktionell"');
   });
 });

@@ -27,7 +27,8 @@ const ASK_LAWYER = "Ob und wie etwas rechtlich wirkt, klärt ein Anwalt oder Not
 export const HELP_TOPICS = {
   ghusl: {
     title: "Ghusl",
-    meaning: "Ghusl ist die rituelle Waschung eines verstorbenen Menschen vor der Bestattung.",
+    // Opus-Quellenprüfung 01.12.2026 (hilfe-alt:ghusl-waschung:begriff): Beleg genannt, „rituelle“ gestrichen.
+    meaning: "Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).",
     why: "Deine Familie und der Bestatter wissen dann, wen sie ansprechen sollen und was dir wichtig ist.",
     enter: "Wer die Waschung übernehmen soll oder welche Gemeinde bzw. welches Team du dir wünschst.",
     example: "„Die Frauen der Gemeinde X; meine Schwester soll dabei sein.“",

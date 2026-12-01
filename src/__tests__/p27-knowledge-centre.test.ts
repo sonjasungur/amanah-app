@@ -49,7 +49,8 @@ describe("P2.7 knowledge centre: preview only, nothing published", () => {
     expect(pages.length).toBe(5);
     for (const f of pages) {
       const src = readFileSync(f, "utf8");
-      expect(src, f).toContain("if (!isKnowledgePreviewEnabled()) notFound();");
+      // Owner decision 01.12.2026: outside the preview only once an article is editorially released (isCentreOpen).
+      expect(src, f).toContain("if (!preview && !isCentreOpen(preview)) notFound();");
       expect(src, f).toContain('export const dynamic = "force-dynamic"');
       expect(src, f).toContain("index: false");
       expect(src, f).not.toMatch(/^["']use client["']/m);

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { isEditorialPreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { getSourcesByIds } from "@/lib/knowledge/sources";
 import { KNOWLEDGE_AREAS, STATUS_LABELS, getEditorialQueue, getSourceCheck } from "@/modules/islamic-knowledge";
-import { ENTRY_ARTICLE, FULL_ARTICLES } from "@/modules/islamic-knowledge/full-articles";
+import { ENTRY_ARTICLE, FULL_ARTICLES, FULL_ARTICLES_STORED } from "@/modules/islamic-knowledge/full-articles";
+import { countWithheld } from "@/modules/islamic-knowledge/full-articles/withheld";
 import { RUBRICS, articlesInRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { CENTRE_REVIEW_STAGES, centreReviewState } from "@/modules/islamic-knowledge/full-articles/centre";
 import { ARCHIVE_REASON_LABELS, archiveBySuccessor, legacyCatalogCounts, legacyCatalogOverview, type LegacyEntry } from "@/modules/islamic-knowledge/legacy-overview";
@@ -85,6 +86,10 @@ export default function KnowledgeEditorialPage() {
                       <span className="block text-xs text-muted">
                         {a.id} · Version {a.version} · Prüfstatus: {state.label} · offen: {state.openReviews.join(", ") || "nichts"}
                         {takenOver.get(a.id) ? ` · übernimmt ${takenOver.get(a.id)} Archiveinträge` : ""}
+                        {(() => {
+                          const w = countWithheld(FULL_ARTICLES_STORED.find((x) => x.id === a.id)!);
+                          return w.total ? ` · zurückgestellt (Quellenprüfung): ${w.total}${w.waitingForOwner ? `, davon ${w.waitingForOwner} bis zum Nachtrag K-Q1/K-Q3` : ""}` : "";
+                        })()}
                       </span>
                       <span className="mt-1 flex flex-wrap gap-x-4 text-sm">
                         <Link href={`/wissen/zentrum/artikel/${a.id}`} className="text-primary underline" data-testid="customer-view-link">

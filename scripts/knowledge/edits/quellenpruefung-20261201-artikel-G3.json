@@ -1,0 +1,1490 @@
+[
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:differingOpinions"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "differingOpinions",
+  "old": "Belegt (nach Tafsīr Ibn Kaṯīr zu 4:11, 4:12, 4:176, gestützt durch Bukhari 6734/6736): (1) Mutter neben Ehepartner und Vater – Mehrheit einschließlich der vier Imame: ein Drittel des Rests; Ibn ʿAbbās: ein Drittel des Ganzen; Mischform nach Ibn Sīrīn. (2) al-masʾala al-mushtaraka – Teilung: ʿUmar, ʿUṯmān, Mālik, asch-Schāfiʿī, Isḥāq; keine Teilung: ʿAlī, Ubayy, Abū Mūsā, Abū Yūsuf, Muḥammad ibn al-Ḥasan, Zufar, Aḥmad. (3) Schwester neben Tochter – Rest als Restberechtigte (Mehrheit) oder nichts (Ibn ʿAbbās, Ibn az-Zubayr). (4) Kalāla – ohne Kind und Vater (Mehrheit) oder nur ohne Kind. (5) Schuldanerkenntnis für einen Erben – ungültig nach Abū Ḥanīfa, Mālik, Aḥmad, alter Lehre asch-Schāfiʿīs; gültig nach neuer Lehre asch-Schāfiʿīs und al-Bukhārī. Alle Zuordnungen beruhen auf Ibn Kaṯīrs Darstellung. Nicht dargestellt mangels geprüfter Belege: Großvater und Geschwister, ʿAwl, Radd, entferntere Verwandte.",
+  "new": "Belegt (nach Tafsīr Ibn Kaṯīr zu 4:11, 4:12, 4:176, gestützt durch Bukhari 6734/6736): (1) Mutter neben Ehepartner und Vater – Mehrheit einschließlich der vier Imame: ein Drittel des Rests; Ibn ʿAbbās: ein Drittel des Ganzen; Mischform nach Ibn Sīrīn. (2) al-masʾala al-mushtaraka – Teilung (nach Ibn Kaṯīr Auffassung der Mehrheit, ǧumhūr): ʿUmar, ʿUṯmān, Mālik, asch-Schāfiʿī, Isḥāq; keine Teilung: ʿAlī, Ubayy, Abū Mūsā, Abū Yūsuf, Muḥammad ibn al-Ḥasan, Zufar, Aḥmad. (3) Schwester neben Tochter – Rest als Restberechtigte (Mehrheit) oder nichts (Ibn ʿAbbās, Ibn az-Zubayr). (4) Kalāla – ohne Kind und Vater (Mehrheit) oder nur ohne Kind. (5) Schuldanerkenntnis für einen Erben – ungültig nach Abū Ḥanīfa, Mālik, Aḥmad, alter Lehre asch-Schāfiʿīs; gültig nach neuer Lehre asch-Schāfiʿīs und al-Bukhārī. Alle Zuordnungen beruhen auf Ibn Kaṯīrs Darstellung. Nicht dargestellt mangels geprüfter Belege: Großvater und Geschwister, ʿAwl, Radd, entferntere Verwandte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Verbreitete Missverständnisse",
+  "old": "Erstes Missverständnis: „Im Islam erben Frauen nichts oder immer nur die Hälfte.“ Richtig ist, dass Frauen ausdrücklich erbberechtigt sind. Die Regel „dem Sohn so viel wie zwei Töchtern“ gilt, wenn Söhne und Töchter oder Brüder und Schwestern gemeinsam den Rest teilen. Sie ist keine allgemeine Regel für alle Frauen. Neben Kindern erhalten Vater und Mutter des Verstorbenen je ein Sechstel; Geschwister mütterlicherseits erhalten gleiche Anteile, ob Mann oder Frau. Und eine einzelne Tochter erhält die Hälfte – im Lernbeispiel „Tochter, Mutter, Vater“ im Artikel zu den Erbversen mehr als der Vater des Verstorbenen.",
+  "new": "Erstes Missverständnis: „Im Islam erben Frauen nichts oder immer nur die Hälfte.“ Richtig ist, dass Frauen ausdrücklich erbberechtigt sind. Die Regel „dem Sohn so viel wie zwei Töchtern“ gilt, wenn Söhne und Töchter oder Brüder und Schwestern gemeinsam den Rest teilen. Sie ist keine allgemeine Regel für alle Frauen. Neben Kindern erhalten Vater und Mutter des Verstorbenen je ein Sechstel; Geschwister mütterlicherseits erhalten gleiche Anteile, ob Mann oder Frau. Und eine einzelne Tochter erhält die Hälfte.",
+  "refsAdd": [
+   "Q4:7",
+   "Q4:11",
+   "T4:12",
+   "T4:176"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "sectionIndex": 1,
+  "sectionTitle": "Verbreitete Missverständnisse",
+  "old": "Zweites Missverständnis: „Mit einem Testament kann ich alles regeln, wie ich will.“ Religiös ist das freie Vermächtnis auf ein Drittel begrenzt, und die festen Anteile gelten als Grenzen Allahs. Rechtlich in Deutschland ist es anders: Die Testierfreiheit ist weit und vor allem durch den Pflichtteil begrenzt. Beides gilt gleichzeitig, aber auf verschiedenen Ebenen.",
+  "refsAdd": [
+   "B2742",
+   "Q4:13"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Wortlaut unverändert; „Grenzen Allahs“ steht nicht in Anführungszeichen, daher kein Zitat-Fix."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#1",
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#2"
+  ],
+  "urteil": "K+Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "sectionIndex": 1,
+  "sectionTitle": "Verbreitete Missverständnisse",
+  "old": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr ist das Vermächtnis an Erben durch die Erbverse abgelöst, und ein Vermächtnis soll keinen Erben über seinen Anteil hinaus begünstigen. Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig.",
+  "new": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "T4:12"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [
+   " Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig."
+  ],
+  "withheldUntil": "K-Q3",
+  "note": "#1: angegebener Satz ersetzt den Ibn-Kaṯīr-Satz (Ablösungs-Aussage entfällt), übriger Wortlaut unverändert – Lesart der Korrektur „Wortlaut unverändert; „Nach Ibn Kaṯīr (zu 4:12) …““ bitte prüfen. #2: Sätze zur Zustimmung der Erben zurückgestellt (al-Muġnī nicht gelistet, K-Q3); Text nicht gelöscht."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 3,
+  "sectionIndex": 1,
+  "sectionTitle": "Verbreitete Missverständnisse",
+  "old": "Fünftes Missverständnis: „Religion spielt beim Erben keine Rolle.“ Nach der Sunna beerbt ein Muslim keinen Nichtmuslim und umgekehrt. Das deutsche Recht kennt dieses Hindernis nicht. Sechstes Missverständnis: „Wenn Gelehrte verschieden antworten, ist alles beliebig.“ Die in den geprüften Quellen dokumentierten Unterschiede betreffen die Auslegung einzelner Fälle; die im Wortlaut genannten Anteile selbst werden dort nicht in Frage gestellt.",
+  "refsAdd": [
+   "B6764",
+   "M1614"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "sectionIndex": 2,
+  "sectionTitle": "Was der Qurʾān sagt",
+  "old": "4:11 nennt für Kinder die Regel, dass einem Männlichen so viel zukommt wie zwei Weiblichen, gibt einer einzelnen Tochter die Hälfte und jedem Elternteil neben Kindern ein Sechstel. 4:12 gibt den Geschwistern mütterlicherseits je ein Sechstel oder gemeinsam ein Drittel, ohne zwischen Männern und Frauen zu unterscheiden. 4:176 gibt einer Schwester die Hälfte, zwei Schwestern zwei Drittel und wendet bei Brüdern und Schwestern wieder die Regel „ein Männlicher wie zwei Weibliche“ an. Alle Anteile in 4:11 und 4:12 gelten nach Vermächtnis und Schuld.",
+  "new": "4:11 nennt für Kinder die Regel, dass einem Männlichen so viel zukommt wie zwei Weiblichen, gibt einer einzelnen Tochter die Hälfte und jedem Elternteil neben Kindern ein Sechstel. 4:12 gibt den Geschwistern mütterlicherseits je ein Sechstel oder gemeinsam ein Drittel, ohne zwischen Männern und Frauen zu unterscheiden. 4:176 gibt einer Schwester die Hälfte, zwei Schwestern zwei Drittel und wendet bei Brüdern und Schwestern wieder die Regel an, dass „einem männlichen Geschlechts ebensoviel“ zukommt „wie der Anteil von zwei weiblichen Geschlechts“. Alle Anteile in 4:11 und 4:12 gelten nach Vermächtnis und Schuld.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitat aus germanVerbatim Q4:176 (Bubenheim) übernommen."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:tafsir:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 2,
+  "sectionIndex": 3,
+  "sectionTitle": "Erläuterung nach Tafsīr Ibn Kaṯīr",
+  "old": "An mehreren Stellen stellt Ibn Kaṯīr ausdrücklich Meinungsverschiedenheiten dar und nennt die Namen der Gefährten, frühen Gelehrten und Imame. Er tut das nicht, um Beliebigkeit zu zeigen, sondern um die Gründe sichtbar zu machen; meist sagt er auch, welche Meinung er für richtig hält. Die folgenden Abschnitte geben diese Darstellungen wieder.",
+  "new": "An mehreren Stellen stellt Ibn Kaṯīr ausdrücklich Meinungsverschiedenheiten dar und nennt die Namen der Gefährten, frühen Gelehrten und Imame. Meist sagt er auch, welche Meinung er für richtig hält. Die folgenden Abschnitte geben diese Darstellungen wieder.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Kontext der Überlieferungen",
+  "old": "Der Bericht über Abū Mūsā und Ibn Masʿūd zeigt eine Haltung, die für jede Diskussion über Erbfragen wertvoll ist: Ein angesehener Gefährte gab eine Antwort, hörte dann eine besser begründete und erkannte sie öffentlich an. Meinungsverschiedenheiten wurden mit Belegen geklärt, nicht mit Rang oder Lautstärke.",
+  "new": "Nach Buḫārī 6736 nahm Abū Mūsā die Antwort Ibn Masʿūds an und sagte, man solle ihn nicht fragen, solange dieser Gelehrte unter ihnen sei.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Absatz vollständig durch den Korrektursatz ersetzt."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Kontext der Überlieferungen",
+  "old": "Die Aussage ʿUmars zeigt, dass schon die Gefährten bestimmte Erbfragen für schwierig hielten. Genau in diesen Bereichen – Kalāla, Großvater und Geschwister – finden sich später die Unterschiede der Gelehrten. Wenn du heute eine abweichende Antwort hörst, schließ deshalb nicht vorschnell auf einen Fehler.",
+  "new": "Die Aussage ʿUmars zeigt, dass schon die Gefährten bestimmte Erbfragen für schwierig hielten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:auffassungen:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "sectionIndex": 6,
+  "sectionTitle": "Belegte Unterschiede der Gelehrten und Rechtsschulen",
+  "old": "Die „gemeinsame Frage“ (al-masʾala al-mushtaraka): Eine Frau hinterlässt ihren Ehemann, ihre Mutter oder Großmutter, zwei Geschwister mütterlicherseits und vollbürtige Geschwister. Der Ehemann erhält die Hälfte, die Mutter ein Sechstel, die Geschwister mütterlicherseits ein Drittel – damit ist alles verteilt, und für die vollbürtigen Geschwister, die nur Restberechtigte sind, bleibt nichts. ʿUmar entschied zunächst so, teilte dann aber das Drittel auch mit den vollbürtigen Geschwistern, als diese einwandten, sie stammten doch von derselben Mutter. Dieser Teilung folgen nach Ibn Kaṯīr ʿUṯmān, Überlieferungen von Ibn Masʿūd, Zayd und Ibn ʿAbbās sowie Mālik, asch-Schāfiʿī und Isḥāq. Keine Teilung vertreten ʿAlī, Ubayy ibn Kaʿb, Abū Mūsā, die bekannte Meinung von Ibn ʿAbbās sowie Abū Yūsuf, Muḥammad ibn al-Ḥasan, Zufar und Aḥmad ibn Ḥanbal.",
+  "new": "Die „gemeinsame Frage“ (al-masʾala al-mushtaraka): Eine Frau hinterlässt ihren Ehemann, ihre Mutter oder Großmutter, zwei Geschwister mütterlicherseits und vollbürtige Geschwister. Der Ehemann erhält die Hälfte, die Mutter ein Sechstel, die Geschwister mütterlicherseits ein Drittel – damit ist alles verteilt, und für die vollbürtigen Geschwister, die nur Restberechtigte sind, bleibt nichts. ʿUmar entschied zunächst so, teilte dann aber das Drittel auch mit den vollbürtigen Geschwistern, als diese einwandten, sie stammten doch von derselben Mutter. Dieser Teilung folgen nach Ibn Kaṯīr ʿUṯmān, Überlieferungen von Ibn Masʿūd, Zayd und Ibn ʿAbbās sowie Mālik, asch-Schāfiʿī und Isḥāq. Ibn Kaṯīr bezeichnet die Teilung als Auffassung der Mehrheit (ǧumhūr). Keine Teilung vertreten ʿAlī, Ubayy ibn Kaʿb, Abū Mūsā, die bekannte Meinung von Ibn ʿAbbās sowie Abū Yūsuf, Muḥammad ibn al-Ḥasan, Zufar und Aḥmad ibn Ḥanbal.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "sectionIndex": 7,
+  "sectionTitle": "Praktische Bedeutung für Muslime in Deutschland",
+  "old": "In gemischten Familien solltet ihr besonders früh miteinander sprechen. Nichtmuslimische Angehörige erben islamisch nicht, das deutsche Recht berücksichtigt sie aber. Dafür braucht es eine durchdachte Lösung, die religiöse Überzeugung und rechtliche Wirklichkeit verbindet. Die richtigen Ansprechpartner dafür sind ein Gelehrter und eine juristische Beratung.",
+  "refsAdd": [
+   "B6764"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Der Krankenbesuch (ʿiyādat al-marīḍ) ist im Islam mehr als Höflichkeit. Er gehört zu den Rechten, die Muslime gegeneinander haben. Für die letzten Stunden eines Menschen verwenden muslimische Texte das Wort iḥtiḍār – die Zeit, in der der Tod „gegenwärtig“ wird. In dieser Zeit verschiebt sich, was zählt: Heilung bleibt eine Bitte, aber daneben treten Versöhnung, Hoffnung, das Glaubensbekenntnis und das Ordnen dessen, was man hinterlässt.",
+  "new": "Der Krankenbesuch (ʿiyādat al-marīḍ) ist im Islam mehr als Höflichkeit. Er gehört zu den Rechten, die Muslime gegeneinander haben. Für die letzten Stunden eines Menschen verwenden muslimische Texte das Wort iḥtiḍār – die Zeit, in der der Tod „gegenwärtig“ wird.",
+  "refsAdd": [
+   "B1240",
+   "M2162b",
+   "T56:83"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Begleitung bedeutet in diesem Sinn vor allem Anwesenheit. Die hier ausgewerteten Quellen beschreiben keine aufwendigen Rituale, sondern einfache Handlungen: besuchen, Mut zusprechen, für den Kranken bitten, Gutes sagen, an „Lā ilāha illā llāh“ erinnern und die Hoffnung auf Allahs Barmherzigkeit stärken. Wo darüber hinaus Bräuche bestehen, lohnt es sich, ihre Grundlage mit einem Gelehrten zu klären, statt sie ungeprüft zu übernehmen oder vorschnell abzulehnen.",
+  "new": "Die hier ausgewerteten Quellen beschreiben keine aufwendigen Rituale, sondern einfache Handlungen: besuchen, Mut zusprechen, für den Kranken bitten, Gutes sagen, an „Lā ilāha illā llāh“ erinnern und die Hoffnung auf Allahs Barmherzigkeit stärken. Wo darüber hinaus Bräuche bestehen, lohnt es sich, ihre Grundlage mit einem Gelehrten zu klären, statt sie ungeprüft zu übernehmen oder vorschnell abzulehnen.",
+  "refsAdd": [
+   "B1240",
+   "B5675",
+   "M916a",
+   "M919",
+   "M2877c"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:thema:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Was Begleitung nicht verlangt: Niemand muss einen Sterbenden zu etwas drängen, ihn mit Ermahnungen belasten oder seine Angst vergrößern. Die Quellen, die im Folgenden vorgestellt werden, setzen eher auf Ruhe, gute Worte und Vertrauen als auf Druck.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur „Absatz streichen“: als dauerhafte Nichtauslieferung (withhold) umgesetzt, Text nicht gelöscht."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:quran:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 3,
+  "sectionIndex": 2,
+  "sectionTitle": "Was der Qurʾān sagt",
+  "old": "In Sure al-Munāfiqūn heißt es schließlich: „Und gebt aus von dem, womit Wir euch versorgt haben, bevor zu einem von euch der Tod kommt und er dann sagt: Mein Herr, würdest Du mich doch auf eine kurze Frist zurückstellen! Dann würde ich Almosen geben und zu den Rechtschaffenen gehören.“ Der Vers beschreibt die Bitte um Aufschub, die im Augenblick des Todes nicht mehr erfüllt wird.",
+  "new": "In Sure al-Munāfiqūn heißt es schließlich: „Und gebt aus von dem, womit Wir euch versorgt haben, bevor zu einem von euch der Tod kommt und er dann sagt: Mein Herr, würdest Du mich doch auf eine kurze Frist zurückstellen! Dann würde ich Almosen geben und zu den Rechtschaffenen gehören.“ Nach Ibn Kaṯīr (zu 63:10) kommt diese Bitte dann zu spät.",
+  "refsAdd": [
+   "T63:10"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:tafsir:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 1,
+  "sectionIndex": 3,
+  "sectionTitle": "Erläuterung nach Ibn Kaṯīr",
+  "old": "Für Begleiter ist diese Erklärung zugleich ernüchternd und tröstlich. Ernüchternd, weil sie zeigt, dass die Anwesenden den Sterbenden nicht halten können. Tröstlich, weil der Sterbende in diesem Moment nicht allein ist, auch wenn die Menschen um ihn herum hilflos sind.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur „Absatz streichen“: als dauerhafte Nichtauslieferung (withhold) umgesetzt, Text nicht gelöscht."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Buḫārī 1240 und Muslim 2162b machen den Krankenbesuch zu einer gegenseitigen Verantwortung. Buḫārī 5656 zeigt, wie dieser Besuch aussehen kann: kurz, zugewandt, mit einem Wort der Hoffnung. Bemerkenswert ist die Reaktion des Propheten ﷺ auf die schroffe Antwort des Beduinen. Er diskutierte nicht und drängte ihm seine Deutung nicht auf. Begleiter können daraus lernen, dass Kranke ihre eigene Sicht auf ihr Leiden haben dürfen.",
+  "new": "Buḫārī 1240 und Muslim 2162b machen den Krankenbesuch zu einer gegenseitigen Verantwortung. Buḫārī 5656 zeigt, wie dieser Besuch aussehen kann: kurz, zugewandt, mit einem Wort der Hoffnung.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Das arabische Wort talqīn in Muslim 916a meint ein Vorsprechen oder sanftes Erinnern. Der Hadith legt nicht fest, wie oft, mit welchen Worten oder in welcher Form das geschehen soll. Aus dem Wortlaut allein lässt sich deshalb keine bestimmte Technik ableiten. Rücksicht auf den Zustand des Sterbenden ist mit dem Text gut vereinbar; wie die Gelehrten die Ausführung im Einzelnen beschreiben, ist eine offene Frage.",
+  "new": "Das arabische Wort talqīn in Muslim 916a meint ein Vorsprechen oder sanftes Erinnern. Der Hadith legt nicht fest, wie oft, mit welchen Worten oder in welcher Form das geschehen soll. Aus dem Wortlaut allein lässt sich deshalb keine bestimmte Technik ableiten. Wie die Gelehrten die Ausführung im Einzelnen beschreiben, ist eine offene Frage.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Muslim 919 lenkt den Blick auf die Worte der Anwesenden. Wer am Sterbebett oder nach dem Tod spricht, soll Gutes sagen, weil die Engel „Āmīn“ dazu sagen. Muslim 2877c und Buḫārī 6507 ergänzen das: Begleiter sollen die Hoffnung auf Allahs Barmherzigkeit stärken, nicht Angst verstärken. Buḫārī 6507 nimmt dabei die natürliche Abneigung gegen den Tod ausdrücklich ernst; sie wird nicht als Glaubensmangel behandelt.",
+  "new": "Muslim 919: Wer am Sterbebett oder nach dem Tod spricht, soll Gutes sagen, weil die Engel ‚Āmīn‘ dazu sagen. Muslim 2877c: Niemand soll sterben, ohne gut von Allah zu denken. Buḫārī 6507 nennt die Abneigung gegen den Tod und erklärt, was mit der Liebe zur Begegnung mit Allah gemeint ist.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Buḫārī 4449 kann für Angehörige entlastend sein. Der Bericht zeigt, dass selbst der Prophet ﷺ die Schwere des Sterbens erlebte und sie aussprach. Er zeigt auch, wie schlicht die letzten Momente waren: Nähe eines vertrauten Menschen, eine kleine Erleichterung, das Bekenntnis zu Allah und eine letzte Bitte.",
+  "new": "Der Bericht zeigt, dass selbst der Prophet ﷺ die Schwere des Sterbens erlebte und sie aussprach. Er zeigt auch, wie schlicht die letzten Momente waren: Nähe eines vertrauten Menschen, eine kleine Erleichterung, das Bekenntnis zu Allah und eine letzte Bitte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:kontext:5"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 4,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Buḫārī 1356 zeigt, dass der Prophet ﷺ auch einen kranken nichtmuslimischen Jungen besuchte. Wie Muslime heute nichtmuslimische Angehörige am Sterbebett begleiten sollen, ist damit nicht im Einzelnen beantwortet; es ist eine Frage, die in gemischten Familien in Deutschland häufig vorkommt und hier als offene Frage geführt wird. Buḫārī 2738 schließlich begründet, warum das Ordnen der eigenen Angelegenheiten nicht bis zum Sterbebett aufgeschoben werden sollte: Dort fehlt oft die Kraft dazu.",
+  "new": "Buḫārī 1356 zeigt, dass der Prophet ﷺ auch einen kranken nichtmuslimischen Jungen besuchte. Wie Muslime heute nichtmuslimische Angehörige am Sterbebett begleiten sollen, ist damit nicht im Einzelnen beantwortet; es ist eine Frage, die in gemischten Familien in Deutschland häufig vorkommt und hier als offene Frage geführt wird. Buḫārī 2738: Wer etwas zu vermachen hat, soll keine zwei Nächte verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-begleitung-sterbender:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "sectionIndex": 7,
+  "sectionTitle": "Praktische Bedeutung für Muslime in Deutschland",
+  "old": "Am Krankenbett kannst du das Gebet aus Buḫārī 5675 sprechen, leise oder gemeinsam mit dem Kranken. Gegen Ende des Lebens tritt das sanfte Erinnern an „Lā ilāha illā llāh“ hinzu, ohne Druck und ohne den Sterbenden zu ermüden. Gute Worte, Hoffnung auf Allahs Barmherzigkeit und ruhige Anwesenheit sind wichtiger als eine bestimmte Form. Wenn du unsicher bist, bitte einen Imam oder eine muslimische Seelsorgerin dazu.",
+  "new": "Am Krankenbett kannst du das Gebet aus Buḫārī 5675 sprechen, leise oder gemeinsam mit dem Kranken. Gegen Ende des Lebens tritt das sanfte Erinnern an „Lā ilāha illā llāh“ hinzu, ohne Druck und ohne den Sterbenden zu ermüden. Wenn du unsicher bist, bitte einen Imam oder eine muslimische Seelsorgerin dazu.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:summary"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "summary",
+  "old": "Tränen und ein trauerndes Herz sind nach Buḫārī und Muslim Barmherzigkeit; der Prophet ﷺ selbst weinte. Abgelehnt wird die Totenklage mit Schlagen, Zerreißen der Kleider und Klagerufen. Qurʾān, Ibn Kaṯīr und Sunna geben Worte für den Verlust und ein Vorbild für Beileid; eine unter den Gefährten umstrittene Aussage wird offen dargestellt.",
+  "new": "Tränen und ein trauerndes Herz sind nach Buḫārī und Muslim Barmherzigkeit; der Prophet ﷺ selbst weinte. Abgelehnt wird die Totenklage mit Schlagen, Zerreißen der Kleider und Klagerufen. Qurʾān, Ibn Kaṯīr und Sunna geben Worte für den Verlust und überlieferte Worte des Beileids (Buḫārī 1284); eine unter den Gefährten umstrittene Aussage wird offen dargestellt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Einige Begriffe helfen, das Thema zu ordnen. Ṣabr bedeutet Geduld oder Standhaftigkeit. Ḥuzn ist die Trauer des Herzens. Niyāḥa bezeichnet die Totenklage, also lautes, oft ritualisiertes Klagen mit Rufen, Schlagen und Zerreißen der Kleider. Taʿziya ist das Trösten der Hinterbliebenen, das Beileid. Iḥdād schließlich bezeichnet eine äußere Trauerzeit, in der man auf Schmuck und Duft verzichtet.",
+  "new": "Einige Begriffe helfen, das Thema zu ordnen. Ṣabr bedeutet Geduld oder Standhaftigkeit. Ḥuzn ist die Trauer des Herzens. Niyāḥa bezeichnet die Totenklage, also lautes, oft ritualisiertes Klagen mit Rufen, Schlagen und Zerreißen der Kleider. Taʿziya ist das Trösten der Hinterbliebenen, das Beileid. Iḥdād schließlich bezeichnet eine äußere Trauerzeit, in der man u. a. auf Duft verzichtet (Buḫārī 1280).",
+  "refsAdd": [
+   "B1294",
+   "B1280"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Die wichtigste Unterscheidung in den Quellen ist die zwischen innerer Trauer und äußerem Verhalten. Tränen und ein trauerndes Herz werden nicht getadelt, sondern als Barmherzigkeit beschrieben. Kritisch gesehen wird, was die Zunge sagt und was der Körper tut, wenn Trauer in Anklage gegen Allah, in Selbstverletzung oder in inszenierte Klage umschlägt. Geduld heißt in diesem Sinn nicht Gefühllosigkeit, sondern die Fähigkeit, im Schmerz bei Allah zu bleiben.",
+  "new": "Die wichtigste Unterscheidung in den Quellen ist die zwischen innerer Trauer und äußerem Verhalten. Tränen und ein trauerndes Herz werden nicht getadelt, sondern als Barmherzigkeit beschrieben. Kritisch gesehen wird, was die Zunge sagt und was der Körper tut, wenn Trauer in Anklage gegen Allah, in Selbstverletzung oder in inszenierte Klage umschlägt.",
+  "refsAdd": [
+   "B1303",
+   "B1304",
+   "B1284"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:sunnah:6"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 5,
+  "sectionIndex": 4,
+  "sectionTitle": "Überlieferungen aus Buḫārī und Muslim",
+  "old": "Klar abgelehnt wird die Totenklage. Nach ʿAbdullāh b. Masʿūd gehört nicht zu den Muslimen, wer sich auf die Wangen schlägt, die Kleider zerreißt und mit den Rufen der vorislamischen Zeit ruft (Buḫārī 1294). Abū Mālik al-Ašʿarī überliefert, dass die Totenklage zu vier Bräuchen der vorislamischen Zeit gehört, die Menschen in der Gemeinschaft nur schwer ablegen, und dass der Klagefrau, die vor ihrem Tod nicht bereut, eine schwere Strafe angekündigt ist (Muslim 934). Umm Salama selbst berichtet, dass sie nach dem Tod ihres Mannes, der als Fremder in einem fremden Land gestorben war, ihn so beweinen wollte, dass man davon spricht. Als eine Frau kam, um ihr dabei zu helfen, hielt der Prophet ﷺ diese auf, und Umm Salama ließ davon ab (Muslim 922).",
+  "new": "Klar abgelehnt wird die Totenklage. Nach ʿAbdullāh b. Masʿūd gehört nicht zu den Muslimen, wer sich auf die Wangen schlägt, die Kleider zerreißt und mit den Rufen der vorislamischen Zeit ruft (Buḫārī 1294). Abū Mālik al-Ašʿarī überliefert, dass die Totenklage zu vier Bräuchen der vorislamischen Zeit gehört, die Menschen in der Gemeinschaft nicht ablegen, und dass der Klagefrau, die vor ihrem Tod nicht bereut, eine schwere Strafe angekündigt ist (Muslim 934). Umm Salama selbst berichtet, dass sie nach dem Tod ihres Mannes, der als Fremder in einem fremden Land gestorben war, ihn so beweinen wollte, dass man davon spricht. Als eine Frau kam, um ihr dabei zu helfen, hielt der Prophet ﷺ diese auf und sagte: ‚Willst du den Satan in ein Haus bringen, aus dem Allah ihn zweimal vertrieben hat?‘, und Umm Salama ließ davon ab (Muslim 922).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:sunnah:7"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 6,
+  "sectionIndex": 4,
+  "sectionTitle": "Überlieferungen aus Buḫārī und Muslim",
+  "old": "Zur äußeren Trauerzeit überliefert Zainab bint Abī Salama, dass Umm Ḥabība am dritten Tag nach dem Tod ihres Vaters Duft auftrug und dazu den Propheten ﷺ zitierte: Einer gläubigen Frau ist es nicht erlaubt, um einen Verstorbenen länger als drei Tage Trauer zu halten, außer um ihren Ehemann, um den sie vier Monate und zehn Tage trauert (Buḫārī 1280). Für Eltern, die Kinder verlieren, überliefert Anas: Keinem Muslim sterben drei Kinder vor der Reife, ohne dass Allah ihn kraft Seiner Barmherzigkeit für sie ins Paradies eintreten lässt (Buḫārī 1248). Und ʿĀʾiša ließ, wenn in ihrer Familie jemand gestorben war, für die Angehörigen talbīna kochen, weil der Prophet ﷺ gesagt habe, sie stärke das Herz und nehme etwas von der Traurigkeit (Buḫārī 5417).",
+  "new": "Zur äußeren Trauerzeit überliefert Zainab bint Abī Salama, dass Umm Ḥabība am dritten Tag nach dem Tod ihres Vaters Duft auftrug und dazu den Propheten ﷺ zitierte: Einer gläubigen Frau ist es nicht erlaubt, um einen Verstorbenen länger als drei Tage Trauer zu halten, außer um ihren Ehemann, um den sie vier Monate und zehn Tage trauert (Buḫārī 1280). Für Eltern, die Kinder verlieren, überliefert Anas: Keinem Muslim sterben drei Kinder vor der Reife, ohne dass Allah ihn kraft Seiner Barmherzigkeit für sie ins Paradies eintreten lässt (Buḫārī 1248). Und ʿĀʾiša ließ, wenn in ihrer Familie jemand gestorben war, für die Angehörigen talbīna kochen, weil der Prophet ﷺ gesagt habe, sie stärke das Herz des Kranken und nehme etwas von der Traurigkeit (Buḫārī 5417).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Buḫārī 1303 und 1304 ziehen die Grenze nicht zwischen Weinen und Nichtweinen, sondern zwischen Herz und Zunge. Tränen und Trauer sind Barmherzigkeit; entscheidend ist, was gesagt wird. „Wir sagen nur, was unserem Herrn gefällt“ ist dabei kein Schweigegebot, sondern ein Maßstab: Klage vor Allah, wie bei Yaʿqūb, ist erlaubt; Worte, die Allah anklagen oder Unheil herbeirufen, sind es nicht.",
+  "new": "Buḫārī 1303 und 1304 ziehen die Grenze nicht zwischen Weinen und Nichtweinen, sondern zwischen Herz und Zunge. Tränen und Trauer sind Barmherzigkeit; entscheidend ist, was gesagt wird. Yaʿqūb klagt seinen Kummer Allah (12:86).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Buḫārī 1284 kann als Vorbild für Beileid gelesen werden. Es enthält drei Elemente: Worte über Allahs Verfügung („Ihm gehört, was Er nimmt und was Er gibt“), eine Ermutigung zur Geduld und zur Hoffnung auf Lohn, und persönliche Anteilnahme, die bis zu eigenen Tränen reicht. Buḫārī 1283 ergänzt, dass man Trauernden behutsam begegnen soll: Der Prophet ﷺ tadelte die Frau nicht für ihre schroffe Antwort, sondern sprach mit ihr, als sie zu ihm kam.",
+  "new": "In Buḫārī 1284 ließ der Prophet ﷺ seiner Tochter ausrichten: Allah gehört, was Er nimmt und was Er gibt; sie möge geduldig sein und auf Lohn hoffen. Er ging selbst hin, und ihm flossen die Tränen. In Buḫārī 1283 sprach er mit der Frau, als sie zu ihm kam.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung",
+  "old": "Die Überlieferungen zur Totenklage richten sich gegen eine bestimmte, ritualisierte Form des Klagens. Muslim 934 betont zugleich die Möglichkeit der Reue. Muslim 922 ist für Muslime in der Fremde besonders sprechend: Umm Salama begründete ihren Wunsch nach einer aufsehenerregenden Klage damit, dass ihr Mann als Fremder in einem fremden Land gestorben sei. Gerade dieses Gefühl, die Trauer müsse sichtbar sein, weil man fern der Heimat ist, kennen viele Familien in Deutschland.",
+  "new": "Die Überlieferungen zur Totenklage richten sich gegen eine bestimmte, ritualisierte Form des Klagens. Muslim 934 betont zugleich die Möglichkeit der Reue.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:auffassungen:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "sectionIndex": 6,
+  "sectionTitle": "Unterschiedliche Auffassungen",
+  "old": "Wie spätere Gelehrte diese Überlieferungen miteinander vereinbaren, wurde im Rahmen dieser Recherche nicht mit Werkangaben erfasst und wird hier nicht entschieden. Für die Praxis ist unstrittig, was beide Seiten voraussetzen: Die Totenklage wird abgelehnt, das stille Weinen nicht. Offen ist auch, welche Pflichten die Trauerzeit nach Buḫārī 1280 im Einzelnen umfasst; dazu wurden keine Positionen der Rechtsschulen mit Werkangabe erfasst.",
+  "new": "Wie spätere Gelehrte diese Überlieferungen miteinander vereinbaren, wurde im Rahmen dieser Recherche nicht mit Werkangaben erfasst und wird hier nicht entschieden. Offen ist auch, welche Pflichten die Trauerzeit nach Buḫārī 1280 im Einzelnen umfasst; dazu wurden keine Positionen der Rechtsschulen mit Werkangabe erfasst.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "sectionIndex": 7,
+  "sectionTitle": "Praktische Bedeutung für Muslime in Deutschland",
+  "old": "In Deutschland leben Familien oft weit verteilt. Beileid wird deshalb häufig telefonisch, per Nachricht oder in einem Brief ausgesprochen. Die Sunna gibt dafür einfache Worte: dass Allah gehört, was Er nimmt und was Er gibt, die Bitte um Geduld und die Hoffnung auf Lohn. Wenn du Trauernde besuchst, musst du nicht lange bleiben und nicht viel sagen. Anwesenheit, ein Bittgebet und praktische Hilfe – Essen, Kinderbetreuung, Behördengänge – sind oft wertvoller als viele Worte.",
+  "new": "In Deutschland leben Familien oft weit verteilt. Beileid wird deshalb häufig telefonisch, per Nachricht oder in einem Brief ausgesprochen. In Buḫārī 1284 lauten die überlieferten Worte: dass Allah gehört, was Er nimmt und was Er gibt, die Bitte um Geduld und die Hoffnung auf Lohn. Wenn du Trauernde besuchst, musst du nicht lange bleiben und nicht viel sagen. Anwesenheit, ein Bittgebet und praktische Hilfe – Essen, Kinderbetreuung, Behördengänge – sind oft wertvoller als viele Worte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-geduld-trauer-beileid:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-geduld-trauer-beileid",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "sectionIndex": 7,
+  "sectionTitle": "Praktische Bedeutung für Muslime in Deutschland",
+  "old": "Lebst du in einer Familie, in der laute Klage oder große, teure Trauerfeiern erwartet werden, kannst du dich auf die belegten Quellen stützen, um sanft einen anderen Weg zu gehen. Argumentiere dabei nicht mit Vorwürfen, sondern mit dem Vorbild des Propheten ﷺ, der weinte und zugleich nur sagte, was Allah gefällt.",
+  "new": "Die einschlägigen Überlieferungen sind Buḫārī 1303, 1294 und Muslim 922.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur bot „streichen oder neutral“; neutrale Fassung gewählt (Refs B1303, B1294, M922 bereits vorhanden)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:summary"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "summary",
+  "old": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18), und sagt, dass selbst das Gewicht eines Stäubchens gesehen wird. Bukhari und Muslim stellen daneben die Hoffnung auf eine leichte Abrechnung und die besondere Bedeutung der Rechte anderer Menschen. Daraus folgt eine sehr praktische Vorsorge: Schulden, Anvertrautes und Konflikte zu Lebzeiten ordnen.",
+  "new": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18), und sagt, dass selbst das Gewicht eines Stäubchens gesehen wird. Bukhari und Muslim stellen daneben die Hoffnung auf eine leichte Abrechnung und die besondere Bedeutung der Rechte anderer Menschen. Wasiyya bietet dazu an, Schulden, Anvertrautes und offene Angelegenheiten festzuhalten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "App-Hinweis, keine religiöse Folgerung."
+ },
+ {
+  "opusIds": [
+   "meta:p25-f-rechenschaft:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-f-rechenschaft",
+  "field": "leadAnswer",
+  "old": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18). Al-Buḫārī und Muslim betonen die Rechte anderer Menschen. Daraus folgt eine praktische Vorsorge: Schulden, Anvertrautes und Konflikte zu Lebzeiten ordnen.",
+  "new": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18). Al-Buḫārī und Muslim betonen die Rechte anderer Menschen. Wasiyya bietet dazu an, Schulden, Anvertrautes und offene Angelegenheiten festzuhalten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "App-Hinweis, keine religiöse Folgerung."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "sectionIndex": 0,
+  "sectionTitle": "Einleitung",
+  "old": "Rechenschaft ist ein Wort, das bei vielen Menschen zunächst Unbehagen auslöst. Man denkt an Prüfung, an Fehler, vielleicht an Strafe. Im Qurʾān hat der Gedanke aber eine doppelte Seite: Er nimmt den Menschen ernst, weil sein Handeln zählt, und er lädt ihn ein, sein Leben jetzt zu ordnen, solange er noch handeln kann. Kein gutes Werk ist zu klein, um gesehen zu werden, und niemandem geschieht Unrecht.",
+  "new": "Rechenschaft ist ein Wort, das bei vielen Menschen zunächst Unbehagen auslöst. Man denkt an Prüfung, an Fehler, vielleicht an Strafe. Kein gutes Werk ist zu klein, um gesehen zu werden, und niemandem geschieht Unrecht.",
+  "refsAdd": [
+   "Q99:7",
+   "Q21:47"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Der islamische Glaube an den Jüngsten Tag umfasst die Überzeugung, dass jeder Mensch vor Allah für sein Leben einsteht. Das betrifft die Beziehung zu Allah, etwa Gebet und Fasten, ebenso wie die Beziehung zu anderen Menschen: Ehrlichkeit, Rücksicht, Zuverlässigkeit bei Schulden und Versprechen. Rechenschaft heißt dabei nicht, dass der Mensch fehlerlos sein müsste. Sie heißt, dass sein Handeln Gewicht hat.",
+  "new": "Der islamische Glaube an den Jüngsten Tag umfasst die Überzeugung, dass jeder Mensch vor Allah für sein Leben einsteht. Das betrifft die Beziehung zu Allah, etwa Gebet und Fasten, ebenso wie die Beziehung zu anderen Menschen: Ehrlichkeit, Rücksicht, Zuverlässigkeit bei Schulden und Versprechen.",
+  "refsAdd": [
+   "Q17:13",
+   "Q17:14",
+   "M2581"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Im Deutschen wird oft nur von der „Abrechnung“ gesprochen. Die Quellen zeigen aber mehrere Bilder nebeneinander: das Buch der Taten, das jeder Mensch erhält, die gerechten Waagen, die persönliche Begegnung mit Allah ohne Vermittler und die Unterscheidung zwischen einem bloßen Vorlegen der Taten und einer genauen Nachprüfung. Diese Bilder ergänzen sich.",
+  "new": "Im Deutschen wird oft nur von der „Abrechnung“ gesprochen. Die Quellen zeigen aber mehrere Bilder nebeneinander: das Buch der Taten, das jeder Mensch erhält, die gerechten Waagen, die persönliche Begegnung mit Allah ohne Vermittler und die Unterscheidung zwischen einem bloßen Vorlegen der Taten und einer genauen Nachprüfung.",
+  "refsAdd": [
+   "Q17:13",
+   "Q21:47",
+   "B6539",
+   "B6537"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:thema:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "sectionIndex": 1,
+  "sectionTitle": "Worum es geht",
+  "old": "Für das tägliche Leben folgt daraus vor allem eine Haltung: Prüf dich selbst, bevor du geprüft wirst. Diese Selbstprüfung ist kein Grund zur Verzweiflung. Sie ist eine Gelegenheit, Unrecht wiedergutzumachen, Schulden zu ordnen und um Verzeihung zu bitten, solange das möglich ist.",
+  "new": "Ibn Kaṯīr fasst 59:18 so zusammen: Rechnet mit euch selbst ab, bevor mit euch abgerechnet wird.",
+  "refsAdd": [
+   "T59:18"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:quran:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 2,
+  "sectionIndex": 2,
+  "sectionTitle": "Was der Qurʾān sagt",
+  "old": "Sure 17 beschreibt das Buch der Taten: „Jedem Menschen haben Wir sein Vorzeichen an seinem Hals befestigt. Und am Tag der Auferstehung bringen Wir ihm ein Buch heraus, das er aufgeschlagen vorfinden wird:“ Und weiter: „Lies dein Buch! Du selbst genügst heute als Abrechner über dich.“ Der Mensch wird also nicht mit fremden Vorwürfen konfrontiert, sondern mit seinem eigenen Leben.",
+  "new": "Sure 17 beschreibt das Buch der Taten: „Jedem Menschen haben Wir sein Vorzeichen an seinem Hals befestigt. Und am Tag der Auferstehung bringen Wir ihm ein Buch heraus, das er aufgeschlagen vorfinden wird:“ Und weiter: „Lies dein Buch! Du selbst genügst heute als Abrechner über dich.“",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:sunnah:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 2,
+  "sectionIndex": 4,
+  "sectionTitle": "Überlieferungen aus Bukhari und Muslim",
+  "old": "Bukhari 4962 enthält die Aussage, über die der Prophet ﷺ sonst nichts Besonderes offenbart bekommen habe, stehe dieser einzigartige, umfassende Vers: 99:7–8. Bukhari 7563 nennt zwei kurze Worte, die leicht auf der Zunge und schwer auf der Waage sind: subḥāna llāhi wa bi-ḥamdihī, subḥāna llāhi l-ʿaẓīm.",
+  "new": "Nach Buḫārī 4962 sagte der Prophet ﷺ auf die Frage nach Eseln, darüber sei ihm nichts offenbart worden außer diesem einzigartigen, umfassenden Vers: 99:7–8. Bukhari 7563 nennt zwei kurze Worte, die leicht auf der Zunge und schwer auf der Waage sind: subḥāna llāhi wa bi-ḥamdihī, subḥāna llāhi l-ʿaẓīm.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung der Überlieferungen",
+  "old": "Die Überlieferungen halten zwei Wahrheiten zusammen. Einerseits wird nichts vergessen, auch nicht eine halbe Dattel oder ein kurzes Wort des Lobpreises. Andererseits hofft der Gläubige nicht auf eine lückenlose eigene Bilanz, sondern auf Allahs Nachsicht: Die leichte Abrechnung ist nach dem Hadith ʿĀʾišas ein bloßes Vorlegen, keine genaue Nachprüfung. Gerade diese Spannung bewahrt vor Gleichgültigkeit ebenso wie vor Verzweiflung.",
+  "new": "Nach Buḫārī 6539 soll man sich vor dem Feuer schützen, und sei es mit einer halben Dattel; nach Buḫārī 6537 ist die leichte Abrechnung ein bloßes Vorlegen der Taten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung der Überlieferungen",
+  "old": "Auffällig ist, wie stark die Rechte anderer Menschen gewichtet werden. Der „Bankrotte“ in Muslim 2581 hat Gebet, Fasten und Zakat vorzuweisen und verliert trotzdem, weil er anderen Unrecht getan hat. Bukhari 2449 zieht daraus die praktische Folgerung: Unrecht soll zu Lebzeiten bereinigt werden, solange ein Ausgleich mit Geld, Worten oder Taten noch möglich ist.",
+  "new": "Der „Bankrotte“ in Muslim 2581 hat Gebet, Fasten und Zakat vorzuweisen und verliert trotzdem, weil er anderen Unrecht getan hat. Nach Buḫārī 2449 soll Unrecht heute bereinigt werden, bevor ein Tag kommt, an dem es weder Dinar noch Dirham gibt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-rechenschaft:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-rechenschaft",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "sectionIndex": 5,
+  "sectionTitle": "Bedeutung und Einordnung der Überlieferungen",
+  "old": "Dass der Prophet ﷺ 59:18 gerade bei einem Spendenaufruf rezitierte, zeigt, wie konkret der Vers gemeint ist. Zu dem, „was man vorausschickt“, gehört die Hilfe für Menschen in Not, nicht allein die Frömmigkeit im engeren Sinn. Ibn Kaṯīr stellt diesen Bericht an den Anfang seiner Erklärung.",
+  "new": "Nach Muslim 1017a rezitierte der Prophet ﷺ 59:18 bei einem Spendenaufruf. Ibn Kaṯīr stellt diesen Bericht an den Anfang seiner Erklärung.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:differingOpinions"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "differingOpinions",
+  "old": "Die Hadithe nennen drei, fünf, sieben oder mehr Waschungen nach Ermessen der Waschenden. Welche Zahl verpflichtend ist, wer waschen darf (gleiches Geschlecht, Ehepartner, nahe Verwandte, Kinder) und wie viele Tücher für Frauen vorgesehen sind, beantworten die Rechtsschulen unterschiedlich. Diese Positionen sind in den zugelassenen Quellen nicht belegt und bleiben offene Fragen.",
+  "new": "Die Hadithe nennen drei, fünf, sieben oder mehr Waschungen nach Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Welche Zahl verpflichtend ist, wer waschen darf und wie viele Tücher für Frauen vorgesehen sind, regeln die hier ausgewerteten Quellen nicht; diese Fragen bleiben offen und gehören zu Gelehrten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Was Ghusl und Kafan sind",
+  "old": "Ghusl bezeichnet hier die rituelle Ganzwaschung des Verstorbenen. Sie unterscheidet sich von der alltäglichen Körperpflege: Sie geschieht mit Absicht, in einer bestimmten Reihenfolge, mit Wasser und einem reinigenden Zusatz, und meist in mehreren Durchgängen. Kafan ist das Leichentuch, in das der Verstorbene nach der Waschung gehüllt wird. Es besteht in der Überlieferung aus schlichten, weißen Stoffbahnen. Beides geschieht vor dem Totengebet und der Beisetzung.",
+  "new": "Ghusl bezeichnet hier die Ganzwaschung des Verstorbenen mit Wasser und Sidr, in mehreren Durchgängen und beginnend mit der rechten Seite und den Stellen der Gebetswaschung (Buḫārī 1253, 1255). Kafan ist das Leichentuch, in das der Verstorbene nach der Waschung gehüllt wird; der Prophet wurde in drei weiße Tücher gehüllt (Buḫārī 1273).",
+  "refsAdd": [
+   "B1253",
+   "B1255",
+   "B1273"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "refsAdd = im neuen Text genannte Belege (alle in sources)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "sectionIndex": 1,
+  "sectionTitle": "Was Ghusl und Kafan sind",
+  "old": "Entscheidend ist die Haltung, mit der das geschieht. Waschung und Einhüllen sind kein Schauspiel und kein Anlass für Aufwand oder Prestige. Sie sind ein Dienst an einem Menschen, der sich selbst nicht mehr helfen kann. Deshalb wird in Gemeinden großer Wert auf Diskretion gelegt: Der Körper bleibt bedeckt, nur die nötigen Personen sind anwesend, und was man dabei sieht, wird nicht weitererzählt. Diese Haltung ist in vielen Gemeinden selbstverständlich; einzelne Regeln dazu sind in den hier geprüften Hadithen allerdings nicht ausdrücklich überliefert und werden im Abschnitt zu offenen Fragen genannt.",
+  "new": "In vielen Gemeinden wird bei der Waschung auf Diskretion geachtet: Der Körper bleibt bedeckt, nur die nötigen Personen sind anwesend, und was man sieht, wird nicht weitererzählt. Diese Gepflogenheit ist in den hier geprüften Hadithen nicht ausdrücklich überliefert.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "sectionIndex": 2,
+  "sectionTitle": "Qurʾān: die Würde des Menschen",
+  "old": "Ob und wie aus dieser allgemeinen Ehrung des Menschen Folgerungen für den Umgang mit Verstorbenen gezogen werden, ist eine Frage der Auslegung. Viele Muslime empfinden den sorgfältigen Umgang mit dem Körper eines Verstorbenen als Ausdruck dieser Würde. Diese Verbindung ist jedoch eine redaktionelle Einordnung und keine Aussage des Verses selbst.",
+  "new": "Der Vers selbst nennt Waschung und Leichentuch nicht.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Laut Begründung „Rest streichen“: Absatz auf den Korrektursatz reduziert."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:tafsir:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 2,
+  "sectionIndex": 3,
+  "sectionTitle": "Erläuterung bei Ibn Kaṯīr",
+  "old": "Wer den Vers im Zusammenhang mit der Janāza anführt, sollte deshalb deutlich machen, dass es sich um eine allgemeine Grundlage handelt und nicht um eine Anweisung zur Waschung. Die eigentlichen Regeln von Ghusl und Kafan stammen aus der Sunna.",
+  "new": "Die Einzelheiten zu Ghusl und Kafan in diesem Artikel stammen aus den Hadithen bei al-Buḫārī und Muslim.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:sunnah:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 3,
+  "sectionIndex": 4,
+  "sectionTitle": "Die Überlieferungen zur Waschung und zum Leichentuch",
+  "old": "Ǧābir ibn ʿAbdallāh überliefert, dass der Prophet in einer Predigt einen Gefährten erwähnte, der in einem unzureichenden Tuch und nachts bestattet worden war. Er missbilligte das, außer im Notfall, und sagte: Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen (Muslim 943).",
+  "new": "Ǧābir ibn ʿAbdallāh überliefert, dass der Prophet in einer Predigt einen Gefährten erwähnte, der in einem unzureichenden Tuch und nachts bestattet worden war. Er missbilligte, dass jemand nachts bestattet wird, bevor über ihn gebetet werden konnte, außer wenn man dazu gezwungen ist, und sagte: Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen (Muslim 943).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "sectionIndex": 5,
+  "sectionTitle": "Was diese Berichte bedeuten",
+  "old": "Aus den Berichten von Umm ʿAṭiyya ergibt sich ein klares Bild der Waschung: gründlich und ohne Hast, mit Wasser und einem reinigenden Zusatz, in ungerader Zahl, beginnend mit der rechten Seite und den Stellen der Gebetswaschung, zuletzt mit einem Duft wie Kampfer. Auffällig ist, dass der Prophet die Zahl nicht starr festlegte, sondern den Waschenden ein Ermessen ließ („oder öfter, wenn ihr es für nötig haltet“). Die Regeln dienen der Sorgfalt, nicht der Pedanterie (Buḫārī 1253, 1254; Muslim 939a, 939e).",
+  "new": "Nach den Berichten von Umm ʿAṭiyya wird mit Wasser und Sidr gewaschen, in ungerader Zahl, beginnend mit der rechten Seite und den Stellen der Gebetswaschung, zuletzt mit Kampfer. Die Zahl der Waschungen legte der Prophet nicht starr fest: „oder öfter, wenn ihr es für nötig haltet“ (Buḫārī 1253, 1254; Muslim 939a, 939e).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "sectionIndex": 5,
+  "sectionTitle": "Was diese Berichte bedeuten",
+  "old": "In diesen Berichten waschen Frauen eine Frau, und der Prophet gibt Anweisungen von außen. Daraus wird in der Praxis oft abgeleitet, dass gleichgeschlechtliche Personen waschen. Die hier geprüften Hadithe enthalten jedoch keine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht. Diese Fragen bleiben deshalb offen und gehören zu den Gelehrten.",
+  "new": "In diesen Berichten waschen Frauen eine Frau, und der Prophet gibt Anweisungen von außen. Die hier geprüften Hadithe enthalten keine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht. Diese Fragen bleiben offen und gehören zu den Gelehrten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "sectionIndex": 5,
+  "sectionTitle": "Was diese Berichte bedeuten",
+  "old": "Beim Leichentuch stehen Schlichtheit und Sorgfalt nebeneinander. Der Prophet wurde in drei einfache weiße Tücher gehüllt; das kostbare Gewand blieb ungenutzt und wurde gespendet (Buḫārī 1273; Muslim 941a). Zugleich verlangte er, dass das Tuch „gut“ sei, also ausreichend und würdig (Muslim 943). Ein teures Leichentuch ist demnach nicht verlangt; ein nachlässiges ist nicht erwünscht. Dass die Tochter des Propheten in sein eigenes Hüfttuch gehüllt wurde, zeigt außerdem die persönliche Zuwendung, die in dieser Handlung liegen kann.",
+  "new": "Der Prophet wurde in drei weiße Tücher gehüllt; das kostbare Gewand blieb ungenutzt und wurde gespendet (Buḫārī 1273; Muslim 941a). Zugleich sagte er: Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen (Muslim 943). Die Tochter des Propheten wurde in sein eigenes Hüfttuch gehüllt (Buḫārī 1253).",
+  "refsAdd": [
+   "B1253"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "refsAdd B1253 = im neuen Text genannter Beleg (in sources)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "sectionIndex": 5,
+  "sectionTitle": "Was diese Berichte bedeuten",
+  "old": "Die Sonderfälle zeigen, dass die Regeln Zusammenhänge kennen. Der verstorbene Pilger wurde gewaschen, aber nicht parfümiert und mit unbedecktem Kopf bestattet, weil er im Weihezustand starb (Buḫārī 1265). Die Gefallenen von Uḥud wurden nicht gewaschen (Buḫārī 1346, 1353). Wie diese Fälle auf heutige Situationen übertragen werden – etwa auf Unfallopfer, Verstorbene nach einer Obduktion oder bei Infektionskrankheiten –, lässt sich aus den Berichten allein nicht ableiten; das ist Aufgabe der Gelehrten.",
+  "new": "Der verstorbene Pilger wurde gewaschen, aber nicht parfümiert und mit unbedecktem Kopf bestattet; als Grund nennt der Prophet, dass er am Tag der Auferstehung als Pilger auferweckt wird (Buḫārī 1265). Die Gefallenen von Uḥud wurden nicht gewaschen (Buḫārī 1346, 1353). Wie diese Fälle auf heutige Situationen übertragen werden, etwa auf Unfallopfer, nach einer Obduktion oder bei Infektionskrankheiten, beantworten diese Berichte nicht; das ist Aufgabe der Gelehrten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:auffassungen:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "sectionIndex": 6,
+  "sectionTitle": "Unterschiedliche Auffassungen",
+  "old": "Die Hadithe selbst zeigen eine Spannweite: drei, fünf, sieben oder mehr Waschungen, nach dem Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Welche Zahl verpflichtend und welche empfohlen ist, wer waschen darf, ob Ehepartner einander waschen dürfen und wie viele Tücher für Frauen vorgesehen sind, wird in der Rechtsliteratur der Schulen unterschiedlich beantwortet. Diese Positionen konnten für diesen Entwurf nicht aus den zugelassenen Quellen belegt werden. Sie werden deshalb nicht dargestellt, sondern als offene Fragen an Gelehrte geführt.",
+  "new": "Die Hadithe selbst zeigen eine Spannweite: drei, fünf, sieben oder mehr Waschungen, nach dem Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Welche Zahl verpflichtend und welche empfohlen ist, wer waschen darf, ob Ehepartner einander waschen dürfen und wie viele Tücher für Frauen vorgesehen sind, beantworten die hier ausgewerteten Quellen nicht. Diese Fragen werden als offene Fragen an Gelehrte geführt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-ghusl-kafan:amanah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 1,
+  "sectionIndex": 9,
+  "sectionTitle": "Bezug zur Vorsorge in Wasiyya",
+  "old": "Solche Wünsche wirken nur, wenn die Familie sie kennt. Ein ruhiges Familiengespräch zu Lebzeiten, in dem du etwa sagst „Ich möchte, dass meine Schwester dabei ist“ oder „Bitte überlasst es dem Waschteam“, erspart Angehörigen später schwierige Entscheidungen. Im Familienbrief kannst du ergänzen, dass kein Aufwand für ein teures Leichentuch nötig ist, ganz im Sinne der Überlieferung über das Leichentuch des Propheten.",
+  "new": "Solche Wünsche wirken nur, wenn die Familie sie kennt. Ein ruhiges Familiengespräch zu Lebzeiten, in dem du etwa sagst „Ich möchte, dass meine Schwester dabei ist“ oder „Bitte überlasst es dem Waschteam“, erspart Angehörigen später schwierige Entscheidungen. Im Familienbrief kannst du ergänzen, dass kein Aufwand für ein teures Leichentuch nötig ist. Der Prophet wurde in drei schlichte weiße Tücher gehüllt (Buḫārī 1273; Muslim 941a).",
+  "refsAdd": [
+   "B1273",
+   "M941a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "refsAdd = im neuen Text genannte Belege (in sources)."
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:differingOpinions"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "differingOpinions",
+  "old": "Zu mehreren Fragen liegen Berichte vor, die unterschiedlich gewichtet werden: Frauen und Trauerzug (Buḫārī 1278 „nicht streng“), Gebet in Abwesenheit (Buḫārī 1245) und Umbettung (Buḫārī 1351/1352). Zu Obduktion, Sarg, Feuerbestattung, Überführung, Waschung durch Ehepartner und Trauerzeit von Männern sind in den zugelassenen Quellen keine ausdrücklichen Aussagen enthalten; die Positionen der Rechtsschulen konnten hier nicht belegt werden und bleiben offene Fragen.",
+  "new": "Zu mehreren Fragen liegen Berichte vor, deren Tragweite die hier ausgewerteten Quellen nicht abschließend klären: Frauen und Trauerzug (Buḫārī 1278 „nicht streng“), Gebet in Abwesenheit (Buḫārī 1245) und Umbettung (Buḫārī 1351, 1352). Zu Obduktion, Sarg, Feuerbestattung, Überführung, Waschung durch Ehepartner und Trauerzeit von Männern enthalten die zugelassenen Quellen keine ausdrücklichen Aussagen; diese Fragen bleiben offen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10400"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 1,
+  "sectionTitle": "Was sollen Angehörige unmittelbar nach dem Tod tun?",
+  "old": "Der ausführlichste Bericht stammt von Umm Salama: Als ihr Mann Abū Salama gestorben war, schloss der Prophet ihm die Augen und sagte, der Blick folge der Seele, wenn sie genommen wird. Als Angehörige laut klagten, bat er sie, für sich nur Gutes zu erbitten, weil die Engel zu dem Gesagten „Āmīn“ sprechen, und betete dann für den Verstorbenen um Vergebung, einen hohen Rang, Fürsorge für die Hinterbliebenen und ein weites, helles Grab (Muslim 920a). Für den Moment der Nachricht nennt der Qurʾān die Worte der Standhaften: „Wir gehören Allah, und zu Ihm kehren wir zurück“ (Sure 2, Vers 156); Ibn Kaṯīr erklärt, dass dieser Satz tröstet, weil der Mensch weiß, dass er Allah gehört und bei Ihm nichts verloren geht. Praktisch heißt das: die Augen schließen, ruhig bleiben, für den Verstorbenen bitten, keine harten Worte sprechen und dann in Ruhe die Gemeinde oder einen Bestatter benachrichtigen.",
+  "new": "Der ausführlichste Bericht stammt von Umm Salama: Als ihr Mann Abū Salama gestorben war, schloss der Prophet ihm die Augen und sagte, der Blick folge der Seele, wenn sie genommen wird. Als Angehörige laut klagten, bat er sie, für sich nur Gutes zu erbitten, weil die Engel zu dem Gesagten „Āmīn“ sprechen, und betete dann für den Verstorbenen um Vergebung, einen hohen Rang, Fürsorge für die Hinterbliebenen und ein weites, helles Grab (Muslim 920a). Für den Moment der Nachricht nennt der Qurʾān die Worte der Standhaften: „Wir gehören Allah, und zu Ihm kehren wir zurück“ (Sure 2, Vers 156); Ibn Kaṯīr erklärt, dass dieser Satz tröstet, weil der Mensch weiß, dass er Allah gehört und bei Ihm nichts verloren geht. Nach diesem Bericht schloss der Prophet die Augen, bat die Angehörigen, nur Gutes zu sprechen, und bat für den Verstorbenen (Muslim 920a). Danach kann die Familie in Ruhe die Gemeinde oder einen Bestatter benachrichtigen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Nur die Korrektur umgesetzt. Die Begründung empfiehlt zusätzlich „Fürsorge für die Hinterbliebenen“ → „einen guten Nachfolger für seine Hinterbliebenen“; nicht umgesetzt, da nicht Teil der Korrekturspalte – Owner/Strang C entscheiden."
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10415"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 2,
+  "sectionTitle": "Wie schnell muss bestattet werden?",
+  "old": "Der Prophet sagte, man solle sich mit dem Verstorbenen beeilen: War er rechtschaffen, bringe man ihn zu etwas Gutem; war er es nicht, lege man eine Last von den eigenen Schultern ab (Buḫārī 1315; Muslim 944a). Eine Stundenzahl nennt der Hadith nicht. Gemeint ist, die Bestattung nicht ohne Grund hinauszuschieben. Zugleich zeigt Muslim 943, dass Eile nicht auf Kosten des Gebets und der Sorgfalt gehen soll: Der Prophet missbilligte eine nächtliche Bestattung, bei der das Gebet nicht stattfinden konnte, außer im Notfall, und forderte ein gutes Leichentuch. Welche Gründe eine Verzögerung rechtfertigen – Behördenwege, Obduktion, Anreise naher Angehöriger –, beantworten diese Hadithe nicht; das ist eine Frage an Gelehrte.",
+  "new": "Der Prophet sagte, man solle sich mit dem Verstorbenen beeilen: War er rechtschaffen, bringe man ihn zu etwas Gutem; war er es nicht, lege man eine Last von den eigenen Schultern ab (Buḫārī 1315; Muslim 944a). Eine Stundenzahl nennt der Hadith nicht. Zugleich zeigt Muslim 943, dass Eile nicht auf Kosten des Gebets und der Sorgfalt gehen soll: Der Prophet missbilligte eine nächtliche Bestattung, bei der das Gebet nicht stattfinden konnte, außer im Notfall, und forderte ein gutes Leichentuch. Welche Gründe eine Verzögerung rechtfertigen – Behördenwege, Obduktion, Anreise naher Angehöriger –, beantworten diese Hadithe nicht; das ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10435"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 3,
+  "sectionTitle": "Wer darf den Verstorbenen waschen – auch der Ehepartner?",
+  "old": "Die ausführlichsten Berichte zur Waschung stammen von Umm ʿAṭiyya: Frauen wuschen eine verstorbene Tochter des Propheten, und er gab ihnen Anweisungen, sie drei-, fünfmal oder öfter mit Wasser und Sidr zu waschen und zuletzt Kampfer zu verwenden (Buḫārī 1253; Muslim 939a). Daraus wird in der Praxis meist abgeleitet, dass gleichgeschlechtliche Personen waschen. Eine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht, enthalten die hier geprüften Hadithe aus Buḫārī und Muslim jedoch nicht. Diese Frage bleibt deshalb offen und sollte mit einem Gelehrten oder dem Waschteam der Gemeinde besprochen werden. Wenn du einen Wunsch hast, kannst du ihn zu Lebzeiten festhalten.",
+  "new": "Die ausführlichsten Berichte zur Waschung stammen von Umm ʿAṭiyya: Frauen wuschen eine verstorbene Tochter des Propheten, und er gab ihnen Anweisungen, sie drei-, fünfmal oder öfter mit Wasser und Sidr zu waschen und zuletzt Kampfer zu verwenden (Buḫārī 1253; Muslim 939a). Eine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht, enthalten die hier geprüften Hadithe aus Buḫārī und Muslim jedoch nicht. Diese Frage bleibt deshalb offen und sollte mit einem Gelehrten oder dem Waschteam der Gemeinde besprochen werden. Wenn du einen Wunsch hast, kannst du ihn zu Lebzeiten festhalten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10449"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 4,
+  "sectionTitle": "Was gilt, wenn eine Obduktion angeordnet wird?",
+  "old": "Zur Obduktion gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Der Qurʾān betont allgemein: „Und Wir haben ja die Kinder Adams geehrt“ (Sure 17, Vers 70). Ibn Kaṯīr erklärt diese Ehrung mit der Gestalt, dem Verstand und der Versorgung des Menschen; eine Verbindung zum Umgang mit Verstorbenen zieht er an dieser Stelle nicht. Ob und unter welchen Voraussetzungen eine Obduktion religiös hinnehmbar ist und was danach für Waschung und Bestattung gilt, lässt sich aus den hier zugelassenen Quellen nicht beantworten. Das ist eine offene Frage an Gelehrte; Familien sollten sie im Ernstfall mit einem Imam besprechen. Fest steht nach der Sunna nur, dass die Bestattung nicht ohne Grund verzögert werden soll (Buḫārī 1315).",
+  "new": "Zur Obduktion gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Der Qurʾān betont allgemein: „Und Wir haben ja die Kinder Adams geehrt“ (Sure 17, Vers 70). Ibn Kaṯīr erklärt diese Ehrung mit der Gestalt, dem Verstand und der Versorgung des Menschen; eine Verbindung zum Umgang mit Verstorbenen zieht er an dieser Stelle nicht. Ob und unter welchen Voraussetzungen eine Obduktion religiös hinnehmbar ist und was danach für Waschung und Bestattung gilt, lässt sich aus den hier zugelassenen Quellen nicht beantworten. Das ist eine offene Frage an Gelehrte; Familien sollten sie im Ernstfall mit einem Imam besprechen. Belegt ist nur die allgemeine Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10505"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 7,
+  "sectionTitle": "Dürfen Frauen am Trauerzug, am Totengebet und am Grabbesuch teilnehmen?",
+  "old": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Wie dieses „nicht streng“ zu verstehen ist, wird unterschiedlich ausgelegt. Zum Grabbesuch berichtet Anas, dass der Prophet einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet, ohne ihr den Aufenthalt am Grab zu verbieten (Buḫārī 1283). ʿĀʾiša fragte den Propheten, was sie beim Besuch der Gräber sagen solle, und er lehrte sie Grußworte für die Verstorbenen (Muslim 974b). Zur Teilnahme von Frauen am Totengebet selbst liegt in den hier geprüften Stellen keine eigene Aussage vor. Die Gewichtung dieser Berichte ist eine Frage an Gelehrte; in vielen Gemeinden in Deutschland nehmen Frauen am Gebet teil, die Praxis beim Gang zum Grab ist unterschiedlich.",
+  "new": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Anas berichtet, dass der Prophet einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet (Buḫārī 1283). ʿĀʾiša fragte den Propheten, was sie beim Besuch der Gräber sagen solle, und er lehrte sie Grußworte für die Verstorbenen (Muslim 974b). Zur Teilnahme von Frauen am Totengebet selbst liegt in den hier geprüften Stellen keine eigene Aussage vor. Wie diese Berichte zu gewichten sind, ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10521"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 8,
+  "sectionTitle": "Darf man um Verstorbene weinen?",
+  "old": "Ja. Als der kleine Sohn des Propheten im Sterben lag, flossen ihm die Tränen; er nannte das Barmherzigkeit und sagte: Das Auge weint, das Herz ist traurig, und wir sagen nur, was unserem Herrn gefällt (Buḫārī 1303). Auch beim sterbenden Kind seiner Tochter weinte er und sagte, dies sei Barmherzigkeit, die Allah in die Herzen Seiner Diener gelegt habe (Buḫārī 1284). Die Grenze liegt bei Handlungen und Worten: Nicht zu uns gehört, wer sich auf die Wangen schlägt, die Kleidung zerreißt und Rufe der vorislamischen Zeit ausstößt (Buḫārī 1294). Tränen sind also kein Mangel an Glauben; Selbstverletzung und inszenierte Klage sind es, wovon die Sunna abrät.",
+  "new": "Ja. Als der kleine Sohn des Propheten im Sterben lag, flossen ihm die Tränen; er nannte das Barmherzigkeit und sagte: Das Auge weint, das Herz ist traurig, und wir sagen nur, was unserem Herrn gefällt (Buḫārī 1303). Auch beim sterbenden Kind seiner Tochter weinte er und sagte, dies sei Barmherzigkeit, die Allah in die Herzen Seiner Diener gelegt habe (Buḫārī 1284). Die Grenze liegt bei Handlungen und Worten: Nicht zu uns gehört, wer sich auf die Wangen schlägt, die Kleidung zerreißt und Rufe der vorislamischen Zeit ausstößt (Buḫārī 1294). Der Prophet nannte die Tränen Barmherzigkeit; von denen, die sich auf die Wangen schlagen, die Kleidung zerreißen und Rufe der vorislamischen Zeit ausstoßen, sagte er: Nicht zu uns gehört, wer das tut (Buḫārī 1294).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10536"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 9,
+  "sectionTitle": "Kann man für jemanden beten, der im Ausland gestorben oder schon bestattet ist?",
+  "old": "Der Prophet betete mit seinen Gefährten in Medina für den Negus, der in Abessinien gestorben war: Er gab seinen Tod bekannt, ging zum Gebetsplatz, stellte die Menschen in Reihen auf und sprach vier Takbīr (Buḫārī 1245, 1320). Er betete auch an Gräbern für Menschen, die bereits bestattet waren, etwa für eine Frau, die die Moschee gefegt hatte und deren Tod man ihm nicht gemeldet hatte (Buḫārī 1326; Muslim 955, 956). Ob das Gebet in Abwesenheit des Verstorbenen allgemein zulässig ist oder ein Sonderfall war, wird unterschiedlich beurteilt und konnte aus den zugelassenen Quellen nicht entschieden werden. Das Bittgebet für Verstorbene in eigenen Worten ist davon unabhängig immer möglich.",
+  "new": "Der Prophet betete mit seinen Gefährten in Medina für den Negus, der in Abessinien gestorben war: Er gab seinen Tod bekannt, ging zum Gebetsplatz, stellte die Menschen in Reihen auf und sprach vier Takbīr (Buḫārī 1245, 1320). Er betete auch an Gräbern für Menschen, die bereits bestattet waren, etwa für eine Frau, die die Moschee gefegt hatte und deren Tod man ihm nicht gemeldet hatte (Buḫārī 1326; Muslim 955, 956). Ob das Gebet in Abwesenheit des Verstorbenen allgemein zulässig ist oder ein Sonderfall war, beantworten die hier ausgewerteten Quellen nicht; das ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10553"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 10,
+  "sectionTitle": "Bestattung in Deutschland oder Überführung ins Herkunftsland?",
+  "old": "Zu dieser Frage gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Belegt ist der Grundsatz, mit der Bestattung nicht ohne Grund zu warten (Buḫārī 1315; Muslim 944a); eine Überführung bedeutet oft mehrere Tage Verzögerung. Auf der anderen Seite stehen familiäre Gründe, etwa der Wunsch, in der Nähe der Verwandten bestattet zu werden, die das Grab besuchen können, und die begrenzte Ruhezeit in Deutschland. Wie diese Gesichtspunkte gegeneinander abzuwägen sind, ist eine Frage an Gelehrte. Teile deinen Wunsch deshalb zu Lebzeiten mit, damit deine Familie nicht im Streit entscheiden muss.",
+  "new": "Zu dieser Frage gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a); eine Überführung bedeutet oft mehrere Tage Verzögerung. Auf der anderen Seite stehen familiäre Gründe, etwa der Wunsch, in der Nähe der Verwandten bestattet zu werden, die das Grab besuchen können, und die begrenzte Ruhezeit in Deutschland. Wie diese Gesichtspunkte gegeneinander abzuwägen sind, ist eine Frage an Gelehrte. Teile deinen Wunsch deshalb zu Lebzeiten mit, damit deine Familie nicht im Streit entscheiden muss.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10591"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 12,
+  "sectionTitle": "Was geschieht mit den Schulden des Verstorbenen?",
+  "old": "Die Sunna nimmt Schulden sehr ernst. Salama ibn al-Akwaʿ berichtet, dass der Prophet vor dem Totengebet fragte, ob der Verstorbene Schulden habe; für einen Verschuldeten, der nichts hinterlassen hatte, betete er zunächst nicht selbst, bis Abū Qatāda erklärte, er übernehme die Schuld (Buḫārī 2289). Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen (Buḫārī 1351). Daraus folgt, dass Schulden aus dem Nachlass zu begleichen sind, bevor er verteilt wird – Einzelheiten dazu behandelt der Bereich Erbrecht. Ob Angehörige darüber hinaus aus eigenem Vermögen zahlen müssen, sagen diese Berichte nicht; Abū Qatāda übernahm die Schuld freiwillig. Diese Frage bleibt offen an Gelehrte.",
+  "new": "Die Sunna nimmt Schulden sehr ernst. Salama ibn al-Akwaʿ berichtet, dass der Prophet vor dem Totengebet fragte, ob der Verstorbene Schulden habe; für einen Verschuldeten, der nichts hinterlassen hatte, betete er zunächst nicht selbst, bis Abū Qatāda erklärte, er übernehme die Schuld (Buḫārī 2289). Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen (Buḫārī 1351). Nach Sure 4, Verse 11 und 12 gelten die Erbanteile „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“ – Einzelheiten behandelt der Bereich Erbrecht. Ob Angehörige darüber hinaus aus eigenem Vermögen zahlen müssen, sagen diese Berichte nicht; Abū Qatāda übernahm die Schuld freiwillig. Diese Frage bleibt offen an Gelehrte.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "Q4:11",
+    "fromArticle": "p25-a-missverstaendnisse-rechtsschulen"
+   },
+   {
+    "ref": "Q4:12",
+    "fromArticle": "p25-a-missverstaendnisse-rechtsschulen"
+   }
+  ],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitatteile wörtlich aus germanVerbatim Q4:11/Q4:12 (Bubenheim). Begründung nennt den Einleitungssatz „Die Sunna nimmt Schulden sehr ernst.“ wertend, die Korrektur streicht ihn aber nicht ausdrücklich – belassen, bitte prüfen."
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10621"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 14,
+  "sectionTitle": "Wie lange dauert die Trauerzeit?",
+  "old": "Der Prophet sagte: Einer Frau, die an Allah und den Jüngsten Tag glaubt, ist es nicht erlaubt, länger als drei Tage um einen Verstorbenen zu trauern, außer um ihren Ehemann: vier Monate und zehn Tage (Buḫārī 1280). Das entspricht der Wartezeit der Witwe in Sure 2, Vers 234. Ibn Kaṯīr leitet daraus die Trauerzurückhaltung der Witwe in dieser Zeit ab, also den Verzicht auf Duftstoffe, Schmuck und auffällige Kleidung, und nennt die Geburt als Ende der Frist bei einer Schwangeren. Was im Einzelnen gilt, etwa beim Verlassen des Hauses oder bei Berufstätigkeit, und ob für Männer eine Trauerzeit gilt, beantworten diese Stellen nicht; das ist eine Frage an Gelehrte. Trauer im Herzen hat ohnehin keine Frist; die Hadithe betreffen äußere Zeichen der Trauer.",
+  "new": "Der Prophet sagte: Einer Frau, die an Allah und den Jüngsten Tag glaubt, ist es nicht erlaubt, länger als drei Tage um einen Verstorbenen zu trauern, außer um ihren Ehemann: vier Monate und zehn Tage (Buḫārī 1280). Das entspricht der Wartezeit der Witwe in Sure 2, Vers 234. Ibn Kaṯīr leitet daraus die Trauerzurückhaltung der Witwe in dieser Zeit ab, also den Verzicht auf Duftstoffe, Schmuck und auffällige Kleidung, und nennt die Geburt als Ende der Frist bei einer Schwangeren. Was im Einzelnen gilt, etwa beim Verlassen des Hauses oder bei Berufstätigkeit, und ob für Männer eine Trauerzeit gilt, beantworten diese Stellen nicht; das ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p26-c-faq:thema:1@L10636"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "sectionIndex": 15,
+  "sectionTitle": "Darf man an der Beerdigung nichtmuslimischer Angehöriger teilnehmen und für sie beten?",
+  "old": "Der Prophet stand für den Trauerzug eines Juden auf und begründete das mit den Worten: Ist es nicht ein Mensch (eine Seele)? (Buḫārī 1313). Er besuchte das Grab seiner Mutter und weinte; die Erlaubnis zum Besuch erhielt er, die Erlaubnis, für sie um Vergebung zu bitten, nicht (Muslim 976b). Der Qurʾān sagt in Sure 9, Vers 113: „Dem Propheten und denjenigen, die glauben, steht es nicht zu, für die Götzendiener um Vergebung zu bitten, auch wenn es Verwandte wären“, nachdem ihnen klar geworden ist, dass sie Bewohner des Höllenbrandes sein werden. Ibn Kaṯīr nennt als Anlass den Tod von Abū Ṭālib und führt Ibn ʿAbbās an: Ein Muslim, dessen jüdischer Vater starb, hätte mit dem Trauerzug gehen und ihn begraben sollen; zu Lebzeiten bitte man für ihn um Rechtleitung, nach dem Tod überlasse man ihn seiner Sache. Respekt, Anwesenheit und Beistand für die Familie sind nach diesen Berichten möglich; die Frage, welche Gebete und Handlungen bei einer nichtmuslimischen Trauerfeier angemessen sind, ist im Einzelnen eine Frage an Gelehrte.",
+  "new": "Der Prophet stand für den Trauerzug eines Juden auf und begründete das mit den Worten: Ist es nicht ein Mensch (eine Seele)? (Buḫārī 1313). Er besuchte das Grab seiner Mutter und weinte; die Erlaubnis zum Besuch erhielt er, die Erlaubnis, für sie um Vergebung zu bitten, nicht (Muslim 976b). Der Qurʾān sagt in Sure 9, Vers 113: „Dem Propheten und denjenigen, die glauben, steht es nicht zu, für die Götzendiener um Vergebung zu bitten, auch wenn es Verwandte wären“, nachdem ihnen klar geworden ist, dass sie Bewohner des Höllenbrandes sein werden. Ibn Kaṯīr nennt als Anlass den Tod von Abū Ṭālib und führt Ibn ʿAbbās an: Ein Muslim, dessen jüdischer Vater starb, hätte mit dem Trauerzug gehen und ihn begraben sollen; zu Lebzeiten bitte man für ihn um Rechtleitung, nach dem Tod überlasse man ihn seiner Sache. Welche Gebete und Handlungen bei der Trauerfeier nichtmuslimischer Angehöriger angemessen sind, ist im Einzelnen eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ }
+]
