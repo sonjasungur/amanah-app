@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useId, useState, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { ART_LABELS, BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret, removeSicher, type SecretHit } from "@/lib/validation/secret-guard";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -8,8 +8,10 @@ import { Input, Textarea } from "@/components/ui/input";
 type Common = { value: string; onSave: (value: string) => void; testId?: string; describedBy?: string };
 
 /**
- * Fable R5/N19: a protected free text is saved only when the person leaves the field (blur), never on
- * every key. Then the whole text is checked (lib/validation/secret-guard.ts):
+ * Fable R5/N19/S3: a protected free text is saved when the person leaves the field (blur), when the
+ * page is hidden or closed (visibilitychange, pagehide, beforeunload) and when the field goes away
+ * (navigation in the app) – never on every key. Each time the whole text is checked first
+ * (lib/validation/secret-guard.ts):
  * - "block" (IBAN, card number, PIN, password …): nothing of this change is saved; the text stays in
  *   the field with a clear warning until the number or code is removed.
  * - "warn": saved, with the note that it will not be printed.
@@ -19,6 +21,20 @@ type Common = { value: string; onSave: (value: string) => void; testId?: string;
 const refusedFields = new Set<string>();
 const listeners = new Set<() => void>();
 
+export const LEAVE_WITH_REFUSED_MESSAGE = "Ein Feld enthält eine Nummer oder einen Code und wurde nicht gespeichert. Seite trotzdem verlassen?";
+
+/** Links inside the app while a change is refused: ask first (the browser asks itself for closing and reloading). */
+function confirmInAppLink(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const a = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+  if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+  const url = new URL(a.href, window.location.href);
+  if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+  if (window.confirm(LEAVE_WITH_REFUSED_MESSAGE)) return;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 /** True while any protected field holds a refused change (e.g. for "Weiter" in the assistant). */
 export function hasRefusedGuardedFields(): boolean {
   return refusedFields.size > 0;
@@ -26,8 +42,11 @@ export function hasRefusedGuardedFields(): boolean {
 
 function setRefusedField(id: string, on: boolean) {
   const had = refusedFields.has(id);
+  const before = refusedFields.size;
   if (on) refusedFields.add(id);
   else refusedFields.delete(id);
+  if (before === 0 && refusedFields.size > 0) document.addEventListener("click", confirmInAppLink, true);
+  if (before > 0 && refusedFields.size === 0) document.removeEventListener("click", confirmInAppLink, true);
   if (had !== on) listeners.forEach((l) => l());
 }
 
@@ -45,17 +64,45 @@ function useGuard(value: string, onSave: (v: string) => void) {
   useEffect(() => {
     setRefusedField(fieldId, pending);
     if (!pending) return;
-    // Owner order: warn when leaving the page with a change that was not saved.
-    const warn = (e: BeforeUnloadEvent) => {
+    return () => setRefusedField(fieldId, false);
+  }, [fieldId, pending]);
+
+  // Fable S3: the latest state for the page events below, which outlive a render.
+  const latest = useRef({ draft, value, onSave });
+  useEffect(() => {
+    latest.current = { draft, value, onSave };
+  });
+  useEffect(() => {
+    /** Saves an open change after the check. False when a change is open and refused. */
+    const flush = () => {
+      const { draft: d, value: v, onSave: save } = latest.current;
+      if (!d || d.base !== v || d.text === v) return true;
+      if (assessSecret(d.text).level === "block") return false;
+      latest.current = { ...latest.current, value: d.text };
+      save(d.text);
+      return true;
+    };
+    // Owner order: warn when leaving the page with a change that cannot be saved.
+    const beforeUnload = (e: BeforeUnloadEvent) => {
+      if (flush()) return;
       e.preventDefault();
       e.returnValue = "";
     };
-    window.addEventListener("beforeunload", warn);
-    return () => {
-      window.removeEventListener("beforeunload", warn);
-      setRefusedField(fieldId, false);
+    const hidden = () => {
+      if (document.visibilityState === "hidden") flush();
     };
-  }, [fieldId, pending]);
+    // Capture: before the store sends what is pending while the page goes away (use-amanah-store.ts).
+    window.addEventListener("beforeunload", beforeUnload, true);
+    window.addEventListener("pagehide", flush, true);
+    document.addEventListener("visibilitychange", hidden, true);
+    return () => {
+      window.removeEventListener("beforeunload", beforeUnload, true);
+      window.removeEventListener("pagehide", flush, true);
+      document.removeEventListener("visibilitychange", hidden, true);
+      // The field goes away (navigation in the app, closing a step): save what passes the check.
+      flush();
+    };
+  }, []);
 
   const change = (next: string) => setDraft({ base: value, text: next });
   const save = (text: string) => {
