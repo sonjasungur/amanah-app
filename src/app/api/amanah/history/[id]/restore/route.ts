@@ -7,10 +7,14 @@ import { folderWriteBlocked } from "@/lib/server/email-verification";
 import { folderWriteScope } from "@/lib/server/folder-access";
 import { folderUnreadableResponse } from "@/lib/server/folder-unreadable";
 import { isSameOriginRequest } from "@/lib/server/session-cookie";
+import { folderTextSet, sicherFindings } from "@/lib/validation/secret-scan";
 
 /**
  * Only on an explicit user action: the body must say { "confirmed": true }. The current state
  * becomes a version itself, so a restore can be undone. Same write rules as saving.
+ * Fable N22: a version can bring back an older text that looks like a PIN, IBAN or password (it was
+ * stored before the check existed). Such texts are not taken silently: the answer names them (path
+ * and kind, never the value), the page marks them and offers to remove them; outputs withhold them.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!isDataHistoryEnabled()) return NextResponse.json({ error: "Nicht verfügbar." }, { status: 404 });
@@ -31,9 +35,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { id } = await params;
   const scope = await folderWriteScope(repo, userId);
   try {
+    const before = await repo.getAmanahData(userId);
     const data = await repo.restoreDataVersion(userId, id, scope === "free_sections" ? FREE_ACCOUNT_SECTIONS : undefined);
     if (!data) return NextResponse.json({ error: "Version nicht gefunden." }, { status: 404 });
-    return NextResponse.json({ data, lastSaved: data.lastSaved, writeScope: scope });
+    const secretFindings = sicherFindings(data as unknown as Record<string, unknown>, folderTextSet(before as unknown as Record<string, unknown>));
+    return NextResponse.json({ data, lastSaved: data.lastSaved, writeScope: scope, secretFindings });
   } catch (error) {
     return folderUnreadableResponse(error) ?? NextResponse.json({ error: "Wiederherstellung fehlgeschlagen. Es wurde nichts geändert." }, { status: 500 });
   }

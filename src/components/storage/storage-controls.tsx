@@ -11,13 +11,17 @@ import {
 import Link from "next/link";
 import { Button, linkButtonClassName } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/context";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import type { AmanahOrdnerData } from "@/lib/domain/types";
+import { findingLabel, sicherFindings, withoutMarked, type SecretPathFinding } from "@/lib/validation/secret-scan";
 import { Trash2, Download, Upload, FlaskConical, Heart, FileText, Printer } from "lucide-react";
 
 export function StorageControls() {
   const store = useAmanahStore();
   const { t } = useI18n();
   const fileRef = useRef<HTMLInputElement>(null);
+  // Fable S4: an import with texts that look like a PIN, IBAN or password waits for the person's choice.
+  const [pendingImport, setPendingImport] = useState<{ data: AmanahOrdnerData; warnings: string[]; findings: SecretPathFinding[] } | null>(null);
   const storageLabel = useActiveStorageLabel();
   const isApiStorage = storageLabel === "api";
   // Import, demo data and clearing would act on a folder that is not known right now.
@@ -62,13 +66,20 @@ export function StorageControls() {
     if (!file) return;
     const result = await importFromJson(file);
     if (result.success && result.data) {
-      store.importData(result.data);
-      const warningMsg = result.warnings?.length ? "\n\n" + result.warnings.join("\n") : "";
-      alert(t("storage.importSuccess") + warningMsg);
+      const findings = sicherFindings(result.data as unknown as Record<string, unknown>);
+      if (findings.length) setPendingImport({ data: result.data, warnings: result.warnings ?? [], findings });
+      else finishImport(result.data, result.warnings ?? []);
     } else {
       alert(t("storage.importFailed") + (result.errors?.join(", ") ?? ""));
     }
     if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const finishImport = (data: AmanahOrdnerData, warnings: string[]) => {
+    setPendingImport(null);
+    store.importData(data);
+    const warningMsg = warnings.length ? "\n\n" + warnings.join("\n") : "";
+    alert(t("storage.importSuccess") + warningMsg);
   };
 
   // Export and backup in one place. Deleting account data has its own card in the settings; demo
@@ -114,6 +125,25 @@ export function StorageControls() {
         )}
         <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
       </div>
+      {pendingImport && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm space-y-2" role="alert" data-testid="import-secret-findings">
+          <p className="font-semibold text-destructive">Die Sicherung enthält Texte, die wie eine Nummer oder ein Code aussehen:</p>
+          <ul className="list-disc pl-5">
+            {[...new Set(pendingImport.findings.map(findingLabel))].map((label) => (
+              <li key={label}>{label}</li>
+            ))}
+          </ul>
+          <p>Wasiyya speichert keine PINs, IBANs oder Passwörter. Du kannst die Sicherung ohne die markierten Teile übernehmen; sie werden durch „[entfernt]“ ersetzt.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" onClick={() => finishImport(withoutMarked(pendingImport.data, pendingImport.findings), pendingImport.warnings)} data-testid="import-without-marked">
+              Ohne markierte Teile übernehmen
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => setPendingImport(null)} data-testid="import-cancel">
+              Abbrechen
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

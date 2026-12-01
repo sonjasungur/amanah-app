@@ -9,7 +9,7 @@ import { medicalWishesRows } from "@/lib/vorsorge/medical-wishes";
 import { printSafe } from "@/lib/validation/secret-guard";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { assetDetail, debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { outputSafe } from "@/lib/validation/secret-guard";
 import { formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 
 /**
@@ -153,7 +153,7 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
           label: debtTypeLabels[d.type] ?? "Eintrag",
           value: [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – "),
         })),
-        ...rows(legacyDebtTexts(data).map((l) => [`${l.label} (früher eingetragen)`, isSecretLike(l.value) ? SECRET_WITHHELD : l.value])),
+        ...rows(legacyDebtTexts(data).map((l) => [`${l.label} (früher eingetragen)`, outputSafe(l.value)])),
       ];
     case "vermoegen":
       return data.assets.map((a) => ({

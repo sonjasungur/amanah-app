@@ -47,7 +47,7 @@ export const PRAYER_WISH_LABELS: Record<JanazahPrayerWish, string> = {
   inform_community: "Bitte die Gemeinde informieren, damit möglichst viele mitbeten",
   ask_dua: "Bitte meine Familie und Freunde um Duʿāʾ für mich bitten",
   leader: "Das Gebet soll, falls möglich, eine bestimmte Person leiten",
-  absentee_abroad: "Angehörige im Ausland: Bittgebet für mich; Totengebet in Abwesenheit, soweit ihre Rechtsschule es vorsieht",
+  absentee_abroad: "Angehörige im Ausland: Bittgebet für mich; Totengebet in Abwesenheit, wenn die Gemeinde es durchführt",
   none: "Keine besonderen Wünsche",
 };
 

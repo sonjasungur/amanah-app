@@ -11,7 +11,7 @@ import { defaultAmanahData } from "@/lib/domain/defaults";
 import { migrateRawData, normalizeData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { SECRET_WITHHELD } from "@/lib/validation/secret-like";
-import { PROTECTED_SECTIONS } from "@/lib/validation/protected-sections";
+import { SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 import {
   MEDICAL_HELP_KEYS,
   MEDICAL_WISHES_NOTE,
@@ -187,7 +187,8 @@ describe("Ausgaben", () => {
     expect(JSON.stringify(buildGesamt(d))).toContain(SECRET_WITHHELD);
     const pkg = buildPackage(d, new Set(["gesundheit"]), new Set(["gesundheit"]));
     expect(JSON.stringify(pkg)).not.toContain("4711");
-    expect(PROTECTED_SECTIONS).toEqual(expect.arrayContaining(["medicalWishes", "careDirective"]));
+    expect(SECRET_CHECKED_SECTIONS).toEqual(expect.arrayContaining(["medicalWishes", "careDirective"]));
+    expect(new Set(SECRET_CHECKED_SECTIONS).size).toBe(SECRET_CHECKED_SECTIONS.length);
     const findings = newSecretFindings({ medicalWishes: { ...d.medicalWishes, openQuestionsDoctor: "IBAN DE89 3704 0044 0532 0130 00" } }, fresh());
     expect(findings).toEqual(expect.arrayContaining([expect.objectContaining({ path: "medicalWishes.openQuestionsDoctor", art: "iban" })]));
   });

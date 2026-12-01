@@ -167,7 +167,7 @@ describe("Page Ghusl & Kafan", () => {
     await serveUnreviewed(true);
     const { default: Page } = await import("@/app/dashboard/ghusl-kafan/page");
     render(<Page />);
-    expect((await screen.findByTestId("ghusl-rules")).textContent).toContain("gleichen Geschlechts");
+    expect((await screen.findByTestId("ghusl-rules")).textContent).toContain("Männer Männer und Frauen Frauen waschen");
     expect(screen.getByTestId("ghusl-rules-review").textContent).toContain("Noch nicht fachlich geprüft");
     expect((await screen.findByTestId("kafan-rules")).textContent).toContain("Ṣaḥīḥ al-Buḫārī 1264");
 
@@ -218,7 +218,7 @@ describe("Prayer and notification editors", () => {
       </>,
     );
     expect(screen.getByTestId("janazah-prayer-place-note").textContent).toBe(PRAYER_PLACE_NOTE);
-    expect((await screen.findByTestId("janazah-women-rules")).textContent).toContain("Frauen dürfen am Totengebet teilnehmen");
+    expect((await screen.findByTestId("janazah-women-rules")).textContent).toContain("beteten über ihn (Ṣaḥīḥ Muslim 973b)");
     act(() => {
       fireEvent.click(screen.getByTestId("janazah-islamic-confirmation-input"));
     });
@@ -256,7 +256,7 @@ describe("Owner rule: no unreviewed religious statements in production", () => {
     const { container } = render(<Page />);
     expect(await screen.findByTestId("ghusl-rules-restricted")).toBeTruthy();
     expect(screen.queryByTestId("ghusl-rules")).toBeNull();
-    expect(container.textContent).not.toContain("gleichen Geschlechts. Eine Ehefrau");
+    expect(container.textContent).not.toContain("Männer Männer und Frauen Frauen waschen");
     act(() => {
       fireEvent.click(screen.getByTestId("ghusl-washer-team"));
     });
@@ -290,16 +290,10 @@ describe("Opus source check 01.12.2026 (KORREKTURLISTE, fast/b)", () => {
     const rules = await import("@/lib/vorsorge/rule-texts");
     const all = [...Object.values(rules.RULE_SETS).flat(), ...Object.values(rules.OPTION_NOTES), rules.PRAYER_PLACE_SOURCE];
     const deferred = all.filter((r) => r.status === "zurueckgestellt").map((r) => r.id).sort();
-    expect(deferred).toEqual([
-      "form:rule-texts:GHUSL_RULES.2",
-      "form:rule-texts:GHUSL_RULES.3",
-      "form:rule-texts:KAFAN_RULES.1",
-      "form:rule-texts:KAFAN_RULES.3",
-      "form:rule-texts:OPTION_NOTES.dignity",
-      "form:rule-texts:OPTION_NOTES.presenceSpouse",
-      "form:rule-texts:OPTION_NOTES.washerHusband",
-      "form:rule-texts:OPTION_NOTES.washerWife",
-    ]);
+    // Quellenprüfung v3: the deferred statements have sourced wordings; GHUSL_RULES.2 waits for Fable,
+    // OPTION_NOTES.presenceSpouse is removed (ENTFERNEN).
+    expect(deferred).toEqual(["form:rule-texts:GHUSL_RULES.2"]);
+    expect(all.some((r) => r.id === "form:rule-texts:OPTION_NOTES.presenceSpouse")).toBe(false);
     const corrected = ["GHUSL_RULES.1", "KAFAN_RULES.2", "PRAYER_RULES.1", "PRAYER_RULES.3", "WOMEN_RULES.1", "WOMEN_RULES.2", "OPTION_NOTES.scentCamphor", "OPTION_NOTES.notify"];
     for (const id of corrected) expect(all.find((r) => r.id === `form:rule-texts:${id}`)!.text, id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d/);
     await serveUnreviewed(false);

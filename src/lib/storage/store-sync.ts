@@ -9,6 +9,7 @@ import { lastFolderWriteScope, loadAmanahData, saveAmanahData } from "./amanah-s
 import { apiStorageProvider } from "./api-storage-provider";
 import { getActiveStorageLabel } from "./storage-config";
 import { FolderUnreadableError, RETRYABLE_SAVE_FAILURES, SaveFailedError } from "./types";
+import { useSecretFindings } from "./secret-findings";
 import {
   clearUnsentChange,
   deviceDataOwner,
@@ -112,6 +113,8 @@ async function saveToAccount(data: AmanahOrdnerData): Promise<void> {
   const result = await saveAmanahData(data);
   accountState = data;
   retryAttempt = 0;
+  // Fable S4: the account took the folder; no refused fields are left.
+  useSecretFindings.getState().clear();
   const userId = sessionUserId();
   if (userId) markDeviceDataOwner(userId);
   // "Saved" only for what the person sees now. A newer change is still on its way and keeps "saving".
@@ -147,6 +150,7 @@ function scheduleRetry(): void {
 
 function reportSaveFailure(err: unknown): void {
   if (err instanceof SaveFailedError && RETRYABLE_SAVE_FAILURES.includes(err.kind)) scheduleRetry();
+  if (err instanceof SaveFailedError) useSecretFindings.getState().set([...err.findings]);
   useAmanahStore.setState({
     saveStatus: "error",
     saveError: err instanceof Error ? err.message : "Speicherung fehlgeschlagen. Deine Eingaben bleiben in diesem Tab erhalten.",
@@ -345,6 +349,7 @@ async function readAndMergeAccountFolder(): Promise<void> {
       reportFolderUnreadable(err, remoteData);
       return;
     }
+    if (err instanceof SaveFailedError) useSecretFindings.getState().set([...err.findings]);
     useAmanahStore.setState({
       saveStatus: "error",
       saveError: err instanceof Error ? err.message : "Speichern nicht möglich — erneut versuchen",

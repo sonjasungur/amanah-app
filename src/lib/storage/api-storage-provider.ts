@@ -1,6 +1,8 @@
 import { normalizeData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { hasAuthSession } from "@/lib/auth/api-auth-provider";
+import { findingLabel } from "@/lib/validation/secret-scan";
+import type { SecretArt } from "@/lib/validation/secret-guard";
 import { FOLDER_UNREADABLE_CODE, FolderUnreadableError, SaveFailedError, type FolderWriteScope, type SaveResult, type StorageProvider } from "./types";
 
 async function throwIfFolderUnreadable(res: Response): Promise<void> {
@@ -44,8 +46,15 @@ export class ApiStorageProvider implements StorageProvider {
     }
     await throwIfFolderUnreadable(res);
     if (res.status === 413 || res.status === 422) {
-      const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new SaveFailedError("rejected", error ?? "Die Daten sind zu groß zum Speichern.");
+      const { error, findings } = (await res.json().catch(() => ({}))) as { error?: string; findings?: { path?: unknown; art?: unknown }[] };
+      // Fable S4: name the refused fields and the kind (never a value), so the person finds them.
+      const named = (Array.isArray(findings) ? findings : [])
+        .filter((f): f is { path: string; art?: SecretArt } => typeof f?.path === "string")
+        .map((f) => ({ path: f.path, art: typeof f.art === "string" ? (f.art as SecretArt) : undefined }));
+      const where = named.length ? ` Betroffen: ${[...new Set(named.map(findingLabel))].slice(0, 6).join("; ")}.` : "";
+      const base = error ?? "Die Daten sind zu groß zum Speichern.";
+      const keep = /bleib/.test(base) ? "" : " Deine Eingaben bleiben in diesem Tab erhalten.";
+      throw new SaveFailedError("rejected", `${base}${where}${keep}`, named);
     }
     if (res.status === 401) throw new SaveFailedError("session");
     if (res.status === 403) {

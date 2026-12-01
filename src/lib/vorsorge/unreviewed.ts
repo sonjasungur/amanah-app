@@ -7,14 +7,14 @@
 
 export type RuleSetId = "ghusl" | "kafan" | "prayer" | "women";
 
-export type OptionNoteId = "washerWife" | "washerHusband" | "presenceSpouse" | "scentCamphor" | "notify" | "dignity";
+export type OptionNoteId = "washerWife" | "washerHusband" | "scentCamphor" | "notify" | "dignity";
 
 /** What /api/vorsorge/regeln sends with the preview switch. */
 /** A religious statement after the source check: "belegt" (with source) or "zurueckgestellt" (preview only, marked). */
 export interface RuleText {
   id: string;
   text: string;
-  status: "belegt" | "zurueckgestellt";
+  status: "belegt" | "zurueckgestellt" | "ohne-beleg";
 }
 
 export interface RuleResponse {

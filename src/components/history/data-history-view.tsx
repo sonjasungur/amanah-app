@@ -9,6 +9,9 @@ import { pickDataFields } from "@/lib/store/store-utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
+import type { SecretArt } from "@/lib/validation/secret-guard";
+import { useSecretFindings } from "@/lib/storage/secret-findings";
+import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
 
 interface Version {
   id: string;
@@ -92,7 +95,7 @@ export function DataHistoryView() {
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setError("Die Wiederherstellung hat nicht geklappt. Es wurde nichts geändert.");
-    const { data, writeScope } = (await res.json()) as { data: AmanahOrdnerData; writeScope: string };
+    const { data, writeScope, secretFindings } = (await res.json()) as { data: AmanahOrdnerData; writeScope: string; secretFindings?: { path: string; art: SecretArt }[] };
     cancelPendingSave();
     const store = useAmanahStore.getState();
     if (writeScope === "free_sections") {
@@ -104,6 +107,8 @@ export function DataHistoryView() {
       store.importData(data);
       setNotice("Wiederhergestellt. Der vorige Stand steht jetzt ebenfalls im Verlauf.");
     }
+    // Fable N22: older texts that look like a PIN, IBAN or password are named and can be removed.
+    useSecretFindings.getState().set(Array.isArray(secretFindings) ? secretFindings : []);
     closeVersion();
     await refresh();
   };
@@ -150,6 +155,7 @@ export function DataHistoryView() {
 
       {error && <p className="text-sm text-danger" role="alert" data-testid="history-error">{error}</p>}
       {notice && <p className="text-sm text-success" role="status" data-testid="history-notice">{notice}</p>}
+      <SecretFindingsNotice />
 
       {versions.length === 0 ? (
         <p className="text-sm text-muted" data-testid="history-empty">Noch keine früheren Stände.</p>

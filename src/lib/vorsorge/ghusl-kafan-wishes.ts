@@ -36,7 +36,7 @@ export const GHUSL_WASHER_LABELS: Record<GhuslWasher, string> = {
 export const GHUSL_PRESENCE_LABELS: Record<GhuslPresence, string> = {
   team_only: "Nur das Waschteam",
   trusted_helper: "Zusätzlich eine vertraute Person gleichen Geschlechts, die mithilft",
-  spouse: "Meine Ehefrau / mein Ehemann",
+  spouse: "Meine Ehefrau / mein Ehemann, soweit das Waschteam zustimmt",
   family_decides: "Das soll meine Familie mit dem Waschteam entscheiden",
 };
 

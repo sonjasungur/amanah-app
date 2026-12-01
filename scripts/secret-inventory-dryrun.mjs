@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DRY RUN ONLY (owner order 01.12.2026): how many stored texts in the protected sections look like
+ * DRY RUN ONLY (owner order 01.12.2026): how many stored texts in all sections with texts (Fable S7) look like
  * an IBAN, card number, PIN, password or recovery code – per generalised field and kind.
  * Output: counts only. No values, no user ids, no keys. Nothing is written; there is no --apply.
  * A clean-up runs only after owner approval: the person is shown the marked old entry when opening
@@ -12,7 +12,7 @@
 import pg from "pg";
 
 const { detectSecrets } = await import("../src/lib/validation/secret-guard.ts");
-const { PROTECTED_SECTIONS } = await import("../src/lib/validation/protected-sections.ts");
+const { SECRET_CHECKED_SECTIONS } = await import("../src/lib/validation/protected-sections.ts");
 const { inventorySecrets } = await import("../src/lib/validation/secret-inventory.ts");
 const { parseKeyring, isEncryptedEnvelope, decryptJson } = await import("../src/lib/server/data-encryption.ts");
 
@@ -36,7 +36,7 @@ try {
       return [];
     }
   });
-  const result = inventorySecrets(folders, (t) => detectSecrets(t), [...PROTECTED_SECTIONS, "familyMessage"]);
+  const result = inventorySecrets(folders, (t) => detectSecrets(t), [...SECRET_CHECKED_SECTIONS]);
   console.log(JSON.stringify({ ...result, unreadable }, null, 2));
 } finally {
   await client.end();
