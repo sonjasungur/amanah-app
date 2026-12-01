@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { ArticleActions } from "@/components/islamic-knowledge/article-actions";
 import { ArticlePrintSource } from "@/components/islamic-knowledge/article-print-source";
@@ -45,8 +44,9 @@ export default async function IslamicKnowledgeArticlePage({ params }: { params: 
   const article = getPublishedArticleBySlug(slug);
   if (!article) {
     // AP22 EA-05.7: an old topic that a knowledge-centre article took over leads there, but only where the preview
-    // switch is on (staging behind its password, local development). Read per request, never baked in at build time.
-    await connection();
+    // switch is on (staging behind its password, local development). No slug is prerendered (none is published), so
+    // the switch is read when the server first renders the slug, never at build time. connection() must not be used
+    // here: in this statically generated route it fails with DYNAMIC_SERVER_USAGE (Playwright 01.12.2026).
     const successor = isKnowledgePreviewEnabled() ? successorForLegacy(slug) : undefined;
     if (successor) redirect(`/wissen/zentrum/artikel/${successor.id}`);
     notFound();

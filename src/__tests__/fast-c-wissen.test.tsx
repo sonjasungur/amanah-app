@@ -4,9 +4,6 @@
  * C3 context links from the forms (EA-05.8), C4 search over every article, C5 unreviewed statements marked.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-// `connection()` needs a request scope, which a unit test does not have; the page calls it only to render per request.
-vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), connection: async () => undefined }));
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import janazahResearch from "@/lib/help/content/hilfetexte-janazah.json";
@@ -235,7 +232,8 @@ describe("C2: older catalog as archive (EA-05.7)", () => {
     expect(getPublishedArticles([base, archived]).map((a) => a.id)).toEqual(["t-1"]);
   });
 
-  it("old routes lead to the successor, only with the preview switch", async () => {
+  it("old routes lead to the successor, only with the preview switch (no connection(): static route)", async () => {
+    expect(readFileSync("src/app/wissen/islam/[slug]/page.tsx", "utf8")).not.toMatch(/await connection\(\)/);
     const slug = KNOWLEDGE_CATALOG.find((a) => a.id === "ik-janazah-ghusl")!.slug;
     expect(successorForLegacy(slug)?.id).toBe("p25-c-ghusl-kafan");
     expect(successorForLegacy("ik-kultur-traueressen")).toBeUndefined();
