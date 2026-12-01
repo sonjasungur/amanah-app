@@ -15,7 +15,11 @@ export async function POST(request: Request) {
   }
 
   await repo.markEmailVerified(user.id);
-  const confirmed = (await repo.getUserById(user.id)) ?? user;
+  // T-1 (Fable N3): the unconfirmed registration may have been removed by the 7-day purge meanwhile.
+  const confirmed = await repo.getUserById(user.id);
+  if (!confirmed?.emailVerifiedAt) {
+    return NextResponse.json({ error: "Der Link ist ungültig oder abgelaufen." }, { status: 400 });
+  }
   const previous = readSessionToken(request);
   if (previous) await repo.deleteSession(previous);
   const session = await repo.createSession(user.id);

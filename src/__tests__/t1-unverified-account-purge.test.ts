@@ -12,9 +12,12 @@ import {
   EMAIL_KEYED_LIMIT_SCOPES,
   purgeUnverifiedAccounts,
   UNVERIFIED_ACCOUNT_MAX_DAYS,
+  UNVERIFIED_DELETION_RESERVE_MS,
   UNVERIFIED_PURGE_INTERVAL_MS,
   unverifiedCutoff,
 } from "@/lib/server/unverified-account-purge";
+import { deletionNoticeFor } from "@/lib/server/account-recovery";
+import { formatDeletionDate, unverifiedDeletionFrom } from "@/lib/server/unverified-account-policy";
 
 // T-1 (Owner 01.12.2026): unconfirmed registrations are deleted automatically after at most 7 days,
 // with tokens, sessions, consents, folder data, history and e-mail-keyed rate-limit counters.
@@ -72,10 +75,11 @@ afterEach(() => {
 });
 
 describe("T-1 cutoff", () => {
-  it("is 7 days minus one run interval, so nothing outlives 7 days between two runs", () => {
+  it("is 7 days minus two run intervals, so one delayed or failed run still keeps the 7 days (Fable N1)", () => {
     expect(UNVERIFIED_ACCOUNT_MAX_DAYS).toBe(7);
     expect(UNVERIFIED_PURGE_INTERVAL_MS).toBe(15 * 60 * 1000);
-    expect(NOW.getTime() - unverifiedCutoff(NOW).getTime()).toBe(7 * DAY - UNVERIFIED_PURGE_INTERVAL_MS);
+    expect(UNVERIFIED_DELETION_RESERVE_MS).toBe(2 * UNVERIFIED_PURGE_INTERVAL_MS);
+    expect(NOW.getTime() - unverifiedCutoff(NOW).getTime()).toBe(7 * DAY - UNVERIFIED_DELETION_RESERVE_MS);
   });
 });
 
@@ -91,7 +95,7 @@ describe("T-1 purge of unconfirmed registrations", () => {
   });
 
   it("boundary: exactly at the cutoff is deleted, one millisecond younger is kept", async () => {
-    const age = 7 * DAY - UNVERIFIED_PURGE_INTERVAL_MS;
+    const age = 7 * DAY - UNVERIFIED_DELETION_RESERVE_MS;
     const atCutoff = await account("at@test.invalid", age);
     const younger = await account("young@test.invalid", age - 1);
     await purgeUnverifiedAccounts(repo, NOW, async () => undefined);
@@ -202,15 +206,42 @@ describe("T-1 notice at registration", () => {
     );
   });
 
-  it("is shown on the registration form and the check-your-inbox card, and in the confirmation mail", () => {
+  it("is shown on the registration form and the check-your-inbox card", () => {
     const form = readFileSync("src/components/auth/auth-form.tsx", "utf8");
     expect(form.match(/auth\.registerDeletionNotice/g)?.length).toBe(2);
-    const mail = readFileSync("src/lib/server/account-recovery.ts", "utf8");
-    expect(mail).toContain("Bestätige deine E-Mail innerhalb von 7 Tagen, sonst wird die Registrierung gelöscht.");
+  });
+
+  it("the confirmation mail names the concrete deletion date for new registrations (Fable N2)", () => {
+    const createdAt = "2026-12-01T10:00:00.000Z";
+    const notice = deletionNoticeFor({ createdAt, emailVerificationLegacyAt: null });
+    expect(notice).toContain("Bestätige deine E-Mail innerhalb von 7 Tagen, sonst wird die Registrierung gelöscht");
+    expect(formatDeletionDate(unverifiedDeletionFrom(createdAt))).toBe("08.12.2026, 10:30 Uhr");
+    expect(notice).toContain("ab 08.12.2026, 10:30 Uhr");
+  });
+
+  it("legacy accounts get no deletion threat in the mail (Fable M2)", () => {
+    expect(deletionNoticeFor({ createdAt: "2026-01-01T00:00:00.000Z", emailVerificationLegacyAt: "2026-11-01T00:00:00.000Z" })).toBe("");
   });
 
   it("the purge runs every 15 minutes from the server start", () => {
     const purge = readFileSync("src/lib/server/history-purge.ts", "utf8");
     expect(purge).toContain("setInterval(() => void runUnverifiedAccountPurge(), UNVERIFIED_PURGE_INTERVAL_MS)");
+  });
+});
+
+describe("T-1 confirmation mail and confirmation route (Fable M2, N3)", () => {
+  it("new registration: mail with deletion date; legacy account: mail without deletion notice", async () => {
+    const { sendVerificationMail } = await import("@/lib/server/account-recovery");
+    const { clearOutbox, readOutbox } = await import("@/lib/server/mailer");
+    clearOutbox();
+    const fresh = await account("mail-new@test.invalid", DAY);
+    const legacy = await account("mail-legacy@test.invalid", 300 * DAY, { legacy: true });
+    await sendVerificationMail(repo, getMemoryStore().users.get(fresh)!);
+    await sendVerificationMail(repo, getMemoryStore().users.get(legacy)!);
+    const newMail = readOutbox("mail-new@test.invalid").at(-1)!.text;
+    const legacyMail = readOutbox("mail-legacy@test.invalid").at(-1)!.text;
+    expect(newMail).toContain("sonst wird die Registrierung gelöscht (ohne Bestätigung ab ");
+    expect(legacyMail).not.toMatch(/gelöscht|7 Tagen/);
+    expect(legacyMail).toContain("Wenn du diese E-Mail nicht angefordert hast");
   });
 });

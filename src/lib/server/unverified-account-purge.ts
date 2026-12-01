@@ -1,3 +1,9 @@
+import {
+  UNVERIFIED_ACCOUNT_MAX_DAYS,
+  UNVERIFIED_DELETION_RESERVE_MS,
+  UNVERIFIED_PURGE_INTERVAL_MS,
+  unverifiedCutoff,
+} from "./unverified-account-policy";
 import { clearLimit } from "./auth-rate-limit";
 import { emailKey } from "./account-recovery";
 import { failureCode } from "./purge-failure";
@@ -11,13 +17,11 @@ import type { ServerRepository } from "./repository/types";
  * Counters keyed by address AND client (login:email-client, login:failed-pair) cannot be derived
  * without the client address; they expire on their own after at most one day (purgeExpiredLimits).
  *
- * "At the latest": the run repeats every PURGE_INTERVAL_MS and deletes everything created at or
- * before now − 7 days + PURGE_INTERVAL_MS, so no account outlives 7 days while the app runs.
+ * "At the latest": timing and reserve are defined in unverified-account-policy.ts.
  * Accounts from before e-mail confirmation existed (legacy) are never touched here.
  */
-export const UNVERIFIED_ACCOUNT_MAX_DAYS = 7;
-export const UNVERIFIED_PURGE_INTERVAL_MS = 15 * 60 * 1000;
-const DAY_MS = 24 * 60 * 60 * 1000;
+
+export { UNVERIFIED_ACCOUNT_MAX_DAYS, UNVERIFIED_DELETION_RESERVE_MS, UNVERIFIED_PURGE_INTERVAL_MS, unverifiedCutoff };
 
 /** Rate-limit scopes whose subject is the normalised e-mail address alone. */
 export const EMAIL_KEYED_LIMIT_SCOPES = [
@@ -27,10 +31,6 @@ export const EMAIL_KEYED_LIMIT_SCOPES = [
   "reset:email",
   "verify-resend:email",
 ] as const;
-
-export function unverifiedCutoff(now: Date = new Date()): Date {
-  return new Date(now.getTime() - UNVERIFIED_ACCOUNT_MAX_DAYS * DAY_MS + UNVERIFIED_PURGE_INTERVAL_MS);
-}
 
 /** Logs counts only, never an address or account id. Returns how many accounts were deleted. */
 export async function purgeUnverifiedAccounts(
