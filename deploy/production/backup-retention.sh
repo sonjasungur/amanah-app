@@ -25,7 +25,12 @@
 #   RETENTION_PROOFS      restore proof files, colon-separated (no default: without proof nothing goes)
 #   RETENTION_FRESH_HOURS current-backup window in hours (default 26)
 #   RETENTION_DRY_RUN=1   only report what would be removed
+#   RETENTION_TZ          time zone of the time stamps (default: this machine's; set it where the files
+#                         were written elsewhere, e.g. Europe/Berlin for the server's files)
 #   RETENTION_NOW         "now" in epoch seconds (tests only)
+# The restore-proven current backup is never removed, whatever <days> says (Fable M1).
+# A matching name whose time stamp is no valid local time (e.g. inside the daylight-saving gap) is kept and
+# reported as a warning (Fable N5).
 # Output: file names and counts only. Exit 0 done, 2 bad input, 3 stopped without deleting.
 set -euo pipefail
 
@@ -37,6 +42,10 @@ DB="${RETENTION_DB:-amanah}"
 [[ "$DB" =~ ^[A-Za-z0-9_]+$ ]] || { echo "retention: RETENTION_DB invalid" >&2; exit 2; }
 FRESH_HOURS="${RETENTION_FRESH_HOURS:-26}"
 [[ "$FRESH_HOURS" =~ ^[0-9]+$ && "$FRESH_HOURS" -ge 1 && "$FRESH_HOURS" -le 48 ]] || { echo "retention: RETENTION_FRESH_HOURS must be 1..48" >&2; exit 2; }
+if [[ -n "${RETENTION_TZ:-}" ]]; then
+  [[ "$RETENTION_TZ" =~ ^[A-Za-z0-9_+/-]+$ ]] || { echo "retention: RETENTION_TZ invalid" >&2; exit 2; }
+  export TZ="$RETENTION_TZ"
+fi
 NOW="${RETENTION_NOW:-$(date +%s)}"
 [[ "$NOW" =~ ^[0-9]+$ ]] || { echo "retention: RETENTION_NOW invalid" >&2; exit 2; }
 LIMIT=$(( DAYS * 86400 ))
@@ -93,7 +102,12 @@ echo "retention: current backup ${proven} restore-proven"
 removed=0; kept=0
 for n in "${names[@]}"; do
   ts="$(stamp_of "$n")"
-  if [[ -z "$ts" ]] || (( NOW - ts < LIMIT )); then kept=$((kept + 1)); continue; fi
+  if [[ -z "$ts" ]]; then
+    echo "retention: WARNING kept ${n}: time stamp is no valid local time" >&2
+    kept=$((kept + 1)); continue
+  fi
+  # Never the backup whose restore is proven, even with a short <days> (Fable M1).
+  if [[ "$n" == "$proven" ]] || (( NOW - ts < LIMIT )); then kept=$((kept + 1)); continue; fi
   if [[ "$DRY" == 1 ]]; then
     echo "retention: would remove ${n}"
   else

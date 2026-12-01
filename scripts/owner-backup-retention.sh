@@ -20,6 +20,8 @@ RETENTION="$ROOT/deploy/production/backup-retention.sh"
 DB="${RETENTION_DB:-amanah}"
 DAYS="${BACKUP_RETENTION_DAYS:-30}"
 FRESH_HOURS="${RETENTION_FRESH_HOURS:-26}"
+# The file names carry the SERVER's local time; read them in that zone, not in this computer's (Fable N5).
+export TZ="${WASIYYA_SERVER_TZ:-Europe/Berlin}"
 
 [[ "${1:-}" == "--key" && -n "${2:-}" ]] || { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 KEY="$2"; shift 2
@@ -61,7 +63,7 @@ for dir in "${DIRS[@]}"; do
     rc=3; continue
   fi
   set +e
-  RETENTION_DB="$DB" RETENTION_PROOFS="$proof" RETENTION_FRESH_HOURS="$FRESH_HOURS" RETENTION_NOW="$now" \
+  RETENTION_DB="$DB" RETENTION_PROOFS="$proof" RETENTION_FRESH_HOURS="$FRESH_HOURS" RETENTION_NOW="$now" RETENTION_TZ="$TZ" \
     "$RETENTION" "$dir" "$DAYS"
   r=$?
   set -e

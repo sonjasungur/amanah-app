@@ -207,6 +207,39 @@ describe("T-3 deploy/production/backup-retention.sh", () => {
     expect(readdirSync(dir)).toHaveLength(2);
   });
 
+  it("never removes the restore-proven backup, even with DAYS=1 (Fable M1)", () => {
+    const proven = nameFor(D + 5 * 60); // yesterday's backup, restore-proven
+    const today = nameFor(5 * 60); // tonight's backup, not yet proven
+    const dir = backupDir([proven, today, nameFor(3 * D)]);
+    const r = retention(dir, { RETENTION_PROOFS: proof(dir, proven, NOW - D + H), RETENTION_FRESH_HOURS: "48" }, ["1"]);
+    expect(r.status, r.stderr).toBe(0);
+    expect(readdirSync(dir).sort()).toEqual([proven, today].sort());
+  });
+
+  it("warns about and keeps a name whose time is no valid local time (daylight-saving gap, Fable N5)", () => {
+    const gap = "amanah_amanah_20260329_023000.sql.gz.age"; // 02:30 does not exist in Europe/Berlin on 29.03.2026
+    const dir = backupDir([fresh, gap]);
+    const r = retention(dir, { RETENTION_PROOFS: proof(dir, fresh, NOW - 60), RETENTION_TZ: "Europe/Berlin", RETENTION_NOW: String(NOW) });
+    // fresh was named in UTC; in Berlin it is one hour younger, still current
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stderr).toContain(`WARNING kept ${gap}`);
+    expect(existsSync(join(dir, gap))).toBe(true);
+  });
+
+  it("reads the time stamps in RETENTION_TZ, not in the zone of the machine (Fable N5)", () => {
+    // Names carry Berlin time (UTC+1 in December): a Berlin name for true age A equals nameFor(A - 1 h).
+    const expiredBerlin = nameFor(30 * D + 30 * 60 - H); // truly 30 days and 30 minutes old
+    const freshBerlin = nameFor(5 * 60 - H); // truly 5 minutes old
+    const run = (env: Record<string, string>) => {
+      const dir = backupDir([expiredBerlin, freshBerlin]);
+      const r = retention(dir, { TZ: "UTC", RETENTION_PROOFS: proof(dir, freshBerlin, NOW - 60), ...env });
+      return { status: r.status, kept: existsSync(join(dir, expiredBerlin)) };
+    };
+    expect(run({ RETENTION_TZ: "Europe/Berlin" })).toEqual({ status: 0, kept: false }); // right zone: removed on time
+    // Machine zone UTC: every name reads one hour too young (tonight's backup even lies in the future), nothing goes.
+    expect(run({}).kept).toBe(true);
+  });
+
   it("is wired into the production backup and the staging cron without the old rules", () => {
     const enc = readFileSync(join(REPO, "deploy/production/backup-encrypted.sh"), "utf8");
     expect(enc).toMatch(/"\$RETENTION" "\$BACKUP_DIR" "\$\{BACKUP_RETENTION_DAYS:-30\}"\n/);
@@ -246,7 +279,7 @@ describe("T-3 scripts/owner-backup-retention.sh (owner computer)", () => {
   }
   const run = (args: string[]) =>
     spawnSync("bash", [OWNER, ...args], {
-      env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), AGE_BIN: fakeAge(), HOME: scratch("t3-home-") } as unknown as NodeJS.ProcessEnv,
+      env: { PATH: process.env.PATH ?? "", TZ: "UTC", WASIYYA_SERVER_TZ: "UTC", RETENTION_NOW: String(NOW), AGE_BIN: fakeAge(), HOME: scratch("t3-home-") } as unknown as NodeJS.ProcessEnv,
       encoding: "utf8",
     });
 
@@ -275,7 +308,7 @@ describe("T-3 scripts/owner-backup-retention.sh (owner computer)", () => {
 });
 
 describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)", () => {
-  function sandbox(over: { ledger?: string; replayFails?: boolean } = {}) {
+  function sandbox(over: { ledger?: string; replayFails?: boolean; envText?: string; psName?: string } = {}) {
     const root = scratch("t3-restore-");
     mkdirSync(join(root, "scripts"));
     cpSync(join(REPO, "scripts/restore-with-deletions.sh"), join(root, "scripts/restore-with-deletions.sh"));
@@ -287,7 +320,7 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
       writeFileSync(join(bin, name), `#!/usr/bin/env bash\necho "${name} $*" >> "${log}"\n${body}\n`);
       chmodSync(join(bin, name), 0o755);
     };
-    stub("docker", 'if [ "$1" = exec ] && [ "$2" = -i ]; then cat > /dev/null; fi; if [ "$1" = ps ]; then echo amanah-postgres; fi; exit 0');
+    stub("docker", `if [ "$1" = exec ] && [ "$2" = -i ]; then cat > /dev/null; fi; if [ "$1" = ps ]; then echo ${over.psName ?? "amanah-postgres"}; fi; exit 0`);
     stub("npx", "exit 0");
     stub(
       "node",
@@ -295,12 +328,12 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
         ? 'case "$2" in replay) echo "✗ backup_not_covered" >&2; exit 1;; verify) echo "{}";; esac; exit 0'
         : 'case "$2" in replay) echo \'{"accounts":1,"folders":0,"versions":0,"consents":0}\';; verify) echo "{}";; esac; exit 0',
     );
-    writeFileSync(join(root, ".env.production"), `AMANAH_DELETION_LEDGER=${over.ledger ?? "required"}\nPOSTGRES_DB=amanah\n`);
+    writeFileSync(join(root, ".env.production"), over.envText ?? `AMANAH_DELETION_LEDGER=${over.ledger ?? "required"}\nPOSTGRES_DB=amanah\n`);
     const backup = join(root, "amanah_amanah_20261101_031500.sql.gz");
     writeFileSync(backup, gzipSync("-- dump\n"));
     const env = { PATH: `${bin}:${process.env.PATH}`, TZ: "UTC", RESTORE_CONFIRM: "RESTORE", DATABASE_URL: "postgresql://test@127.0.0.1:1/test" };
-    const run = (script = "restore-with-deletions.sh", extra: Record<string, string> = {}) =>
-      spawnSync("bash", [join(root, "scripts", script), backup], { cwd: root, env: { ...env, ...extra } as unknown as NodeJS.ProcessEnv, encoding: "utf8", input: "" });
+    const run = (script = "restore-with-deletions.sh", extra: Record<string, string> = {}, input = "") =>
+      spawnSync("bash", [join(root, "scripts", script), backup], { cwd: root, env: { ...env, ...extra } as unknown as NodeJS.ProcessEnv, encoding: "utf8", input });
     const calls = () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n") : []);
     return { run, calls };
   }
@@ -334,16 +367,33 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
     expect(calls().some((c) => c.startsWith("docker exec"))).toBe(false);
   });
 
-  it("restore-postgres.sh (plain restore) refuses: with ledger it points to restore-with-deletions, without it needs an explicit acknowledgement", () => {
+  it("restore-postgres.sh refuses with the ledger on (points to restore-with-deletions)", () => {
     const on = sandbox();
-    const r1 = on.run("restore-postgres.sh");
-    expect(r1.status).toBe(1);
-    expect(r1.stderr).toContain("restore-with-deletions.sh");
-    const off = sandbox({ ledger: "" });
-    const r2 = off.run("restore-postgres.sh");
-    expect(r2.status).toBe(1);
-    expect(r2.stderr).toContain("would come back");
-    expect(off.calls().some((c) => c.startsWith("docker exec"))).toBe(false);
+    const r = on.run("restore-postgres.sh", {}, "RESTORE\n");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("restore-with-deletions.sh");
+    expect(on.calls().some((c) => c.startsWith("docker exec"))).toBe(false);
+  });
+
+  it.each([
+    ["no environment label", "POSTGRES_DB=amanah_x\n", {}],
+    ["production database name", "AMANAH_DEPLOYMENT_ENV=staging\nPOSTGRES_DB=amanah\n", {}],
+    ["production container", "AMANAH_DEPLOYMENT_ENV=staging\nPOSTGRES_DB=amanah_staging\n", { POSTGRES_CONTAINER: "amanah-postgres" }],
+    ["old override variable", "POSTGRES_DB=amanah\n", { RESTORE_WITHOUT_DELETION_LEDGER: "I_UNDERSTAND_DELETIONS_RETURN" }],
+    ["override variable in the env file", "RESTORE_WITHOUT_DELETION_LEDGER=I_UNDERSTAND_DELETIONS_RETURN\nPOSTGRES_DB=amanah\n", {}],
+  ])("restore-postgres.sh refuses production without ledger, no override (Fable H3): %s", (_l, envText, extra) => {
+    const box = sandbox({ envText: envText as string });
+    const r = box.run("restore-postgres.sh", extra as Record<string, string>, "RESTORE\n");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("would bring deleted accounts and data back");
+    expect(box.calls().some((c) => c.startsWith("docker exec"))).toBe(false);
+  });
+
+  it("restore-postgres.sh still restores an explicit staging environment with its own container and database", () => {
+    const box = sandbox({ envText: "AMANAH_DEPLOYMENT_ENV=staging\nPOSTGRES_DB=amanah_staging\n", psName: "amanah-staging-postgres" });
+    const r = box.run("restore-postgres.sh", { POSTGRES_CONTAINER: "amanah-staging-postgres" }, "RESTORE\n");
+    expect(r.status, r.stderr).toBe(0);
+    expect(box.calls().some((c) => c.startsWith("docker exec -i amanah-staging-postgres psql"))).toBe(true);
   });
 
   it("the ledger entry of an automatically removed unconfirmed registration (T-1) deletes it again after a restore", async () => {
@@ -371,5 +421,49 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
     expect(executed[0][0]).toMatch(/^DELETE FROM users WHERE id = \$1/);
     expect(executed[0][1][0]).toBe("user-unconfirmed");
     expect(readFileSync(join(base, "ledger", "deletions.jsonl"), "utf8")).toContain(pseudonymFor(config, "user-unconfirmed"));
+  });
+});
+
+describe("T-3 retention is monitored (Fable H2): deploy/production/check-retention.sh", () => {
+  const CHECK = join(REPO, "deploy/production/check-retention.sh");
+  function base(files: string[], state?: string) {
+    const b = scratch("t3-base-");
+    mkdirSync(join(b, "backups"));
+    for (const f of files) writeFileSync(join(b, "backups", f), AGE_BODY);
+    if (state !== undefined) writeFileSync(join(b, "state-retention.last"), state);
+    return spawnSync("bash", [CHECK], { env: { PATH: process.env.PATH ?? "", TZ: "UTC", BASE: b, RETENTION_NOW: String(NOW) }, encoding: "utf8" });
+  }
+
+  it("OK when the last run completed and no backup is 30 days old", () => {
+    const r = base([fresh, nameFor(29 * D)], "date=2026-12-01T03:15:05+00:00\nexit=0\n");
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.stdout).not.toContain("FAIL");
+  });
+
+  it("FAIL when the retention stopped for lack of a restore proof", () => {
+    const r = base([fresh], "date=2026-12-01T03:15:05+00:00\nexit=3\n");
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("FAIL  Aufbewahrung gestoppt");
+  });
+
+  it("FAIL when any own backup is 30 days or older, even if the last run claims success", () => {
+    const r = base([fresh, nameFor(30 * D), "altbestand-klartext-20261103.tar.gz.age"], "date=x\nexit=0\n");
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain(`FAIL  1 Sicherung(en) 30 Tage oder aelter (aelteste: ${nameFor(30 * D)})`);
+  });
+
+  it("is called by the cron check prod-check.sh and by check-backup-cron.sh", () => {
+    const prod = readFileSync(join(REPO, "deploy/production/prod-check.sh"), "utf8");
+    expect(prod).toContain('"$BASE/check-retention.sh"');
+    expect(prod).toMatch(/check-retention\.sh" 2>&1\)" \|\| rc=1/);
+    expect(readFileSync(join(REPO, "deploy/production/check-backup-cron.sh"), "utf8")).toContain("check-retention.sh");
+  });
+});
+
+describe("T-3 owner pull fetches only regular dumps, not the old archive (Fable M5)", () => {
+  it("rsync includes only the strict dump name", () => {
+    const pull = readFileSync(join(REPO, "scripts/owner-backup-pull.sh"), "utf8");
+    expect(pull).toContain("--include='amanah_amanah_[0-9]*_[0-9]*.sql.gz.age' --exclude='*'");
+    expect(pull).not.toContain("--include='*.age'");
   });
 });

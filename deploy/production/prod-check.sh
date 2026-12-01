@@ -14,6 +14,15 @@ if docker exec amanah-app test -f scripts/key-reference.mjs </dev/null 2>/dev/nu
 OK    Schluesselreferenz" || { out="$out
 FAIL  Schluesselreferenz: $keys"; rc=1; }
 fi
+# T-3 (Fable H2): a stopped retention or a backup of 30 days or more raises the alarm.
+if [ -x "$BASE/check-retention.sh" ]; then
+  ret="$(BASE="$BASE" "$BASE/check-retention.sh" 2>&1)" || rc=1
+  out="$out
+$ret"
+else
+  out="$out
+FAIL  Aufbewahrungspruefung fehlt ($BASE/check-retention.sh)"; rc=1
+fi
 { date -Iseconds; printf '%s\n' "$out"; } >> "$LOG"
 previous="$(cat "$STATE" 2>/dev/null || echo 0)"
 if [ "$rc" -ne 0 ] && { [ "$previous" = 0 ] || [ "$(printf '%s' "$out" | grep -c FAIL)" != "$(cat "$STATE.count" 2>/dev/null)" ]; }; then

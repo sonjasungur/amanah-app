@@ -21,8 +21,9 @@ command -v rsync >/dev/null || { echo "rsync fehlt: sudo apt install rsync" >&2;
 umask 077
 mkdir -p "$TARGET"; chmod 700 "$TARGET"
 
-# Only encrypted files; --ignore-existing: a file once fetched is never overwritten.
-rsync -a --ignore-existing --include='*.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/"
+# Only the regular encrypted production dumps (strict name); --ignore-existing: a file once fetched is never
+# overwritten. Archives such as altbestand-*.tar.gz.age are NOT fetched until the owner decides on them (T-3, M5).
+rsync -a --ignore-existing --include='amanah_amanah_[0-9]*_[0-9]*.sql.gz.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/"
 
 bad=0; count=0
 for f in "$TARGET"/*.age; do

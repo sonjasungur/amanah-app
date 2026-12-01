@@ -140,6 +140,8 @@ crontab -e
 
 Backups are stored in `backups/` (gitignored).
 
+> **Production today (owner decision T-3, 01.12.2026):** encrypted backups via `deploy/production/backup-encrypted.sh` with `backup-retention.sh` (at most 30 days, only with a restore-proven current backup) and the alarm check `check-retention.sh`. `backup-postgres.sh` alone has **no** retention; do not use it for regular production backups.
+
 ### Restore (disaster recovery)
 
 ```bash

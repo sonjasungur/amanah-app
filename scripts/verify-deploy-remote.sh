@@ -52,7 +52,7 @@ while IFS=$'\t' read -r remote url; do
   [[ -n "$repo" ]] || continue
   if [[ "$(sha256_of "$repo")" == "$EXPECTED_REPO_SHA256" ]]; then
     selected_remote="$remote"
-    selected_url="$url"
+    selected_url="$url" # kept for scripts, not printed (Fable N10)
     break
   fi
 done < <(git remote -v | awk '$3=="(fetch)"{print $1 "\t" $2}')
@@ -73,6 +73,6 @@ current_commit="$(git rev-parse HEAD)"
 current_branch="$(git rev-parse --abbrev-ref HEAD)"
 
 echo "Verified deploy remote: ${selected_remote}"
-echo "Verified deploy URL: ${selected_url}"
+echo "Verified deploy URL: matches the registered fingerprint (${EXPECTED_REPO_SHA256:0:12}…)"
 echo "Current branch: ${current_branch}"
 echo "Current commit: ${current_commit}"
