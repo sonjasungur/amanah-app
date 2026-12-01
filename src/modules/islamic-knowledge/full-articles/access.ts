@@ -9,7 +9,7 @@ import { isEditoriallyReleased, publicArticle } from "./release";
  */
 export function visibleCentreArticles(preview: boolean): FullArticle[] {
   if (preview) return [...FULL_ARTICLES];
-  return FULL_ARTICLES.filter((a) => isEditoriallyReleased(a)).map(publicArticle);
+  return FULL_ARTICLES.filter((a) => isEditoriallyReleased(a)).map((a) => publicArticle(a));
 }
 
 export function visibleEntryArticle(preview: boolean): FullArticle | null {

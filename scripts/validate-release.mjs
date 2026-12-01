@@ -120,8 +120,8 @@ if (mode === "public-release") {
   const { inhalte } = JSON.parse(read("src/lib/release/islamische-inhalte.json"));
   const active = inhalte.filter((r) => r.aktiv === true);
   for (const r of active) {
-    if (r.pruefung !== "redaktionell_quellengeprueft" || !r.opusBericht?.trim() || !r.fableBericht?.trim() || !r.datum?.trim()) {
-      fail(`Islamische Inhaltsfreigabe unvollständig: ${r.art} ${r.id} (Prüfung, Opus-/Fable-Bericht, Datum)`);
+    if (r.pruefung !== "redaktionell_quellengeprueft" || !r.opusBericht?.trim() || !r.fableBericht?.trim() || !r.datum?.trim() || !r.hash?.trim()) {
+      fail(`Islamische Inhaltsfreigabe unvollständig: ${r.art} ${r.id} (Prüfung, Opus-/Fable-Bericht, Datum, Inhalts-Hash)`);
     }
   }
   if (active.length) {

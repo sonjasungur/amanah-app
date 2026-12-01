@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Heart, Lock, Users } from "lucide-react";
+import { contentHash, isReleased } from "@/modules/islamic-knowledge/full-articles/release";
 
 /**
  * Akhira on the home page (owner order 26.11.2026): every card separates the editorial Islamic knowledge
  * (free, read only) from the personal implementation in the protected account. The knowledge centre has no
  * user posts, comments or forums; personal entries stay private.
  */
-const AKHIRA_ITEMS = [
+const AKHIRA_ITEMS_SOURCE_CHECK = [
   {
     icon: Heart,
     title: "Sadaqa Jariya planen",
@@ -27,14 +28,37 @@ const AKHIRA_ITEMS = [
   },
 ];
 
+/**
+ * Owner decision 01.12.2026 / independent check (PRUEFUNG-FABLE-QUELLEN-1.md): the three knowledge lines and the
+ * closing words of the intro are religious statements without a source. Until the owner releases this page section
+ * (release list, art "seite", id "startseite-akhira", bound to the content hash) the home page shows neutral labels.
+ * The final wording comes from the source check (Strang G).
+ */
+const AKHIRA_INTRO_SOURCE_CHECK = "festhalten, welche guten Taten nach dir weiterwirken sollen.";
+const AKHIRA_RELEASED = isReleased(
+  "seite",
+  "startseite-akhira",
+  1,
+  contentHash({ items: AKHIRA_ITEMS_SOURCE_CHECK.map((i) => i.knowledge.text), intro: AKHIRA_INTRO_SOURCE_CHECK }),
+);
+const NEUTRAL_KNOWLEDGE: Record<string, string> = {
+  "Sadaqa Jariya planen": "Beiträge zu Sadaqa Jariya im Wissenszentrum.",
+  "Wissen weitergeben": "Beiträge zum Weitergeben von Wissen im Wissenszentrum.",
+  "Familie informieren": "Beiträge zu Barzakh und Bittgebeten im Wissenszentrum.",
+};
+const AKHIRA_ITEMS = AKHIRA_RELEASED
+  ? AKHIRA_ITEMS_SOURCE_CHECK
+  : AKHIRA_ITEMS_SOURCE_CHECK.map((i) => ({ ...i, knowledge: { ...i.knowledge, text: NEUTRAL_KNOWLEDGE[i.title] } }));
+const AKHIRA_INTRO_END = AKHIRA_RELEASED ? AKHIRA_INTRO_SOURCE_CHECK : "festhalten, was dir für deine Familie wichtig ist.";
+
 export function AkhiraSection() {
   return (
     <section className="on-dark wasiyya-hero py-16 md:py-20 text-white" data-testid="home-akhira">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-section-title text-white mb-3">Für deine Akhira vorsorgen</h2>
         <p className="text-body-lg text-white/85 max-w-2xl mb-10 leading-relaxed">
-          Akhira bezeichnet das Jenseits. Hier geht es um Vorbereitung, nicht um Garantien: erst verstehen, dann
-          festhalten, welche guten Taten nach dir weiterwirken sollen.
+          Akhira bezeichnet das Jenseits. Hier geht es um Vorbereitung, nicht um Garantien: erst verstehen, dann{" "}
+          {AKHIRA_INTRO_END}
         </p>
         <div className="grid md:grid-cols-3 gap-5 mb-8">
           {AKHIRA_ITEMS.map(({ icon: Icon, title, knowledge, action }) => (

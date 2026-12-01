@@ -6,7 +6,7 @@ import janazahResearch from "./content/hilfetexte-janazah.json";
 import krankheitResearch from "./content/hilfetexte-krankheit.json";
 import sourceCheck from "./content/korrekturen-quellenpruefung-20261201.json";
 import { isActiveWithhold } from "@/modules/islamic-knowledge/full-articles/withheld";
-import { isEditoriallyReleased, isReleased } from "@/modules/islamic-knowledge/full-articles/release";
+import { contentHash, isEditoriallyReleased, isReleased } from "@/modules/islamic-knowledge/full-articles/release";
 import { HELP_FIELD_IDS, HELP_FIELD_INFO, type HelpArea, type HelpFieldId } from "./field-ids";
 import type { FieldHelpEntry, FieldHelpId, FieldHelpReview, FieldHelpSource, FieldHelpView, LegacyFieldHelpId } from "./types";
 import { ALL_FIELD_HELP_IDS, FIELD_HELP_IDS } from "./types";
@@ -298,7 +298,13 @@ export function availableArticlesFor(entry: FieldHelpEntry, preview: boolean): R
 
 /** True when the owner released this help text in this version after both checks (release list). */
 export function isHelpReleased(entry: FieldHelpEntry): boolean {
-  return isReleased("hilfetext", entry.id, entry.version ?? "");
+  return isReleased("hilfetext", entry.id, entry.version ?? "", helpContentHash(entry));
+}
+
+/** Content hash of a help text as delivered in full; a release for other content is void (Fable H2). */
+export function helpContentHash(entry: FieldHelpEntry): string {
+  const { id, begriff, vorgabe, auffassungen, spielraum, entscheidung, fachauskunft, beispiele, hinweis, quellen, version } = entry;
+  return contentHash({ id, begriff, vorgabe, auffassungen, spielraum, entscheidung, fachauskunft, beispiele, hinweis, quellen, version });
 }
 
 export function getFieldHelp(id: FieldHelpId): FieldHelpEntry {

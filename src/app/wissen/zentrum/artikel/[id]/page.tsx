@@ -21,9 +21,12 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
   const article = visibleCentreArticle(id, preview);
   if (!article) notFound();
   const rubric = article.rubric ? getRubric(article.rubric) : undefined;
-  const visible = new Set(visibleCentreArticles(preview).map((a) => a.id));
-  const fatwas = relatedFatwaAnswers(article.id).filter((f) => visible.has(f.articleId));
-  const related = relatedTopics(article).filter((r) => visible.has(r.id));
+  const visibleArticles = visibleCentreArticles(preview);
+  const visible = new Set(visibleArticles.map((a) => a.id));
+  const fatwas = relatedFatwaAnswers(article.id, visibleArticles);
+  const related = relatedTopics(article)
+    .filter((r) => visible.has(r.id))
+    .map((r) => visibleArticles.find((x) => x.id === r.id)!);
   // EA-05.6/C5: contested statements are marked as unreviewed until the article is reviewed as a whole.
   const reviewed = centreReviewState(article).stage === "geprueft";
   return (

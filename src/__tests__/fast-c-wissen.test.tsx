@@ -15,7 +15,7 @@ import { knowledgeArticleIdFor, knowledgeLinkFor, TOPIC_ARTICLES } from "@/lib/k
 import { getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { FULL_ARTICLES, ENTRY_ARTICLE, FULL_ARTICLES_STORED, ENTRY_ARTICLE_STORED, isFullArticlePublishable } from "@/modules/islamic-knowledge/full-articles";
 import { RESOLVED_OWNER_QUESTIONS, isActiveWithhold } from "@/modules/islamic-knowledge/full-articles/withheld";
-import { RELEASE_ENTRIES, isEditoriallyReleased, publicArticle } from "@/modules/islamic-knowledge/full-articles/release";
+import { RELEASE_ENTRIES, articleContentHash, contentHash, isCalculationStatement, isEditoriallyReleased, publicArticle, statementsOf } from "@/modules/islamic-knowledge/full-articles/release";
 import { deliveredSourceViolations, fatwaRuleViolations, hadithRuleViolations } from "@/modules/islamic-knowledge/full-articles/source-rules";
 import { isCentreOpen, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
 import { normaliseSearch, searchCentre } from "@/modules/islamic-knowledge/full-articles/centre";
@@ -484,22 +484,65 @@ describe("Opus source check (owner decision 01.12.2026): corrections, withheld s
     for (const a of articles) expect(isFullArticlePublishable(a), a.id).toBe(false);
   });
 
-  it("release logic: only active + checked + same version + both reports; rechenbeispiele and worked cases never public", () => {
+  it("release logic (Fable H2): active + checked + same version + same content hash + both reports; per statement", () => {
     const a = FULL_ARTICLES.find((x) => x.id === "p25-c-ghusl-kafan")!;
-    const entry = { id: a.id, art: "artikel" as const, version: a.version, pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o.md", fableBericht: "f.md", datum: "2026-12-02", aktiv: true };
+    const statements = statementsOf(a);
+    const teile = Object.fromEntries(statements.slice(0, 3).map((x) => [x.id, contentHash(x.value)]));
+    const entry = { id: a.id, art: "artikel" as const, version: a.version, hash: articleContentHash(a), teile, pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o.md", fableBericht: "f.md", datum: "2026-12-02", aktiv: true };
     expect(isEditoriallyReleased(a, [entry])).toBe(true);
     expect(isEditoriallyReleased(a, [{ ...entry, aktiv: false }])).toBe(false);
     expect(isEditoriallyReleased(a, [{ ...entry, version: a.version - 1 }])).toBe(false);
     expect(isEditoriallyReleased(a, [{ ...entry, fableBericht: null }])).toBe(false);
     expect(isEditoriallyReleased(a, [{ ...entry, pruefung: "ausstehend" }])).toBe(false);
+    // Bound to the content: the same version with changed text is no longer released.
+    const changed = { ...a, summary: a.summary + " (geändert)" };
+    expect(isEditoriallyReleased(changed, [entry])).toBe(false);
+    // Only the statements the release names are delivered; default is nothing.
+    const pub = publicArticle(a, [entry]);
+    const delivered = statementsOf(pub).map((x) => x.id);
+    for (const id of delivered) expect(Object.keys(teile), id).toContain(id.startsWith("p:") ? id : id);
+    expect(publicArticle(a, [{ ...entry, teile: {} }]).sections).toEqual([]);
+    expect(publicArticle(a, []).sections).toEqual([]);
+    // Inheritance calculation never public, whatever the kind and even when listed.
     const calc = FULL_ARTICLES.find((x) => x.subtopicIds.includes("rechenbeispiele"))!;
-    expect(isEditoriallyReleased(calc, [{ ...entry, id: calc.id, version: calc.version }])).toBe(false);
-    const withExample = FULL_ARTICLES.find((x) => x.sections.some((s) => s.paragraphs.some((p) => p.kind === "beispiel")))!;
-    expect(publicArticle(withExample).sections.flatMap((s) => s.paragraphs).some((p) => p.kind === "beispiel")).toBe(false);
+    expect(isEditoriallyReleased(calc, [{ ...entry, id: calc.id, version: calc.version, hash: articleContentHash(calc) }])).toBe(false);
+    expect(isCalculationStatement("p27-a-gesetzliche-erbfolge", "Islamische Anteile: Ehefrau 1/8 = 30.000 Euro (4:12)")).toBe(true);
+    expect(isCalculationStatement("x", "Erbe: 3/24 + 16/24 + 4/24")).toBe(true);
+    const erbfolge = FULL_ARTICLES.find((x) => x.id === "p27-a-gesetzliche-erbfolge")!;
+    const allTeile = Object.fromEntries(statementsOf(erbfolge).map((x) => [x.id, contentHash(x.value)]));
+    const pubAll = publicArticle(erbfolge, [{ ...entry, id: erbfolge.id, version: erbfolge.version, hash: articleContentHash(erbfolge), teile: allTeile }]);
+    for (const p of pubAll.sections.flatMap((s) => s.paragraphs)) expect(isCalculationStatement(erbfolge.id, p.text), p.text.slice(0, 60)).toBe(false);
     // Outside the preview nothing is visible while nothing is released.
     expect(visibleCentreArticles(false)).toEqual([]);
     expect(isCentreOpen(false)).toBe(false);
     expect(isCentreOpen(true)).toBe(true);
+  });
+
+  it("locked state: no route or API delivers unreleased Islamic text", async () => {
+    previewOff();
+    for (const [mod, props] of [
+      ["@/app/wissen/zentrum/page", {}],
+      ["@/app/wissen/zentrum/artikel/[id]/page", { params: Promise.resolve({ id: "p25-c-ghusl-kafan" }) }],
+      ["@/app/wissen/zentrum/rubrik/[nr]/page", { params: Promise.resolve({ nr: "6" }) }],
+      ["@/app/wissen/zentrum/suche/page", { searchParams: Promise.resolve({ q: "Ghusl" }) }],
+      ["@/app/wissen/zentrum/vers/[ref]/page", { params: Promise.resolve({ ref: "3-185" }) }],
+      ["@/app/wissen/redaktion/page", {}],
+      ["@/app/wissen/redaktion/hilfetexte/page", {}],
+    ] as const) {
+      const { default: Page } = await import(mod);
+      await expect(Promise.resolve().then(() => Page(props as never)), mod).rejects.toThrow(NOT_FOUND);
+    }
+    const { GET } = await import("@/app/api/help/[id]/route");
+    const { GET: LINK } = await import("@/app/api/help/link/[id]/route");
+    for (const id of ALL_FIELD_HELP_IDS) {
+      const e = getFieldHelp(id);
+      const body = JSON.stringify(await (await GET(new Request("http://x"), { params: Promise.resolve({ id }) })).json());
+      if (e.bereiche.length) for (const t of [e.begriff, e.vorgabe, e.auffassungen, e.entscheidung].filter((x): x is string => Boolean(x))) expect(body, id).not.toContain(t);
+      expect(await (await LINK(new Request("http://x"), { params: Promise.resolve({ id }) })).json(), id).toEqual({ link: null });
+    }
+    const { AkhiraSection } = await import("@/components/marketing/akhira-section");
+    const home = render(<AkhiraSection />).container.textContent ?? "";
+    for (const t of ["Nützliches Wissen als gute Tat", "was nach dem Tod weiterwirkt", "welche guten Taten nach dir weiterwirken"]) expect(home).not.toContain(t);
   });
 
   it("help texts: a release opens the full text only for the released version", () => {
