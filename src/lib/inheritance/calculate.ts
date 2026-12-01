@@ -43,9 +43,9 @@ export function getBlockingReasons(input: FaraidCaseInput): string[] {
     // R2-080 / R2 §4 A2: the four Sunni schools agree (mother receives 1/3 of the remainder after the spouse);
     // only Ibn ʿAbbās and others dissent. Blocked because "1/3 of the remainder" is not implemented yet —
     // the general mother rule below would give 1/3 of the whole estate (minority view).
-    reasons.push(
-      "ʿUmariyyatān (Ehegatte, Vater, Mutter ohne Kinder): Nach den vier sunnitischen Schulen erhält die Mutter 1/3 des Restes nach dem Ehegattenanteil (R2-080). Diese Berechnung ist im Rechner noch nicht umgesetzt und wird deshalb gesperrt."
-    );
+    // The reason text reaches the user interface (testament preparation page), so it stays neutral: no
+    // statement from the unreviewed rule set and no internal rule IDs (R6 §5 Nr. 4, Fable finding M1).
+    reasons.push("Sonderfall (Ehegatte, Vater und Mutter ohne Kinder): wird nicht berechnet – bitte fachlich klären.");
   }
   if (!children && !spouse && !input.father && !input.mother) {
     reasons.push("Keine Erben im erfassten Familienkreis.");
@@ -117,7 +117,7 @@ export function calculateFaraid(
     // (majority; Ibn ʿAbbās dissenting). sourceIds stay empty on purpose — the evidence lives in rule R2-063.
     steps.push({
       heir: "all",
-      rule: `ʿAwl: Summe der festen Anteile ${fixedTotal.num}/${fixedTotal.den} — anteilige Kürzung (Praxis der Gefährten nach Mehrheitsauffassung, kein eigener Koranwortlaut; Belege siehe Regel R2-063)`,
+      rule: `ʿAwl: Summe der festen Anteile ${fixedTotal.num}/${fixedTotal.den} — anteilige Kürzung (nach der Mehrheitsauffassung)`,
       sourceIds: [],
       ruleIds: ["R2-063"],
     });
@@ -131,7 +131,10 @@ export function calculateFaraid(
       steps.push({ heir: "sons", rule: "Rest an Kinder, Sohn doppelt so viel wie Tochter", sourceIds: [Q_4_11], ruleIds: counts.daughters ? ["R2-033", "R2-052"] : ["R2-033"] });
     } else if (counts.father) {
       shares.set("father", sum([shares.get("father") ?? ZERO, residue]));
-      steps.push({ heir: "father", rule: "Rest an den Vater als Resterbe", sourceIds: [Q_4_11], ruleIds: ["R2-035", "R2-050", "R2-051"] });
+      // Only document the residue step when there is a residue (Fable finding N10).
+      if (compare(residue, ZERO) > 0) {
+        steps.push({ heir: "father", rule: "Rest an den Vater als Resterbe", sourceIds: [Q_4_11], ruleIds: ["R2-035", "R2-050", "R2-051"] });
+      }
     } else if (compare(residue, ZERO) > 0) {
       return {
         status: "blocked",

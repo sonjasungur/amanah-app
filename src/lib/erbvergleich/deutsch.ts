@@ -97,8 +97,8 @@ function sammleIds(personen: Abkoemmling[], into: Set<string>) {
 }
 
 export function abgeleiteteAusschluesse(input: ErbvergleichInput): AkId[] {
-  const ak = new Set<AkId>(input.ausschlusskriterien ?? []);
-  const s = input.sonderumstaende ?? {};
+  const ak = new Set<AkId>(Object.entries(input.ausschlusskriterien ?? {}).filter(([, ja]) => ja === true).map(([id]) => id as AkId));
+  const s: Partial<ErbvergleichInput["sonderumstaende"]> = input.sonderumstaende ?? {};
   if (input.ehegatten.length > 1) ak.add("AK-09");
   if (input.ehegatten.length === 1) {
     if (!input.gueterstand || input.gueterstand === "unbekannt") ak.add("AK-07");
@@ -125,6 +125,16 @@ export function berechneDeutsch(input: ErbvergleichInput, opts: DeutschOptionen 
 
   if (akVerhindertQuoten(ausschluesse)) {
     gruende.push("Ausschlusskriterium ohne Quotenberechnung: anwaltliche oder notarielle Prüfung nötig.");
+    return leer(0);
+  }
+  // R1-025: Wahl-Zugewinngemeinschaft not reviewed – no numbers (Fable M5).
+  if (input.ehegatten.length === 1 && input.gueterstand === "wahl_zugewinngemeinschaft") {
+    gruende.push("Wahl-Zugewinngemeinschaft (deutsch-französisch): Ehegattenerbteil nicht geprüft – nicht berechnet (R1-025).");
+    return leer(0);
+  }
+  // R1-078: a homicide may lead to Erbunwürdigkeit (only by challenge); quotas uncertain (Fable N5).
+  if (input.sonderumstaende?.toetung) {
+    gruende.push("Tötung im Raum: Erbunwürdigkeit möglich (§§ 2339 ff. BGB, R1-078) – nicht berechnet.");
     return leer(0);
   }
 
@@ -166,7 +176,10 @@ export function berechneDeutsch(input: ErbvergleichInput, opts: DeutschOptionen 
       ordnung = 0;
       qE = ONE;
       schritte.push({ seite: "deutsch", text: "Weder Verwandte der 1. oder 2. Ordnung noch Großeltern: Ehegatte erbt allein.", ruleIds: ["R1-013"], normen: ["§ 1931 Abs. 2 BGB"] });
-      if (gp && [...gp.vaeterlich.gemeinsameAbkoemmlinge, ...gp.muetterlich.gemeinsameAbkoemmlinge].some(hatErben)) ausschluesse.push("AK-27");
+      const drittOrdnung = gp
+        ? [gp.vaeterlich, gp.muetterlich].flatMap((p) => [...p.gemeinsameAbkoemmlinge, ...(p.nurGrossvater ?? []), ...(p.nurGrossmutter ?? [])])
+        : [];
+      if (drittOrdnung.some(hatErben)) ausschluesse.push("AK-27");
     } else if (!gp) {
       gruende.push(lebtGrosselternteil ? "Großeltern leben: Angaben zur dritten Ordnung (§ 1926 BGB) fehlen." : "Keine Erben der 1. und 2. Ordnung: Angaben zur dritten Ordnung fehlen.");
       return leer(3);

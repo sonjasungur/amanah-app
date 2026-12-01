@@ -1,9 +1,10 @@
 import { compare, isZero, sub, ZERO, type Fraction } from "@/lib/inheritance/fraction";
 import { berechneDeutsch, MUTTER_ID, VATER_ID } from "./deutsch";
-import { berechneFaraidSeite } from "./faraid-seite";
-import type { Abkoemmling, Erbvergleich, ErbvergleichInput, Konflikt, TestamentFolge, VergleichsZeile } from "./types";
+import { berechneFaraidSeite, lebendeAndersglaeubige } from "./faraid-seite";
+import { pruefeEingabe } from "./pruefung";
+import type { Abkoemmling, ErbvergleichErgebnis, ErbvergleichInput, Konflikt, TestamentFolge, VergleichsZeile } from "./types";
 
-export const ERBVERGLEICH_VERSION = "0.1.0";
+export const ERBVERGLEICH_VERSION = "0.2.0";
 
 function rollen(input: ErbvergleichInput): Map<string, string> {
   const r = new Map<string, string>();
@@ -35,35 +36,57 @@ function rollen(input: ErbvergleichInput): Map<string, string> {
 
 const gt0 = (f: Fraction | undefined) => Boolean(f && compare(f, ZERO) > 0);
 
-export function vergleiche(input: ErbvergleichInput): Erbvergleich {
+function folgeFuer(t: Fraction | null, g: Fraction | null, pt: Fraction | null, ehegatteGueterrechtlich: boolean): TestamentFolge {
+  if (t === null || g === null) return { art: "nicht_bewertet" };
+  if (pt) {
+    if (ehegatteGueterrechtlich) return { art: "gueterrechtliche_loesung", kleinerPflichtteil: pt };
+    if (isZero(t)) return { art: "pflichtteil_enterbt", quote: pt };
+    if (compare(t, pt) < 0) return { art: "zusatzpflichtteil", quote: sub(pt, t) };
+    return { art: "ueber_pflichtteil" };
+  }
+  return gt0(t) && isZero(g) ? { art: "nur_durch_testament" } : { art: "kein_pflichtteilsrecht" };
+}
+
+/**
+ * Compares German statutory succession with farāʾiḍ. Checks the input first: malformed input → "eingabefehler",
+ * unanswered or contradictory facts → "fehlend" (never treated as "no"; Fable H1, H2, N5).
+ * The result is for internal review only; see darfAngezeigtWerden() and nutzeransicht() in schalter.ts.
+ */
+export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
+  const { fehler, fehlend } = pruefeEingabe(input);
+  if (fehler.length) return { status: "eingabefehler", fehler };
+  if (fehlend.length) return { status: "fehlend", fehlend };
+
   const deutsch = berechneDeutsch(input);
   const islamisch = berechneFaraidSeite(input);
   const rolle = rollen(input);
   const konflikte: Konflikt[] = [];
   const ehegatte = input.ehegatten.length === 1 ? input.ehegatten[0] : undefined;
-  const islamBerechnet = islamisch.status === "berechnet" || islamisch.status === "berechnet_mit_vorbehalt";
+  const islamBerechnet = islamisch.status === "berechnet";
   const deutschBerechnet = deutsch.status !== "nicht_berechenbar";
+  const zgg = input.gueterstand === "zugewinngemeinschaft";
 
   // Scenario "will copying the farāʾiḍ shares": a spouse in Zugewinngemeinschaft who receives nothing triggers § 1371 Abs. 2.
   const ehegatteLeer = Boolean(ehegatte && islamBerechnet && !gt0(islamisch.anteile[ehegatte.id]));
-  const kleinerModus = deutschBerechnet && ehegatteLeer && input.gueterstand === "zugewinngemeinschaft";
-  const ptBasis = kleinerModus ? berechneDeutsch(input, { ohneZugewinnErhoehung: true }) : deutsch;
+  const kleinerModus = deutschBerechnet && ehegatteLeer && zgg;
+  const klein = deutschBerechnet && ehegatte && zgg ? berechneDeutsch(input, { ohneZugewinnErhoehung: true }) : undefined;
+  const ptBasis = kleinerModus && klein ? klein : deutsch;
+
+  // M8: a spouse (Zugewinngemeinschaft) below the large Pflichtteil may disclaim (§ 1371 Abs. 3) and claim the
+  // Zugewinnausgleich plus the small Pflichtteil; the other Pflichtteile are then computed from the non-increased share.
+  const tE = ehegatte && islamBerechnet ? islamisch.anteile[ehegatte.id] : undefined;
+  const ptE = ehegatte ? deutsch.pflichtteile[ehegatte.id] : undefined;
+  const ausschlagungMoeglich = Boolean(!kleinerModus && klein && ehegatte && tE && ptE && gt0(tE) && compare(tE, ptE) < 0);
 
   const ids = [...new Set([...Object.keys(deutsch.anteile), ...Object.keys(islamisch.anteile), ...islamisch.ausgeschlossenWegenReligion])];
   const zeilen: VergleichsZeile[] = ids.map((id) => {
     const t = islamBerechnet ? (islamisch.anteile[id] ?? ZERO) : null;
     const g = deutschBerechnet ? (deutsch.anteile[id] ?? ZERO) : null;
     const pt = deutschBerechnet ? (ptBasis.pflichtteile[id] ?? null) : null;
-    let folge: TestamentFolge = { art: "nicht_bewertet" };
-    if (t !== null && g !== null) {
-      if (pt) {
-        if (kleinerModus && ehegatte && id === ehegatte.id) folge = { art: "gueterrechtliche_loesung", kleinerPflichtteil: pt };
-        else if (isZero(t)) folge = { art: "pflichtteil_enterbt", quote: pt };
-        else if (compare(t, pt) < 0) folge = { art: "zusatzpflichtteil", quote: sub(pt, t) };
-        else folge = { art: "ueber_pflichtteil" };
-      } else folge = gt0(t) && isZero(g) ? { art: "nur_durch_testament" } : { art: "kein_pflichtteilsrecht" };
-    }
-    return { personId: id, rolle: rolle.get(id) ?? id, islamisch: t, gesetzlich: g, pflichtteil: pt, beiTestamentNachIslam: folge };
+    const istEhegatte = Boolean(ehegatte && id === ehegatte.id);
+    const zeile: VergleichsZeile = { personId: id, rolle: rolle.get(id) ?? id, islamisch: t, gesetzlich: g, pflichtteil: pt, beiTestamentNachIslam: folgeFuer(t, g, pt, kleinerModus && istEhegatte) };
+    if (ausschlagungMoeglich && klein) zeile.beiAusschlagungDesEhegatten = folgeFuer(t, g, klein.pflichtteile[id] ?? null, istEhegatte);
+    return zeile;
   });
 
   const nach = (art: TestamentFolge["art"]) => zeilen.filter((z) => z.beiTestamentNachIslam.art === art).map((z) => z.personId);
@@ -80,7 +103,18 @@ export function vergleiche(input: ErbvergleichInput): Erbvergleich {
       ruleIds: ["R1-016", "R1-017", "R1-018"],
     });
   }
-  const andersglaeubig = [...input.ehegatten, ...input.kinder, ...(input.geschwister ?? []), input.vater, input.mutter].filter((p) => p?.otherReligion).map((p) => p!.id);
+  const unterBeiAusschlagung = zeilen
+    .filter((z) => z.personId !== ehegatte?.id && ["zusatzpflichtteil", "pflichtteil_enterbt"].includes(z.beiAusschlagungDesEhegatten?.art ?? "") && z.beiTestamentNachIslam.art === "ueber_pflichtteil")
+    .map((z) => z.personId);
+  if (unterBeiAusschlagung.length) {
+    konflikte.push({
+      code: "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG",
+      personIds: unterBeiAusschlagung,
+      text: "Schlägt der Ehegatte (Zugewinngemeinschaft) aus, steigen die übrigen Pflichtteile (nicht erhöhter Ehegattenerbteil); diese Personen lägen dann unter ihrem Pflichtteil.",
+      ruleIds: ["R1-017", "R1-016", "R1-032"],
+    });
+  }
+  const andersglaeubig = lebendeAndersglaeubige(input);
   if (andersglaeubig.length) {
     konflikte.push({
       code: "ERBHINDERNIS_RELIGION",
@@ -119,6 +153,7 @@ export function vergleiche(input: ErbvergleichInput): Erbvergleich {
   }
 
   return {
+    status: "ergebnis",
     version: ERBVERGLEICH_VERSION,
     reviewStatus: "unreviewed_draft",
     deutsch,

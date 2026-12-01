@@ -1,6 +1,7 @@
 {
  "titel": "R4 Musterfälle Erbvergleich (40)",
  "stand": "2026-12-01",
+ "version": "0.2.0",
  "hinweis": "UNGEPRÜFT – Entwurf zur anwaltlichen und fachlichen Prüfung. Erwartungen aus eigener Nachrechnung (Claude Code), nicht von Kanzlei oder Fachperson bestätigt.",
  "annahmen": "Erbfall nach deutschem Erbstatut, soweit kein AK gesetzt; Erblasser muslimisch; Anteile vom Nachlass nach Bestattung, Schulden und Vermächtnissen; keine Waṣiyya; Pflichtteil als Quote ohne Schenkungen.",
  "faelle": [
@@ -14,7 +15,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -29,7 +31,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -65,9 +115,15 @@
      "ehegatte": "zusatzpflichtteil 1/8",
      "sohn": "ueber_pflichtteil",
      "tochter": "ueber_pflichtteil"
+    },
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8",
+     "sohn": "ueber_pflichtteil 3/16",
+     "tochter": "ueber_pflichtteil 3/16"
     }
    },
-   "rechenweg": "DE: § 1931 Abs. 1 Ehefrau 1/4 + § 1371 Abs. 1 1/4 = 1/2; Kinder teilen 1/2 → je 1/4; PT = Hälfte (Ehefrau großer PT 1/4). IS: Ehefrau mit Kindern 1/8 (R2-031); Rest 7/8 im Verhältnis 2:1 → Sohn 14/24 = 7/12, Tochter 7/24 (R2-033). Testament nach IS: Ehefrau 1/8 < 1/4 → Zusatzpflichtteil 1/4 − 1/8 = 1/8 (§ 2305). Deckt sich mit Kanzleiunterlage.",
+   "rechenweg": "DE: § 1931 Abs. 1 Ehefrau 1/4 + § 1371 Abs. 1 1/4 = 1/2; Kinder teilen 1/2 → je 1/4; PT = Hälfte (Ehefrau großer PT 1/4). IS: Ehefrau mit Kindern 1/8 (R2-031); Rest 7/8 im Verhältnis 2:1 → Sohn 14/24 = 7/12, Tochter 7/24 (R2-033). Testament nach IS: Ehefrau 1/8 < 1/4 → Zusatzpflichtteil 1/4 − 1/8 = 1/8 (§ 2305). Deckt sich mit Kanzleiunterlage. Ausschlagungsvariante (§ 1371 Abs. 3): Ehefrau Zugewinnausgleich + kleiner PT 1/8; Kinder-PT aus nicht erhöhtem Erbteil je 3/16 – Sohn 7/12 und Tochter 7/24 bleiben darüber.",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
   },
   {
@@ -80,7 +136,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "m"
      }
     ],
     "kinder": [
@@ -95,7 +152,6 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
@@ -103,6 +159,47 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -142,7 +239,8 @@
      "tochter1": "ueber_pflichtteil",
      "vater": "nur_durch_testament",
      "mutter": "nur_durch_testament"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: Ehemann 1/4 + 1/4 = 1/2; Töchter je 1/4; Eltern durch erste Ordnung ausgeschlossen (§ 1930), kein PT. IS: 1/4 + 2/3 + 1/6 + 1/6 = 15/12 → ʿAwl auf 15: Ehemann 3/15 = 1/5, Töchter 8/15 (je 4/15), Vater 2/15, Mutter 2/15 (R2-063). Testament: Ehemann 1/5 < 1/4 → ZP 1/4 − 1/5 = 1/20. Deckt sich mit Kanzleiunterlage.",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
@@ -150,7 +248,7 @@
   {
    "id": "MF-03",
    "kategorie": "kanzlei",
-   "titel": "Kanzlei Fall 3: Ehemann verstirbt; nichtmuslimische Ehefrau, Sohn, Tochter (ZGG)",
+   "titel": "Kanzlei Fall 3 (Ausschlussfall): Ehemann verstirbt; nichtmuslimische Ehefrau, Sohn, Tochter (ZGG)",
    "input": {
     "erblasser": {
      "sex": "m"
@@ -158,7 +256,8 @@
     "ehegatten": [
      {
       "id": "ehegatte",
-      "otherReligion": true
+      "otherReligion": true,
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -173,7 +272,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -191,29 +338,24 @@
      "ausschluesse": []
     },
     "islamisch": {
-     "status": "berechnet_mit_vorbehalt",
-     "anteile": {
-      "sohn": "2/3",
-      "tochter": "1/3"
-     },
+     "status": "fachpruefung_noetig",
+     "anteile": {},
      "awl": false,
      "fachpruefungRegeln": [
       "R2-070",
       "R2-062"
-     ]
+     ],
+     "internePruefwerte": {
+      "sohn": "2/3",
+      "tochter": "1/3"
+     }
     },
     "konflikte": [
-     "GUETERRECHTLICHE_LOESUNG",
-     "ERBHINDERNIS_RELIGION",
-     "SOHN_TOCHTER_2_ZU_1"
+     "ERBHINDERNIS_RELIGION"
     ],
-    "testament": {
-     "ehegatte": "gueterrechtliche_loesung 1/8",
-     "sohn": "ueber_pflichtteil 3/16",
-     "tochter": "ueber_pflichtteil 3/16"
-    }
+    "ausschlagungsvariante": false
    },
-   "rechenweg": "DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Ehefrau erbt wegen Religionsverschiedenheit nicht und schließt niemanden aus (R2-070, R2-062) → Sohn 2/3, Tochter 1/3 (der Rechner selbst sperrt den Fall, Produktsperre A7; der Vergleich zeigt die Werte mit Vorbehalt). Testament: Ehefrau weder Erbin noch Vermächtnisnehmerin → § 1371 Abs. 2: Zugewinnausgleich (nicht bezifferbar) + kleiner PT 1/2 × 1/4 = 1/8; PT der Kinder dann aus dem nicht erhöhten Ehegattenerbteil: 1/2 × 3/4 / 2 = 3/16 je Kind (R1-016). ABWEICHUNG zur Kanzleiunterlage v1.2: dort steht für die Kinder „Pflichtteil 1/8“; nach R1-016 sind es 3/16 – Ergebnis „über Pflichtteil“ unverändert.",
+   "rechenweg": "Ausschlussfall. DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Die Ehefrau erbt wegen Religionsverschiedenheit nicht (R2-070, vier Schulen); dass sie niemanden ausschließt (R2-062), ist je Schule nicht belegt (R2 §3: offen) → Status „Fachprüfung nötig“, keine Anteile. Nur intern (internePruefwerte): Sohn 2/3, Tochter 1/3. Hinweis für die Kanzlei (nur Dokumentation, nicht berechnet): Erhielte die Ehefrau nichts, griffe § 1371 Abs. 2 – Zugewinnausgleich (nicht bezifferbar) und kleiner Pflichtteil 1/8; die Kinder hätten dann je 3/16 Pflichtteil (R1-016). Die Kanzleiunterlage ist dazu in Fassung 1.3 korrigiert (vorher 1/8).",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
   },
   {
@@ -226,7 +368,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -241,7 +384,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -274,7 +465,8 @@
     ],
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: 1/4 + 1/4 = 1/2 Ehefrau, Söhne je 1/4. IS: 1/8; Rest 7/8 zu gleichen Teilen 7/16. ZP Ehefrau 1/4 − 1/8 = 1/8."
   },
@@ -288,7 +480,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -298,7 +491,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "guetertrennung"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "guetertrennung",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -328,7 +569,8 @@
     ],
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: § 1931 Abs. 4 – ein Kind: Ehegatte und Kind zu gleichen Teilen 1/2 (R1-020); PT je 1/4. IS: 1/8 und 7/8. ZP 1/4 − 1/8 = 1/8."
   },
@@ -342,7 +584,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -357,7 +600,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "guetertrennung"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "guetertrennung",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -392,7 +683,8 @@
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/24",
      "tochter": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: § 1931 Abs. 4 – zwei Kinder: je 1/3; PT je 1/6. IS wie MF-01. ZP Ehefrau 1/6 − 1/8 = 4/24 − 3/24 = 1/24; Tochter 7/24 > 4/24."
   },
@@ -406,7 +698,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -426,7 +719,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "guetertrennung"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "guetertrennung",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -463,7 +804,8 @@
     "testament": {
      "ehegatte": "ueber_pflichtteil",
      "tochter": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: ab drei Kindern bleibt es bei 1/4 (§ 1931 Abs. 1); Kinder teilen 3/4 → je 1/4; PT je 1/8. IS: 1/8; Rest 7/8 in 5 Teilen (2+2+1): Söhne je 14/40 = 7/20, Tochter 7/40. Ehefrau 1/8 = PT 1/8 → kein Zusatzpflichtteil (Grenzfall Gleichheit)."
   },
@@ -477,7 +819,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "m"
      }
     ],
     "kinder": [
@@ -487,7 +830,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -516,7 +907,8 @@
     ],
     "testament": {
      "ehegatte": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: 1/4 + 1/4 = 1/2. IS: Ehemann mit Kind 1/4 (R2-030), Sohn Rest 3/4. Ehemann 1/4 = großer PT 1/4 → kein ZP."
   },
@@ -530,7 +922,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "m"
      }
     ],
     "kinder": [
@@ -540,10 +933,54 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -576,7 +1013,8 @@
     "testament": {
      "vater": "nur_durch_testament",
      "ehegatte": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Ehemann 1/2, Tochter 1/2, Vater ausgeschlossen (§ 1930). IS: Ehemann 1/4, Tochter 1/2, Vater 1/6 + Rest 1/12 = 1/4 (R2-035)."
   },
@@ -610,7 +1048,55 @@
       "sex": "f",
       "alive": true
      }
-    ]
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -645,7 +1131,8 @@
     ],
     "testament": {
      "tochter1": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: vier Kinder je 1/4, PT 1/8. IS: 5 Teile (2+1+1+1): Sohn 2/5, Töchter je 1/5 > 1/8."
   },
@@ -666,6 +1153,46 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -694,7 +1221,8 @@
     "testament": {
      "mutter": "ueber_pflichtteil",
      "vater": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: zweite Ordnung, Eltern je 1/2 (§ 1925 Abs. 2), PT je 1/4. IS: Mutter ohne Kinder und Geschwister 1/3 (R2-036), Vater Rest 2/3. Kein codierter Konflikt; Mutter 1/3 > 1/4."
   },
@@ -708,14 +1236,59 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -747,7 +1320,8 @@
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8",
      "vater": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: Ehefrau neben zweiter Ordnung 1/2 + 1/4 = 3/4; Rest 1/4: Mutter vorverstorben ohne Abkömmlinge → ihre Hälfte an den Vater (§ 1925 Abs. 3 S. 2) → Vater 1/4. PT Ehefrau 3/8, Vater 1/8. IS: Ehefrau ohne Kinder 1/4, Vater Rest 3/4. ZP 3/8 − 1/4 = 1/8."
   },
@@ -764,6 +1338,50 @@
     "vater": {
      "id": "vater",
      "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -788,7 +1406,8 @@
     "konflikte": [],
     "testament": {
      "vater": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Vater allein (Mutter ohne Abkömmlinge vorverstorben), PT 1/2. IS: Vater als Resterbe 1."
   },
@@ -820,6 +1439,46 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -852,7 +1511,8 @@
     "testament": {
      "sohn1": "ueber_pflichtteil",
      "vater": "nur_durch_testament"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Söhne je 1/2, Eltern ausgeschlossen. IS: Vater 1/6, Mutter 1/6, Söhne Rest 2/3 → je 1/3 > PT 1/4."
   },
@@ -866,7 +1526,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "m"
      }
     ],
     "kinder": [
@@ -881,10 +1542,54 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -920,7 +1625,8 @@
     ],
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/52"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "IS: 1/4 + 1/6 + 2/3 = 13/12 → ʿAwl: 3/13, 2/13, 8/13 (je 4/13). DE: Ehemann 1/2, großer PT 1/4. ZP 1/4 − 3/13 = 13/52 − 12/52 = 1/52 (vgl. Beispiel in R1-032)."
   },
@@ -934,7 +1640,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -949,7 +1656,6 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
@@ -957,6 +1663,47 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -990,14 +1737,21 @@
      "UNTER_PFLICHTTEIL",
      "ELTERN_NEBEN_KINDERN",
      "SOHN_TOCHTER_2_ZU_1",
-     "EHEGATTE_ABWEICHUNG"
+     "EHEGATTE_ABWEICHUNG",
+     "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG"
     ],
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8",
      "tochter": "ueber_pflichtteil"
+    },
+    "ausschlagungsvariante": true,
+    "ausschlagung": {
+     "ehegatte": "gueterrechtliche_loesung 1/8",
+     "tochter": "zusatzpflichtteil 1/144",
+     "sohn": "ueber_pflichtteil 3/16"
     }
    },
-   "rechenweg": "IS: feste Anteile 1/8 + 1/6 + 1/6 = 11/24; Rest 13/24 im Verhältnis 2:1 → Sohn 26/72 = 13/36, Tochter 13/72. Tochter 13/72 > PT 9/72. DE wie MF-01."
+   "rechenweg": "IS: feste Anteile 1/8 + 1/6 + 1/6 = 11/24; Rest 13/24 im Verhältnis 2:1 → Sohn 26/72 = 13/36, Tochter 13/72. Tochter 13/72 > PT 9/72. DE wie MF-01. Ausschlagungsvariante: Ehefrau schlägt aus → Kinder gesetzlich je 3/8, PT je 3/16 = 27/144; Tochter 13/72 = 26/144 liegt darunter → Zusatzpflichtteil 1/144 (Konflikt UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG)."
   },
   {
    "id": "MF-17",
@@ -1009,7 +1763,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -1019,7 +1774,6 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
@@ -1027,6 +1781,47 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1062,7 +1857,8 @@
      "ehegatte": "zusatzpflichtteil 1/8",
      "tochter": "ueber_pflichtteil",
      "mutter": "nur_durch_testament"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "IS: 3/24 + 12/24 + 4/24 + 4/24 = 23/24; Rest 1/24 an den Vater → 5/24. DE: Ehefrau 1/2, Tochter 1/2."
   },
@@ -1090,6 +1886,50 @@
     "vater": {
      "id": "vater",
      "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1120,7 +1960,8 @@
     ],
     "testament": {
      "tochter1": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "IS: Töchter 2/3 (je 1/3), Vater 1/6 + Rest 1/6 = 1/3. DE: Töchter je 1/2, PT 1/4 < 1/3."
   },
@@ -1134,7 +1975,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "m"
      }
     ],
     "kinder": [
@@ -1149,7 +1991,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1181,7 +2071,8 @@
     ],
     "testament": {
      "ehegatte": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "IS: Ehemann 1/4, Söhne je 3/8. DE: 1/2, je 1/4. Ehemann 1/4 = PT."
   },
@@ -1222,7 +2113,46 @@
       "alive": true,
       "seite": "voll"
      }
-    ]
+    ],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1246,7 +2176,8 @@
     "konflikte": [],
     "testament": {
      "sohn": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: erste Ordnung schließt Geschwister aus (§ 1930). IS: Sohn schließt Geschwister aus (R2-060). Gleiches Ergebnis."
   },
@@ -1287,7 +2218,55 @@
        }
       ]
      }
-    ]
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1323,7 +2302,8 @@
     "testament": {
      "enkel1": "pflichtteil_enterbt 1/12",
      "enkelin2": "pflichtteil_enterbt 1/12"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: drei Stämme je 1/3; Stamm der vorverstorbenen Tochter an ihre Kinder je 1/6 (§ 1924 Abs. 3, R1-003); PT je Hälfte. IS: Tochterkinder sind ḏawū l-arḥām und neben dem Sohn ausgeschlossen (R2-065) → Sohn 2/3, Tochter 1/3. Testament nach IS enterbt die Enkel → voller PT je 1/12."
   },
@@ -1337,7 +2317,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -1359,7 +2340,55 @@
       ]
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1386,7 +2415,8 @@
     },
     "konflikte": [
      "ENKEL_REPRAESENTATION"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: zwei Stämme; Enkel tritt an die Stelle des Sohnes (1/4). IS: Sohneskinder ohne lebenden Sohn – Konsensregel R2-034, im Rechner nicht umgesetzt → gesperrt (keine Schulabweichung, daher „gesperrt“ statt „Fachprüfung“)."
   },
@@ -1421,7 +2451,46 @@
       "alive": true,
       "seite": "vaeterlich"
      }
-    ]
+    ],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1451,7 +2520,8 @@
     },
     "konflikte": [
      "GESCHWISTER_ABWEICHUNG"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Beispiel aus R1-006: Mutter 1/2; Hälfte des Vaters an seine Abkömmlinge nach Stämmen: Bruder 1/4, Halbschwester 1/4. Nur die Mutter ist pflichtteilsberechtigt. IS: Geschwister ohne Sohn/Vater außerhalb des Konsensumfangs (Art der Geschwister, R2-036 offen) → Fachprüfung."
   },
@@ -1486,7 +2556,46 @@
       "alive": true,
       "seite": "vaeterlich"
      }
-    ]
+    ],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1513,7 +2622,8 @@
     },
     "konflikte": [
      "GESCHWISTER_ABWEICHUNG"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: R1-006: Vaterhälfte 1/2 → Bruder 1/4, Halbschwester 1/4; Mutterhälfte 1/2 nur an den Bruder (einziger Abkömmling der Mutter) → Bruder 3/4. Kein Pflichtteil für Geschwister. IS: Fachprüfung (Geschwister)."
   },
@@ -1527,11 +2637,11 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
@@ -1539,6 +2649,47 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1564,7 +2715,8 @@
       "R2-080"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: 1/2 + 1/4 = 3/4; Eltern teilen 1/4 → je 1/8. IS: ʿUmariyyatān – Konsens der vier Schulen (Mutter 1/3 des Restes, R2-080), im Rechner noch nicht umgesetzt → gesperrt (Begründung nach R2 §4 A2 korrigiert). Erwartung nach Umsetzung (nicht getestet): Ehefrau 1/4, Mutter 1/4, Vater 1/2."
   },
@@ -1578,11 +2730,60 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1607,7 +2808,8 @@
     },
     "konflikte": [
      "BRUCHTEILE_GEHEN_NICHT_AUF"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: § 1931 Abs. 2 – Ehegatte allein (keine Erhöhung nötig). IS: Ehefrau 1/4, Rest ohne Resterben – Radd/Staatskasse je Schule verschieden (R2-064) → Fachprüfung; Testament mit 1/4 allein führt zu § 2088 (R1-046)."
   },
@@ -1627,9 +2829,53 @@
       "alive": true
      }
     ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1655,7 +2901,8 @@
     },
     "konflikte": [
      "BRUCHTEILE_GEHEN_NICHT_AUF"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Tochter allein (erste Ordnung). IS: 1/2 + 1/6 = 2/3, Rest 1/3 ohne Resterben → Radd streitig (R2-064) → Fachprüfung."
   },
@@ -1669,6 +2916,15 @@
     },
     "ehegatten": [],
     "kinder": [],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
     "grosselternLeben": true,
     "grosseltern": {
      "vaeterlich": {
@@ -1699,6 +2955,44 @@
       },
       "gemeinsameAbkoemmlinge": []
      }
+    },
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1723,7 +3017,8 @@
       "R2-082"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: mütterliches Großelternpaar ohne Abkömmlinge weggefallen → väterliches Paar erbt allein (§ 1926 Abs. 4); Großvater 1/2, Hälfte der Großmutter an ihre Tochter (Tante) 1/2 (§ 1926 Abs. 3). Kein Pflichtteil. AK-27 → nur zur Prüfung. IS: Großeltern ohne Eltern – je Schule verschieden → Fachprüfung."
   },
@@ -1737,12 +3032,22 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
     "grosselternLeben": true,
+    "gueterstand": "zugewinngemeinschaft",
     "grosseltern": {
      "vaeterlich": {
       "grossvater": {
@@ -1766,6 +3071,44 @@
       },
       "gemeinsameAbkoemmlinge": []
      }
+    },
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1792,7 +3135,8 @@
       "R2-082"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Ehegatte neben Großeltern 1/2 + 1/4 = 3/4; Rest 1/4 an die mütterliche Linie, Anteil des Großvaters (ohne Abkömmlinge) an die Großmutter → 1/4. Kein Fall des § 1931 Abs. 1 S. 2. Großeltern ohne Pflichtteil. AK-27."
   },
@@ -1806,12 +3150,22 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
     "grosselternLeben": true,
+    "gueterstand": "zugewinngemeinschaft",
     "grosseltern": {
      "vaeterlich": {
       "grossvater": {
@@ -1841,6 +3195,44 @@
       },
       "gemeinsameAbkoemmlinge": []
      }
+    },
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1862,7 +3254,8 @@
       "R2-082"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Großvater trifft mit Abkömmling von Großeltern neben dem Ehegatten zusammen → § 1931 Abs. 1 S. 2 (Anteil der Tante an den Ehegatten; Zusammenspiel mit § 1371 nicht geprüft) → keine Zahlen. IS: Fachprüfung."
   },
@@ -1876,12 +3269,22 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [],
-    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
     "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
     "grosseltern": {
      "vaeterlich": {
       "grossvater": {
@@ -1911,6 +3314,44 @@
       },
       "gemeinsameAbkoemmlinge": []
      }
+    },
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -1938,7 +3379,8 @@
     },
     "konflikte": [
      "BRUCHTEILE_GEHEN_NICHT_AUF"
-    ]
+    ],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: § 1931 Abs. 2 – keine Großeltern: Ehegatte allein; Tante erbt nicht. AK-27 wegen Verwandter der dritten Ordnung. IS: Ehefrau 1/4, Tante ḏawū l-arḥām, Rest → Radd/Staatskasse streitig."
   },
@@ -1952,7 +3394,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -1967,10 +3410,55 @@
       "alive": true
      }
     ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
     "gueterstand": "zugewinngemeinschaft",
-    "ausschlusskriterien": [
-     "AK-02"
-    ]
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": true,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -1994,7 +3482,8 @@
     "konflikte": [],
     "testament": {
      "ehegatte": "nicht_bewertet"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Nachlassabkommen – beweglicher Nachlass nach türkischem Recht (R1-091) → keine deutschen Quoten. IS unverändert wie MF-01. Ohne deutsches Ergebnis keine Konfliktbewertung."
   },
@@ -2008,10 +3497,12 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      },
      {
-      "id": "ehegatte2"
+      "id": "ehegatte2",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2020,7 +3511,56 @@
       "sex": "m",
       "alive": true
      }
-    ]
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -2039,7 +3579,8 @@
       "R2-087"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Mehrehe – Ehegattenerbrecht und Aufteilung ungeklärt (R1-026). IS: Ehefrauen teilen 1/8 (Konsens R2-087), aber Produktsperre wegen deutschem Recht."
   },
@@ -2053,7 +3594,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2063,7 +3605,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "unbekannt"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "unbekannt",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -2083,7 +3673,8 @@
      "awl": false,
      "fachpruefungRegeln": []
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Ehegattenquote hängt vom Güterstand ab → nicht berechnet. IS: 1/8, Sohn 7/8."
   },
@@ -2097,7 +3688,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2112,7 +3704,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "guetergemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "guetergemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -2146,7 +3786,8 @@
     ],
     "testament": {
      "ehegatte": "ueber_pflichtteil"
-    }
+    },
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: keine pauschale Erhöhung, Ehegatte 1/4, Söhne je 3/8 (R1-021); Nachlassmasse (Anteil am Gesamtgut) nicht prüfbar → AK-08. Ehefrau 1/8 = PT 1/8."
   },
@@ -2160,7 +3801,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2170,9 +3812,54 @@
       "alive": true
      }
     ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
     "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
     "sonderumstaende": {
-     "ungeborenesKind": true
+     "ungeborenesKind": true,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -2192,7 +3879,8 @@
       "R2-084"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Zahl der Kinder offen (§ 1923 Abs. 2). IS: Rückbehalt je Schule verschieden (R2-084)."
   },
@@ -2212,7 +3900,52 @@
       "alive": true
      }
     ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
     "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
      "adoptivStiefPflegekinder": true
     }
    },
@@ -2233,7 +3966,8 @@
       "R2-025"
      ]
     },
-    "konflikte": []
+    "konflikte": [],
+    "ausschlagungsvariante": false
    },
    "rechenweg": "DE: Erbrecht hängt von Adoptionsart ab (§§ 1754, 1770). IS: kein Erbrecht, Waṣiyya möglich – Schulpositionen offen (R2-025)."
   },
@@ -2266,6 +4000,46 @@
     "mutter": {
      "id": "mutter",
      "alive": true
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
     }
    },
    "erwartet": {
@@ -2282,29 +4056,25 @@
      "ausschluesse": []
     },
     "islamisch": {
-     "status": "berechnet_mit_vorbehalt",
-     "anteile": {
-      "mutter": "1/6",
-      "sohn": "5/9",
-      "tochter": "5/18"
-     },
+     "status": "fachpruefung_noetig",
+     "anteile": {},
      "awl": false,
      "fachpruefungRegeln": [
       "R2-070",
       "R2-062"
-     ]
+     ],
+     "internePruefwerte": {
+      "mutter": "1/6",
+      "sohn": "5/9",
+      "tochter": "5/18"
+     }
     },
     "konflikte": [
-     "ERBHINDERNIS_RELIGION",
-     "ELTERN_NEBEN_KINDERN",
-     "SOHN_TOCHTER_2_ZU_1"
+     "ERBHINDERNIS_RELIGION"
     ],
-    "testament": {
-     "vater": "kein_pflichtteilsrecht",
-     "tochter": "ueber_pflichtteil"
-    }
+    "ausschlagungsvariante": false
    },
-   "rechenweg": "IS: Vater erbt wegen Religionsverschiedenheit nicht (R2-070) und schließt niemanden aus; Mutter mit Kindern 1/6; Rest 5/6 2:1 → Sohn 10/18 = 5/9, Tochter 5/18. Tochter 5/18 = 10/36 > PT 9/36. DE: Eltern neben Kindern ausgeschlossen; Vater ohne Pflichtteil."
+   "rechenweg": "IS: Vater erbt wegen Religionsverschiedenheit nicht (R2-070); R2-062 je Schule offen → Fachprüfung, keine Anteile. Intern: Mutter 1/6, Rest 5/6 2:1 → Sohn 5/9, Tochter 5/18. DE: Eltern neben Kindern ausgeschlossen, Kinder je 1/2."
   },
   {
    "id": "MF-39",
@@ -2316,7 +4086,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2332,7 +4103,55 @@
       "otherReligion": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft"
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": false,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": false,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -2350,29 +4169,24 @@
      "ausschluesse": []
     },
     "islamisch": {
-     "status": "berechnet_mit_vorbehalt",
-     "anteile": {
-      "ehegatte": "1/8",
-      "sohn": "7/8"
-     },
+     "status": "fachpruefung_noetig",
+     "anteile": {},
      "awl": false,
      "fachpruefungRegeln": [
       "R2-070",
       "R2-062"
-     ]
+     ],
+     "internePruefwerte": {
+      "ehegatte": "1/8",
+      "sohn": "7/8"
+     }
     },
     "konflikte": [
-     "UNTER_PFLICHTTEIL",
-     "ENTERBT_PFLICHTTEIL",
-     "ERBHINDERNIS_RELIGION",
-     "EHEGATTE_ABWEICHUNG"
+     "ERBHINDERNIS_RELIGION"
     ],
-    "testament": {
-     "ehegatte": "zusatzpflichtteil 1/8",
-     "tochter": "pflichtteil_enterbt 1/8"
-    }
+    "ausschlagungsvariante": false
    },
-   "rechenweg": "IS: Tochter ausgeschlossen → Ehefrau 1/8, Sohn 7/8. DE: wie MF-01. Testament nach IS: Ehefrau ZP 1/8; Tochter enterbt → PT 1/8 (Ehefrau bleibt Erbin, daher großer PT/erhöhte Quote)."
+   "rechenweg": "IS: Tochter erbt wegen Religionsverschiedenheit nicht; R2-062 offen → Fachprüfung. Intern: Ehefrau 1/8, Sohn 7/8. DE wie MF-01; bei einem Testament nach den internen Werten hätte die Tochter den vollen Pflichtteil 1/8 (nicht ausgewertet, weil islamisch nicht berechnet)."
   },
   {
    "id": "MF-40",
@@ -2384,7 +4198,8 @@
     },
     "ehegatten": [
      {
-      "id": "ehegatte"
+      "id": "ehegatte",
+      "sex": "f"
      }
     ],
     "kinder": [
@@ -2399,15 +4214,55 @@
       "alive": true
      }
     ],
-    "gueterstand": "zugewinngemeinschaft",
     "vater": {
      "id": "vater",
      "alive": true
     },
-    "ausschlusskriterien": [
-     "AK-19",
-     "AK-13"
-    ]
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [],
+    "grosselternLeben": false,
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": {
+     "AK-01": false,
+     "AK-02": false,
+     "AK-03": false,
+     "AK-04": false,
+     "AK-05": false,
+     "AK-06": false,
+     "AK-07": false,
+     "AK-08": false,
+     "AK-09": false,
+     "AK-10": false,
+     "AK-11": false,
+     "AK-12": false,
+     "AK-13": true,
+     "AK-14": false,
+     "AK-15": false,
+     "AK-16": false,
+     "AK-17": false,
+     "AK-18": false,
+     "AK-19": true,
+     "AK-20": false,
+     "AK-21": false,
+     "AK-22": false,
+     "AK-23": false,
+     "AK-24": false,
+     "AK-25": false,
+     "AK-26": false,
+     "AK-27": false,
+     "AK-28": false
+    },
+    "sonderumstaende": {
+     "ungeborenesKind": false,
+     "verschollen": false,
+     "gleichzeitigerTod": false,
+     "toetung": false,
+     "liAnOderUngeklaerteAbstammung": false,
+     "adoptivStiefPflegekinder": false
+    }
    },
    "erwartet": {
     "deutsch": {
@@ -2446,7 +4301,8 @@
     "testament": {
      "ehegatte": "zusatzpflichtteil 1/8",
      "vater": "nur_durch_testament"
-    }
+    },
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: Quoten exakt, aber Werte (Schenkungen § 2325) und Gestaltung (§ 1638) anwaltlich → Status sonderfall. IS: 3/24 + 16/24 + 4/24 = 23/24, Rest 1/24 an Vater → 5/24."
   }

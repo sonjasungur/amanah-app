@@ -17,11 +17,13 @@ export const AUSSCHLUSSKRITERIEN: Record<AkId, { kurz: string; ruleIds: string[]
   "AK-05": { kurz: "Vermögen in einem Drittstaat", ruleIds: ["R1-089"], wirkung: "keine_quoten" },
   "AK-06": { kurz: "Bindendes gemeinschaftliches Testament oder Erbvertrag", ruleIds: ["R1-065", "R1-066", "R1-067"], wirkung: "keine_quoten" },
   "AK-07": { kurz: "Güterstand unbekannt oder Ehe mit Auslandsbezug", ruleIds: ["R1-093", "R1-094"], wirkung: "keine_quoten" },
+  // Gütergemeinschaft: quotas with reservation. Wahl-Zugewinngemeinschaft is additionally never calculated (deutsch.ts).
   "AK-08": { kurz: "Gütergemeinschaft oder Wahl-Zugewinngemeinschaft", ruleIds: ["R1-021", "R1-025"], wirkung: "quoten_mit_vorbehalt" },
   "AK-09": { kurz: "Mehrehe, nur religiös geschlossene Ehe oder Auslandsehe mit unklarer Wirksamkeit", ruleIds: ["R1-026"], wirkung: "keine_quoten" },
   "AK-10": { kurz: "Laufendes Scheidungs- oder Eheaufhebungsverfahren", ruleIds: ["R1-023", "R1-069"], wirkung: "keine_quoten" },
   "AK-11": { kurz: "Unternehmen oder Gesellschaftsbeteiligung", ruleIds: ["R1-083"], wirkung: "quoten_mit_vorbehalt" },
-  "AK-12": { kurz: "Land- oder forstwirtschaftlicher Betrieb, Hof", ruleIds: ["R1-031"], wirkung: "quoten_mit_vorbehalt" },
+  // Hof nach Höfeordnung: Sondererbfolge, BGB-Quoten beschreiben den Hof nicht (Fable M5).
+  "AK-12": { kurz: "Land- oder forstwirtschaftlicher Betrieb, Hof", ruleIds: ["R1-031"], wirkung: "keine_quoten" },
   "AK-13": { kurz: "Minderjährige Erben", ruleIds: ["R1-056", "R1-057", "R1-076"], wirkung: "quoten_mit_vorbehalt" },
   "AK-14": { kurz: "Erben mit Behinderung oder Sozialleistungsbezug", ruleIds: ["R1-054"], wirkung: "quoten_mit_vorbehalt" },
   "AK-15": { kurz: "Überschuldeter Erbe oder Verschwender", ruleIds: ["R1-039"], wirkung: "quoten_mit_vorbehalt" },

@@ -1,8 +1,8 @@
-# Prüfpaket: Regelwerk sunni-nuclear-family 0.1.0
+# Prüfpaket: Regelwerk sunni-nuclear-family 0.1.1
 
-Status: unreviewed_draft · erstellt 2026-11-01 · **nicht zur Veröffentlichung, keine Fatwa, kein Testament**
+Status: unreviewed_draft · erstellt 2026-12-01 · **nicht zur Veröffentlichung, keine Fatwa, kein Testament**
 
-**Umfang laut Code:** Ehegatte(n), Kinder, Vater, Mutter. ʿAwl enthalten. Radd, Geschwister, Großeltern, Enkel, ʿUmariyyatān, Mehrehe und alle Erbhindernisse werden gesperrt statt berechnet.
+**Umfang laut Code:** Ehegatte(n), Kinder, Vater, Mutter. ʿAwl enthalten. Radd, Geschwister, Großeltern, Enkel, ʿUmariyyatān, Mehrehe und alle Erbhindernisse werden gesperrt statt berechnet. ʿAwl beruht auf der Praxis der Gefährten (Regel R2-063), nicht auf einem eigenen Koranwortlaut.
 
 **Schulen, für die Übereinstimmung angenommen wird:** hanafi, maliki, shafii, hanbali. Diese Annahme ist selbst zu prüfen.
 
@@ -31,7 +31,7 @@ Status: unreviewed_draft · erstellt 2026-11-01 · **nicht zur Veröffentlichung
 
 | Fall | Grund im Programm | Sperre richtig? | Anmerkung |
 |---|---|---|---|
-| Ehefrau, Vater, Mutter ohne Kinder | ʿUmariyyatān (Ehegatte, Vater, Mutter ohne Kinder): Sonderfall mit unterschiedlichen Lehrmeinungen. | ☐ ja ☐ nein | |
+| Ehefrau, Vater, Mutter ohne Kinder | Sonderfall (Ehegatte, Vater und Mutter ohne Kinder): wird nicht berechnet – bitte fachlich klären. | ☐ ja ☐ nein | |
 | nur Ehefrau (Rest ohne Resterben) | Verbleibender Rest ohne Resterben im erfassten Kreis (Radd oder weitere Verwandte) — fachlich klären. | ☐ ja ☐ nein | |
 | Mutter, 1 Tochter (Rest ohne Resterben) | Verbleibender Rest ohne Resterben im erfassten Kreis (Radd oder weitere Verwandte) — fachlich klären. | ☐ ja ☐ nein | |
 | zwei Ehefrauen | Mehrere Ehefrauen: Rechtslage in Deutschland ungeklärt — anwaltlich und fachlich klären. | ☐ ja ☐ nein | |

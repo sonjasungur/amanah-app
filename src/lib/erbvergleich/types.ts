@@ -48,6 +48,8 @@ export type Gueterstand = "zugewinngemeinschaft" | "guetertrennung" | "guetergem
 
 export interface Ehegatte {
   id: string;
+  /** Required: a spouse of the same sex as the deceased is outside R2-030/R2-031 (Fable N8). */
+  sex: Sex;
   otherReligion?: boolean;
 }
 
@@ -57,31 +59,45 @@ export type AkId =
   | "AK-11" | "AK-12" | "AK-13" | "AK-14" | "AK-15" | "AK-16" | "AK-17" | "AK-18" | "AK-19" | "AK-20"
   | "AK-21" | "AK-22" | "AK-23" | "AK-24" | "AK-25" | "AK-26" | "AK-27" | "AK-28";
 
+export const SONDERUMSTAENDE = [
+  "ungeborenesKind",
+  "verschollen",
+  "gleichzeitigerTod",
+  "toetung",
+  "liAnOderUngeklaerteAbstammung",
+  "adoptivStiefPflegekinder",
+] as const;
+export type Sonderumstand = (typeof SONDERUMSTAENDE)[number];
+
+/**
+ * Every decision-relevant fact must be answered explicitly (Fable H2, same semantics as `missing` in
+ * src/lib/testament/faraid-mapping.ts): a missing parent, sibling list, grandparent answer, marital property regime,
+ * exclusion criterion or special circumstance never counts as "no" – vergleiche() returns status "fehlend" instead.
+ * The optional markers below only exist because the input usually comes from JSON or a form; pruefeEingabe() enforces them.
+ */
 export interface ErbvergleichInput {
   /** The deceased (Muslim). */
   erblasser: { sex: Sex };
-  /** Living spouse(s) at the time of the succession. More than one is AK-09 / R2-087. */
+  /** Living spouse(s) at the time of the succession ([] = none). More than one is AK-09 / R2-087. */
   ehegatten: Ehegatte[];
+  /** Required when a spouse is entered. */
   gueterstand?: Gueterstand;
+  /** All children, living and predeceased ([] = none). A predeceased child needs an explicit `children` list. */
   kinder: Abkoemmling[];
-  vater?: Vorfahr;
-  mutter?: Vorfahr;
-  geschwister?: Geschwister[];
-  /** Third order (§ 1926). Only needed when neither first nor second order exists. */
+  /** Required: `alive: false` if predeceased. */
+  vater: Vorfahr;
+  /** Required: `alive: false` if predeceased. */
+  mutter: Vorfahr;
+  /** Required ([] = none). */
+  geschwister: Geschwister[];
+  /** Third order (§ 1926). Only needed when neither first nor second order exists; must agree with grosselternLeben. */
   grosseltern?: { vaeterlich: Grosselternpaar; muetterlich: Grosselternpaar };
-  /** Any grandparent alive (needed by the farāʾiḍ side even when the German side never reaches the third order). */
-  grosselternLeben?: boolean;
-  /** Exclusion criteria answered by the user that cannot be derived from the family data (e.g. AK-02 Turkish nationality). */
-  ausschlusskriterien?: AkId[];
-  /** Islamic special circumstances (R2-084 to R2-090, R2-073). Each blocks the farāʾiḍ side. */
-  sonderumstaende?: {
-    ungeborenesKind?: boolean;
-    verschollen?: boolean;
-    gleichzeitigerTod?: boolean;
-    toetung?: boolean;
-    liAnOderUngeklaerteAbstammung?: boolean;
-    adoptivStiefPflegekinder?: boolean;
-  };
+  /** Required: any grandparent alive. */
+  grosselternLeben: boolean;
+  /** Required: an explicit yes/no answer for each of AK-01 to AK-28. Criteria derivable from the family data are added automatically. */
+  ausschlusskriterien: Record<AkId, boolean>;
+  /** Required: an explicit yes/no answer for each special circumstance (R2-073, R2-084 to R2-090). */
+  sonderumstaende: Record<Sonderumstand, boolean>;
 }
 
 export interface Rechenschritt {
@@ -110,7 +126,7 @@ export interface DeutschesErgebnis {
   schritte: Rechenschritt[];
 }
 
-export type FaraidStatus = "berechnet" | "berechnet_mit_vorbehalt" | "fachpruefung_noetig" | "gesperrt";
+export type FaraidStatus = "berechnet" | "fachpruefung_noetig" | "gesperrt";
 
 export interface FachpruefungHinweis {
   ruleIds: string[];
@@ -121,9 +137,14 @@ export interface FachpruefungHinweis {
 
 export interface FaraidSeite {
   status: FaraidStatus;
-  /** Share per person id. Empty unless status is berechnet or berechnet_mit_vorbehalt. */
+  /** Share per person id. Empty unless status is "berechnet" (only cases agreed by the four schools). */
   anteile: Record<string, Fraction>;
   awl: boolean;
+  /**
+   * Internal review values only (never shown to users): shares the rule set would give if the open points in
+   * `fachpruefung` were confirmed, e.g. without heirs of another religion (R2-070/R2-062). Empty when not computable.
+   */
+  internePruefwerte: Record<string, Fraction>;
   /** Persons left out of the farāʾiḍ calculation because of the religion impediment (R2-070). */
   ausgeschlossenWegenReligion: string[];
   fachpruefung: FachpruefungHinweis[];
@@ -142,7 +163,8 @@ export type KonfliktCode =
   | "EHEGATTE_ABWEICHUNG"
   | "ENKEL_REPRAESENTATION"
   | "GESCHWISTER_ABWEICHUNG"
-  | "BRUCHTEILE_GEHEN_NICHT_AUF";
+  | "BRUCHTEILE_GEHEN_NICHT_AUF"
+  | "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG";
 
 export interface Konflikt {
   code: KonfliktCode;
@@ -168,9 +190,21 @@ export interface VergleichsZeile {
   gesetzlich: Fraction | null;
   pflichtteil: Fraction | null;
   beiTestamentNachIslam: TestamentFolge;
+  /**
+   * Set when the spouse (Zugewinngemeinschaft) receives less than the large Pflichtteil and may therefore disclaim
+   * (§ 1371 Abs. 3): the result for this person in that variant (Pflichtteile from the non-increased spouse share).
+   * `beiTestamentNachIslam` then only holds "ohne Ausschlagung" (Fable M8).
+   */
+  beiAusschlagungDesEhegatten?: TestamentFolge;
 }
 
+export type ErbvergleichErgebnis =
+  | Erbvergleich
+  | { status: "fehlend"; fehlend: string[] }
+  | { status: "eingabefehler"; fehler: string[] };
+
 export interface Erbvergleich {
+  status: "ergebnis";
   version: string;
   reviewStatus: "unreviewed_draft";
   deutsch: DeutschesErgebnis;
