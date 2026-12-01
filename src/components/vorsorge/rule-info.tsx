@@ -29,6 +29,7 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
           <li key={r.id} data-status={r.status}>
             {r.text}
             {r.status === "zurueckgestellt" && <span className="ml-1 text-xs font-semibold text-warning" data-testid="rule-deferred">(zurückgestellt – Beleg nicht ausreichend)</span>}
+            {r.status === "ohne-beleg" && <span className="ml-1 text-xs text-muted" data-testid="rule-unsourced">(ohne Beleg – organisatorischer Hinweis)</span>}
           </li>
         ))}
       </ul>

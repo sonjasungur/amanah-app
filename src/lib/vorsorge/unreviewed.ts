@@ -14,7 +14,7 @@ export type OptionNoteId = "washerWife" | "washerHusband" | "presenceSpouse" | "
 export interface RuleText {
   id: string;
   text: string;
-  status: "belegt" | "zurueckgestellt";
+  status: "belegt" | "zurueckgestellt" | "ohne-beleg";
 }
 
 export interface RuleResponse {

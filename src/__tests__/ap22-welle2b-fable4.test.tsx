@@ -327,3 +327,67 @@ describe("S7 / N27: every output and the AI context are cleaned for all sections
     expect(JSON.stringify(buildExtractContext(d, "Hallo")).includes("4711")).toBe(false);
   });
 });
+
+describe("N22 / N23 / N26", () => {
+  beforeEach(() => {
+    resetRateLimits();
+    resetServerRepository();
+    clearOutbox();
+    globalThis.__amanahMemoryStore = undefined;
+    delete process.env.AMANAH_SERVER_STORAGE;
+    delete process.env.DATABASE_URL;
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("N22: restoring a version with an old secret names it (path and kind) instead of taking it silently", async () => {
+    vi.stubEnv("AMANAH_DATA_HISTORY", "true");
+    const { POST: restorePOST } = await import("@/app/api/amanah/history/[id]/restore/route");
+    const { GET: historyGET } = await import("@/app/api/amanah/history/route");
+    const { HISTORY_COALESCE_MS } = await import("@/lib/server/data-history");
+    const { getMemoryStore } = await import("@/lib/server/memory-store");
+    const { getServerRepository } = await import("@/lib/server/repository");
+    const email = `f4-${crypto.randomUUID()}@test.invalid`;
+    const cookie = await registerVerified(BASE, email, "testpass1");
+    const user = (await getServerRepository().findUserByEmail(email))!;
+    const age = () => {
+      for (const v of getMemoryStore().dataVersions) v.createdAt = new Date(v.createdAt.getTime() - HISTORY_COALESCE_MS - 1000);
+    };
+    const old = fresh();
+    old.ghuslKafan.notes = PIN; // stored before the check existed
+    await getServerRepository().saveAmanahData(user.id, old);
+    age();
+    expect((await write("PUT", { ...old, ghuslKafan: { ...old.ghuslKafan, notes: "weißes Tuch" } }, cookie)).status).toBe(200);
+    age();
+    const versions = (await (await historyGET(browserRequest(`${BASE}/api/amanah/history`, {}, cookie))).json()).versions as { id: string }[];
+    const target = versions.at(-1)!;
+    const res = await restorePOST(
+      browserRequest(`${BASE}/api/amanah/history/${target.id}/restore`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirmed: true }) }, cookie),
+      { params: Promise.resolve({ id: target.id }) },
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.secretFindings).toEqual([{ path: "ghuslKafan.notes", art: "pin" }]);
+    expect(JSON.stringify(body.secretFindings).includes("4711")).toBe(false);
+  });
+
+  it("N23: the knowledge preview is off in production, whatever the variable says; staging may switch it on", async () => {
+    const { isKnowledgePreviewEnabled } = await import("@/lib/flags/knowledge-preview");
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
+    expect(isKnowledgePreviewEnabled()).toBe(false);
+    vi.stubEnv("AMANAH_DEPLOYMENT_ENV", "staging");
+    expect(isKnowledgePreviewEnabled()).toBe(true);
+  });
+
+  it("N26: every statement has an explicit status; organisational sentences without a source are 'ohne-beleg'", async () => {
+    const rules = await import("@/lib/vorsorge/rule-texts");
+    const all = [...Object.values(rules.RULE_SETS).flat(), ...Object.values(rules.OPTION_NOTES), rules.PRAYER_PLACE_SOURCE];
+    for (const r of all) expect(["belegt", "zurueckgestellt", "ohne-beleg"]).toContain(r.status);
+    expect(all.filter((r) => r.status === "ohne-beleg").map((r) => r.id).sort()).toEqual([
+      "form:rule-texts:GHUSL_RULES.4",
+      "form:rule-texts:PRAYER_RULES.2",
+      "form:rule-texts:WOMEN_RULES.3",
+    ]);
+    for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d/);
+  });
+});
