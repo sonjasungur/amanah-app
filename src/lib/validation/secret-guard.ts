@@ -24,7 +24,7 @@
  *
  * Runtime (Fable S1): linear in the length of the text. No pattern searches the rest of the text per
  * hit; every value after a keyword is read with a fixed upper bound; overlaps are resolved in one pass
- * over the sorted hits. The server also refuses strings longer than MAX_FIELD_CHARS before checking.
+ * over the sorted hits. Size limits of the server: lib/server/secret-write-check.ts.
  */
 
 export type SecretClass = "sicher" | "verdacht";
@@ -52,9 +52,6 @@ export const ART_LABELS: Record<SecretArt, string> = {
   wiederherstellungscode: "Wiederherstellungscode",
   "lange-ziffernfolge": "lange Nummer",
 };
-
-/** Longest single text the server accepts in a folder (Fable S1; the longest form field allows 5 000). */
-export const MAX_FIELD_CHARS = 20_000;
 
 const SEP_CLASS = "[\\s./\\-_,·•‐‑‒–—―]";
 const SEP_ONE = new RegExp(`^${SEP_CLASS}$`, "u");

@@ -16,6 +16,30 @@ export const PROTECTED_SECTIONS = [
   "powerOfAttorney",
 ] as const;
 
+/**
+ * Fable S7 / owner "sämtliche betroffenen Formulare": every section with texts of the person. The
+ * server checks new texts in all of them and every output cleans all of them. Not listed: technical
+ * sections without free text (schema version, check progress, chosen path, bookmarks, meta, review
+ * status, last saved).
+ */
+export const SECRET_CHECKED_SECTIONS = [
+  ...PROTECTED_SECTIONS,
+  "familyMessage",
+  "emergencyCard",
+  "medicalWishes",
+  "careDirective",
+  "documents",
+  "inheritanceProfile",
+  "testamentPreparation",
+  "importantInstructions",
+  "familyMembers",
+  "userProfile",
+  "familyConversation",
+] as const;
+
+/** Keys whose values are ids, dates or times, never free text. */
+export const NOT_FREE_TEXT_KEY = /(^id$|Id$|Ids$|^birthDate$|Date$|At$|^updatedAt$|^lastSaved$)/;
+
 export function isProtectedSection(section: string): boolean {
-  return (PROTECTED_SECTIONS as readonly string[]).includes(section);
+  return (SECRET_CHECKED_SECTIONS as readonly string[]).includes(section);
 }

@@ -3,7 +3,22 @@
  * S6 false alarms. All test data is synthetic (test card numbers, IBANs with computed check digits).
  * Test names and assertion messages never contain the values.
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PATCH as amanahPATCH, PUT as amanahPUT, GET as amanahGET } from "@/app/api/amanah/route";
+import { defaultAmanahData } from "@/lib/domain/defaults";
+import type { AmanahOrdnerData } from "@/lib/domain/types";
+import { resetRateLimits } from "@/lib/ai/rate-limit";
+import { clearOutbox } from "@/lib/server/mailer";
+import { resetServerRepository } from "@/lib/server/repository";
+import { checkSecretWrite, MAX_TEXT_CHARS, newSecretFindings } from "@/lib/server/secret-write-check";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
+import { buildExtractContext, buildFamilyMessageContext } from "@/lib/ai/context";
+import { DOCUMENTS } from "@/lib/documents/model";
+import { buildPackage, PACKAGE_ITEMS } from "@/lib/vorsorge/emergency-package";
+import { buildReadableEmergencyMarkdown } from "@/lib/export/readable-emergency-export";
+import { createEmergencyExportBundle } from "@/lib/domain/schema";
+import { SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
+import { browserRequest, registerVerified } from "./session-helpers";
 import { detectSecrets, hasSicher, looksSecret, normalizeForCheck, PART_WITHHELD, printSafe, SECRET_WITHHELD } from "@/lib/validation/secret-guard";
 import { secretFindings as oldFindings } from "./fixtures/secret-rules-5ab975f/secret-guard";
 
@@ -183,5 +198,101 @@ describe("S6: false alarms", () => {
     const out = printSafe(text);
     expect(out).toBe(`Bitte die Familie informieren. ${PART_WITHHELD} liegt beim Bruder. Danke.`);
     expect(printSafe("Bitte informieren. PIN 4711. Danke.")).toBe(SECRET_WITHHELD);
+  });
+});
+
+const fresh = (): AmanahOrdnerData => structuredClone(defaultAmanahData);
+const PIN = "Tresor PIN 4711";
+const BASE = "http://localhost";
+const write = (method: "PUT" | "PATCH", body: unknown, cookie: string) =>
+  (method === "PUT" ? amanahPUT : amanahPATCH)(browserRequest(`${BASE}/api/amanah`, { method, headers: { "Content-Type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) }, cookie));
+
+describe("S1 / N24 / N25 / S7: server check", () => {
+  beforeEach(() => {
+    resetRateLimits();
+    resetServerRepository();
+    clearOutbox();
+    globalThis.__amanahMemoryStore = undefined;
+    delete process.env.AMANAH_SERVER_STORAGE;
+    delete process.env.DATABASE_URL;
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("every text is checked once, also when there is a hit; the stored folder is read once", async () => {
+    const d = fresh();
+    d.ghuslKafan.notes = PIN;
+    d.janazahWishes.additionalContacts = "Tresor-Code ist 887766";
+    const detect = vi.fn(detectSecrets);
+    const load = vi.fn(async () => fresh());
+    const r = await checkSecretWrite({ ghuslKafan: d.ghuslKafan, janazahWishes: d.janazahWishes }, load, detect);
+    expect(r.secrets).toEqual([{ path: "ghuslKafan.notes", art: "pin" }]);
+    const calls = detect.mock.calls.map((c) => c[0]);
+    expect(calls.filter((t) => t === PIN)).toHaveLength(1);
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it("a new text longer than the limit is refused before any check", async () => {
+    const detect = vi.fn(detectSecrets);
+    const long = "pin:".repeat(MAX_TEXT_CHARS / 4 + 1);
+    const r = await checkSecretWrite({ familyMessage: { ...fresh().familyMessage, familyLetter: long } }, async () => null, detect);
+    expect(r.tooLong).toEqual([{ path: "familyMessage.familyLetter" }]);
+    expect(detect.mock.calls.some((c) => c[0] === long)).toBe(false);
+  });
+
+  it("a 1 MB worst-case text in a request is answered within a few seconds and size limits come first", async () => {
+    const cookie = await registerVerified(BASE, `f4-${crypto.randomUUID()}@test.invalid`, "testpass1");
+    const d = fresh();
+    d.ghuslKafan.notes = "pin:".repeat(250_000);
+    const t0 = performance.now();
+    const res = await write("PUT", d, cookie);
+    expect(res.status).toBe(200);
+    expect(performance.now() - t0).toBeLessThan(5000);
+    const over = await write("PUT", JSON.stringify({ ghuslKafan: { notes: "PIN 4711 ".repeat(1_000_000) } }), cookie);
+    expect(over.status).toBe(413);
+  });
+
+  it.each(SECRET_CHECKED_SECTIONS.map((s) => [s]))("S7: section %s refuses a new sicher text with path and kind", async (section) => {
+    const d = fresh() as unknown as Record<string, unknown>;
+    const value = Array.isArray(d[section]) ? [{ id: "x1", note: `Hinweis ${PIN}` }] : { ...(d[section] as object), note: `Hinweis ${PIN}` };
+    const findings = newSecretFindings({ [section]: value } as Partial<AmanahOrdnerData>, null);
+    expect(findings).toHaveLength(1);
+    expect(findings[0].art).toBe("pin");
+    expect(findings[0].path.startsWith(section)).toBe(true);
+  });
+
+  it("S7: the document storage place, emergency card and medical wishes are refused by the server", async () => {
+    const cookie = await registerVerified(BASE, `f4-${crypto.randomUUID()}@test.invalid`, "testpass1");
+    const d = fresh();
+    d.documents = [{ ...(d.documents[0] ?? {}), id: "doc1", location: `Ordner im Tresor, ${PIN}` } as AmanahOrdnerData["documents"][number]];
+    const res = await write("PUT", d, cookie);
+    expect(res.status).toBe(422);
+    const body = await res.json();
+    expect(body.findings[0].path).toBe("documents[0].location");
+    expect(JSON.stringify(body).includes("4711")).toBe(false);
+  });
+
+  it("N24: large whole numbers and object keys are checked", () => {
+    const debts = [{ id: "d1", type: "debt_owed", description: "Kredit", amount: 4111111111111111 }] as unknown as AmanahOrdnerData["debtsAmanah"];
+    expect(newSecretFindings({ debtsAmanah: debts }, null)).toEqual([{ path: "debtsAmanah[0].amount", art: "karte" }]);
+    const keyed = { ...fresh().ghuslKafan, ["PIN 4711"]: "x" } as unknown as AmanahOrdnerData["ghuslKafan"];
+    const f = newSecretFindings({ ghuslKafan: keyed }, null);
+    expect(f).toHaveLength(1);
+    expect(f[0].path.includes("4711")).toBe(false);
+    expect(newSecretFindings({ debtsAmanah: [{ ...debts[0], amount: 1500 }] as AmanahOrdnerData["debtsAmanah"] }, null)).toEqual([]);
+  });
+
+  it("N25: sections that are not stored (free account) are not checked", async () => {
+    vi.stubEnv("AMANAH_BILLING_ENFORCE", "true");
+    vi.stubEnv("AMANAH_PLUS_LAUNCH_AT", "2000-01-01T00:00:00Z");
+    const cookie = await registerVerified(BASE, `f4-${crypto.randomUUID()}@test.invalid`, "testpass1");
+    const d = fresh();
+    d.ghuslKafan.notes = PIN; // only in this browser: a free account does not store this section
+    const res = await write("PUT", d, cookie);
+    expect(res.status).toBe(200);
+    expect((await res.json()).notStored).toContain("ghuslKafan");
+    const stored = (await (await amanahGET(browserRequest(`${BASE}/api/amanah`, {}, cookie))).json()).data as AmanahOrdnerData;
+    expect(stored.ghuslKafan.notes).toBe("");
+    d.emergencyCard = { ...d.emergencyCard, allergies: PIN };
+    expect((await write("PUT", d, cookie)).status).toBe(422);
   });
 });
