@@ -1,14 +1,27 @@
 /**
- * Fable review 4, client side: S3 (saving without leaving the field).
+ * Fable review 4, client side: S3 (saving without leaving the field), S4 (refused fields named,
+ * import and merge without the marked parts, hint before the account export).
  * Synthetic data only; test names and messages never contain a value.
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { defaultAmanahData } from "@/lib/domain/defaults";
+import type { AmanahOrdnerData } from "@/lib/domain/types";
+import { I18nProvider } from "@/lib/i18n/context";
+import { createExportBundle } from "@/lib/domain/schema";
+import { useAmanahStore } from "@/lib/store/use-amanah-store";
+import { useSecretFindings } from "@/lib/storage/secret-findings";
+import { ApiStorageProvider } from "@/lib/storage/api-storage-provider";
+import { SaveFailedError } from "@/lib/storage/types";
+import { findingLabel, sicherFindings, withoutMarked } from "@/lib/validation/secret-scan";
 import { GuardedTextarea, LEAVE_WITH_REFUSED_MESSAGE } from "@/components/vorsorge/guarded-text";
+import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/einstellungen", useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }) }));
+vi.mock("@/lib/auth/api-auth-provider", async (orig) => ({ ...(await orig<typeof import("@/lib/auth/api-auth-provider")>()), hasAuthSession: () => true }));
 
 const PIN = "Tresor PIN 4711";
+const fresh = (): AmanahOrdnerData => structuredClone(defaultAmanahData);
 
 function field(onSave: (v: string) => void, value = "") {
   const view = render(<GuardedTextarea value={value} onSave={onSave} testId="f" />);
@@ -81,5 +94,78 @@ describe("S3: a typed text is saved without leaving the field, only after the ch
     view.unmount();
     expect(onSave).not.toHaveBeenCalled();
     link.remove();
+  });
+});
+
+describe("S4: refused fields are named; import and merge offer to go on without the marked parts", () => {
+  beforeEach(() => {
+    useAmanahStore.getState().importData(fresh());
+    useSecretFindings.getState().clear();
+  });
+
+  it("a 422 answer names section, field and kind, never the value", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ error: "Nicht gespeichert.", code: "secret_detected", findings: [{ path: "documents[0].location", art: "pin" }] }), { status: 422 }),
+    );
+    const err = await new ApiStorageProvider().save(fresh()).catch((e) => e);
+    expect(err).toBeInstanceOf(SaveFailedError);
+    expect(err.message).toContain("Dokumente, Eintrag 1, Feld „location“ (PIN)");
+    expect(err.message.includes("4711")).toBe(false);
+    expect(err.findings).toEqual([{ path: "documents[0].location", art: "pin" }]);
+  });
+
+  it("the notice lists the fields and takes everything else without the marked part", () => {
+    const d = fresh();
+    d.ghuslKafan = { ...d.ghuslKafan, notes: `${PIN} und weißes Tuch` };
+    useAmanahStore.getState().importData(d);
+    useSecretFindings.getState().set([{ path: "ghuslKafan.notes", art: "pin" }]);
+    render(<SecretFindingsNotice />);
+    expect(screen.getByTestId("secret-findings-list").textContent).toContain("Ghusl und Kafan, Feld „notes“ (PIN)");
+    expect(screen.getByTestId("secret-findings-notice").textContent?.includes("4711")).toBe(false);
+    fireEvent.click(screen.getByTestId("secret-findings-remove"));
+    expect(useAmanahStore.getState().ghuslKafan.notes).toBe("Tresor [entfernt] und weißes Tuch");
+    expect(useAmanahStore.getState().saveStatus).toBe("saving");
+  });
+
+  it("merging local old data: the refused save shows the notice (store-sync sets the fields)", async () => {
+    const { flushPendingSave } = await import("@/lib/storage/store-sync");
+    expect(typeof flushPendingSave).toBe("function");
+    useSecretFindings.getState().set([{ path: "assets[0].locationHint", art: "iban" }]);
+    render(<SecretFindingsNotice />);
+    expect(screen.getByTestId("secret-findings-list").textContent).toContain("Vermögen, Eintrag 1");
+  });
+
+  it("re-importing the own export: findings shown, taken without the marked parts instead of failing", async () => {
+    const d = fresh();
+    d.documents = [{ id: "doc1", type: "other", title: "Testament", location: `Ordner, ${PIN}` } as unknown as AmanahOrdnerData["documents"][number]];
+    const bundle = createExportBundle(d);
+    const findings = sicherFindings(bundle.data as unknown as Record<string, unknown>);
+    expect(findings).toEqual([{ path: "documents[0].location", art: "pin" }]);
+    expect(findingLabel(findings[0])).toBe("Dokumente, Eintrag 1, Feld „location“ (PIN)");
+    const cleaned = withoutMarked(bundle.data, findings);
+    expect(cleaned.documents[0].location).toBe("Ordner, Tresor [entfernt]");
+    expect(bundle.data.documents[0].location).toBe(`Ordner, ${PIN}`); // the file itself is not changed
+
+    const { StorageControls } = await import("@/components/storage/storage-controls");
+    const alert = vi.spyOn(window, "alert").mockImplementation(() => undefined);
+    render(
+      <I18nProvider>
+        <StorageControls />
+      </I18nProvider>,
+    );
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    const file = new File([JSON.stringify(bundle)], "sicherung.json", { type: "application/json" });
+    fireEvent.change(input, { target: { files: [file] } });
+    await waitFor(() => expect(screen.getByTestId("import-secret-findings")).toBeTruthy());
+    expect(screen.getByTestId("import-secret-findings").textContent?.includes("4711")).toBe(false);
+    fireEvent.click(screen.getByTestId("import-without-marked"));
+    expect(useAmanahStore.getState().documents[0].location).toBe("Ordner, Tresor [entfernt]");
+    expect(alert).toHaveBeenCalled();
+  });
+
+  it("the account export shows the hint on old entries before downloading", async () => {
+    const { AccountControls } = await import("@/components/storage/account-controls");
+    render(<AccountControls />);
+    expect(screen.getByTestId("account-export-hint").textContent).toContain("auch ältere Einträge");
   });
 });

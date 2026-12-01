@@ -1,4 +1,5 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
+import type { SecretArt } from "@/lib/validation/secret-guard";
 
 /** "partial": saved in this browser, but the account stored only part of it (no Plus access). */
 export type SaveStatus = "idle" | "saving" | "saved" | "partial" | "error";
@@ -49,6 +50,8 @@ export class SaveFailedError extends Error {
   constructor(
     public readonly kind: SaveFailureKind,
     message: string = SAVE_FAILURE_MESSAGES[kind],
+    /** Fable S4: the refused fields (path and kind, never a value) from the server's answer. */
+    public readonly findings: readonly { path: string; art?: SecretArt }[] = [],
   ) {
     super(message);
     this.name = "SaveFailedError";
