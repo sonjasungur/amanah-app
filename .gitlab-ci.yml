@@ -9,6 +9,9 @@ stages:
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # A branch with an open merge request is checked by the merge request pipeline (no duplicate run).
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
     - if: $CI_COMMIT_BRANCH
     - if: $CI_COMMIT_TAG
 
@@ -31,7 +34,8 @@ security-secrets:
   before_script:
     - command -v bash >/dev/null 2>&1 && command -v git >/dev/null 2>&1 || apk add --no-cache bash git
     - gitleaks version
-    - test "$(gitleaks version | tr -d '[:space:]')" = "$GITLEAKS_VERSION"
+    # The binary prints "v8.24.3"; GITLEAKS_VERSION carries no "v".
+    - test "$(gitleaks version | tr -d '[:space:]' | sed 's/^v//')" = "$GITLEAKS_VERSION"
   script:
     # Sensitive file names (exceptions are read from the base state, not from the change under review)
     - |

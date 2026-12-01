@@ -1,4 +1,6 @@
-import { readFileSync } from "fs";
+import { spawnSync } from "child_process";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 
@@ -81,5 +83,57 @@ describe("T-4 GitLab CI mirrors the GitHub secret workflow", () => {
     expect(gitlab).toContain("if: $CI_COMMIT_TAG");
     expect(gitlab).not.toMatch(/^\s*only:/m);
     expect(gitlab).not.toMatch(/^\s*except:/m);
+  });
+});
+
+/** The before_script line that compares the installed gitleaks version (Fable H1). */
+function versionCheckLine(): string {
+  const line = gitlab.split("\n").find((l) => l.includes("gitleaks version |") && l.includes("$GITLEAKS_VERSION"));
+  expect(line, "version check line").toBeTruthy();
+  return line!.trim().replace(/^- /, "");
+}
+const gitlabVersion = () => gitlab.match(/GITLEAKS_VERSION: "([^"]+)"/)![1];
+
+describe("T-4 version check behaves like the real image (Fable H1)", () => {
+  // The image prints the version with a leading "v" (checked with zricethezav/gitleaks:v8.24.3: "v8.24.3").
+  const runWith = (printed: string) => {
+    const dir = mkdtempSync(join(tmpdir(), "t4-gitleaks-"));
+    try {
+      writeFileSync(join(dir, "gitleaks"), `#!/bin/sh\necho "${printed}"\n`);
+      chmodSync(join(dir, "gitleaks"), 0o755);
+      return spawnSync("sh", ["-c", versionCheckLine()], {
+        env: { PATH: `${dir}:${process.env.PATH}`, GITLEAKS_VERSION: gitlabVersion() },
+        encoding: "utf8",
+      }).status;
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  it("accepts the output of the pinned image (with and without leading v, trailing newline)", () => {
+    expect(runWith(`v${gitlabVersion()}`)).toBe(0);
+    expect(runWith(gitlabVersion())).toBe(0);
+  });
+
+  it("rejects another version", () => {
+    expect(runWith("v8.24.2")).not.toBe(0);
+    expect(runWith("v8.24.30")).not.toBe(0);
+    expect(runWith("")).not.toBe(0);
+  });
+
+  const image = `zricethezav/gitleaks:v${gitlabVersion()}`;
+  const haveImage = spawnSync("docker", ["image", "inspect", image], { stdio: "ignore" }).status === 0;
+  it.runIf(haveImage)("passes inside the locally present pinned image (no network)", () => {
+    const r = spawnSync(
+      "docker",
+      ["run", "--rm", "--network", "none", "--entrypoint", "", "-e", `GITLEAKS_VERSION=${gitlabVersion()}`, image, "sh", "-c", versionCheckLine()],
+      { encoding: "utf8", timeout: 60_000 },
+    );
+    expect(r.status, r.stderr).toBe(0);
+  });
+
+  it("an open merge request does not start a second branch pipeline", () => {
+    expect(gitlab).toContain("if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS");
+    expect(gitlab.indexOf("$CI_OPEN_MERGE_REQUESTS")).toBeLessThan(gitlab.indexOf("- if: $CI_COMMIT_BRANCH\n"));
   });
 });
