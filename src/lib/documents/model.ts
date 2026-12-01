@@ -9,6 +9,7 @@ import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
+import { printSafe } from "@/lib/validation/secret-guard";
 import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
 import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle, donationSummary } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
@@ -446,16 +447,17 @@ function burialChecklistSections(data: AmanahOrdnerData, options: DocOptions): (
 }
 
 /** Sections of the Janazah wishes that hold the person's own entries. */
+// Fable R2: free texts of the Janazah wishes go through the stricter print check.
 function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (DocSection | null)[] {
   const j = data.janazahWishes;
   const w = janazahStructured(j);
   return [
-    section("Das Wichtigste zuerst", [rows([["Name", docValue(j.fullName)], ["Bestattung nach islamischen Regeln", j.islamicBurialDesired === true ? "Ja, ausdrücklich gewünscht" : docValue(j.islamicBurialDesired)], ["Wenn abgewogen werden muss", w.delayPriority ? DELAY_LABELS[w.delayPriority] : null], ["Region", docValue(j.locationRegion)]])], { icon: "info" }),
+    section("Das Wichtigste zuerst", [rows([["Name", printSafe(j.fullName)], ["Bestattung nach islamischen Regeln", j.islamicBurialDesired === true ? "Ja, ausdrücklich gewünscht" : docValue(j.islamicBurialDesired)], ["Wenn abgewogen werden muss", w.delayPriority ? DELAY_LABELS[w.delayPriority] : null], ["Region", printSafe(j.locationRegion)]])], { icon: "info" }),
     section("Wen die Familie ansprechen soll", [
       // Fable N9: the old burial contact (burialPreference.contactPerson) is printed once, as "früher eingetragen".
-      contacts([textContact(j.trustedContact, "Vertrauensperson für die Janazah"), textContact(j.preferredMosque || j.mosqueCommunity, "Moschee oder Gemeinde"), textContact(j.preferredFuneralDirector, "Bestatter")]),
+      contacts([textContact(printSafe(j.trustedContact) ?? "", "Vertrauensperson für die Janazah"), textContact(printSafe(j.preferredMosque || j.mosqueCommunity) ?? "", "Moschee oder Gemeinde"), textContact(printSafe(j.preferredFuneralDirector) ?? "", "Bestatter")]),
       // AP22 EA-12.1 / D-08: people from "Familie & Kontakte"; the old text follows as "früher eingetragen".
-      rows([...janazahEditorRows(data, "notify"), ["Hinweise zu Kontakten", docValue(j.additionalContacts)]]),
+      rows([...janazahEditorRows(data, "notify"), ["Hinweise zu Kontakten", printSafe(j.additionalContacts)]]),
     ], { icon: "people" }),
     // AP22 EA-11.2: one place for Ghusl and Kafan (D-20, D-21); old texts of both former places follow.
     section("Ghusl und Kafan", [rows(janazahEditorRows(data, "ghuslKafan"))], { icon: "water" }),
@@ -465,8 +467,8 @@ function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (
     section("Bestattung oder Überführung", [rows(janazahEditorRows(data, "burial"))], { icon: "place" }),
     ...burialChecklistSections(data, options),
     section("Persönliche Wünsche und Nachricht", [
-      docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
-      rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
+      printSafe(j.messageToFamily) ? { kind: "text", text: printSafe(j.messageToFamily)! } : null,
+      rows([["Nicht gewünschte Bräuche", printSafe(j.culturalExclusions)], ["Weitere Wünsche", printSafe(j.additionalWishes)]]),
     ], { icon: "message" }),
     // D-14, D-16 with Fable M3: debts, Amanah and donations of other areas only when switched on
     // (the document goes to mosque and funeral director); the person's own old Janazah texts always.

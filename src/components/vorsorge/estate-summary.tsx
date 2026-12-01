@@ -43,7 +43,8 @@ export function ObligationsReference({ title = "Schulden und Amanah", testId = "
 export function DonationsReference({ testId = "donations-reference" }: { testId?: string }) {
   const sadaqaJariya = useAmanahStore((s) => s.sadaqaJariya);
   const donations = useAmanahStore((s) => s.donations);
-  const lines = donationSummary({ sadaqaJariya, donations });
+  const familyMembers = useAmanahStore((s) => s.familyMembers);
+  const lines = donationSummary({ sadaqaJariya, donations, familyMembers });
   return (
     <section className="rounded-xl border border-border p-4" data-testid={testId}>
       <h3 className="font-semibold text-sm">Spendenwünsche (Sadaqa Jariya)</h3>
@@ -163,6 +164,8 @@ export function SingleLegacyText({ section, field, label, movedTo, testId }: { s
     <LegacyEntries
       items={[{ id: `${section}.${field}`, label, value, movedTo }]}
       testId={testId}
+      // Fable N16: this area is not printed, so the note does not promise a printout.
+      intro="Dieser Hinweis stammt aus der ersten Fassung. Er bleibt hier erhalten, bis du ihn löschst. Neu eingetragen wird an dem Ort, der darunter steht."
       onDelete={() => store.updateField(section, { ...useAmanahStore.getState()[section], [field]: "" } as never)}
     />
   );

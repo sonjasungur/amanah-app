@@ -2,13 +2,14 @@
 
 import { useId } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
-import type { BurialDecision, BurialPreference, JanazahWishes } from "@/lib/domain/types";
+import type { BurialCriterion, BurialDecision, BurialPreference, JanazahWishes } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { BUNDESLAENDER, CHECKLIST_NOTICE, CHECKLIST_STATUS, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistMissing, checklistQuery, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
 import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 import {
   ALTERNATIVE_KIND_LABELS,
   BURIAL_KIND_LABELS,
+  CRITERIA_LABELS,
   CRITERIA_OFFERED,
   FAMILY_GRAVE_LABELS,
   MUSLIM_GRAVEYARD_LABELS,
@@ -144,6 +145,10 @@ export function BurialDecisionEditor() {
   };
   const legacy = legacyBurialEntries(store).map((e) => ({ id: `${e.section}.${e.key}`, label: e.label, value: e.value }));
   const alt = effectiveAlternative(d);
+  // Fable N18: a stored "Muslimisches Grabfeld verfügbar" stays visible and can be unticked; it is no longer offered.
+  const criteriaOptions: Partial<Record<BurialCriterion, string>> = d.criteria.includes("muslim_graveyard")
+    ? { ...CRITERIA_OFFERED, muslim_graveyard: `${CRITERIA_LABELS.muslim_graveyard} (früher gewählt)` }
+    : CRITERIA_OFFERED;
   const repatriationChosen = d.first.kind === "repatriation" || alt.kind === "repatriation";
   const germanyChosen = d.first.kind === "germany" || alt.kind === "germany";
   // Prefilled hint from the region the person already entered (Datenlandkarte §4.3).
@@ -230,7 +235,7 @@ export function BurialDecisionEditor() {
         </div>
       )}
 
-      <CheckboxChoice legend="Was ist dir bei der Entscheidung wichtig?" options={CRITERIA_OFFERED} value={d.criteria.filter((c) => c !== "muslim_graveyard") as (keyof typeof CRITERIA_OFFERED)[]} onChange={(criteria) => save({ criteria: [...criteria, ...d.criteria.filter((c) => c === "muslim_graveyard")] })} testId="burial-criteria" />
+      <CheckboxChoice legend="Was ist dir bei der Entscheidung wichtig?" options={criteriaOptions as Record<BurialCriterion, string>} value={d.criteria} onChange={(criteria) => save({ criteria })} testId="burial-criteria" />
 
       <RadioChoice legend="Muslimisches Grabfeld" help={<ResearchHelp helpKey="janazah.muslimGraveyard" label="Muslimisches Grabfeld" />} options={MUSLIM_GRAVEYARD_LABELS} value={d.muslimGraveyard} onChange={(muslimGraveyard) => save({ muslimGraveyard })} testId="burial-graveyard" />
 

@@ -1,4 +1,4 @@
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 import type {
   AmanahOrdnerData,
   GhuslKafanStructured,
@@ -151,7 +151,8 @@ export function legacyGhuslKafanEntries(data: Pick<AmanahOrdnerData, "janazahWis
 }
 
 const FAREWELL: Record<string, string> = { yes: "Ja", no: "Nein", conditional: "Unter Bedingungen" };
-const safe = (v: string): string | null => (v.trim() ? (isSecretLike(v) ? SECRET_WITHHELD : v.trim()) : null);
+/** Fable R2: the stricter print check (also beginnings of secrets). */
+const safe = (v: string): string | null => printSafe(v);
 
 /** Rows for every output (PDF, emergency package, preview). New structure first, old texts as "früher eingetragen". */
 export function ghuslKafanRows(data: Pick<AmanahOrdnerData, "janazahWishes" | "ghuslKafan" | "familyMembers">): [string, string | null][] {

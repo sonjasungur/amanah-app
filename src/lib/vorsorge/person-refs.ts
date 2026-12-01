@@ -1,5 +1,6 @@
 import type { FamilyMember, PersonRef } from "@/lib/domain/types";
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { SECRET_WITHHELD } from "@/lib/validation/secret-like";
+import { looksSecret } from "@/lib/validation/secret-guard";
 
 /**
  * Several people from "Familie & Kontakte" for one wish (D-08, D-31). Each reference keeps the name
@@ -41,7 +42,7 @@ export function personRefNames(refs: readonly PersonRef[] | undefined, members: 
   return (refs ?? [])
     .map((r) => personRefName(r, members))
     .filter(Boolean)
-    .map((n) => (isSecretLike(n) ? SECRET_WITHHELD : n));
+    .map((n) => (looksSecret(n) ? SECRET_WITHHELD : n));
 }
 
 /** Exclusive options ("only …", "decide later") stand alone, also in imported data. */

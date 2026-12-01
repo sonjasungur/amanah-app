@@ -1,4 +1,4 @@
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 import type { AmanahOrdnerData, BurialChoice, BurialCriterion, BurialDecision, BurialPlaceKind, BurialPreference, JanazahWishes } from "@/lib/domain/types";
 import { BELEG_LABELS, BUNDESLAENDER, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, type ChecklistEntry, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
 import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
@@ -216,7 +216,8 @@ export function clearedBurialValue(key: string): string | null {
   return ["burialGermany", "muslimGraveyard", "burialGermanyPreferred", "repatriationPreferred"].includes(key) ? null : "";
 }
 
-const safe = (v: string): string | null => (v.trim() ? (isSecretLike(v) ? SECRET_WITHHELD : v.trim()) : null);
+/** Fable R2: the stricter print check (also beginnings of secrets). */
+const safe = (v: string): string | null => printSafe(v);
 
 /** Rows for every output. New decision first, contradictions as "bitte prüfen", old answers as "früher eingetragen". */
 export function burialRows(data: Data): [string, string | null][] {

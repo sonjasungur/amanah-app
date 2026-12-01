@@ -1,4 +1,5 @@
-import { SECRET_WITHHELD, findSecretLike, isSecretLike, type SecretFinding } from "@/lib/validation/secret-like";
+import { findSecretLike, type SecretFinding } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 import type { AmanahOrdnerData, AssetEntry, DebtAmanahItem, DebtStatus, DocumentType } from "@/lib/domain/types";
 import { ASSET_TYPES, CURRENCIES, DOCUMENT_TYPES } from "@/lib/testament/asset-labels";
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
@@ -109,8 +110,8 @@ export function estateTextFindings(fields: Record<string, string | undefined>): 
 }
 
 const safe = (v: string | undefined): string | null => {
-  const t = text(v).trim();
-  return t ? (isSecretLike(t) ? SECRET_WITHHELD : t) : null;
+  // Fable R2: the stricter print check (also beginnings of secrets).
+  return printSafe(text(v));
 };
 
 /** Name of the counterpart/contact: the current contact, else the kept text. */
@@ -218,14 +219,16 @@ const POT_LABELS: Record<string, string> = {
 };
 
 /** The central donation wishes (page "Sadaqa Jariya" and imported donations[]), as short lines. */
-export function donationSummary(data: Pick<AmanahOrdnerData, "sadaqaJariya" | "donations">): string[] {
+export function donationSummary(data: Pick<AmanahOrdnerData, "sadaqaJariya" | "donations"> & Partial<Pick<AmanahOrdnerData, "familyMembers">>): string[] {
   const s = data.sadaqaJariya;
   const lines: string[] = [];
   if (s) {
     if (s.preferredPot) lines.push(`Bevorzugter Zweck: ${POT_LABELS[s.preferredPot] ?? s.preferredPot}`);
     if (safe(s.monthlyAmount)) lines.push(`Monatlicher Wunschbetrag: ${safe(s.monthlyAmount)}`);
     if (safe(s.oneTimeAmount)) lines.push(`Einmaliger Wunschbetrag: ${safe(s.oneTimeAmount)}`);
-    if (safe(s.personToVerify)) lines.push(`Prüfen soll: ${safe(s.personToVerify)}`);
+    // Fable N15: the current name of the chosen contact, the stored name as fallback.
+    const verifier = counterpartName({ familyMembers: data.familyMembers ?? [] }, s.personToVerifyId, s.personToVerify);
+    if (safe(verifier ?? "")) lines.push(`Prüfen soll: ${safe(verifier ?? "")}`);
   }
   for (const d of data.donations ?? []) {
     const line = [safe(d.description), safe(d.amount), safe(d.recipient)].filter(Boolean).join(" · ");

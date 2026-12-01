@@ -1,4 +1,4 @@
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
 import type {
   AmanahOrdnerData,
   JanazahDelayPriority,
@@ -140,7 +140,8 @@ export function clearedLegacyValue(key: string): string | null {
   return key === "noUnnecessaryDelay" ? null : "";
 }
 
-const safe = (v: string): string | null => (v.trim() ? (isSecretLike(v) ? SECRET_WITHHELD : v.trim()) : null);
+/** Fable R2: the stricter print check (also beginnings of secrets). */
+const safe = (v: string): string | null => printSafe(v);
 const list = (items: string[]): string | null => (items.length ? items.join("; ") : null);
 
 /** Notification: people from contacts, groups and how (D-08). */

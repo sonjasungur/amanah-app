@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { findSecretLike } from "@/lib/validation/secret-like";
+import { secretFindings } from "@/lib/validation/secret-guard";
 import { Input, Textarea } from "@/components/ui/input";
 
 type Common = { value: string; onSave: (value: string) => void; testId?: string; describedBy?: string };
@@ -14,18 +14,27 @@ type Common = { value: string; onSave: (value: string) => void; testId?: string;
  */
 function useGuard(value: string, onSave: (v: string) => void) {
   const [draft, setDraft] = useState<{ base: string; text: string } | null>(null);
+  // Fable R2: the stored value when editing began. While typing, the beginning of a secret may be
+  // saved for a moment (e.g. "PIN 47"); once the text is recognised, the stored value goes back to this.
+  const [start, setStart] = useState<string | null>(null);
   // A draft only belongs to the stored value it started from; a change elsewhere replaces it.
   const shown = draft && draft.base === value ? draft.text : value;
-  const findings = findSecretLike(shown);
+  const findings = secretFindings(shown);
   const change = (next: string) => {
-    if (findSecretLike(next).length) {
-      setDraft({ base: value, text: next });
+    // Without a focus event (e.g. some assistive input), the first change marks the start.
+    if (start === null) setStart(value);
+    if (secretFindings(next).length) {
+      const restore = start ?? value;
+      if (restore !== value && !secretFindings(restore).length) onSave(restore);
+      setDraft({ base: restore !== value && !secretFindings(restore).length ? restore : value, text: next });
       return;
     }
     setDraft(null);
     onSave(next);
   };
-  return { shown, findings, change, blocked: Boolean(draft && draft.base === value && findings.length) };
+  const focus = () => setStart(value);
+  const blur = () => setStart(null);
+  return { shown, findings, change, focus, blur, blocked: Boolean(draft && draft.base === value && findings.length) };
 }
 
 function Message({ findings, blocked, id }: { findings: { message: string }[]; blocked: boolean; id?: string }) {
@@ -43,7 +52,7 @@ export const GuardedTextarea = forwardRef<HTMLTextAreaElement, Common & Omit<Tex
     const errorId = id ? `${id}-secret` : undefined;
     return (
       <>
-        <Textarea ref={ref} id={id} {...rest} value={g.shown} onChange={(e) => g.change(e.target.value)} aria-invalid={g.findings.length > 0 || undefined} aria-describedby={[describedBy, g.findings.length ? errorId : undefined].filter(Boolean).join(" ") || undefined} data-testid={testId} />
+        <Textarea ref={ref} id={id} {...rest} value={g.shown} onChange={(e) => g.change(e.target.value)} onFocus={g.focus} onBlur={g.blur} aria-invalid={g.findings.length > 0 || undefined} aria-describedby={[describedBy, g.findings.length ? errorId : undefined].filter(Boolean).join(" ") || undefined} data-testid={testId} />
         <Message findings={g.findings} blocked={g.blocked} id={errorId} />
       </>
     );
@@ -56,7 +65,7 @@ export const GuardedInput = forwardRef<HTMLInputElement, Common & Omit<InputHTML
     const errorId = id ? `${id}-secret` : undefined;
     return (
       <>
-        <Input ref={ref} id={id} {...rest} value={g.shown} onChange={(e) => g.change(e.target.value)} aria-invalid={g.findings.length > 0 || undefined} aria-describedby={[describedBy, g.findings.length ? errorId : undefined].filter(Boolean).join(" ") || undefined} data-testid={testId} />
+        <Input ref={ref} id={id} {...rest} value={g.shown} onChange={(e) => g.change(e.target.value)} onFocus={g.focus} onBlur={g.blur} aria-invalid={g.findings.length > 0 || undefined} aria-describedby={[describedBy, g.findings.length ? errorId : undefined].filter(Boolean).join(" ") || undefined} data-testid={testId} />
         <Message findings={g.findings} blocked={g.blocked} id={errorId} />
       </>
     );
