@@ -10,8 +10,11 @@
     "p25-a-grundlagen": {
       "rubric": 4,
       "readerQuestion": "Wie funktioniert das islamische Erbrecht im Grundsatz?",
-      "leadAnswer": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Ob die Bestattungskosten noch vor den Schulden stehen, führt der Artikel als offene Frage. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
-      "nextStep": "Halte in Wasiyya fest, wer zu deiner Familie gehört und welche Schulden und Vermächtnisse bestehen. Das ist die Grundlage jeder Berechnung."
+      "leadAnswer": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
+      "nextStep": "Halte in Wasiyya fest, wer zu deiner Familie gehört und welche Schulden und Vermächtnisse bestehen. Das ist die Grundlage jeder Berechnung.",
+      "withheldFields": {
+        "leadAnswer": {}
+      }
     },
     "p25-a-missverstaendnisse-rechtsschulen": {
       "rubric": 4,

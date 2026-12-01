@@ -16,7 +16,7 @@
     {
       "id": "p25-a-grundlagen",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -40,7 +40,7 @@
     {
       "id": "p25-a-schulden",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -52,7 +52,7 @@
     {
       "id": "p25-b-begleitung-sterbender",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -76,7 +76,7 @@
     {
       "id": "p25-b-krankheit-tod",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -88,7 +88,7 @@
     {
       "id": "p25-b-nach-dem-tod",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -100,7 +100,7 @@
     {
       "id": "p25-c-angehoerige",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -112,7 +112,7 @@
     {
       "id": "p25-c-beisetzung-friedhof",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -124,7 +124,7 @@
     {
       "id": "p25-c-ghusl-kafan",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -136,7 +136,7 @@
     {
       "id": "p25-c-salat-al-janaza",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -148,7 +148,7 @@
     {
       "id": "p25-c-vorbereitung",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -160,7 +160,7 @@
     {
       "id": "p26-c-faq",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -172,7 +172,7 @@
     {
       "id": "p26-e-bestattungsrecht",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -184,7 +184,7 @@
     {
       "id": "p25-d-persoenliche-wuensche",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -208,7 +208,7 @@
     {
       "id": "p25-d-testament-wasiyya",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -232,7 +232,7 @@
     {
       "id": "p25-e-anwalt-notar",
       "art": "artikel",
-      "version": 3,
+      "version": 4,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -244,7 +244,7 @@
     {
       "id": "p25-e-bestattung-deutschland",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -280,7 +280,7 @@
     {
       "id": "p25-f-bittgebete-verstorbene",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -328,7 +328,7 @@
     {
       "id": "p27-c-bestattungswuensche",
       "art": "artikel",
-      "version": 7,
+      "version": 8,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -340,7 +340,7 @@
     {
       "id": "p27-a-vorsorge-dokumente",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -352,7 +352,7 @@
     {
       "id": "p27-a-gesetzliche-erbfolge",
       "art": "artikel",
-      "version": 6,
+      "version": 7,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -364,7 +364,7 @@
     {
       "id": "p25-e-testament-form-international",
       "art": "artikel",
-      "version": 6,
+      "version": 7,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -376,7 +376,7 @@
     {
       "id": "p25-a-wasiyya",
       "art": "artikel",
-      "version": 7,
+      "version": 8,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -400,7 +400,7 @@
     {
       "id": "p27-einstieg",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",

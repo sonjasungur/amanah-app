@@ -1,0 +1,2866 @@
+[
+ {
+  "opusIds": [
+   "W01"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "differingOpinions",
+  "old": "Nach Ibn Kaṯīr besteht Einigkeit, dass Schulden vor dem Vermächtnis und das Vermächtnis vor der Erbteilung stehen. Zu 4:8 ist belegt, dass Ibn ʿAbbās den Vers für gültig hielt (Bukhari 4576, 2759), während nach Ibn Kaṯīrs Darstellung die Mehrheit der Rechtsgelehrten und die vier Imame ihn als aufgehoben ansahen. Zur Rangfolge von Bestattungskosten und Schulden, zu weiteren Erbhindernissen und zur Rangfolge der Restberechtigten liegen keine geprüften Belege vor.",
+  "new": "Nach Ibn Kaṯīr besteht Einigkeit, dass Schulden vor dem Vermächtnis und das Vermächtnis vor der Erbteilung stehen. Zu 4:8 ist belegt, dass Ibn ʿAbbās den Vers für gültig hielt (Bukhari 4576, 2759), während nach Ibn Kaṯīrs Darstellung die Mehrheit der Rechtsgelehrten und die vier Imame ihn als aufgehoben ansahen. Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Zu weiteren Erbhindernissen und zur Rangfolge der Restberechtigten liegen keine geprüften Belege vor.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W01: „keine geprüften Belege“ zum Rang der Bestattungskosten ersetzt durch die zugeordnete Darstellung nach al-Muġnī 2/388."
+ },
+ {
+  "opusIds": [
+   "W01"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Für weitere Fragen der Grundlagen liegen in diesem Entwurf keine geprüften Belege vor. Dazu gehört, ob die Kosten der Bestattung noch vor den Schulden aus dem Nachlass bezahlt werden, welche Erbhindernisse es außer der Religionsverschiedenheit gibt und wie die Rangfolge der Restberechtigten im Einzelnen aussieht. Diese Fragen sind unten als offene Fragen für Gelehrte vermerkt. Unterschiede der Rechtsschulen, die Ibn Kaṯīr zu den Erbversen ausdrücklich nennt, stellt der Artikel „Häufige Missverständnisse und Unterschiede der Rechtsschulen“ dar.",
+  "new": "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Für weitere Fragen der Grundlagen liegen in diesem Entwurf keine geprüften Belege vor. Dazu gehört, welche Erbhindernisse es außer der Religionsverschiedenheit gibt und wie die Rangfolge der Restberechtigten im Einzelnen aussieht. Diese Fragen sind unten als offene Fragen für Gelehrte vermerkt. Unterschiede der Rechtsschulen, die Ibn Kaṯīr zu den Erbversen ausdrücklich nennt, stellt der Artikel „Häufige Missverständnisse und Unterschiede der Rechtsschulen“ dar.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-388"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-388",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 388, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص388“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/836",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/388), ḥanbalitisch",
+     "question": "Fallkonstellation: Woraus werden Leichentuch und Bestattungskosten bezahlt, und in welchem Rang stehen sie zu Schulden, Vermächtnis und Erbe?",
+     "summary": "Zusammenfassung (Entwurf): Das Leichentuch des Verstorbenen ist Pflicht und wird aus seinem Vermögen genommen, vor Schulden, Vermächtnis und Erbe; ebenso die Kosten seiner Beisetzung und Vorbereitung.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/836). Wortlaut nach W: „ويجب كفن الميت … ويكون ذلك من رأس ماله مقدما على الدين والوصية والميراث … وكذلك مئونة دفنه وتجهيزه“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W01: Bestattungskosten aus der Liste „keine geprüften Belege“ genommen; Satz nach al-Muġnī 2/388 (neue Quelle F-mughni-2-388)."
+ },
+ {
+  "opusIds": [
+   "W01"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-a-grundlagen",
+  "field": "leadAnswer",
+  "old": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Ob die Bestattungskosten noch vor den Schulden stehen, führt der Artikel als offene Frage. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
+  "new": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W01: „offene Frage“ ersetzt (Quelle F-mughni-2-388 im p26-Artikel, siehe Absatz auffassungen:1)."
+ },
+ {
+  "opusIds": [
+   "W01",
+   "W16",
+   "W17"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "differingOpinions",
+  "old": "Belegt nach Tafsīr Ibn Kaṯīr: Schuld vor Vermächtnis vor Erbe (Konsens). Schuldanerkenntnis zugunsten eines Erben: ungültig nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre asch-Schāfiʿīs; gültig nach seiner neuen Lehre, einigen frühen Gelehrten und al-Bukhārī; als Trick zur Begünstigung nach Konsens verboten. Aufschreiben von Schulden (2:282): von manchen als Anleitung statt Pflicht verstanden, von einigen als aufgehoben angesehen. Nicht belegt: Rang von Bestattungskosten, Behandlung offener Zakāt/Kaffāra im Nachlass, Pflicht der Erben über den Nachlass hinaus.",
+  "new": "Belegt nach Tafsīr Ibn Kaṯīr: Schuld vor Vermächtnis vor Erbe (Konsens). Schuldanerkenntnis zugunsten eines Erben: ungültig nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre asch-Schāfiʿīs; gültig nach seiner neuen Lehre, einigen frühen Gelehrten und al-Bukhārī; als Trick zur Begünstigung nach Konsens verboten. Aufschreiben von Schulden (2:282): von manchen als Anleitung statt Pflicht verstanden, von einigen als aufgehoben angesehen. Bestattungskosten: Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Zakat im Nachlass: Nach Ibn Qudāma (al-Muġnī 2/509) erlischt die Zakat nicht mit dem Tod des Eigentümers und wird aus seinem Vermögen entrichtet, auch ohne Vermächtnis; er nennt dafür u. a. Mālik und aš-Šāfiʿī. Abweichend: nach al-Awzāʿī und al-Laiṯ aus dem Drittel, vor den Vermächtnissen; nach den Ḥanafiten (aṣḥāb ar-raʾy) und anderen nur, wenn sie vermacht wurde, sonst entfällt sie. Pflicht der Erben über den Nachlass hinaus: Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst. Nicht belegt: Behandlung einer offenen Kaffāra im Nachlass.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W01, W16, W17: „Nicht belegt“-Liste durch die zugeordneten Darstellungen (al-Muġnī 2/388, 2/509; Ibn Bāz Nr. 16080) ersetzt; Kaffāra bleibt unbelegt."
+ },
+ {
+  "opusIds": [
+   "W01",
+   "W16",
+   "W17"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Nicht belegt sind in den geprüften Quellen die Rangfolge zwischen Bestattungskosten und Schulden, die Behandlung offener Zakāt und anderer religiöser Pflichten im Nachlass sowie die Frage, ob Erben religiös verpflichtet sind, Schulden über den Nachlass hinaus zu bezahlen. Diese Fragen sind unten an Gelehrte gerichtet.",
+  "new": "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Zur Zakat, die der Verstorbene schuldete: Nach Ibn Qudāma (al-Muġnī 2/509) erlischt die Zakat nicht mit dem Tod des Eigentümers und wird aus seinem Vermögen entrichtet, auch ohne Vermächtnis; er nennt dafür u. a. Mālik und aš-Šāfiʿī. Abweichend: nach al-Awzāʿī und al-Laiṯ aus dem Drittel, vor den Vermächtnissen; nach den Ḥanafiten (aṣḥāb ar-raʾy) und anderen nur, wenn sie vermacht wurde, sonst entfällt sie. Ob Erben Schulden über den Nachlass hinaus aus eigenem Vermögen bezahlen müssen: Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst. Nicht belegt ist in den geprüften Quellen die Behandlung anderer offener religiöser Pflichten wie einer Sühneleistung im Nachlass; diese Frage ist an Gelehrte gerichtet.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-388",
+   "F-mughni-2-509",
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-2-509",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-16080",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-388",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 388, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص388“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/836",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/388), ḥanbalitisch",
+     "question": "Fallkonstellation: Woraus werden Leichentuch und Bestattungskosten bezahlt, und in welchem Rang stehen sie zu Schulden, Vermächtnis und Erbe?",
+     "summary": "Zusammenfassung (Entwurf): Das Leichentuch des Verstorbenen ist Pflicht und wird aus seinem Vermögen genommen, vor Schulden, Vermächtnis und Erbe; ebenso die Kosten seiner Beisetzung und Vorbereitung.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/836). Wortlaut nach W: „ويجب كفن الميت … ويكون ذلك من رأس ماله مقدما على الدين والوصية والميراث … وكذلك مئونة دفنه وتجهيزه“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W01, W16, W17: „Nicht belegt“-Absatz neu gefasst mit den zugeordneten Darstellungen; Quellen F-mughni-2-509 und F-binbaz-16080 aus p27-f-fatwas kopiert, F-mughni-2-388 neu."
+ },
+ {
+  "opusIds": [
+   "W16"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Aus der Sicht des islamischen Erbrechts ergibt sich daraus eine Reihenfolge: Zuerst werden die Schulden aus dem Nachlass beglichen, danach wird ein etwaiges Vermächtnis erfüllt, und erst der Rest wird nach den festen Anteilen verteilt. Reicht der Nachlass nicht aus, stellt sich die Frage, wer für die übrigen Schulden einsteht. Die Sunna zeigt, wie die Gemeinschaft damals mit solchen Fällen umging; ob Erben religiös verpflichtet sind, aus eigenem Vermögen zu zahlen, ist eine eigene Frage, die die hier geprüften Quellen nicht entscheiden.",
+  "new": "Aus der Sicht des islamischen Erbrechts ergibt sich daraus eine Reihenfolge: Zuerst werden die Schulden aus dem Nachlass beglichen, danach wird ein etwaiges Vermächtnis erfüllt, und erst der Rest wird nach den festen Anteilen verteilt. Reicht der Nachlass nicht aus, stellt sich die Frage, wer für die übrigen Schulden einsteht. Die Sunna zeigt, wie die Gemeinschaft damals mit solchen Fällen umging; ob Erben religiös verpflichtet sind, aus eigenem Vermögen zu zahlen, ist eine eigene Frage: Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W16: „nicht entschieden“ ersetzt durch Ibn Bāz Nr. 16080 (zugeordnet)."
+ },
+ {
+  "opusIds": [
+   "W16"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Die Überlieferung bei Muslim ergänzt, wie sich die Lage später änderte: Der Prophet ﷺ übernahm nun selbst die Begleichung für die, die nichts hinterließen, und was jemand hinterließ, gehörte seinen Erben. Eine Pflicht der Erben, Schulden aus eigenem Vermögen zu begleichen, begründen diese Berichte nicht unmittelbar; das ist als offene Frage vermerkt.",
+  "new": "Die Überlieferung bei Muslim ergänzt, wie sich die Lage später änderte: Der Prophet ﷺ übernahm nun selbst die Begleichung für die, die nichts hinterließen, und was jemand hinterließ, gehörte seinen Erben. Eine Pflicht der Erben, Schulden aus eigenem Vermögen zu begleichen, begründen diese Berichte nicht unmittelbar. Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W16: Verweis „offene Frage“ ersetzt durch Ibn Bāz Nr. 16080 (zugeordnet)."
+ },
+ {
+  "opusIds": [
+   "W17"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Daneben gibt es offene religiöse Pflichten, etwa nicht entrichtete Zakāt oder eine nicht erfüllte Sühneleistung. Ob sie wie Schulden gegenüber Menschen aus dem Nachlass beglichen werden, wird in den Rechtsschulen behandelt; dafür liegen in diesem Entwurf keine geprüften Belege vor.",
+  "new": "Daneben gibt es offene religiöse Pflichten, etwa nicht entrichtete Zakāt oder eine nicht erfüllte Sühneleistung. Zur Zakat: Nach Ibn Qudāma (al-Muġnī 2/509) erlischt die Zakat nicht mit dem Tod des Eigentümers und wird aus seinem Vermögen entrichtet, auch ohne Vermächtnis; er nennt dafür u. a. Mālik und aš-Šāfiʿī. Abweichend: nach al-Awzāʿī und al-Laiṯ aus dem Drittel, vor den Vermächtnissen; nach den Ḥanafiten (aṣḥāb ar-raʾy) und anderen nur, wenn sie vermacht wurde, sonst entfällt sie. Für andere offene religiöse Pflichten wie eine Sühneleistung liegen in diesem Entwurf keine geprüften Belege vor.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-509"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W17: Zakat-Rückstand nach al-Muġnī 2/509 (Quelle aus p27-f-fatwas); Sühneleistung bleibt unbelegt."
+ },
+ {
+  "opusIds": [
+   "W01"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-testament-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Für die Reihenfolge gilt nach dem Konsens, den Ibn Kaṯīr zu 4:11 und 4:12 nennt: zuerst die Schulden, dann das Vermächtnis, dann die Verteilung nach den festen Anteilen. Ob die Bestattungskosten noch vor den Schulden stehen, beantworten die hier ausgewerteten Quellen nicht; das ist eine Frage an Gelehrte. Das Vermächtnis hat damit einen eigenen, begrenzten Raum zwischen Schulden und Erbteilung. Wie die Erbanteile im Einzelnen berechnet werden, ist im Bereich Farāʾiḍ erklärt.",
+  "new": "Für die Reihenfolge gilt nach dem Konsens, den Ibn Kaṯīr zu 4:11 und 4:12 nennt: zuerst die Schulden, dann das Vermächtnis, dann die Verteilung nach den festen Anteilen. Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Das Vermächtnis hat damit einen eigenen, begrenzten Raum zwischen Schulden und Erbteilung. Wie die Erbanteile im Einzelnen berechnet werden, ist im Bereich Farāʾiḍ erklärt.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-388"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-388",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 388, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص388“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/836",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/388), ḥanbalitisch",
+     "question": "Fallkonstellation: Woraus werden Leichentuch und Bestattungskosten bezahlt, und in welchem Rang stehen sie zu Schulden, Vermächtnis und Erbe?",
+     "summary": "Zusammenfassung (Entwurf): Das Leichentuch des Verstorbenen ist Pflicht und wird aus seinem Vermögen genommen, vor Schulden, Vermächtnis und Erbe; ebenso die Kosten seiner Beisetzung und Vorbereitung.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/836). Wortlaut nach W: „ويجب كفن الميت … ويكون ذلك من رأس ماله مقدما على الدين والوصية والميراث … وكذلك مئونة دفنه وتجهيزه“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W01: „beantworten die Quellen nicht“ ersetzt (al-Muġnī 2/388, neue Quelle)."
+ },
+ {
+  "opusIds": [
+   "W01"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 6,
+  "faqField": "answer",
+  "old": "Nach 4:11 gelten die Erbanteile „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“; Ibn Kaṯīr (zu 4:11) berichtet, dass die Schuld nach Übereinstimmung der Gelehrten vor dem Vermächtnis kommt.",
+  "note": "Widerspruch W01: Ibn-ʿUṯaimīn-Reihenfolge (IslamQA 270056) bereits entfernt; Antwort nennt nur 4:11 und Ibn Kaṯīr – kein Widerspruch mehr."
+ },
+ {
+  "opusIds": [
+   "W02"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-testament-wasiyya",
+  "field": "differingOpinions",
+  "old": "Ibn Kaṯīr referiert zu 2:180: vollständige Aufhebung durch die Erbverse (Mehrheit) oder nur für Erben (Ibn ʿAbbās, al-Ḥasan, Masrūq, Ṭāwūs u. a.) oder keine Aufhebung (Abū Muslim al-Iṣfahānī über ar-Rāzī, von Ibn Kaṯīr abgelehnt); ursprünglich Pflicht oder Empfehlung; Mindestvermögen. Zu 4:12: Gültigkeit eines Schuldanerkenntnisses zugunsten eines Erben (Abū Ḥanīfa, Mālik, Aḥmad, alte Ansicht aš-Šāfiʿīs: ungültig; neue Ansicht aš-Šāfiʿīs, al-Buḫārī: gültig). Zu 5:106: Aufhebung, Bedeutung von „von euch“, Zeugnis von Nichtmuslimen auf Reisen (Aḥmad: zulässig; die anderen drei Imame: nicht; Abū Ḥanīfa: unter Nichtmuslimen). Nicht erfasst: Vermächtnis an Erben mit Zustimmung der übrigen; Vermächtnis über ein Drittel.",
+  "new": "Ibn Kaṯīr referiert zu 2:180: vollständige Aufhebung durch die Erbverse (Mehrheit) oder nur für Erben (Ibn ʿAbbās, al-Ḥasan, Masrūq, Ṭāwūs u. a.) oder keine Aufhebung (Abū Muslim al-Iṣfahānī über ar-Rāzī, von Ibn Kaṯīr abgelehnt); ursprünglich Pflicht oder Empfehlung; Mindestvermögen. Zu 4:12: Gültigkeit eines Schuldanerkenntnisses zugunsten eines Erben (Abū Ḥanīfa, Mālik, Aḥmad, alte Ansicht aš-Šāfiʿīs: ungültig; neue Ansicht aš-Šāfiʿīs, al-Buḫārī: gültig). Zu 5:106: Aufhebung, Bedeutung von „von euch“, Zeugnis von Nichtmuslimen auf Reisen (Aḥmad: zulässig; die anderen drei Imame: nicht; Abū Ḥanīfa: unter Nichtmuslimen). Nach Ibn Qudāma (al-Muġnī 6/141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben nach dem von Ibn al-Munḏir und Ibn ʿAbd al-Barr berichteten Konsens unwirksam; mit Zustimmung nach dem Tod wirksam nach der Mehrheit, nichtig nach einigen Ḥanbaliten, al-Muzanī, den Ẓāhiriten und einer Auffassung aš-Šāfiʿīs. Über ein Drittel hinaus: im Drittel wirksam, darüber abhängig von der Zustimmung der Erben (al-Muġnī 6/146).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W02: „Nicht erfasst“ ersetzt durch die zugeordnete Darstellung (al-Muġnī 6/141, 6/146; Quellen im Artikel vorhanden)."
+ },
+ {
+  "opusIds": [
+   "W02"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p26",
+  "articleId": "p25-d-testament-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 7,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Für ein Vermächtnis an Nichterben über ein Drittel hinaus gilt nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 146) nach allen Gelehrten: Im Drittel ist es ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab.",
+  "note": "Widerspruch W02: Absatz nennt bereits al-Muġnī 6/141 und 6/146 mit Zuordnung."
+ },
+ {
+  "opusIds": [
+   "W02"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung.",
+  "note": "Widerspruch W02: Teil bereits mit al-Muġnī 6/141 belegt und ausgeliefert (v2/v3)."
+ },
+ {
+  "opusIds": [
+   "W02"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Wie religiös mit Ansprüchen umzugehen ist, die das deutsche Recht über den islamischen Anteil hinaus gewährt, ist in den hier gelesenen Quellen nicht behandelt; diese Frage ist als offene Frage für Gelehrte festgehalten.",
+  "note": "Widerspruch W02: Absatz nennt bereits al-Muġnī 6/141; das „nicht behandelt“ betrifft eine andere Frage (Ansprüche nach deutschem Recht). Artikel ist zudem per Code gesperrt."
+ },
+ {
+  "opusIds": [
+   "W02"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "fatwa",
+  "paragraphIndex": 2,
+  "old": "Vermächtnis an einen Erben: Nach der Auffassung von ʿAbd al-ʿAzīz b. Bāz ist ein Vermächtnis an einen Erben nicht gültig, außer die volljährigen, verständigen (rašīd) Erben erlauben es; wer von ihnen zustimmt, dessen Recht entfällt insoweit, während das Recht der Minderjährigen und derer, die nicht zustimmen, bestehen bleibt (Maǧmūʿ al-Fatāwā, Antwort auf die Frage nach einem Wohnrecht für die Ehefrau, binbaz.org.sa Nr. 19159). In einer Rundfunkantwort (Nūr ʿalā d-darb, Nr. 6041) nennt er ein Vermächtnis an Nichterben bis zu einem Drittel zulässig; was darüber hinausgeht, bedarf der Zustimmung der Erben. Andere Auffassungen dazu: siehe Ibn Qudāma, al-Muġnī 6/141.",
+  "note": "Widerspruch W02: IslamQA-Belege entfernt; Ibn Bāz (Nr. 19159, 6041) und al-Muġnī 6/141 zugeordnet."
+ },
+ {
+  "opusIds": [
+   "W03"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "summary",
+  "old": "Wenn ein Mensch stirbt, beginnen für Familie und Gemeinde die Aufgaben der Janāza: Waschung, Leichentuch, Gebet und Beisetzung. Der Artikel erklärt, was Qurʾān, Tafsīr Ibn Kaṯīr und die Sunna über die ersten Stunden sagen, warum die Sunna zur Eile bei der Bestattung anhält (ob als Pflicht oder Empfehlung, ist eine offene Frage an Gelehrte) und welche Fragen für Muslime in Deutschland offen bleiben.",
+  "new": "Wenn ein Mensch stirbt, beginnen für Familie und Gemeinde die Aufgaben der Janāza: Waschung, Leichentuch, Gebet und Beisetzung. Der Artikel erklärt, was Qurʾān, Tafsīr Ibn Kaṯīr und die Sunna über die ersten Stunden sagen, warum die Sunna zur Eile bei der Bestattung anhält (nach Ibn Qudāma, al-Muġnī 2/337, ist die Beschleunigung der Vorbereitung empfohlen, sobald der Tod sicher ist) und welche Fragen für Muslime in Deutschland offen bleiben.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W03: „offene Frage, ob Pflicht oder Empfehlung“ ersetzt durch Zuordnung zu Ibn Qudāma (al-Muġnī 2/337)."
+ },
+ {
+  "opusIds": [
+   "W03"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "differingOpinions",
+  "old": "Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a), und dass der Prophet eine nächtliche Bestattung missbilligte, bevor gebetet werden konnte (Muslim 943). Welche Gründe eine Verzögerung rechtfertigen, beantworten die hier ausgewerteten Quellen nicht; das bleibt eine offene Frage an Gelehrte.",
+  "new": "Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a), und dass der Prophet eine nächtliche Bestattung missbilligte, bevor gebetet werden konnte (Muslim 943). Nach Ibn Qudāma (al-Muġnī 2/337) ist die Beschleunigung der Vorbereitung empfohlen, sobald der Tod sicher ist; nach Aḥmad darf man warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange dem Verstorbenen nichts zu befürchten ist und es den Menschen nicht schwerfällt. Welche weiteren Gründe eine Verzögerung rechtfertigen, beantworten die hier ausgewerteten Quellen nicht.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W03: Einstufung und Warten auf die Gemeinschaft nach al-Muġnī 2/337 ergänzt."
+ },
+ {
+  "opusIds": [
+   "W03"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Die Anweisung zur Eile ist durch Buḫārī 1315 und Muslim 944a belegt. Wie viel Verzögerung aus welchen Gründen hinnehmbar ist, beantworten die hier verwendeten Quellen nicht; die Frage ist offen an Gelehrte gerichtet. Ebenso offen bleibt, wie Bräuche wie Gedenktage am 7. oder 40. Tag zu bewerten sind.",
+  "new": "Die Anweisung zur Eile ist durch Buḫārī 1315 und Muslim 944a belegt. Nach Ibn Qudāma (al-Muġnī 2/337) ist die Beschleunigung der Vorbereitung empfohlen, sobald der Tod sicher ist; nach Aḥmad darf man warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange dem Verstorbenen nichts zu befürchten ist und es den Menschen nicht schwerfällt. Welche weiteren Gründe eine Verzögerung rechtfertigen, beantworten die hier verwendeten Quellen nicht; die Frage ist an Gelehrte gerichtet. Ebenso offen bleibt, wie Bräuche wie Gedenktage am 7. oder 40. Tag zu bewerten sind.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-337"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-337",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 337, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص337“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/785",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/337)",
+     "question": "Fallkonstellation: Wie schnell wird der Verstorbene vorbereitet, und darf man auf die Gemeinschaft zum Gebet warten?",
+     "summary": "Zusammenfassung (Entwurf): Es ist empfohlen, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist. Nach Aḥmad ist es unbedenklich zu warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange für den Verstorbenen nichts zu befürchten ist und es den Leuten nicht schwerfällt.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/785). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W03: zugeordnete Darstellung al-Muġnī 2/337 (neue Quelle)."
+ },
+ {
+  "opusIds": [
+   "W03"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionIndex": 0,
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Der Text stützt sich ausschließlich auf den Qurʾān in der Übersetzung von Bubenheim und Elyas, auf den Tafsīr von Ibn Kaṯīr und auf Überlieferungen aus Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim. Wo diese Quellen eine Frage nicht beantworten, sagt der Artikel das offen und verweist auf Gelehrte. Er ist keine Fatwa und ersetzt nicht das Gespräch mit einem Imam oder einer kundigen Person in der eigenen Gemeinde.",
+  "new": "Der Text stützt sich auf den Qurʾān in der Übersetzung von Bubenheim und Elyas, auf den Tafsīr von Ibn Kaṯīr und auf Überlieferungen aus Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim; Auffassungen von Gelehrten nennt er mit Zuordnung (Ibn Qudāma, al-Muġnī). Wo diese Quellen eine Frage nicht beantworten, sagt der Artikel das offen und verweist auf Gelehrte. Er ist keine Fatwa und ersetzt nicht das Gespräch mit einem Imam oder einer kundigen Person in der eigenen Gemeinde.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W03 (Folgeänderung): „ausschließlich“ träfe nach Aufnahme von al-Muġnī 2/337 nicht mehr zu."
+ },
+ {
+  "opusIds": [
+   "W03",
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-persoenliche-wuensche",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Ob und wieweit Angehörige an solche Wünsche religiös gebunden sind und was gilt, wenn ein Wunsch der Anweisung zur Eile bei der Bestattung (Buḫārī 1315; Muslim 944a) entgegensteht – ob diese Eile Pflicht oder Empfehlung ist, gehört ebenfalls zu den offenen Fragen –, ist deshalb als offene Frage an Gelehrte festgehalten. Auch die Bewertung der Feuerbestattung ist in diesem Entwurf nicht belegt und wird hier nicht behandelt.",
+  "new": "Was gilt, wenn ein Wunsch der Anweisung zur Eile bei der Bestattung (Buḫārī 1315; Muslim 944a) entgegensteht – nach Ibn Qudāma (al-Muġnī 2/337) ist die Beschleunigung der Vorbereitung empfohlen, sobald der Tod sicher ist –, ist als offene Frage an Gelehrte festgehalten. Auch die Bewertung der Feuerbestattung ist in diesem Entwurf nicht belegt und wird hier nicht behandelt.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-337"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-337",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 337, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص337“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/785",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/337)",
+     "question": "Fallkonstellation: Wie schnell wird der Verstorbene vorbereitet, und darf man auf die Gemeinschaft zum Gebet warten?",
+     "summary": "Zusammenfassung (Entwurf): Es ist empfohlen, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist. Nach Aḥmad ist es unbedenklich zu warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange für den Verstorbenen nichts zu befürchten ist und es den Leuten nicht schwerfällt.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/785). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W03, W04: „ob diese Eile Pflicht oder Empfehlung ist … offene Frage“ ersetzt (al-Muġnī 2/337); Bindung an Wünsche steht jetzt zugeordnet im vorigen Absatz."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-persoenliche-wuensche",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Ibn Kaṯīr erklärt zu 2:182, dass ein ungerechtes Vermächtnis berichtigt werden darf, und grenzt das von der verbotenen Abänderung nach 2:181 ab. Unterschiedliche Auffassungen der Rechtsschulen dazu, wie verbindlich persönliche Wünsche ohne Vermögensbezug sind, etwa zum Ort der Bestattung, zur Person, die den Ghusl übernimmt, oder zu einer Überführung, sind in den hier geprüften Quellen nicht belegt.",
+  "new": "Ibn Kaṯīr erklärt zu 2:182, dass ein ungerechtes Vermächtnis berichtigt werden darf, und grenzt das von der verbotenen Abänderung nach 2:181 ab. Zur Verbindlichkeit von Wünschen zum Bestattungsort und zur Überführung: Nach Ibn Bāz wird ein Wunsch, auf einem muslimischen Friedhof bestattet zu werden, ausgeführt; einen Wunsch, in ein anderes Land überführt zu werden, müssen die Erben nach seiner Auffassung nicht ausführen, wenn er Kosten verursacht und kein Bedarf besteht (binbaz.org.sa Nr. 7519; in Nr. 5551 bezieht er dies ausdrücklich auf das Versterben in einem muslimischen Land). Positionen der Rechtsschulen zur Verbindlichkeit anderer persönlicher Wünsche ohne Vermögensbezug, etwa zur Person, die den Ghusl übernimmt, sind in den hier geprüften Quellen nicht belegt.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-7519",
+   "F-binbaz-5551"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-binbaz-7519",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-5551",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Verbindlichkeit des Überführungswunsches nach Ibn Bāz Nr. 7519/5551 (maßgeblich laut v3-Hinweis); Quellen aus p27-f-fatwas."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-persoenliche-wuensche",
+  "field": "differingOpinions",
+  "old": "Ibn Kaṯīr grenzt zu 2:182 die erlaubte Berichtigung eines ungerechten Vermächtnisses von der verbotenen Abänderung (2:181) ab. Belegte Positionen der Rechtsschulen zur Verbindlichkeit persönlicher Wünsche ohne Vermögensbezug (Bestattungsort, Ghusl, Überführung) sind nicht erfasst.",
+  "new": "Ibn Kaṯīr grenzt zu 2:182 die erlaubte Berichtigung eines ungerechten Vermächtnisses von der verbotenen Abänderung (2:181) ab. Bestattungsort und Überführung: Nach Ibn Bāz wird ein Wunsch, auf einem muslimischen Friedhof bestattet zu werden, ausgeführt; einen Wunsch, in ein anderes Land überführt zu werden, müssen die Erben nach seiner Auffassung nicht ausführen, wenn er Kosten verursacht und kein Bedarf besteht (binbaz.org.sa Nr. 7519; in Nr. 5551 bezieht er dies ausdrücklich auf das Versterben in einem muslimischen Land). Positionen der Rechtsschulen zur Verbindlichkeit anderer persönlicher Wünsche ohne Vermögensbezug (etwa Ghusl) sind nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: wie auffassungen:0."
+ },
+ {
+  "opusIds": [
+   "W03"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 14,
+  "faqField": "answer",
+  "old": "Nach IslamQA Nr. 488638 ist das Warten auf behördliche Papiere ein anerkannter Grund für den Aufschub. Die Antwort rät, dann auch das Totengebet zu verschieben, damit Gebet und Beisetzung zusammenfallen. Die Pflicht zur Eile (Buḫārī 1315) gilt weiter für alles, was in der Hand der Familie liegt.",
+  "note": "Widerspruch W03: FAQ „Beisetzung verzögert sich … Sünde?“ ist zurückgehalten (withheld, withheldUntil null) und wird nie ausgeliefert; „Pflicht zur Eile“ erscheint damit nicht."
+ },
+ {
+  "opusIds": [
+   "W04",
+   "W05",
+   "W10",
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "differingOpinions",
+  "old": "Zu mehreren Fragen liegen Berichte vor, deren Tragweite die hier ausgewerteten Quellen nicht abschließend klären: Frauen und Trauerzug (Buḫārī 1278 „nicht streng“), Gebet in Abwesenheit (Buḫārī 1245) und Umbettung (Buḫārī 1351, 1352). Zu Obduktion, Sarg, Feuerbestattung und Trauerzeit von Männern enthalten die hier ausgewerteten Stellen der zugelassenen Quellen keine ausdrücklichen Aussagen; diese Fragen bleiben offen. Zur Waschung durch den Ehepartner (nach Ibn Qudāma, al-Muġnī 2/390, und Ibn Rušd, Bidāyat al-muǧtahid 1/241) und zur Überführung (nach Ibn Qudāma, al-Muġnī 2/380) sind Auffassungen von Gelehrten mit Zuordnung an anderer Stelle dargestellt (Hilfetext zur Waschung; Artikel „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“).",
+  "new": "Zu mehreren Fragen liegen Berichte vor, deren Tragweite die hier ausgewerteten Quellen nicht abschließend klären, etwa zur Umbettung (Buḫārī 1351, 1352). Zu Frauen im Trauerzug und beim Grabbesuch, zum Gebet in Abwesenheit und zur Waschung durch Ehepartner stehen Auffassungen von Gelehrten mit Zuordnung in den jeweiligen Antworten (Ibn Qudāma, al-Muġnī; Ibn Rušd, Bidāyat al-muǧtahid; Ibn Taymiyya). Zu Sarg, Überführung und Friedhof liegen Auffassungen vor, die in den Beiträgen „Wie halte ich meine islamischen Bestattungswünsche fest?“ und „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnet dargestellt sind (Ibn Qudāma, al-Muġnī 2/380; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 1753 und 2535; Dār al-Iftāʾ al-Miṣriyya Nr. 8092 und 2241). Zur Obduktion ist dort die Auffassung von Ibn Bāz dargestellt (binbaz.org.sa Nr. 3347). Zur Feuerbestattung sind in den zugelassenen Quellen hier keine Auffassungen erfasst. Zur Trauerzeit von Männern enthalten die hier ausgewerteten Stellen der zugelassenen Quellen keine ausdrücklichen Aussagen; diese Frage bleibt offen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W04, W05, W10, W12: „keine ausdrücklichen Aussagen/nicht abschließend“ zu Obduktion, Sarg, Überführung, Frauen, Abwesenheitsgebet und Ehepartner-Waschung ersetzt durch Verweis auf die zugeordneten Darstellungen."
+ },
+ {
+  "opusIds": [
+   "W04",
+   "W05",
+   "W10",
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 0,
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Im Trauerfall tauchen viele Fragen auf einmal auf, oft unter Zeitdruck und in einer Familie, in der unterschiedliche Gewohnheiten aufeinandertreffen. Diese Sammlung beantwortet häufige Fragen kurz und auf Grundlage der Quellen, die für alle Wissensartikel in Wasiyya gelten: Qurʾān in der Übersetzung von Bubenheim und Elyas, Tafsīr Ibn Kaṯīr sowie Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim. Wo diese Quellen eine Frage nicht beantworten, sagen wir das ehrlich und führen sie als offene Frage an Gelehrte. Die Antworten sind keine Fatwa. Fragen des deutschen Rechts werden nur allgemein angesprochen und strikt von der religiösen Lehre getrennt; dafür gibt es einen eigenen Artikel zum Bestattungsrecht. Ausführlichere Erklärungen finden sich in den Artikeln zur Vorbereitung, zu Ghusl und Kafan, zum Totengebet, zur Beisetzung und zu den Angehörigen.",
+  "new": "Im Trauerfall tauchen viele Fragen auf einmal auf, oft unter Zeitdruck und in einer Familie, in der unterschiedliche Gewohnheiten aufeinandertreffen. Diese Sammlung beantwortet häufige Fragen kurz und auf Grundlage der Quellen, die für alle Wissensartikel in Wasiyya gelten: Qurʾān in der Übersetzung von Bubenheim und Elyas, Tafsīr Ibn Kaṯīr sowie Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim. Wo diese Quellen eine Frage nicht beantworten, sagen wir das ehrlich; wo Gelehrte dazu Auffassungen vertreten, nennen wir sie mit Zuordnung (etwa Ibn Qudāma, Ibn Rušd, Ibn Taymiyya, Ibn Bāz, Dār al-Iftāʾ al-Miṣriyya). Die Antworten sind keine Fatwa. Fragen des deutschen Rechts werden nur allgemein angesprochen und strikt von der religiösen Lehre getrennt; dafür gibt es einen eigenen Artikel zum Bestattungsrecht. Ausführlichere Erklärungen finden sich in den Artikeln zur Vorbereitung, zu Ghusl und Kafan, zum Totengebet, zur Beisetzung und zu den Angehörigen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W04, W05, W10, W12 (Folgeänderung): Einleitung passt zu den jetzt zugeordnet genannten Auffassungen."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Zur Obduktion gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Der Qurʾān betont allgemein: „Und Wir haben ja die Kinder Adams geehrt“ (Sure 17, Vers 70). Ibn Kaṯīr erklärt diese Ehrung mit der Gestalt, dem Verstand und der Versorgung des Menschen; eine Verbindung zum Umgang mit Verstorbenen zieht er an dieser Stelle nicht. Ob und unter welchen Voraussetzungen eine Obduktion religiös hinnehmbar ist und was danach für Waschung und Bestattung gilt, lässt sich aus den hier zugelassenen Quellen nicht beantworten. Das ist eine offene Frage an Gelehrte; Familien sollten sie im Ernstfall mit einem Imam besprechen. Belegt ist nur die allgemeine Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315).",
+  "new": "Zur Obduktion gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Der Qurʾān betont allgemein: „Und Wir haben ja die Kinder Adams geehrt“ (Sure 17, Vers 70). Ibn Kaṯīr erklärt diese Ehrung mit der Gestalt, dem Verstand und der Versorgung des Menschen; eine Verbindung zum Umgang mit Verstorbenen zieht er an dieser Stelle nicht. Ibn Bāz hält die Sektion eines verstorbenen Muslims grundsätzlich für unzulässig; bei Notwendigkeit oder Bedarf, etwa zur Aufklärung eines Verbrechens oder aus Sicherheitsgründen, für zulässig; zu Lehrzwecken an Muslimen nicht (binbaz.org.sa Nr. 3347). Andere Auffassungen wurden für diesen Beitrag nicht aus zugelassenen Originalquellen erhoben. Was nach einer Obduktion für Waschung und Bestattung gilt, ist eine Frage an Gelehrte; Familien sollten sie im Ernstfall mit einem Imam besprechen. Belegt ist nur die allgemeine Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-3347"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-binbaz-3347",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Obduktion nach Ibn Bāz Nr. 3347 (Originalquelle, in v3 aufgenommen; IslamQA 488638 entfernt) – Wortlaut wie p27-f-fatwas auffassungen:2."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Die Sunna beschreibt das Grab des Propheten mit einer seitlichen Nische und davor aufgestellten Lehmziegeln (Muslim 966) und ordnet an, Gräber einzuebnen (Muslim 968). Von einem Sarg ist in den hier geprüften Berichten keine Rede; ein ausdrückliches Verbot findet sich darin aber auch nicht. Wie eine Bestattung im Sarg zu bewerten ist, wenn das Recht des Landes oder die Friedhofssatzung sie verlangt, konnte aus den zugelassenen Quellen nicht belegt werden und ist eine Frage an Gelehrte. Viele Familien in Deutschland wünschen eine Bestattung im Leichentuch; ob sie möglich ist, hängt vom Ort ab.",
+  "new": "Die Sunna beschreibt das Grab des Propheten mit einer seitlichen Nische und davor aufgestellten Lehmziegeln (Muslim 966) und ordnet an, Gräber einzuebnen (Muslim 968). Von einem Sarg ist in den hier geprüften Berichten keine Rede; ein ausdrückliches Verbot findet sich darin aber auch nicht. Nach Dār al-Iftāʾ al-Miṣriyya halten einige Rechtsgelehrte den Sarg für verpönt; die Verpöntheit entfalle bei Bedarf, etwa wenn staatliche Vorschriften ihn verlangen (Fatwa Nr. 8092; ebenso Nr. 2241). Viele Familien in Deutschland wünschen eine Bestattung im Leichentuch; ob sie möglich ist, hängt vom Ort ab.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-daralifta-8092",
+   "F-daralifta-2241"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-daralifta-8092",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-c-bestattungswuensche"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Sarg nach Dār al-Iftāʾ al-Miṣriyya Nr. 8092/2241 (Quellen aus p27-c-bestattungswuensche)."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 10,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Zu dieser Frage gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a); eine Überführung bedeutet oft mehrere Tage Verzögerung. Auf der anderen Seite stehen familiäre Gründe, etwa der Wunsch, in der Nähe der Verwandten bestattet zu werden, die das Grab besuchen können, und die begrenzte Ruhezeit in Deutschland. Wie diese Gesichtspunkte gegeneinander abzuwägen sind, ist eine Frage an Gelehrte. Teile deinen Wunsch deshalb zu Lebzeiten mit, damit deine Familie nicht im Streit entscheiden muss.",
+  "new": "Zu dieser Frage gibt es in Qurʾān, Buḫārī und Muslim keine ausdrückliche Aussage. Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a); eine Überführung bedeutet oft mehrere Tage Verzögerung. Auf der anderen Seite stehen familiäre Gründe, etwa der Wunsch, in der Nähe der Verwandten bestattet zu werden, die das Grab besuchen können, und die begrenzte Ruhezeit in Deutschland. Nach Ibn Qudāma (al-Muġnī 2/380) wird ein Verstorbener nur aus berechtigtem Grund in einen anderen Ort überführt; Ibn Bāz (binbaz.org.sa Nr. 1753) riet, am Sterbeort zu bestatten, solange es dort einen muslimischen Friedhof gibt; Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) stellt die Überführung ins Herkunftsland vor ein Grab am Sterbeort, wenn es dort keinen muslimischen Friedhof gibt. Wie diese Gesichtspunkte im Einzelfall gegeneinander abzuwägen sind, ist eine Frage an Gelehrte. Teile deinen Wunsch deshalb zu Lebzeiten mit, damit deine Familie nicht im Streit entscheiden muss.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-380",
+   "F-binbaz-1753",
+   "F-daralifta-2241"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-2-380",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-binbaz-1753",
+    "fromArticle": "p27-c-bestattungswuensche"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Überführung nach al-Muġnī 2/380, Ibn Bāz Nr. 1753, Dār al-Iftāʾ Nr. 2241 (Wortlaut wie p27-f-fatwas auffassungen:1)."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-bestattung-deutschland",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Zu folgenden Fragen sind in diesem Entwurf keine belegten Positionen der Rechtsschulen erfasst: ob eine Überführung ins Herkunftsland, die die Bestattung verzögert, empfehlenswert oder zulässig ist; wie mit einer Sargpflicht umzugehen ist, wo eine Tuchbestattung nicht erlaubt ist; und wie die zeitlich begrenzte Nutzung einer Grabstätte religiös zu bewerten ist. Diese Fragen sind als offene Fragen für Gelehrte festgehalten.",
+  "new": "Zu Sarg, Überführung und Friedhof liegen Auffassungen vor, die in den Beiträgen „Wie halte ich meine islamischen Bestattungswünsche fest?“ und „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnet dargestellt sind (Ibn Qudāma, al-Muġnī 2/380; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 1753 und 2535; Dār al-Iftāʾ al-Miṣriyya Nr. 8092 und 2241). Zur Obduktion ist dort die Auffassung von Ibn Bāz dargestellt (binbaz.org.sa Nr. 3347). Zur Feuerbestattung sind in den zugelassenen Quellen hier keine Auffassungen erfasst. Wie die zeitlich begrenzte Nutzung einer Grabstätte religiös zu bewerten ist, dazu sind in diesem Entwurf keine belegten Positionen erfasst; diese Frage ist als offene Frage für Gelehrte festgehalten.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-380",
+   "F-binbaz-1753",
+   "F-binbaz-2535",
+   "F-daralifta-8092",
+   "F-daralifta-2241",
+   "F-binbaz-3347"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-2-380",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-binbaz-1753",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-binbaz-2535",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-daralifta-8092",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-binbaz-3347",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: „keine belegten Positionen“ zu Überführung und Sarg ersetzt durch Verweis auf die zugeordneten Fatwas."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-bestattung-deutschland",
+  "field": "paragraph",
+  "sectionIndex": 8,
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Wenn du eine Überführung ins Herkunftsland wünschst, solltest du wissen, dass sie Dokumente, Abstimmung mit Behörden und Konsulat sowie Zeit erfordert. Prüfe, ob eine Versicherung oder ein Bestattungsfonds der Gemeinde besteht. Zur religiösen Bewertung einer Überführung sind in diesem Beitrag keine belegten Auffassungen erfasst; frage dazu einen Gelehrten. Wenn du einen Wunsch hast, schreib ihn auf und besprich ihn mit deiner Familie, damit sie im Ernstfall nicht unter Zeitdruck entscheiden muss.",
+  "new": "Wenn du eine Überführung ins Herkunftsland wünschst, solltest du wissen, dass sie Dokumente, Abstimmung mit Behörden und Konsulat sowie Zeit erfordert. Prüfe, ob eine Versicherung oder ein Bestattungsfonds der Gemeinde besteht. Zur religiösen Bewertung einer Überführung stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Qudāma, al-Muġnī 2/380; Ibn Bāz, binbaz.org.sa Nr. 1753; Dār al-Iftāʾ al-Miṣriyya Nr. 2241); frage für deinen Fall einen Gelehrten. Wenn du einen Wunsch hast, schreib ihn auf und besprich ihn mit deiner Familie, damit sie im Ernstfall nicht unter Zeitdruck entscheiden muss.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Praxisabsatz verweist auf die zugeordnete Darstellung."
+ },
+ {
+  "opusIds": [
+   "W04",
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "differingOpinions",
+  "old": "Zum Aufstehen vor einem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich später setzte (Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie die Bestattung im Sarg, Grabsteine mit Namen, der Grabbesuch durch Frauen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst.",
+  "new": "Zum Aufstehen vor einem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich später setzte (Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie Grabsteine mit Namen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst. Zum Sarg: Nach Dār al-Iftāʾ al-Miṣriyya halten einige Rechtsgelehrte den Sarg für verpönt; die Verpöntheit entfalle bei Bedarf, etwa wenn staatliche Vorschriften ihn verlangen (Fatwa Nr. 8092; ebenso Nr. 2241). Zu Frauen: Nach Ibn Qudāma (al-Muġnī 2/356) ist die Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; zum Grabbesuch durch Frauen nennt er zwei Überlieferungen von Aḥmad, verpönt und nicht verpönt (al-Muġnī 2/424–425). Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364) neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W04, W12: Sarg (Dār al-Iftāʾ Nr. 8092/2241) und Frauen (al-Muġnī 2/356, 2/424–425; al-Fatāwā al-Kubrā 5/364) zugeordnet statt „offen“."
+ },
+ {
+  "opusIds": [
+   "W04",
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Zum Aufstehen vor einem Trauerzug liegen in Buḫārī und Muslim unterschiedliche Berichte vor (Buḫārī 1307, 1313; Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie die Bestattung im Sarg, Grabsteine mit Namen, der Grabbesuch durch Frauen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst.",
+  "new": "Zum Aufstehen vor einem Trauerzug liegen in Buḫārī und Muslim unterschiedliche Berichte vor (Buḫārī 1307, 1313; Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie Grabsteine mit Namen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst. Zum Sarg: Nach Dār al-Iftāʾ al-Miṣriyya halten einige Rechtsgelehrte den Sarg für verpönt; die Verpöntheit entfalle bei Bedarf, etwa wenn staatliche Vorschriften ihn verlangen (Fatwa Nr. 8092; ebenso Nr. 2241). Zu Frauen: Nach Ibn Qudāma (al-Muġnī 2/356) ist die Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; zum Grabbesuch durch Frauen nennt er zwei Überlieferungen von Aḥmad, verpönt und nicht verpönt (al-Muġnī 2/424–425). Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364) neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-daralifta-8092",
+   "F-daralifta-2241",
+   "F-mughni-2-356",
+   "F-mughni-2-424",
+   "F-kubra-5-364"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-daralifta-8092",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-c-bestattungswuensche"
+   }
+  ],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-356",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 356, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص356“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/804",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/356)",
+     "question": "Fallkonstellation: Dürfen Frauen der Bahre folgen?",
+     "summary": "Zusammenfassung (Entwurf): Es ist verpönt (makrūh), dass Frauen dem Leichenzug folgen, nicht verboten; Ibn Qudāma stützt sich auf den Bericht von Umm ʿAṭiyya.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/804). Wortlaut nach W: „ويكره اتباع النساء الجنائز؛ لما روي عن أم عطية …“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-424",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 424–425, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص424“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/872",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/424–425)",
+     "question": "Fallkonstellation: Dürfen Frauen Gräber besuchen?",
+     "summary": "Zusammenfassung (Entwurf): Zum Grabbesuch durch Frauen gibt es zwei Überlieferungen von Aḥmad: verpönt und nicht verpönt (wegen des allgemeinen „… so besucht sie“).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 8463/872–873). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-kubra-5-364",
+     "type": "gelehrter",
+     "author": "Ibn Taymiyya (Auswahl seiner Auffassungen, al-Iḫtiyārāt)",
+     "work": "al-Fatāwā al-Kubrā",
+     "edition": "nach dem Shamela-Digitalisat, Buch 9690",
+     "locator": "Bd. 5, S. 364 (nach dem Shamela-Digitalisat, Seiten-ID 2271; am Druckexemplar zu bestätigen)",
+     "url": "https://shamela.ws/book/9690/2271",
+     "date": "nicht angegeben",
+     "attribution": "Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364)",
+     "question": "Dürfen Frauen Gräber besuchen?",
+     "summary": "Zusammenfassung (Entwurf): Nach dem Kompilator der Iḫtiyārāt neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen; kommt eine Frau auf ihrem Weg an einem Grab vorbei, grüßt und bittet für den Toten, sei das gut.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Zusammenfassung wörtlich wie im Hilfetext-Overlay v3 (neu.frauenTeilnahme); laut Bericht (E) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W04, W12: wie differingOpinions."
+ },
+ {
+  "opusIds": [
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Der Grabbesuch war zunächst verboten und wurde dann ausdrücklich erlaubt (Muslim 977a), mit der Begründung, dass er an den Tod erinnert (Muslim 976b). Die überlieferten Grußworte (Muslim 974a, 974b, 975) wünschen den Verstorbenen Frieden, bitten um Vergebung und Wohlergehen und sagen, dass man ihnen folgen wird. Ob und wie Frauen Gräber besuchen, beantworten diese Stellen nicht abschließend; die Frage gehört zu Gelehrten.",
+  "new": "Der Grabbesuch war zunächst verboten und wurde dann ausdrücklich erlaubt (Muslim 977a), mit der Begründung, dass er an den Tod erinnert (Muslim 976b). Die überlieferten Grußworte (Muslim 974a, 974b, 975) wünschen den Verstorbenen Frieden, bitten um Vergebung und Wohlergehen und sagen, dass man ihnen folgen wird. Ob und wie Frauen Gräber besuchen, beantworten diese Stellen nicht abschließend. Zum Grabbesuch durch Frauen nennt Ibn Qudāma zwei Überlieferungen von Aḥmad, verpönt und nicht verpönt (al-Muġnī 2/424–425); nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364) neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-424",
+   "F-kubra-5-364"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W12: zugeordnete Darstellung zum Grabbesuch durch Frauen ergänzt."
+ },
+ {
+  "opusIds": [
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-e-bestattungsrecht",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Die Berichte über das Einhüllen des Propheten in Tücher erklären, warum die Bestattung im Leichentuch vielen Muslimen am Herzen liegt. Sie beschreiben, was geschah; ob ein Sarg religiös zulässig ist, wo das Landesrecht ihn verlangt, beantworten diese Überlieferungen nicht. Diese Frage ist als offene Frage für Gelehrte festgehalten.",
+  "new": "Die Berichte über das Einhüllen des Propheten in Tücher erklären, warum die Bestattung im Leichentuch vielen Muslimen am Herzen liegt. Sie beschreiben, was geschah; ob ein Sarg religiös zulässig ist, wo das Landesrecht ihn verlangt, beantworten diese Überlieferungen nicht. Nach Dār al-Iftāʾ al-Miṣriyya halten einige Rechtsgelehrte den Sarg für verpönt; die Verpöntheit entfalle bei Bedarf, etwa wenn staatliche Vorschriften ihn verlangen (Fatwa Nr. 8092; ebenso Nr. 2241).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-daralifta-8092",
+   "F-daralifta-2241"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-daralifta-8092",
+    "fromArticle": "p27-c-bestattungswuensche"
+   },
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-c-bestattungswuensche"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W04: Sarg nach Dār al-Iftāʾ Nr. 8092/2241 statt „offene Frage“."
+ },
+ {
+  "opusIds": [
+   "W03",
+   "W04"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-e-bestattungsrecht",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Für die Fragen, ob ein Sarg verwendet werden darf, wenn eine Tuchbestattung nicht erlaubt ist, wie gesetzliche Mindestfristen und das Gebot der Eile zu gewichten sind und wie eine zeitlich begrenzte Grabnutzung zu bewerten ist, sind in diesem Entwurf keine belegten Positionen der Rechtsschulen erfasst. Sie werden nicht beantwortet, sondern als offene Fragen an Gelehrte weitergegeben.",
+  "new": "Zum Sarg: Nach Dār al-Iftāʾ al-Miṣriyya halten einige Rechtsgelehrte den Sarg für verpönt; die Verpöntheit entfalle bei Bedarf, etwa wenn staatliche Vorschriften ihn verlangen (Fatwa Nr. 8092; ebenso Nr. 2241). Zur Eile: Nach Ibn Qudāma (al-Muġnī 2/337) ist die Beschleunigung der Vorbereitung empfohlen, sobald der Tod sicher ist; nach Aḥmad darf man warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange dem Verstorbenen nichts zu befürchten ist und es den Menschen nicht schwerfällt. Wie gesetzliche Mindestfristen und die Eile im Einzelfall zu gewichten sind und wie eine zeitlich begrenzte Grabnutzung zu bewerten ist, dazu sind in diesem Entwurf keine belegten Positionen der Rechtsschulen erfasst; diese Fragen werden als offene Fragen an Gelehrte weitergegeben.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-daralifta-8092",
+   "F-daralifta-2241",
+   "F-mughni-2-337"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-337",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 337, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص337“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/785",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/337)",
+     "question": "Fallkonstellation: Wie schnell wird der Verstorbene vorbereitet, und darf man auf die Gemeinschaft zum Gebet warten?",
+     "summary": "Zusammenfassung (Entwurf): Es ist empfohlen, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist. Nach Aḥmad ist es unbedenklich zu warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange für den Verstorbenen nichts zu befürchten ist und es den Leuten nicht schwerfällt.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/785). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W03, W04: Sarg und Eile zugeordnet; Mindestfristen/Grabnutzung bleiben offen."
+ },
+ {
+  "opusIds": [
+   "W05",
+   "W06",
+   "W07"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "differingOpinions",
+  "old": "Die Hadithe nennen drei, fünf, sieben oder mehr Waschungen nach Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Welche Zahl verpflichtend ist, wer waschen darf und wie viele Tücher für Frauen vorgesehen sind, regeln die hier ausgewerteten Quellen nicht; diese Fragen bleiben offen und gehören zu Gelehrten.",
+  "new": "Die Hadithe nennen drei, fünf, sieben oder mehr Waschungen nach Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Nach Ibn Rušd (Bidāya 1/243–244) unterscheiden sich die Gelehrten in der Zahl der Waschgänge (Abū Ḥanīfa: drei verpflichtend; aš-Šāfiʿī: mindestens drei; Aḥmad: höchstens sieben; Mālik: ungerade Zahl empfohlen, ohne Grenze) und darin, ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa). Dass der Bereich zwischen Nabel und Knie bedeckt bleibt, dazu kennt Ibn Qudāma (al-Muġnī 2/338) keine abweichende Meinung. Nach Ibn Rušd (Bidāyat al-muǧtahid 1/240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass die Ehefrau ihren Ehemann waschen darf, ist nach Ibn al-Munḏir (zitiert bei Ibn Qudāma, al-Muġnī 2/390) Konsens. Ob der Ehemann seine Ehefrau waschen darf, ist umstritten: nach Ibn Qudāma (al-Muġnī 2/390) ja nach Mālik, aš-Šāfiʿī und der bekannten Lehre Aḥmads, nein nach Abū Ḥanīfa. Dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens (zitiert bei Ibn Qudāma, al-Muġnī 2/392). Nach Ibn Rušd (Bidāya 1/245): Mann drei Tücher, Frau fünf (aš-Šāfiʿī, Aḥmad); Abū Ḥanīfa: Mann mindestens zwei, Sunna drei; Frau mindestens drei, Sunna fünf; Mālik: keine feste Zahl, ein Tuch genügt, ungerade Zahl empfohlen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W05, W06, W07: „regeln die Quellen nicht“ ersetzt durch die zugeordneten Darstellungen (Bidāya 1/240, 1/243–244, 1/245; al-Muġnī 2/338, 2/390, 2/392), gleichlautend mit den Hilfetexten."
+ },
+ {
+  "opusIds": [
+   "W05",
+   "W06",
+   "W07"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Die Hadithe selbst zeigen eine Spannweite: drei, fünf, sieben oder mehr Waschungen, nach dem Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Welche Zahl verpflichtend und welche empfohlen ist, wer waschen darf, ob Ehepartner einander waschen dürfen und wie viele Tücher für Frauen vorgesehen sind, beantworten die hier ausgewerteten Quellen nicht. Diese Fragen werden als offene Fragen an Gelehrte geführt.",
+  "new": "Die Hadithe selbst zeigen eine Spannweite: drei, fünf, sieben oder mehr Waschungen, nach dem Ermessen der Waschenden (Buḫārī 1253, 1254; Muslim 939e). Nach Ibn Rušd (Bidāya 1/243–244) unterscheiden sich die Gelehrten in der Zahl der Waschgänge (Abū Ḥanīfa: drei verpflichtend; aš-Šāfiʿī: mindestens drei; Aḥmad: höchstens sieben; Mālik: ungerade Zahl empfohlen, ohne Grenze) und darin, ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa). Dass der Bereich zwischen Nabel und Knie bedeckt bleibt, dazu kennt Ibn Qudāma (al-Muġnī 2/338) keine abweichende Meinung. Nach Ibn Rušd (Bidāyat al-muǧtahid 1/240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass die Ehefrau ihren Ehemann waschen darf, ist nach Ibn al-Munḏir (zitiert bei Ibn Qudāma, al-Muġnī 2/390) Konsens. Ob der Ehemann seine Ehefrau waschen darf, ist umstritten: nach Ibn Qudāma (al-Muġnī 2/390) ja nach Mālik, aš-Šāfiʿī und der bekannten Lehre Aḥmads, nein nach Abū Ḥanīfa. Dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens (zitiert bei Ibn Qudāma, al-Muġnī 2/392). Nach Ibn Rušd (Bidāya 1/245): Mann drei Tücher, Frau fünf (aš-Šāfiʿī, Aḥmad); Abū Ḥanīfa: Mann mindestens zwei, Sunna drei; Frau mindestens drei, Sunna fünf; Mālik: keine feste Zahl, ein Tuch genügt, ungerade Zahl empfohlen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-bidaya-1-243",
+   "F-mughni-2-338",
+   "F-bidaya-1-240",
+   "F-mughni-2-390",
+   "F-mughni-2-392",
+   "F-bidaya-1-245"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-bidaya-1-243",
+     "type": "gelehrter",
+     "author": "Ibn Rušd al-Ḥafīd (gest. 595 h)",
+     "work": "Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid",
+     "edition": "Dār al-Ḥadīṯ, Kairo 1425 h / 2004 (Shamela-Buch 21739)",
+     "locator": "Bd. 1, S. 243–244, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/21739/235",
+     "date": "",
+     "attribution": "Nach Ibn Rušd (Bidāyat al-muǧtahid 1/243–244)",
+     "question": "Fallkonstellation: Wie oft wird gewaschen, gehört eine Gebetswaschung dazu, und wird im Hemd gewaschen?",
+     "summary": "Zusammenfassung (Entwurf): Die Gelehrten unterscheiden sich in der Zahl der Waschgänge (Abū Ḥanīfa: drei verpflichtend; aš-Šāfiʿī: mindestens drei; Aḥmad: höchstens sieben; Mālik: ungerade Zahl empfohlen, ohne Grenze), darin, ob eine Gebetswaschung dazugehört, und ob im Hemd (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa) gewaschen wird.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 21739/235–236). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-338",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 338, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص338“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/786",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/338)",
+     "question": "Fallkonstellation: Bleibt bei der Waschung des Verstorbenen der Bereich zwischen Nabel und Knie bedeckt?",
+     "summary": "Zusammenfassung (Entwurf): Die Scham (zwischen Nabel und Knie) bleibt bei der Waschung bedeckt; Ibn Qudāma kennt dazu keine abweichende Meinung („lā naʿlamu fīhi ḫilāfan“).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 8463/786). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-bidaya-1-240",
+     "type": "gelehrter",
+     "author": "Ibn Rušd al-Ḥafīd (gest. 595 h)",
+     "work": "Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid",
+     "edition": "Dār al-Ḥadīṯ, Kairo 1425 h / 2004 (Shamela-Buch 21739)",
+     "locator": "Bd. 1, S. 240, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/21739/232",
+     "date": "",
+     "attribution": "Nach Ibn Rušd (Bidāyat al-muǧtahid 1/240)",
+     "question": "Fallkonstellation: Wer wäscht den Verstorbenen?",
+     "summary": "Zusammenfassung (Entwurf): Die Gelehrten sind sich einig, dass Männer Männer und Frauen Frauen waschen; für den Fall, dass niemand gleichen Geschlechts da ist, nennt Ibn Rušd drei Auffassungen.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 21739/232). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-390",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 390, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص390“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/838",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/390)",
+     "question": "Fallkonstellation: Dürfen Ehegatten einander nach dem Tod waschen?",
+     "summary": "Zusammenfassung (Entwurf): Ibn al-Munḏir berichtet Konsens, dass die Ehefrau ihren Ehemann wäscht. Dass der Ehemann seine Ehefrau wäscht, ist nach der bekannten Lehre Aḥmads sowie nach Mālik und aš-Šāfiʿī zulässig, nach Abū Ḥanīfa (und einer zweiten Überlieferung von Aḥmad) nicht.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/838). Zweiter Teil laut Hilfetext-Overlay v3 (janazah.preferredGhuslPersons). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-392",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 392, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص392“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/840",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/392)",
+     "question": "Fallkonstellation: Dürfen Frauen einen kleinen Jungen waschen?",
+     "summary": "Zusammenfassung (Entwurf): Dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 8463/840). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-bidaya-1-245",
+     "type": "gelehrter",
+     "author": "Ibn Rušd al-Ḥafīd (gest. 595 h)",
+     "work": "Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid",
+     "edition": "Dār al-Ḥadīṯ, Kairo 1425 h / 2004 (Shamela-Buch 21739)",
+     "locator": "Bd. 1, S. 245, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/21739/237",
+     "date": "",
+     "attribution": "Nach Ibn Rušd (Bidāyat al-muǧtahid 1/245)",
+     "question": "Fallkonstellation: In wie viele Tücher werden Mann und Frau gehüllt?",
+     "summary": "Zusammenfassung (Entwurf): Der Mann wird in drei, die Frau in fünf Tücher gehüllt (aš-Šāfiʿī, Aḥmad u. a.); nach Abū Ḥanīfa sind es beim Mann mindestens zwei, Sunna drei, bei der Frau mindestens drei, Sunna fünf; nach Mālik gibt es keine feste Zahl.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 21739/237). Wortlaut nach W: „يكفن الرجل في ثلاثة أثواب، والمرأة في خمسة أثواب، وبه قال الشافعي وأحمد وجماعة. وقال أبو حنيفة: أقل ما تكفن فيه المرأة ثلاثة أثواب، والسنة خمسة … ورأى مالك أنه لا حد في ذلك“; Angaben zum Mann nach dem Hilfetext-Overlay v3 (janazah.kafan). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W05, W06, W07: wie differingOpinions; sechs neue Handbuch-Quellen."
+ },
+ {
+  "opusIds": [
+   "W05"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "In diesen Berichten waschen Frauen eine Frau, und der Prophet gibt Anweisungen von außen. Die hier geprüften Hadithe enthalten keine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht. Diese Fragen bleiben offen und gehören zu den Gelehrten.",
+  "new": "In diesen Berichten waschen Frauen eine Frau, und der Prophet gibt Anweisungen von außen. Die hier geprüften Hadithe enthalten keine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht. Die Auffassungen der Gelehrten dazu stehen mit Zuordnung im Abschnitt zu den Auffassungen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W05: „bleiben offen“ ersetzt durch Verweis auf die zugeordnete Darstellung."
+ },
+ {
+  "opusIds": [
+   "W05",
+   "W07"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-ghusl-kafan",
+  "field": "paragraph",
+  "sectionIndex": 0,
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Grundlage sind die Überlieferungen in Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim, ergänzt durch einen Qurʾānvers zur Würde des Menschen und dessen Erläuterung bei Ibn Kaṯīr. Wo die Quellen Einzelfragen offenlassen – etwa wer genau waschen darf oder wie viele Tücher bei Frauen verwendet werden –, wird das ausdrücklich gesagt. Für solche Fragen ist das Gespräch mit Gelehrten oder dem Waschteam der eigenen Gemeinde nötig.",
+  "new": "Grundlage sind die Überlieferungen in Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim, ergänzt durch einen Qurʾānvers zur Würde des Menschen und dessen Erläuterung bei Ibn Kaṯīr. Wo die Überlieferungen Einzelfragen offenlassen – etwa wer genau waschen darf oder wie viele Tücher bei Frauen verwendet werden –, nennt der Artikel die Auffassungen der Gelehrten mit Zuordnung (Ibn Rušd, Bidāyat al-muǧtahid; Ibn Qudāma, al-Muġnī). Für solche Fragen ist das Gespräch mit Gelehrten oder dem Waschteam der eigenen Gemeinde nötig.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W05, W07 (Folgeänderung): Einleitung passt zu den zugeordneten Darstellungen."
+ },
+ {
+  "opusIds": [
+   "W05"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Die ausführlichsten Berichte zur Waschung stammen von Umm ʿAṭiyya: Frauen wuschen eine verstorbene Tochter des Propheten, und er gab ihnen Anweisungen, sie drei-, fünfmal oder öfter mit Wasser und Sidr zu waschen und zuletzt Kampfer zu verwenden (Buḫārī 1253; Muslim 939a). Eine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht, enthalten die hier geprüften Hadithe aus Buḫārī und Muslim jedoch nicht. Diese Frage bleibt deshalb offen und sollte mit einem Gelehrten oder dem Waschteam der Gemeinde besprochen werden. Wenn du einen Wunsch hast, kannst du ihn zu Lebzeiten festhalten.",
+  "new": "Die ausführlichsten Berichte zur Waschung stammen von Umm ʿAṭiyya: Frauen wuschen eine verstorbene Tochter des Propheten, und er gab ihnen Anweisungen, sie drei-, fünfmal oder öfter mit Wasser und Sidr zu waschen und zuletzt Kampfer zu verwenden (Buḫārī 1253; Muslim 939a). Eine allgemeine Regel darüber, wer waschen darf, ob Ehepartner einander waschen dürfen oder wer ein Kind wäscht, enthalten die hier geprüften Hadithe aus Buḫārī und Muslim jedoch nicht. Nach Ibn Rušd (Bidāyat al-muǧtahid 1/240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass die Ehefrau ihren Ehemann waschen darf, ist nach Ibn al-Munḏir (zitiert bei Ibn Qudāma, al-Muġnī 2/390) Konsens. Ob der Ehemann seine Ehefrau waschen darf, ist umstritten: nach Ibn Qudāma (al-Muġnī 2/390) ja nach Mālik, aš-Šāfiʿī und der bekannten Lehre Aḥmads, nein nach Abū Ḥanīfa. Dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens (zitiert bei Ibn Qudāma, al-Muġnī 2/392). Einzelheiten besprichst du am besten mit einem Gelehrten oder dem Waschteam der Gemeinde. Wenn du einen Wunsch hast, kannst du ihn zu Lebzeiten festhalten.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-bidaya-1-240",
+   "F-mughni-2-390",
+   "F-mughni-2-392"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-bidaya-1-240",
+     "type": "gelehrter",
+     "author": "Ibn Rušd al-Ḥafīd (gest. 595 h)",
+     "work": "Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid",
+     "edition": "Dār al-Ḥadīṯ, Kairo 1425 h / 2004 (Shamela-Buch 21739)",
+     "locator": "Bd. 1, S. 240, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/21739/232",
+     "date": "",
+     "attribution": "Nach Ibn Rušd (Bidāyat al-muǧtahid 1/240)",
+     "question": "Fallkonstellation: Wer wäscht den Verstorbenen?",
+     "summary": "Zusammenfassung (Entwurf): Die Gelehrten sind sich einig, dass Männer Männer und Frauen Frauen waschen; für den Fall, dass niemand gleichen Geschlechts da ist, nennt Ibn Rušd drei Auffassungen.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 21739/232). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-390",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 390, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص390“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/838",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/390)",
+     "question": "Fallkonstellation: Dürfen Ehegatten einander nach dem Tod waschen?",
+     "summary": "Zusammenfassung (Entwurf): Ibn al-Munḏir berichtet Konsens, dass die Ehefrau ihren Ehemann wäscht. Dass der Ehemann seine Ehefrau wäscht, ist nach der bekannten Lehre Aḥmads sowie nach Mālik und aš-Šāfiʿī zulässig, nach Abū Ḥanīfa (und einer zweiten Überlieferung von Aḥmad) nicht.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/838). Zweiter Teil laut Hilfetext-Overlay v3 (janazah.preferredGhuslPersons). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-392",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 392, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص392“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/840",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/392)",
+     "question": "Fallkonstellation: Dürfen Frauen einen kleinen Jungen waschen?",
+     "summary": "Zusammenfassung (Entwurf): Dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 8463/840). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W05: „bleibt offen“ ersetzt durch die zugeordnete Darstellung."
+ },
+ {
+  "opusIds": [
+   "W08",
+   "W09",
+   "W10"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-salat-al-janaza",
+  "field": "differingOpinions",
+  "old": "Belegt sind vier Takbīr, das Aufstellen in Reihen (Buḫārī 1245, 1333, 1320; Muslim 951a), die Rezitation der Fātiḥa durch Ibn ʿAbbās (Buḫārī 1335) und ein Bittgebet des Propheten (Muslim 963b). Ob die Fātiḥa verpflichtender Bestandteil ist, was nach dem zweiten, dritten und vierten Takbīr gesprochen wird, ob das Gebet in Abwesenheit allgemein zulässig ist, wo der Imam bei einem verstorbenen Mann steht und ob das Totengebet eine Gemeinschaftspflicht ist, beantworten die hier ausgewerteten Quellen nicht; diese Fragen sind als offene Fragen an Gelehrte erfasst.",
+  "new": "Belegt sind vier Takbīr, das Aufstellen in Reihen (Buḫārī 1245, 1333, 1320; Muslim 951a), die Rezitation der Fātiḥa durch Ibn ʿAbbās (Buḫārī 1335) und ein Bittgebet des Propheten (Muslim 963b). Nach Ibn Qudāma (al-Muġnī 2/362) ist die Fātiḥa Pflicht nach Aḥmad, aš-Šāfiʿī und Isḥāq; nach Mālik und Abū Ḥanīfa wird im Totengebet nicht rezitiert. Das Gebet in Abwesenheit ist nach Ibn Qudāma (al-Muġnī 2/382) zulässig nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad); nach Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177), wenn am Sterbeort nicht gebetet wurde. Ob das Totengebet Gemeinschaftspflicht (farḍ kifāya) oder Gemeinschafts-Sunna ist, ist nach Ibn Rušd (Bidāya 1/257) unter den Gelehrten umstritten. Was nach dem zweiten, dritten und vierten Takbīr gesprochen wird und wo der Imam bei einem verstorbenen Mann steht, beantworten die hier ausgewerteten Quellen nicht; diese Fragen sind als offene Fragen an Gelehrte erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W08, W09, W10: Fātiḥa (al-Muġnī 2/362), Abwesenheitsgebet (al-Muġnī 2/382; Ibn Taymiyya, Ǧāmiʿ al-Masāʾil 4/177) und Einstufung (Bidāya 1/257) zugeordnet."
+ },
+ {
+  "opusIds": [
+   "W08",
+   "W09",
+   "W10"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-salat-al-janaza",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Buḫārī 1335 belegt, dass Ibn ʿAbbās die Fātiḥa im Totengebet rezitierte und als Sunna bezeichnete. Ob die Fātiḥa verpflichtender Bestandteil ist, was nach dem zweiten, dritten und vierten Takbīr gesprochen wird, ob das Gebet in Abwesenheit allgemein zulässig ist, wo der Imam bei einem verstorbenen Mann steht und ob das Totengebet eine Gemeinschaftspflicht ist, beantworten die hier ausgewerteten Quellen nicht; diese Fragen sind als offene Fragen an Gelehrte erfasst.",
+  "new": "Ibn ʿAbbās rezitierte die Fātiḥa und nannte es Sunna (Buḫārī 1335). Nach Ibn Qudāma (al-Muġnī 2/362) ist sie Pflicht nach Aḥmad, aš-Šāfiʿī und Isḥāq; nach Mālik und Abū Ḥanīfa wird im Totengebet nicht rezitiert. Das Gebet in Abwesenheit ist nach Ibn Qudāma (al-Muġnī 2/382) zulässig nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad); nach Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177), wenn am Sterbeort nicht gebetet wurde. Der Prophet betete für den in Abessinien verstorbenen Negus (Buḫārī 1245). Nach Ibn Kaṯīr (zu 9:84) ist das Gebet über Gläubige eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn. Ob das Totengebet Gemeinschaftspflicht (farḍ kifāya) oder Gemeinschafts-Sunna ist, ist nach Ibn Rušd (Bidāya 1/257) unter den Gelehrten umstritten. Was nach dem zweiten, dritten und vierten Takbīr gesprochen wird und wo der Imam bei einem verstorbenen Mann steht, beantworten die hier ausgewerteten Quellen nicht; diese Fragen sind als offene Fragen an Gelehrte erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-362",
+   "F-mughni-2-382",
+   "F-ibntaymiyya-GM4-177",
+   "B1245",
+   "T9:84",
+   "F-bidaya-1-257"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-362",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 362, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص362“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/810",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/362)",
+     "question": "Fallkonstellation: Ist die Rezitation der Fātiḥa im Totengebet Pflicht?",
+     "summary": "Zusammenfassung (Entwurf): Die Rezitation der Fātiḥa im Totengebet ist Pflicht; so sagen auch aš-Šāfiʿī und Isḥāq. Nach aṯ-Ṯaurī, al-Awzāʿī, Mālik und Abū Ḥanīfa wird im Totengebet nichts aus dem Qurʾān rezitiert.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/810). Wortlaut nach W: „فإن قراءة الفاتحة واجبة في صلاة الجنازة وبهذا قال الشافعي، وإسحاق … وقال الثوري، والأوزاعي، ومالك، وأبو حنيفة: لا يقرأ فيها بشيء من القرآن“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-382",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 382, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص382“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/830",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/382)",
+     "question": "Fallkonstellation: Darf über einen Verstorbenen gebetet werden, der in einem anderen Ort ist (Gebet in Abwesenheit)?",
+     "summary": "Zusammenfassung (Entwurf): Das Gebet über einen Abwesenden in einem anderen Ort ist mit der Absicht zulässig; man wendet sich zur Qibla. Zulässig nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/830). Schulzuordnung laut Hilfetext-Overlay v3 (janazah.janazahPrayer). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-ibntaymiyya-GM4-177",
+     "type": "gelehrter",
+     "author": "Ibn Taymiyya",
+     "work": "Ǧāmiʿ al-Masāʾil",
+     "edition": "nach dem Shamela-Digitalisat, Buch 145376",
+     "locator": "Bd. 4, S. 177 (nach dem Shamela-Digitalisat, Seiten-ID 1236; am Druckexemplar zu bestätigen)",
+     "url": "https://shamela.ws/book/145376/1236",
+     "date": "nicht angegeben",
+     "attribution": "Nach Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177)",
+     "question": "Wann wird das Gebet in Abwesenheit über einen Verstorbenen verrichtet?",
+     "summary": "Zusammenfassung (Entwurf): Das Gebet in Abwesenheit wird über einen Verstorbenen verrichtet, über den am Sterbeort nicht gebetet wurde.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (janazah.janazahPrayer) zugeordnet; laut Bericht (E) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-bidaya-1-257",
+     "type": "gelehrter",
+     "author": "Ibn Rušd al-Ḥafīd (gest. 595 h)",
+     "work": "Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid",
+     "edition": "Dār al-Ḥadīṯ, Kairo 1425 h / 2004 (Shamela-Buch 21739)",
+     "locator": "Bd. 1, S. 257, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/21739/249",
+     "date": "",
+     "attribution": "Nach Ibn Rušd (Bidāyat al-muǧtahid 1/257)",
+     "question": "Fallkonstellation: Ist das Totengebet Gemeinschaftspflicht oder Gemeinschafts-Sunna?",
+     "summary": "Zusammenfassung (Entwurf): Ob das Totengebet zu den Gemeinschaftspflichten (farḍ kifāya) oder zu den Gemeinschafts-Sunna (sunnat kifāya) gehört, ist unter den Gelehrten umstritten.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 21739/249). Wortlaut nach W: „لأنها عنده من فروض الكفاية، أو من سنن الكفاية على اختلافهم في ذلك“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widersprüche W08, W09, W10: einheitliche zugeordnete Darstellung; Ibn Kaṯīr zu 9:84 im v3-Wortlaut („eingeführt (šuriʿa)“, nicht „vorgeschrieben“). Keine Stelle nennt das Gebet als allgemeine Regel „Gemeinschaftspflicht“."
+ },
+ {
+  "opusIds": [
+   "W10"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 9,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Der Prophet betete mit seinen Gefährten in Medina für den Negus, der in Abessinien gestorben war: Er gab seinen Tod bekannt, ging zum Gebetsplatz, stellte die Menschen in Reihen auf und sprach vier Takbīr (Buḫārī 1245, 1320). Er betete auch an Gräbern für Menschen, die bereits bestattet waren, etwa für eine Frau, die die Moschee gefegt hatte und deren Tod man ihm nicht gemeldet hatte (Buḫārī 1326; Muslim 955, 956). Ob das Gebet in Abwesenheit des Verstorbenen allgemein zulässig ist oder ein Sonderfall war, beantworten die hier ausgewerteten Quellen nicht; das ist eine Frage an Gelehrte.",
+  "new": "Der Prophet betete mit seinen Gefährten in Medina für den Negus, der in Abessinien gestorben war: Er gab seinen Tod bekannt, ging zum Gebetsplatz, stellte die Menschen in Reihen auf und sprach vier Takbīr (Buḫārī 1245, 1320). Er betete auch an Gräbern für Menschen, die bereits bestattet waren, etwa für eine Frau, die die Moschee gefegt hatte und deren Tod man ihm nicht gemeldet hatte (Buḫārī 1326; Muslim 955, 956). Das Gebet in Abwesenheit ist nach Ibn Qudāma (al-Muġnī 2/382) zulässig nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad); nach Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177), wenn am Sterbeort nicht gebetet wurde.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-382",
+   "F-ibntaymiyya-GM4-177"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-382",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 382, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص382“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/830",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/382)",
+     "question": "Fallkonstellation: Darf über einen Verstorbenen gebetet werden, der in einem anderen Ort ist (Gebet in Abwesenheit)?",
+     "summary": "Zusammenfassung (Entwurf): Das Gebet über einen Abwesenden in einem anderen Ort ist mit der Absicht zulässig; man wendet sich zur Qibla. Zulässig nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/830). Schulzuordnung laut Hilfetext-Overlay v3 (janazah.janazahPrayer). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-ibntaymiyya-GM4-177",
+     "type": "gelehrter",
+     "author": "Ibn Taymiyya",
+     "work": "Ǧāmiʿ al-Masāʾil",
+     "edition": "nach dem Shamela-Digitalisat, Buch 145376",
+     "locator": "Bd. 4, S. 177 (nach dem Shamela-Digitalisat, Seiten-ID 1236; am Druckexemplar zu bestätigen)",
+     "url": "https://shamela.ws/book/145376/1236",
+     "date": "nicht angegeben",
+     "attribution": "Nach Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177)",
+     "question": "Wann wird das Gebet in Abwesenheit über einen Verstorbenen verrichtet?",
+     "summary": "Zusammenfassung (Entwurf): Das Gebet in Abwesenheit wird über einen Verstorbenen verrichtet, über den am Sterbeort nicht gebetet wurde.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (janazah.janazahPrayer) zugeordnet; laut Bericht (E) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W10: zugeordnete Darstellung statt „beantworten die Quellen nicht“."
+ },
+ {
+  "opusIds": [
+   "W11",
+   "W12"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 7,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Anas berichtet, dass der Prophet ﷺ einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet (Buḫārī 1283). ʿĀʾiša fragte den Propheten ﷺ, wie sie zu den Verstorbenen von al-Baqīʿ sprechen solle, und er lehrte sie Grußworte für sie (Muslim 974b). Als Saʿd ibn Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre in die Moschee bringen und beteten über ihn (Muslim 973b). Wie diese Berichte zu gewichten sind, ist eine Frage an Gelehrte.",
+  "new": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Anas berichtet, dass der Prophet ﷺ einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet (Buḫārī 1283). ʿĀʾiša fragte den Propheten ﷺ, wie sie zu den Verstorbenen von al-Baqīʿ sprechen solle, und er lehrte sie Grußworte für sie (Muslim 974b). Als Saʿd ibn Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre in die Moschee bringen und beteten über ihn (Muslim 973b). Nach Ibn Qudāma (al-Muġnī 2/356) ist die Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; zum Grabbesuch durch Frauen nennt er zwei Überlieferungen von Aḥmad, verpönt und nicht verpönt (al-Muġnī 2/424–425). Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364) neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "M973b",
+   "F-mughni-2-356",
+   "F-mughni-2-424",
+   "F-kubra-5-364"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "hadith",
+    "source": {
+     "ref": "M973b",
+     "collection": "muslim",
+     "number": "973b",
+     "numbering": "Zählung sunnah.com / Fuʾād ʿAbd al-Bāqī (973.02)",
+     "numberingNote": "Spiegel: arabicnumber 973.02, laufende Nr. 2253, Buch 11, Hadith 129. Buchstabe „b“ aus .02 abgeleitet; auf sunnah.com zu bestätigen.",
+     "narrator": "ʿĀʾiša (über ʿAbbād b. ʿAbdallāh b. az-Zubair)",
+     "summary": "Zusammenfassung (Entwurf): Als Saʿd b. Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre durch die Moschee bringen, um über ihn zu beten; sie wurde vor ihren Gemächern angehalten, und sie beteten über ihn. Als Leute das kritisierten, sagte ʿĀʾiša, der Prophet ﷺ habe über Suhail b. Baiḍāʾ in der Moschee gebetet.",
+     "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/2253.json",
+     "sunnahComUrl": "https://sunnah.com/muslim:973b",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (W11): arabischer und englischer Text im Spiegel fawazahmed0/hadith-api (ara-muslim/eng-muslim, Eintrag 2253, arabicnumber 973.02) am 01.12.2026 abgerufen und gelesen; Zusammenfassung damit abgeglichen. sunnah.com nicht geöffnet.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-356",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 356, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص356“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/804",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/356)",
+     "question": "Fallkonstellation: Dürfen Frauen der Bahre folgen?",
+     "summary": "Zusammenfassung (Entwurf): Es ist verpönt (makrūh), dass Frauen dem Leichenzug folgen, nicht verboten; Ibn Qudāma stützt sich auf den Bericht von Umm ʿAṭiyya.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/804). Wortlaut nach W: „ويكره اتباع النساء الجنائز؛ لما روي عن أم عطية …“. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-424",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 424–425, Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص424“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/872",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/424–425)",
+     "question": "Fallkonstellation: Dürfen Frauen Gräber besuchen?",
+     "summary": "Zusammenfassung (Entwurf): Zum Grabbesuch durch Frauen gibt es zwei Überlieferungen von Aḥmad: verpönt und nicht verpönt (wegen des allgemeinen „… so besucht sie“).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (korrekturen-quellenpruefung-20261201.json) zugeordnet; laut Bericht im Original gelesen (Shamela 8463/872–873). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-kubra-5-364",
+     "type": "gelehrter",
+     "author": "Ibn Taymiyya (Auswahl seiner Auffassungen, al-Iḫtiyārāt)",
+     "work": "al-Fatāwā al-Kubrā",
+     "edition": "nach dem Shamela-Digitalisat, Buch 9690",
+     "locator": "Bd. 5, S. 364 (nach dem Shamela-Digitalisat, Seiten-ID 2271; am Druckexemplar zu bestätigen)",
+     "url": "https://shamela.ws/book/9690/2271",
+     "date": "nicht angegeben",
+     "attribution": "Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364)",
+     "question": "Dürfen Frauen Gräber besuchen?",
+     "summary": "Zusammenfassung (Entwurf): Nach dem Kompilator der Iḫtiyārāt neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen; kommt eine Frau auf ihrem Weg an einem Grab vorbei, grüßt und bittet für den Toten, sei das gut.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Zusammenfassung wörtlich wie im Hilfetext-Overlay v3 (neu.frauenTeilnahme); laut Bericht (E) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W11: Satz zu Muslim 973b steht bereits im Text; Beleg M973b jetzt in refs und Quellen (neue Hadith-Quelle, Spiegel 2253 gelesen). Widerspruch W12: „Frage an Gelehrte“ ersetzt durch die zugeordnete Darstellung."
+ },
+ {
+  "opusIds": [
+   "W13"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "differingOpinions",
+  "old": "Belegt ist nur eine Auslegungsfrage zu 50:19 (Adressat und Bedeutung von „mā“), die Ibn Kaṯīr selbst nennt. Zu praktischen Fragen (Form des talqīn, Qibla-Ausrichtung, Rezitation bestimmter Suren) wurden in Buḫārī/Muslim keine Belege und keine Schulpositionen mit Werkangabe erfasst; sie sind als offene Fragen geführt.",
+  "new": "Belegt ist nur eine Auslegungsfrage zu 50:19 (Adressat und Bedeutung von „mā“), die Ibn Kaṯīr selbst nennt. Zu praktischen Fragen: Nach Ibn Qudāma (al-Muġnī 2/335 f.) wird der Sterbende zur Qibla gewendet; nach dem Tod werden die Augen geschlossen und das Kinn hochgebunden. Aḥmad empfahl, beim Sterbenden Yā-Sīn zu lesen. Nach Ibn Qudāma (al-Muġnī 2/335) geschieht das Vorsprechen sanft, ohne den Sterbenden mit Wiederholungen zu ermüden.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W13: „keine Belege und keine Schulpositionen“ ersetzt durch al-Muġnī 2/335 f."
+ },
+ {
+  "opusIds": [
+   "W13"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Zu praktischen Fragen der Sterbebegleitung – etwa wie das Erinnern an das Glaubensbekenntnis im Einzelnen geschieht, ob der Sterbende in Richtung der Qibla gelegt werden soll oder ob am Sterbebett bestimmte Suren wie Yā-Sīn gelesen werden – wurden in Buḫārī und Muslim im Rahmen dieser Recherche keine Belege gefunden, und es wurden keine Positionen der Rechtsschulen mit Werkangaben erfasst. Ein fehlender Fund in diesen beiden Sammlungen bedeutet nicht, dass es keine Grundlage in anderen Quellen oder keine begründete Praxis gibt. Diese Punkte werden deshalb weder empfohlen noch abgelehnt, sondern als offene Fragen an Gelehrte geführt.",
+  "new": "Zu praktischen Fragen der Sterbebegleitung wurden in Buḫārī und Muslim im Rahmen dieser Recherche außer dem Vorsprechen des Glaubensbekenntnisses (Muslim 916a) keine Belege gefunden. Nach Ibn Qudāma (al-Muġnī 2/335 f.) wird der Sterbende zur Qibla gewendet; nach dem Tod werden die Augen geschlossen und das Kinn hochgebunden. Aḥmad empfahl, beim Sterbenden Yā-Sīn zu lesen. Nach Ibn Qudāma (al-Muġnī 2/335) geschieht das Vorsprechen sanft, ohne den Sterbenden mit Wiederholungen zu ermüden. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-335",
+   "M916a"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-335",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 335 f., Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص335“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/783",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/335 f.)",
+     "question": "Fallkonstellation: Was geschieht beim Sterbenden und unmittelbar nach dem Tod (Faṣl 1493, Masʾala 1494)?",
+     "summary": "Zusammenfassung (Entwurf): Der Sterbende wird zur Qibla gewendet; man spricht ihm „lā ilāha illā llāh“ vor (Muslim), sanft, ohne ihn mit Wiederholungen zu ermüden. Aḥmad: Man liest beim Sterbenden, um es ihm zu erleichtern, Yā-Sīn. Ist der Tod sicher, wird er zur Qibla gerichtet, die Augen werden geschlossen und das Kinn hochgebunden (al-Ḫiraqī, Masʾala 1494).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/783). Form des Vorsprechens laut Hilfetext-Overlay v3 (medicalWishes.religiousWishes). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W13: zugeordnete Darstellung al-Muġnī 2/335 f. (neue Quelle); Abū Dāwūd 3121 nicht verwendet."
+ },
+ {
+  "opusIds": [
+   "W13"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Das arabische Wort talqīn in Muslim 916a meint ein Vorsprechen oder sanftes Erinnern. Der Hadith legt nicht fest, wie oft, mit welchen Worten oder in welcher Form das geschehen soll. Aus dem Wortlaut allein lässt sich deshalb keine bestimmte Technik ableiten. Wie die Gelehrten die Ausführung im Einzelnen beschreiben, ist eine offene Frage.",
+  "new": "Das arabische Wort talqīn in Muslim 916a meint ein Vorsprechen oder sanftes Erinnern. Der Hadith legt nicht fest, wie oft, mit welchen Worten oder in welcher Form das geschehen soll. Aus dem Wortlaut allein lässt sich deshalb keine bestimmte Technik ableiten. Nach Ibn Qudāma (al-Muġnī 2/335) geschieht das Vorsprechen sanft, ohne den Sterbenden mit Wiederholungen zu ermüden.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-335"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W13: Form des Talqīn Ibn Qudāma zugeordnet."
+ },
+ {
+  "opusIds": [
+   "W13",
+   "W18"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-nach-dem-tod",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Zu den belegten Handlungen dieses Artikels wurden in den ausgewerteten Quellen keine abweichenden Auffassungen erfasst. Offen bleiben verbreitete Bräuche, für die in Buḫārī und Muslim im Rahmen dieser Recherche kein Beleg gefunden wurde: feste Gedenktage (etwa am 3., 7., 40. oder 52. Tag), bezahlte Qurʾān-Lesungen für Verstorbene, große Essen im Trauerhaus und bestimmte Handgriffe am Verstorbenen wie das Hochbinden des Kinns. Die Suche erfolgte über Stichworte im Spiegel und ist nicht erschöpfend. Ein fehlender Fund ist kein Verbotsbeleg; manche dieser Praktiken werden möglicherweise mit Überlieferungen aus anderen Sammlungen oder mit allgemeinen Grundsätzen begründet. Ihre Bewertung wird deshalb nicht hier entschieden, sondern als Frage an Gelehrte geführt.",
+  "new": "Zu den belegten Handlungen dieses Artikels wurden in den ausgewerteten Quellen keine abweichenden Auffassungen erfasst. Offen bleiben verbreitete Bräuche, für die in Buḫārī und Muslim im Rahmen dieser Recherche kein Beleg gefunden wurde: feste Gedenktage (etwa am 3., 7., 40. oder 52. Tag) und bezahlte Qurʾān-Lesungen für Verstorbene. Die Suche erfolgte über Stichworte im Spiegel und ist nicht erschöpfend. Ein fehlender Fund ist kein Verbotsbeleg; manche dieser Praktiken werden möglicherweise mit Überlieferungen aus anderen Sammlungen oder mit allgemeinen Grundsätzen begründet. Ihre Bewertung wird deshalb nicht hier entschieden, sondern als Frage an Gelehrte geführt. Nach Ibn Qudāma (al-Muġnī 2/335 f.) wird der Sterbende zur Qibla gewendet; nach dem Tod werden die Augen geschlossen und das Kinn hochgebunden. Aḥmad empfahl, beim Sterbenden Yā-Sīn zu lesen. Zu Beileidsbesuchen, Beileidstreffen und Trauermahlzeiten stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/380–381; Ibn Qudāma, al-Muġnī 2/406; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 5374 und 7187).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-mughni-2-335",
+   "F-ibntaymiyya-MF24-380",
+   "F-mughni-2-406",
+   "F-binbaz-5374",
+   "F-binbaz-7187"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-ibntaymiyya-MF24-380",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-mughni-2-406",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-5374",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-7187",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-mughni-2-335",
+     "type": "gelehrter",
+     "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+     "work": "al-Muġnī",
+     "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+     "locator": "Bd. 2, S. 335 f., Kitāb al-Ǧanāʾiz – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج2 - ص335“), am Druckexemplar zu bestätigen",
+     "url": "https://shamela.ws/book/8463/783",
+     "date": "",
+     "attribution": "Nach Ibn Qudāma (al-Muġnī 2/335 f.)",
+     "question": "Fallkonstellation: Was geschieht beim Sterbenden und unmittelbar nach dem Tod (Faṣl 1493, Masʾala 1494)?",
+     "summary": "Zusammenfassung (Entwurf): Der Sterbende wird zur Qibla gewendet; man spricht ihm „lā ilāha illā llāh“ vor (Muslim), sanft, ohne ihn mit Wiederholungen zu ermüden. Aḥmad: Man liest beim Sterbenden, um es ihm zu erleichtern, Yā-Sīn. Ist der Tod sicher, wird er zur Qibla gerichtet, die Augen werden geschlossen und das Kinn hochgebunden (al-Ḫiraqī, Masʾala 1494).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle laut Bericht von Prüfer W im Original gelesen (Shamela 8463/783). Form des Vorsprechens laut Hilfetext-Overlay v3 (medicalWishes.religiousWishes). Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W13: Hochbinden des Kinns aus der Liste „Bräuche ohne Beleg“ gestrichen, al-Muġnī 2/335 f. zugeordnet. Widerspruch W18: Trauermahlzeiten verweisen auf die zugeordnete Darstellung (Originalquellen in p27, v3)."
+ },
+ {
+  "opusIds": [
+   "W13",
+   "W18"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-nach-dem-tod",
+  "field": "differingOpinions",
+  "old": "Zu den belegten Handlungen wurden keine abweichenden Auffassungen erfasst. Die Bewertung verbreiteter Bräuche ohne Fund in Buḫārī/Muslim (Gedenktage, bezahlte Lesungen, Trauermahlzeiten, bestimmte Handgriffe) bleibt offen und ist als Frage an Gelehrte geführt.",
+  "new": "Zu den belegten Handlungen wurden keine abweichenden Auffassungen erfasst. Die Bewertung verbreiteter Bräuche ohne Fund in Buḫārī/Muslim (Gedenktage, bezahlte Lesungen) bleibt offen und ist als Frage an Gelehrte geführt. Nach Ibn Qudāma (al-Muġnī 2/335 f.) wird der Sterbende zur Qibla gewendet; nach dem Tod werden die Augen geschlossen und das Kinn hochgebunden. Aḥmad empfahl, beim Sterbenden Yā-Sīn zu lesen. Zu Beileidsbesuchen, Beileidstreffen und Trauermahlzeiten stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/380–381; Ibn Qudāma, al-Muġnī 2/406; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 5374 und 7187).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W13, W18: wie auffassungen:0."
+ },
+ {
+  "opusIds": [
+   "W18"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-nach-dem-tod",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Zur Frage der Trauermahlzeiten gibt es einen Bericht bei al-Buḫārī, der sie nicht entscheidet: ʿĀʾiša ließ nach einem Todesfall in ihrer Familie, nachdem sich die Besucherinnen zerstreut hatten, für ihre Familie und Vertrauten talbīna kochen, einen Gerstenbrei, und begründete das mit einem Wort des Propheten ﷺ, dass talbīna das Herz des Kranken stärke und etwas von der Traurigkeit nehme (Buḫārī 5417). Der Bericht zeigt Fürsorge für Trauernde im kleinen Kreis. Wie er sich zu heutigen Trauermahlzeiten verhält, ist eine Frage an Gelehrte.",
+  "new": "Zur Frage der Trauermahlzeiten gibt es einen Bericht bei al-Buḫārī, der sie nicht entscheidet: ʿĀʾiša ließ nach einem Todesfall in ihrer Familie, nachdem sich die Besucherinnen zerstreut hatten, für ihre Familie und Vertrauten talbīna kochen, einen Gerstenbrei, und begründete das mit einem Wort des Propheten ﷺ, dass talbīna das Herz des Kranken stärke und etwas von der Traurigkeit nehme (Buḫārī 5417). Der Bericht zeigt Fürsorge für Trauernde im kleinen Kreis. Zu Beileidsbesuchen, Beileidstreffen und Trauermahlzeiten stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/380–381; Ibn Qudāma, al-Muġnī 2/406; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 5374 und 7187).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-ibntaymiyya-MF24-380",
+   "F-mughni-2-406",
+   "F-binbaz-5374",
+   "F-binbaz-7187"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W18: Verweis auf die zugeordnete Darstellung statt „Frage an Gelehrte“."
+ },
+ {
+  "opusIds": [
+   "W16",
+   "W18"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-angehoerige",
+  "field": "differingOpinions",
+  "old": "Was genau zur Trauerzurückhaltung der Witwe gehört, regeln die Rechtsschulen im Einzelnen unterschiedlich; Ibn Kaṯīr nennt zu 2:234 Meinungsunterschiede zu Sonderfällen. Belegt ist hier nur der Rahmen aus 2:234 und Buḫārī 1280. Ob Männer eine Trauerzeit einhalten, wie Beileidsbesuche und Trauermahlzeiten zu bewerten sind und ob Schulden über den Nachlass hinaus zu begleichen sind, bleibt offen.",
+  "new": "Was genau zur Trauerzurückhaltung der Witwe gehört, regeln die Rechtsschulen im Einzelnen unterschiedlich; Ibn Kaṯīr nennt zu 2:234 Meinungsunterschiede zu Sonderfällen. Belegt ist hier nur der Rahmen aus 2:234 und Buḫārī 1280. Ob Männer eine Trauerzeit einhalten, bleibt offen. Zu Beileidsbesuchen, Beileidstreffen und Trauermahlzeiten stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/380–381; Ibn Qudāma, al-Muġnī 2/406; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 5374 und 7187). Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W16, W18: „bleibt offen“ ersetzt durch zugeordnete Darstellungen (Ibn Bāz Nr. 16080; Beileid/Trauermahlzeiten nach p27-f-fatwas)."
+ },
+ {
+  "opusIds": [
+   "W16",
+   "W18"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-angehoerige",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Was genau zur Trauerzurückhaltung der Witwe gehört, wird von den Rechtsschulen im Einzelnen unterschiedlich geregelt; Ibn Kaṯīr erwähnt zu Sure 2, Vers 234 Meinungsunterschiede zu Sonderfällen und verweist für Einzelheiten auf die Fachbücher. Belegt sind hier nur der Rahmen aus Sure 2, Vers 234 und Buḫārī 1280 sowie die Grundzüge, die Ibn Kaṯīr nennt. Weitere Fragen – ob Männer eine Trauerzeit einhalten, wie lange Beileidsbesuche dauern sollen, wie Trauermahlzeiten zu bewerten sind und ob Angehörige Schulden über den Nachlass hinaus begleichen müssen – sind in den zugelassenen Quellen nicht entschieden und als offene Fragen erfasst.",
+  "new": "Was genau zur Trauerzurückhaltung der Witwe gehört, wird von den Rechtsschulen im Einzelnen unterschiedlich geregelt; Ibn Kaṯīr erwähnt zu Sure 2, Vers 234 Meinungsunterschiede zu Sonderfällen und verweist für Einzelheiten auf die Fachbücher. Belegt sind hier nur der Rahmen aus Sure 2, Vers 234 und Buḫārī 1280 sowie die Grundzüge, die Ibn Kaṯīr nennt. Ob Männer eine Trauerzeit einhalten, ist in den zugelassenen Quellen nicht entschieden und als offene Frage erfasst. Zu Beileidsbesuchen, Beileidstreffen und Trauermahlzeiten stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ zugeordnete Auffassungen dar (Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/380–381; Ibn Qudāma, al-Muġnī 2/406; ʿAbd al-ʿAzīz b. Bāz, binbaz.org.sa Nr. 5374 und 7187). Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-ibntaymiyya-MF24-380",
+   "F-mughni-2-406",
+   "F-binbaz-5374",
+   "F-binbaz-7187",
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-ibntaymiyya-MF24-380",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-mughni-2-406",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-5374",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-7187",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "F-binbaz-16080",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widersprüche W16, W18: wie differingOpinions."
+ },
+ {
+  "opusIds": [
+   "W16"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-angehoerige",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Die Berichte über Schulden (Buḫārī 2289, 1351) sagen nicht, ob Angehörige Schulden über den Nachlass hinaus aus eigenem Vermögen begleichen müssen; Abū Qatāda übernahm die Schuld von sich aus. Nach Buḫārī 2756 und 1388 nützt die Spende eines Kindes für die verstorbene Mutter, und nach Muslim 1631 wirkt das Bittgebet eines rechtschaffenen Kindes für den Verstorbenen fort.",
+  "new": "Die Berichte über Schulden (Buḫārī 2289, 1351) sagen nicht, ob Angehörige Schulden über den Nachlass hinaus aus eigenem Vermögen begleichen müssen; Abū Qatāda übernahm die Schuld von sich aus. Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst. Nach Buḫārī 2756 und 1388 nützt die Spende eines Kindes für die verstorbene Mutter, und nach Muslim 1631 wirkt das Bittgebet eines rechtschaffenen Kindes für den Verstorbenen fort.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W16: Ibn Bāz Nr. 16080 zugeordnet ergänzt."
+ },
+ {
+  "opusIds": [
+   "W16"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 12,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Die Sunna nimmt Schulden sehr ernst. Salama ibn al-Akwaʿ berichtet, dass der Prophet vor dem Totengebet fragte, ob der Verstorbene Schulden habe; für einen Verschuldeten, der nichts hinterlassen hatte, betete er zunächst nicht selbst, bis Abū Qatāda erklärte, er übernehme die Schuld (Buḫārī 2289). Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen (Buḫārī 1351). Nach Sure 4, Verse 11 und 12 gelten die Erbanteile „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“ – Einzelheiten behandelt der Bereich Erbrecht. Ob Angehörige darüber hinaus aus eigenem Vermögen zahlen müssen, sagen diese Berichte nicht; Abū Qatāda übernahm die Schuld freiwillig. Diese Frage bleibt offen an Gelehrte.",
+  "new": "Die Sunna nimmt Schulden sehr ernst. Salama ibn al-Akwaʿ berichtet, dass der Prophet vor dem Totengebet fragte, ob der Verstorbene Schulden habe; für einen Verschuldeten, der nichts hinterlassen hatte, betete er zunächst nicht selbst, bis Abū Qatāda erklärte, er übernehme die Schuld (Buḫārī 2289). Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen (Buḫārī 1351). Nach Sure 4, Verse 11 und 12 gelten die Erbanteile „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“ – Einzelheiten behandelt der Bereich Erbrecht. Ob Angehörige darüber hinaus aus eigenem Vermögen zahlen müssen, sagen diese Berichte nicht; Abū Qatāda übernahm die Schuld freiwillig. Ibn Bāz verneint eine Pflicht der Erben, Schulden über den Nachlass hinaus aus eigenem Vermögen zu bezahlen (binbaz.org.sa, Fatwa Nr. 16080); weitere Auffassungen sind hier nicht erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-binbaz-16080"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-binbaz-16080",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W16: „bleibt offen“ ersetzt durch Ibn Bāz Nr. 16080 (zugeordnet)."
+ },
+ {
+  "opusIds": [
+   "W16",
+   "W17"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "fatwa",
+  "paragraphIndex": 3,
+  "old": "Schulden und Zakat: Nach Ibn Qudāma (al-Muġnī 2/509) erlischt die Zakat nicht mit dem Tod des Eigentümers und wird aus seinem Vermögen entrichtet, auch ohne Vermächtnis; er nennt dafür u. a. Mālik und aš-Šāfiʿī. Abweichend: nach al-Awzāʿī und al-Laiṯ aus dem Drittel, vor den Vermächtnissen; nach den Ḥanafiten (aṣḥāb ar-raʾy) und anderen nur, wenn sie vermacht wurde, sonst entfällt sie. Ibn Bāz antwortete auf die Frage, ob Söhne die Schuld des Verstorbenen bezahlen müssen: Hinterlässt er einen Nachlass, müssen die Erben die Schuld daraus begleichen und dürfen das nicht hinauszögern; hinterlässt er nichts, sind sie nicht verpflichtet, wer freiwillig zahlt, wird belohnt (Nūr ʿalā d-darb, binbaz.org.sa Nr. 16080).",
+  "note": "Widersprüche W16, W17: IslamQA 223267/270056 und Komitee entfernt; jetzt Ibn Bāz Nr. 16080 (binbaz.org.sa) und al-Muġnī 2/509 zugeordnet (v3)."
+ },
+ {
+  "opusIds": [
+   "W16"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 8,
+  "faqField": "answer",
+  "old": "Ibn Bāz antwortete auf die Frage, ob Söhne die Schuld des Verstorbenen bezahlen müssen: Hinterlässt er einen Nachlass, müssen die Erben die Schuld daraus begleichen und dürfen das nicht hinauszögern; hinterlässt er nichts, sind sie nicht verpflichtet, wer freiwillig zahlt, wird belohnt (Nūr ʿalā d-darb, binbaz.org.sa Nr. 16080). Nach deutschem Recht haften Erben für Nachlassverbindlichkeiten (§ 1967 BGB); wie man das begrenzt, klärt ein Anwalt.",
+  "note": "Widerspruch W16: Antwort nennt Ibn Bāz Nr. 16080 mit Zuordnung, IslamQA entfernt (v3)."
+ },
+ {
+  "opusIds": [
+   "W17"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 7,
+  "faqField": "answer",
+  "old": "Nach Ibn Qudāma (al-Muġnī 2/509) erlischt die Zakat nicht mit dem Tod des Eigentümers und wird aus seinem Vermögen entrichtet, auch ohne Vermächtnis; er nennt dafür u. a. Mālik und aš-Šāfiʿī. Abweichend: nach al-Awzāʿī und al-Laiṯ aus dem Drittel, vor den Vermächtnissen; nach den Ḥanafiten (aṣḥāb ar-raʾy) und anderen nur, wenn sie vermacht wurde, sonst entfällt sie. Die Berechnung im Einzelfall gehört zu einer Fachperson.",
+  "note": "Widerspruch W17: Komitee und IslamQA entfernt; Antwort nach al-Muġnī 2/509 zugeordnet (v3)."
+ },
+ {
+  "opusIds": [
+   "W18"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 4,
+  "old": "Beileidstreffen: Ibn Qudāma (al-Muġnī 2/406) berichtet aus der ḥanbalitischen Schule, Abū l-Ḫaṭṭāb halte das Zusammensitzen zum Empfang des Beileids für verpönt (makrūh) und Ibn ʿAqīl das Zusammenkommen nach dem Tod, weil es die Trauer aufwühlt. Ibn Bāz hält es für unbedenklich, wenn die Familie zu Hause sitzt und Besucher empfängt, ohne für sie zu kochen; Essen für die Kondolierenden lehnt er ab, Essen von Nachbarn und Verwandten für die Familie hält er für legitim (binbaz.org.sa Nr. 7187).",
+  "note": "Widerspruch W18: Beileidstreffen nach al-Muġnī 2/406 und Ibn Bāz Nr. 7187 (Originalquellen, v3); IslamQA 149507 entfernt."
+ },
+ {
+  "opusIds": [
+   "W14",
+   "W15"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "differingOpinions",
+  "old": "Bei Ibn Kaṯīr belegt: zu 47:19 drei Deutungen von „euren Wandel und euren Aufenthalt“ (Ibn Ǧuraiǧ/Ibn Ǧarīr; Ibn ʿAbbās; as-Suddī), er bevorzugt die erste. Zu Sprache des Bittgebets, Fasten für Verstorbene und Qurʾān-Rezitation für Verstorbene sind keine belegten Positionen der Rechtsschulen erfasst.",
+  "new": "Bei Ibn Kaṯīr belegt: zu 47:19 drei Deutungen von „euren Wandel und euren Aufenthalt“ (Ibn Ǧuraiǧ/Ibn Ǧarīr; Ibn ʿAbbās; as-Suddī), er bevorzugt die erste. Fasten und gelobter Ḥaǧǧ für Verstorbene sind durch Buḫārī 1952, 1953 und 1852 belegt; welche Fasten (Gelübde oder Ramaḍān) unter welchen Bedingungen nachgeholt werden, ist hier nicht mit Positionen der Rechtsschulen erfasst. Ob der Lohn einer Qurʾān-Rezitation den Verstorbenen erreicht, ist unter Gelehrten umstritten; die Auffassungen mit Zuordnung (u. a. Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/324; Ibn Kaṯīr zu 53:39) stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ dar. Zur Sprache des Bittgebets sind keine belegten Positionen der Rechtsschulen erfasst.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W14: Fasten nicht mehr als offene Grundfrage (Buḫārī 1952, 1953, 1852); offen bleibt nur, welche Fasten unter welchen Bedingungen. Widerspruch W15: Verweis auf die zugeordnete Darstellung in p27-f-fatwas."
+ },
+ {
+  "opusIds": [
+   "W14"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Was dieser Artikel nicht tut: Er legt keine verbindlichen Formeln fest und lehnt andere bekannte Formulierungen nicht ab. Er nimmt nur Texte auf, deren Fundstelle im Qurʾān, in Bukhari oder in Muslim geprüft wurde. Fragen der Rechtspraxis, etwa zur Sprache des Bittgebets oder zum Fasten für Verstorbene, sind als offene Fragen für Gelehrte vermerkt.",
+  "new": "Was dieser Artikel nicht tut: Er legt keine verbindlichen Formeln fest und lehnt andere bekannte Formulierungen nicht ab. Er nimmt nur Texte auf, deren Fundstelle im Qurʾān, in Bukhari oder in Muslim geprüft wurde. Fragen der Rechtspraxis, etwa zur Sprache des Bittgebets oder dazu, welche Fasten für Verstorbene unter welchen Bedingungen nachgeholt werden, sind als offene Fragen für Gelehrte vermerkt.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W14: offene Frage auf die Bedingungen eingegrenzt."
+ },
+ {
+  "opusIds": [
+   "W14"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 8,
+  "old": "Nach Buḫārī 1952 sagte der Prophet ﷺ: Wer stirbt und Fastentage schuldig ist, für den fastet sein Walī (Sachwalter, naher Angehöriger). Wie das anzuwenden ist, wird unten als offene Frage geführt.",
+  "new": "Nach Buḫārī 1952 sagte der Prophet ﷺ: Wer stirbt und Fastentage schuldig ist, für den fastet sein Walī (Sachwalter, naher Angehöriger). Einem Mann, dessen Mutter einen Monat Fasten schuldete, sagte er: „Die Schuld gegenüber Allah hat das größere Recht, beglichen zu werden“ (Buḫārī 1953). Einer Frau erlaubte er, den gelobten Ḥaǧǧ ihrer verstorbenen Mutter zu vollziehen, und verglich das mit dem Begleichen einer Schuld (Buḫārī 1852). Welche Fasten (Gelübde oder Ramaḍān) unter welchen Bedingungen nachgeholt werden, wird unten als offene Frage geführt.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "B1953",
+   "B1852"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "B1953",
+    "fromArticle": "p27-f-fatwas"
+   },
+   {
+    "ref": "B1852",
+    "fromArticle": "p27-f-fatwas"
+   }
+  ],
+  "sourcesNew": [],
+  "note": "Widerspruch W14: Buḫārī 1953 und 1852 im Wortlaut von p27-f-fatwas sunnah:3 (Quellen kopiert), ohne eigene Folgerung (H7)."
+ },
+ {
+  "opusIds": [
+   "W14",
+   "W15"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Zu den praktischen Fragen rund um Bittgebete für Verstorbene, etwa ob man sie in der eigenen Sprache sprechen kann, wie Bukhari 1952 über das Fasten anzuwenden ist oder ob und wie das Rezitieren des Qurʾān Verstorbenen nützt, sind in dieser Recherche keine belegten Positionen der Rechtsschulen erfasst. Diese Fragen sind ausdrücklich offen und werden nicht durch diesen Artikel beantwortet.",
+  "new": "Zu den praktischen Fragen rund um Bittgebete für Verstorbene, etwa ob man sie in der eigenen Sprache sprechen kann oder welche Fasten (Gelübde oder Ramaḍān) nach Buḫārī 1952 und 1953 unter welchen Bedingungen nachgeholt werden, sind in dieser Recherche keine belegten Positionen der Rechtsschulen erfasst; diese Fragen sind offen. Ob der Lohn einer Qurʾān-Rezitation den Verstorbenen erreicht, ist unter Gelehrten umstritten; die Auffassungen mit Zuordnung (u. a. Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/324; Ibn Kaṯīr zu 53:39) stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ dar.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widersprüche W14, W15: wie differingOpinions; Rezitation nur als Verweis auf p27 (der Artikel nimmt selbst nur Qurʾān/Buḫārī/Muslim auf)."
+ },
+ {
+  "opusIds": [
+   "W15"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p26-c-faq",
+  "field": "paragraph",
+  "sectionIndex": 13,
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Der Prophet sagte: Wenn der Mensch stirbt, endet sein Wirken, außer in dreierlei: einer fortdauernden Spende, einem Wissen, von dem man Nutzen hat, oder einem rechtschaffenen Kind, das für ihn bittet (Muslim 1631). Saʿd ibn ʿUbāda fragte, ob es seiner verstorbenen Mutter nütze, wenn er für sie spende; der Prophet bejahte, und Saʿd spendete einen Garten (Buḫārī 2756). Der Qurʾān beschreibt Gläubige, die sagen: „Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind“ (Sure 59, Vers 10); Ibn Kaṯīr erklärt, dass die Nachfolgenden offen und im Verborgenen für die Früheren bitten, ohne den Vers ausdrücklich auf verstorbene Angehörige zu beziehen. Bittgebet und Spende im Namen des Verstorbenen sind also gut belegt. Andere verbreitete Formen, etwa gemeinsame Qurʾān-Lesungen für Verstorbene, sind in den hier geprüften Stellen nicht behandelt und eine Frage an Gelehrte.",
+  "new": "Der Prophet sagte: Wenn der Mensch stirbt, endet sein Wirken, außer in dreierlei: einer fortdauernden Spende, einem Wissen, von dem man Nutzen hat, oder einem rechtschaffenen Kind, das für ihn bittet (Muslim 1631). Saʿd ibn ʿUbāda fragte, ob es seiner verstorbenen Mutter nütze, wenn er für sie spende; der Prophet bejahte, und Saʿd spendete einen Garten (Buḫārī 2756). Der Qurʾān beschreibt Gläubige, die sagen: „Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind“ (Sure 59, Vers 10); Ibn Kaṯīr erklärt, dass die Nachfolgenden offen und im Verborgenen für die Früheren bitten, ohne den Vers ausdrücklich auf verstorbene Angehörige zu beziehen. Bittgebet und Spende im Namen des Verstorbenen sind also gut belegt. Ob der Lohn einer Qurʾān-Rezitation den Verstorbenen erreicht, ist unter Gelehrten umstritten; die Auffassungen mit Zuordnung (u. a. Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/324; Ibn Kaṯīr zu 53:39) stellt der Beitrag „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“ dar.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W15: „nicht behandelt“ ersetzt durch Verweis auf die zugeordnete Darstellung."
+ },
+ {
+  "opusIds": [
+   "W14"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 17,
+  "faqField": "answer",
+  "old": "Der Prophet erlaubte einer Frau den gelobten Ḥaǧǧ für ihre Mutter (Buḫārī 1852) und einem Mann das Nachholen des Fastens (Buḫārī 1953) und verglich beides mit dem Begleichen einer Schuld. Ibn Taymiyya führt diese Hadithe an und folgert, der Prophet ﷺ habe die Pilgerfahrt für Verstorbene angeordnet (Maǧmūʿ al-Fatāwā 24/311).",
+  "note": "Widerspruch W14: Ibn-Taymiyya-Folgerung bereits zugeordnet (Maǧmūʿ al-Fatāwā 24/311)."
+ },
+ {
+  "opusIds": [
+   "W15"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "faqIndex": 18,
+  "faqField": "answer",
+  "old": "Hier gehen die Meinungen auseinander. Ibn Taymiyya bejaht es und nennt die Gegenposition der meisten Mālikiten und Šāfiʿiten; Ibn Kaṯīr führt die Ablehnung auf aš-Šāfiʿīs Verständnis von 53:39 zurück.",
+  "note": "Widerspruch W15: Auffassungen bereits zugeordnet (Ibn Taymiyya 24/324; Ibn Kaṯīr zu 53:39); Ibn Qudāma 2/424 nicht aufgenommen, daher kein Konsensanspruch (F5)."
+ },
+ {
+  "opusIds": [
+   "W19"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "differingOpinions",
+  "old": "Zu den Grundaussagen wurden in den ausgewerteten Quellen keine abweichenden Auffassungen gefunden. Offen und nicht mit Werkangaben belegt sind die Verbindlichkeit medizinischer Behandlung und die Bewertung des Verzichts auf lebensverlängernde Maßnahmen; beides ist als offene Frage an Gelehrte erfasst.",
+  "new": "Zu den Grundaussagen wurden in den ausgewerteten Quellen keine abweichenden Auffassungen gefunden. Ob Behandlung Pflicht ist, beantworten Gelehrte unterschiedlich: nach Ibn Taymiyya (Maǧmūʿ al-Fatāwā 24/269) ist sie nach der Mehrheit der Imame keine Pflicht; die Internationale Islamische Fiqh-Akademie (Beschluss 67, 1992) unterscheidet je nach Lage Pflicht, Empfehlung, Erlaubtes und Verpöntes. Nach Feststellung des endgültigen Ausfalls aller Hirnfunktionen dürfen nach der Fiqh-Akademie die Geräte abgenommen werden (Beschluss 17); ob in anderen aussichtslosen Lagen Behandlung beendet werden darf, hat sie als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W19: „nicht mit Werkangaben belegt“ ersetzt durch die zugeordnete Darstellung (Ibn Taymiyya 24/269; IIFA 67 mit allen vier Stufen; IIFA 17)."
+ },
+ {
+  "opusIds": [
+   "W19"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Zu den Grundaussagen dieses Artikels – dass der Tod jeden trifft, dass Krankheit eine Prüfung ist, dass es Heilmittel gibt und dass man sich den Tod nicht wegen eines Leids wünschen soll – wurden in den hier ausgewerteten Quellen keine voneinander abweichenden Auffassungen gefunden.",
+  "new": "Zu den Grundaussagen dieses Artikels – dass der Tod jeden trifft, dass Krankheit eine Prüfung ist, dass es Heilmittel gibt und dass man sich den Tod nicht wegen eines Leids wünschen soll – wurden in den hier ausgewerteten Quellen keine voneinander abweichenden Auffassungen gefunden. Ob Behandlung Pflicht ist, beantworten Gelehrte dagegen unterschiedlich (siehe den folgenden Absatz).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W19: Hinweis, dass die Pflicht zur Behandlung umstritten ist."
+ },
+ {
+  "opusIds": [
+   "W19"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Nicht geklärt werden kann hier dagegen, wie verbindlich medizinische Behandlung aus islamischer Sicht ist – ob sie grundsätzlich nur erlaubt, empfohlen oder unter bestimmten Umständen Pflicht ist – und wie der Verzicht auf lebensverlängernde Maßnahmen im Endstadium einer Krankheit zu bewerten ist. Ob und wie sich die Rechtsschulen in diesen Fragen unterscheiden, wurde im Rahmen dieser Recherche nicht mit Werkangaben belegt. Die Fragen werden deshalb nicht beantwortet, sondern als offene Fragen an Gelehrte geführt.",
+  "new": "Ob Behandlung Pflicht ist, beantworten Gelehrte unterschiedlich: nach Ibn Taymiyya (Maǧmūʿ al-Fatāwā 24/269) ist sie nach der Mehrheit der Imame keine Pflicht; die Internationale Islamische Fiqh-Akademie (Beschluss 67, 1992) unterscheidet je nach Lage Pflicht, Empfehlung, Erlaubtes und Verpöntes. Nach Feststellung des endgültigen Ausfalls aller Hirnfunktionen dürfen nach der Fiqh-Akademie die Geräte abgenommen werden (Beschluss 17); ob in anderen aussichtslosen Lagen Behandlung beendet werden darf, hat sie als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen). Was im Einzelfall gilt, besprichst du mit deinem Imam und den behandelnden Ärzten.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [
+   "F-ibntaymiyya-MF24-269",
+   "F-iifa-67",
+   "F-iifa-17"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-ibntaymiyya-MF24-269",
+     "type": "gelehrter",
+     "author": "Ibn Taymiyya",
+     "work": "Maǧmūʿ al-Fatāwā (gesammelt von ʿAbd ar-Raḥmān b. Qāsim)",
+     "edition": "Maǧmaʿ al-Malik Fahd, Medina 1425/2004 (nach dem Shamela-Digitalisat, Buch 7289)",
+     "locator": "Bd. 24, S. 269 (nach dem Shamela-Digitalisat, Seiten-ID 12338; am Druckexemplar zu bestätigen)",
+     "url": "https://shamela.ws/book/7289/12338",
+     "date": "nicht angegeben",
+     "attribution": "Nach Ibn Taymiyya (Maǧmūʿ al-Fatāwā 24/269)",
+     "question": "Ist ärztliche Behandlung Pflicht?",
+     "summary": "Zusammenfassung (Entwurf): Behandlung ist nach der Mehrheit der Imame keine Pflicht.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (medicalWishes.medicalWishes) zugeordnet; laut Bericht (E) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-iifa-67",
+     "type": "gremium",
+     "fatwaNumber": "67 (5/7)",
+     "author": "Internationale Islamische Fiqh-Akademie (Organisation für Islamische Zusammenarbeit)",
+     "work": "Beschlüsse der Akademie",
+     "locator": "Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+     "url": "https://iifa-aifi.org/ar/1858.html",
+     "date": "1992",
+     "attribution": "Nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67)",
+     "question": "Wie ist ärztliche Behandlung zu bewerten, und darf sie in aussichtslosen Lagen beendet werden?",
+     "summary": "Zusammenfassung (Entwurf): Behandlung ist je nach Lage Pflicht (etwa wenn ohne sie der Verlust des Lebens, eines Organs oder Ansteckung anderer droht), empfohlen, erlaubt oder verpönt. Ob in aussichtslosen Lagen Behandlung beendet werden darf, stellt die Akademie als offene Frage zur weiteren Beratung (Empfehlungen).",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (medicalWishes.medicalWishes, lifeSustainingGeneral) zugeordnet; laut Bericht (E2) im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   },
+   {
+    "kind": "fatwa",
+    "source": {
+     "ref": "F-iifa-17",
+     "type": "gremium",
+     "fatwaNumber": "17 (5/3)",
+     "author": "Internationale Islamische Fiqh-Akademie (Organisation für Islamische Zusammenarbeit)",
+     "work": "Beschlüsse der Akademie",
+     "locator": "Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
+     "url": "https://iifa-aifi.org/ar/1667.html",
+     "date": "1986",
+     "attribution": "Nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 17)",
+     "question": "Dürfen Wiederbelebungsgeräte nach dem Ausfall aller Hirnfunktionen abgenommen werden?",
+     "summary": "Zusammenfassung (Entwurf): Nach Feststellung des endgültigen Ausfalls aller Hirnfunktionen dürfen die Geräte abgenommen werden.",
+     "status": {
+      "level": "stelle_gefunden",
+      "method": "Widerspruchsauflösung 01.12.2026 (WIDERSPRUECHE.md): Stelle wie im Hilfetext-Overlay v3 (medicalWishes.lifeSustainingGeneral) zugeordnet; laut Bericht im Original gelesen. Beim Erstellen dieses Edit-Sets nicht erneut abgerufen; am Druckexemplar zu bestätigen.",
+      "checkedAt": "2026-12-01",
+      "by": "Claude (Strang C, Widerspruchsauflösung)"
+     }
+    }
+   }
+  ],
+  "note": "Widerspruch W19: zugeordnete Darstellung, gleichlautend mit dem Hilfetext (drei neue Quellen)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-testament-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "ʿAbdallāh ibn ʿUmar überliefert, der Prophet habe gesagt: Es steht einem Muslim, der etwas hat, worüber er ein Vermächtnis machen kann, nicht zu, zwei Nächte zu verbringen, ohne dass sein Testament schriftlich bei ihm liegt. Bei Muslim gibt es Fassungen mit „zwei“ und mit „drei Nächten“; in der zweiten fügt Ibn ʿUmar hinzu, seit er das gehört habe, sei keine Nacht vergangen, ohne dass sein Testament bei ihm lag.",
+  "new": "ʿAbdallāh ibn ʿUmar überliefert, der Prophet habe gesagt: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Buḫārī 2738). Bei Muslim gibt es Fassungen mit „zwei“ und mit „drei Nächten“; in der zweiten fügt Ibn ʿUmar hinzu, seit er das gehört habe, sei keine Nacht vergangen, ohne dass seine Verfügung bei ihm lag.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-anwalt-notar",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 1,
+  "old": "Nach Ṣaḥīḥ al-Buḫārī 2738 soll ein Muslim, der etwas zu vermachen hat, keine zwei Nächte verbringen, ohne dass sein Testament schriftlich bei ihm liegt.",
+  "new": "Nach Ṣaḥīḥ al-Buḫārī 2738 sagte der Prophet ﷺ: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-begleitung-sterbender",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 6,
+  "old": "Zum Ordnen der Hinterlassenschaft überliefert ʿAbdullāh b. ʿUmar, dass es einem Muslim, der etwas zu vermachen hat, nicht zusteht, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt (Buḫārī 2738). Schließlich berichtet Anas, dass der Prophet ﷺ einen kranken jüdischen Jungen besuchte, der ihm gedient hatte, sich an sein Kopfende setzte und ihn einlud, den Islam anzunehmen (Buḫārī 1356).",
+  "new": "Zum Ordnen der Hinterlassenschaft überliefert ʿAbdullāh b. ʿUmar: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Buḫārī 2738). Schließlich berichtet Anas, dass der Prophet ﷺ einen kranken jüdischen Jungen besuchte, der ihm gedient hatte, sich an sein Kopfende setzte und ihn einlud, den Islam anzunehmen (Buḫārī 1356).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt). (Stelle nicht in der W21-Liste, gleiche Wiedergabe.)"
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-einstieg",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Nach Ṣaḥīḥ al-Buḫārī 2738 sagte der Prophet ﷺ (Erzähler ʿAbdullāh ibn ʿUmar): „Es steht keinem muslimischen Menschen, der etwas besitzt, worüber ein Vermächtnis zu machen ist, zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis bei ihm niedergeschrieben ist.“ (Deutsche Wiedergabe der Redaktion.)",
+  "new": "Nach Ṣaḥīḥ al-Buḫārī 2738 sagte der Prophet ﷺ (Erzähler ʿAbdullāh ibn ʿUmar): „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“. (Deutsche Wiedergabe der Redaktion.)",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt). Ersetzt die v3-Fassung („worüber ein Vermächtnis zu machen ist“); „يوصي فيه“ wird mit „worüber er … treffen kann“ wiedergegeben, wie in den v3-Kartenkorrekturen („machen kann“)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-a-vorsorge-dokumente",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 1,
+  "old": "„Es steht keinem muslimischen Menschen, der etwas besitzt, worüber er ein Vermächtnis machen kann, zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt“ (al-Buḫārī 2738).",
+  "new": "„Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Buḫārī 2738).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 5,
+  "old": "Schriftlich vorsorgen: „Es steht keinem muslimischen Menschen, der etwas besitzt, worüber er ein Vermächtnis machen kann, zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt“ (al-Buḫārī 2738).",
+  "new": "Schriftlich vorsorgen: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Buḫārī 2738).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-a-gesetzliche-erbfolge",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 2,
+  "old": "Ibn ʿUmar überliefert, dass der Prophet ﷺ sagte, es stehe einem Muslim, der etwas zu vermachen hat, nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis aufgeschrieben bei ihm liegt (Ṣaḥīḥ al-Buḫārī 2738).",
+  "new": "Ibn ʿUmar überliefert, dass der Prophet ﷺ sagte: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Ṣaḥīḥ al-Buḫārī 2738).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p25-e-testament-form-international",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Ibn ʿUmar überliefert, dass der Prophet ﷺ sagte: „Es steht einem Muslim, der etwas besitzt, worüber er ein Vermächtnis machen kann, nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis aufgeschrieben bei ihm liegt“ (Ṣaḥīḥ al-Buḫārī 2738, Wiedergabe der Redaktion). Bei Muslim (1627a) steht dieselbe Aussage mit der Wendung „worüber er ein Vermächtnis machen möchte“.",
+  "new": "Ibn ʿUmar überliefert, dass der Prophet ﷺ sagte: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Ṣaḥīḥ al-Buḫārī 2738, Wiedergabe der Redaktion). Bei Muslim (1627a) steht dieselbe Aussage mit der Wendung „worüber er eine Verfügung treffen möchte“.",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt). Muslim 1627a entsprechend angepasst."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 5,
+  "old": "Ibn ʿUmar überliefert: „Es steht einem Muslim, der etwas zu vermachen hat, nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis aufgeschrieben bei ihm liegt“ (Bukhari 2738); bei Muslim heißt es „drei Nächte“, und Ibn ʿUmar sagt, seitdem sei keine Nacht ohne sein Vermächtnis vergangen (Muslim 1627d).",
+  "new": "Ibn ʿUmar überliefert: „Es steht einem Muslim, der etwas besitzt, worüber er eine Verfügung (waṣiyya) treffen kann, nicht zu, zwei Nächte zu verbringen, ohne dass seine Verfügung schriftlich bei ihm liegt“ (Buḫārī 2738); bei Muslim heißt es „drei Nächte“, und Ibn ʿUmar sagt, seitdem sei keine Nacht ohne seine Verfügung vergangen (Muslim 1627d).",
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "blocked19": false,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "note": "Widerspruch W21: einheitliche redaktionelle Wiedergabe von Buḫārī 2738 („Verfügung (waṣiyya)“ statt Testament/Vermächtnis gemischt). Muslim 1627d entsprechend angepasst."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p26",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 3,
+  "old": "Ibn ʿUmar überliefert: Es steht einem Muslim, der etwas zu vermachen hat, nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt (Bukhari 2738). In einer Fassung bei Muslim heißt es „drei Nächte“, und Ibn ʿUmar fügt hinzu, seit er das gehört habe, sei keine Nacht vergangen, ohne dass sein Vermächtnis bei ihm war (Muslim 1627d).",
+  "note": "Widerspruch W21: p26-Fassung wird nicht ausgeliefert (durch p27-Fassung ersetzt, dort umgesetzt)."
+ },
+ {
+  "opusIds": [
+   "W21"
+  ],
+  "v3": "K",
+  "status": "bereits",
+  "file": "p26",
+  "articleId": "p25-e-testament-form-international",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Nach Ṣaḥīḥ al-Buḫārī 2738 sagte der Prophet ﷺ, es stehe einem Muslim, der etwas zu vermachen hat, nicht zu, zwei Nächte zu verbringen, ohne dass sein Testament schriftlich bei ihm liegt. In einer Fassung bei Muslim (1627d) heißt es „drei Nächte“, und Ibn ʿUmar fügt hinzu, seit er dies gehört habe, sei keine Nacht vergangen, ohne dass sein Testament bei ihm war.",
+  "note": "Widerspruch W21: p26-Fassung wird nicht ausgeliefert (durch p27-Fassung ersetzt, dort umgesetzt)."
+ }
+]
