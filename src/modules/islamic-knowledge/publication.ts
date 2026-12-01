@@ -4,9 +4,14 @@ import { matchesQuery, rankPublished, type PreparedTopic } from "./search-text";
 import type { KnowledgeAreaId, KnowledgeArticleRecord } from "./types";
 import { blockingSources } from "./source-verification";
 import { allSourceIds, describeMissingReviews, isPublishable, structuralIssues } from "./workflow";
+import { isArchivedCatalogEntry } from "./legacy-overview";
 
+/**
+ * Published catalog articles. AP22 EA-05.7: an entry a knowledge-centre article took over is archive, not stock,
+ * and is not delivered on its own even if it was once released.
+ */
 export function getPublishedArticles(catalog: KnowledgeArticleRecord[] = KNOWLEDGE_CATALOG): KnowledgeArticleRecord[] {
-  return catalog.filter(isPublishable);
+  return catalog.filter((a) => isPublishable(a) && !isArchivedCatalogEntry(a.id));
 }
 
 export function getPublishedArticleBySlug(slug: string, catalog = KNOWLEDGE_CATALOG): KnowledgeArticleRecord | undefined {
