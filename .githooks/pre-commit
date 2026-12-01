@@ -3,5 +3,5 @@
 # Active with: git config --local core.hooksPath .githooks
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-bash "$ROOT/scripts/security/check-tracked-sensitive-files.sh"
+bash "$ROOT/scripts/security/check-tracked-sensitive-files.sh" --staged
 bash "$ROOT/scripts/security/check-secrets.sh" --staged

@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
-# Scans exactly what this push sends. Stops on a finding and on any failure of the scan itself.
+# Scans exactly what this push sends (new commits only: "<sha> --not --remotes").
+# Rejects agent checkpoint refs. Stops on a finding and on any failure of the scan itself.
 # Active with: git config --local core.hooksPath .githooks
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ZERO='^0+$'
-while read -r _local_ref local_sha _remote_ref remote_sha; do
+while read -r _local_ref local_sha remote_ref remote_sha; do
+  case "$_local_ref $remote_ref" in
+    *refs/agents/*|*refs/codex/*)
+      echo "ERROR: pushing agent checkpoint refs is forbidden (${_local_ref} -> ${remote_ref})" >&2
+      exit 1 ;;
+  esac
   [[ "$local_sha" =~ $ZERO ]] && continue # deleting a branch sends nothing
   if [[ "$remote_sha" =~ $ZERO ]]; then
     range="$local_sha --not --remotes"
   else
     range="$remote_sha..$local_sha"
   fi
+  bash "$ROOT/scripts/security/check-tracked-sensitive-files.sh" --range "$range"
   bash "$ROOT/scripts/security/check-secrets.sh" --range "$range"
 done

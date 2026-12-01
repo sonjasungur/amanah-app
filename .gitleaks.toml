@@ -3,12 +3,8 @@ title = "MSC Engineering gitleaks config"
 [extend]
 useDefault = true
 
-[allowlist]
-description = "Allow only documented example templates by path; values must remain placeholders"
-paths = [
-  '''re:\.env(\..*)?\.example$''',
-  '''re:.*\.example$''',
-]
+# Example templates (.env*.example) are scanned like everything else: a real value in a template must be found.
+# The two historical placeholder findings (6e80a47) are suppressed by fingerprint in .gitleaksignore.
 
 # Filename-only rules with regex=(?s). are forbidden: they match every byte and flood baselines.
 # Keep path scoping + narrow credential-oriented content patterns instead.
