@@ -84,6 +84,16 @@ export interface ServerRepository {
   purgeExpiredDataVersions(now?: Date): Promise<number>;
   /** Removes the user, all sessions and all stored data (Art. 17 DSGVO). */
   deleteUser(userId: string): Promise<void>;
+  /**
+   * T-1: new registrations that are still unconfirmed and were created at or before `createdAtOrBefore`.
+   * Accounts from before e-mail confirmation existed (legacy) are never listed.
+   */
+  listUnverifiedRegistrations(createdAtOrBefore: Date): Promise<Array<{ id: string; email: string }>>;
+  /**
+   * T-1: deletes the account exactly like deleteUser, but only if it is still an unconfirmed new
+   * registration created at or before `createdAtOrBefore` (checked atomically). True when deleted.
+   */
+  deleteUnverifiedUser(userId: string, createdAtOrBefore: Date): Promise<boolean>;
   findUserByEmail(email: string): Promise<RepositoryUser | null>;
   markEmailVerified(userId: string): Promise<void>;
   /** Sets a new password and revokes every session of the user. */

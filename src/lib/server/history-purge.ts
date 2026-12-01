@@ -1,18 +1,15 @@
 import { purgeDeletionLedgerIfEnabled } from "./deletion-gate";
 import { getServerRepository } from "./repository";
 import { purgeExpiredLimits } from "./auth-rate-limit";
+import { failureCode } from "./purge-failure";
+import { runUnverifiedAccountPurge, UNVERIFIED_PURGE_INTERVAL_MS } from "./unverified-account-purge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const PURGE_RETRY_MS = 15 * 60 * 1000;
 let started = false;
 let retryPending = false;
 
-/** A class or code of the failure helps; its message could contain connection details. */
-export function failureCode(error: unknown): string {
-  const code = (error as { code?: unknown })?.code;
-  if (typeof code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(code)) return code;
-  return error instanceof Error ? error.name : "unknown";
-}
+export { failureCode };
 
 /** Logs a count only, never content or account ids. A failed run tries again soon, not only tomorrow. */
 export async function runHistoryPurge(repo = getServerRepository()): Promise<number> {
@@ -66,4 +63,7 @@ export function startHistoryPurge(): void {
   };
   run();
   setInterval(run, DAY_MS).unref();
+  // T-1: unconfirmed registrations go at the latest after 7 days, so this runs every 15 minutes.
+  void runUnverifiedAccountPurge();
+  setInterval(() => void runUnverifiedAccountPurge(), UNVERIFIED_PURGE_INTERVAL_MS).unref();
 }

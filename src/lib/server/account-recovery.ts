@@ -49,7 +49,8 @@ export async function sendVerificationMail(repo: ServerRepository, user: { id: s
     text:
       "Assalamu alaikum,\n\nbitte bestätige deine E-Mail-Adresse für Wasiyya:\n" +
       `${getPublicBaseUrl()}/konto/bestaetigen?token=${encodeURIComponent(token)}${returnUrlQuery(returnUrl)}\n\n` +
-      "Der Link ist 24 Stunden gültig und nur einmal nutzbar. Wenn du kein Konto angelegt hast, ignoriere diese E-Mail." + mailFooter(),
+      "Der Link ist 24 Stunden gültig und nur einmal nutzbar. Bestätige deine E-Mail innerhalb von 7 Tagen, sonst wird die Registrierung gelöscht. " +
+      "Wenn du kein Konto angelegt hast, ignoriere diese E-Mail – die Registrierung wird dann automatisch gelöscht." + mailFooter(),
   });
 }
 

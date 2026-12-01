@@ -82,6 +82,10 @@ export function withDeletionLedger(repo: ServerRepository, config: LedgerConfig)
 
   const wrapped: ServerRepository = Object.create(repo);
   wrapped.deleteUser = (userId) => guarded([{ kind: "account_deleted", userId }], () => repo.deleteUser(userId));
+  // T-1: an automatically removed unconfirmed registration is recorded like an account deletion,
+  // so that a restore cannot bring it back. Cancelled when the account was confirmed meanwhile.
+  wrapped.deleteUnverifiedUser = (userId, createdAtOrBefore) =>
+    guarded([{ kind: "account_deleted", userId }], () => repo.deleteUnverifiedUser(userId, createdAtOrBefore), (deleted) => deleted);
   wrapped.deleteAmanahData = (userId) => guarded([{ kind: "folder_deleted", userId }], () => repo.deleteAmanahData(userId));
   wrapped.deleteDataVersions = (userId) => guarded([{ kind: "history_deleted", userId }], () => repo.deleteDataVersions(userId));
   wrapped.revokeConsent = (userId, purpose) => guarded([{ kind: "consent_withdrawn", userId, purpose }], () => repo.revokeConsent(userId, purpose));

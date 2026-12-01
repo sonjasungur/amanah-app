@@ -111,6 +111,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           <p className="text-sm text-muted mt-3">
             Wenn die Angaben stimmen, haben wir dir eine E-Mail mit einem Bestätigungslink geschickt. Der Link ist 24 Stunden gültig.
           </p>
+          <p className="text-sm text-muted mt-2" data-testid="register-deletion-notice">{t("auth.registerDeletionNotice")}</p>
           <div className="mt-6 flex flex-col gap-3">
             <Button type="button" variant="outline" onClick={() => void resendVerification()} disabled={resent}>
               {resent ? "Erneut gesendet" : "E-Mail erneut senden"}
@@ -195,6 +196,9 @@ export function AuthForm({ mode }: AuthFormProps) {
           </Button>
         </form>
 
+        {mode === "register" && authMode === "api" && (
+          <p className="text-xs text-muted mt-4 text-center" data-testid="register-deletion-notice">{t("auth.registerDeletionNotice")}</p>
+        )}
         {mode === "register" && (
           <p className="text-xs text-muted mt-4 text-center">
             Wasiyya startet kostenlos. Mehr unter{" "}
