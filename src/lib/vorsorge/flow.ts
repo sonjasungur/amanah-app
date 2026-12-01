@@ -1,6 +1,6 @@
 import type { FieldConfig } from "@/components/modules/module-form";
 import type { AmanahOrdnerData, VorsorgeAreaId } from "@/lib/domain/types";
-import { emergencyCardFields, ghuslKafanFields, medicalFields } from "@/lib/modules/fields";
+import { emergencyCardFields, medicalFields } from "@/lib/modules/fields";
 import { janazahFields } from "@/lib/modules/janazah-sections";
 import { getAllAreaStates } from "@/lib/vorsorge/areas";
 
@@ -8,7 +8,7 @@ import { getAllAreaStates } from "@/lib/vorsorge/areas";
  * One guided path through the six areas. Every step reuses the fields and editors of the existing
  * pages, so a value entered here is the same value on the page and vice versa. No step is required.
  */
-export type FlowStepKind = "fields" | "people" | "contacts" | "attorney" | "documents" | "assets" | "debts" | "digital";
+export type FlowStepKind = "fields" | "people" | "contacts" | "attorney" | "janazah" | "ghuslKafan" | "documents" | "assets" | "debts" | "digital";
 
 export interface FlowStep {
   id: string;
@@ -89,9 +89,10 @@ export const FLOW_STEPS: readonly FlowStep[] = [
     area: "janazah",
     title: "Wie soll deine Janazah ablaufen?",
     help: "Deine persönlichen Wünsche für die Familie. Sie sind keine rechtliche Verfügung.",
-    kind: "fields",
+    // AP22 EA-11/12: confirmation and priority as in the Janazah assistant, plus mosque and funeral director.
+    kind: "janazah",
     section: "janazahWishes",
-    fields: pick(janazahFields, ["islamicBurialDesired", "noUnnecessaryDelay", "preferredMosque", "preferredFuneralDirector"]),
+    fields: pick(janazahFields, ["preferredFuneralDirector"]),
   },
   {
     id: "beisetzung",
@@ -106,10 +107,9 @@ export const FLOW_STEPS: readonly FlowStep[] = [
     id: "ghusl",
     area: "janazah",
     title: "Wer darf bei Waschung und Abschied dabei sein?",
-    help: "Freiwillig. Du kannst das auch später auf der Seite „Ghusl & Kafan“ ergänzen.",
-    kind: "fields",
-    section: "ghuslKafan",
-    fields: pick(ghuslKafanFields, ["whoMayBePresent", "preferredGhuslTeam", "familyFarewell"]),
+    help: "Freiwillig. Dieselben Angaben stehen auf der Seite „Ghusl & Kafan“ und im Janazah-Assistenten.",
+    // AP22 EA-11.2: the shared Ghusl & Kafan editor (D-20).
+    kind: "ghuslKafan",
   },
   {
     id: "dokumente",

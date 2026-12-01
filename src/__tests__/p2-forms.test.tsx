@@ -120,6 +120,11 @@ describe("P2 contextual help", () => {
       const src = readFileSync(`src/app/dashboard/${page}/page.tsx`, "utf8");
       for (const m of src.matchAll(/(?:topic|help)="([a-z-]+)"/g)) used.add(m[1]);
     }
+    // AP22 Welle 2 B: structured editors shared by the pages and the Janazah assistant.
+    for (const file of ["ghusl-kafan-editor", "janazah-wishes-editors"]) {
+      const src = readFileSync(`src/components/vorsorge/${file}.tsx`, "utf8");
+      for (const m of src.matchAll(/topic="([a-z-]+)"/g)) used.add(m[1]);
+    }
     for (const id of used) expect(ids, id).toContain(id);
     for (const id of ids) expect([...used], id).toContain(id);
   });

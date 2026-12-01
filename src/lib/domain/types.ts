@@ -119,50 +119,167 @@ export interface CareDirective {
   languageFamilyNotes: string;
 }
 
+/** A person from "Familie & Kontakte" (id) with the name kept as fallback text, so removing a contact loses nothing. */
+export interface PersonRef {
+  id?: string;
+  name: string;
+}
+
+/** Recherche JGK §5.4: what matters more when a choice must be made. Fast burial stays the rule (JGK-C05). */
+export type JanazahDelayPriority = "fast" | "short_wait" | "family_imam";
+export type JanazahPrayerWish = "inform_community" | "ask_dua" | "leader" | "absentee_abroad" | "none";
+export type JanazahNotifyWay = "personal" | "via_mosque" | "inner_circle";
+export type JanazahNotifyGroup = "family" | "mosque_community" | "friends" | "colleagues" | "neighbours";
+/** EA-14: never a general ban; the person's own attitude, within the rules of community and cemetery. */
+export type WomenParticipation = "welcome_prayer_and_grave" | "welcome_prayer_self_decide" | "family_decides";
+export type MadhhabChoice = "hanafi" | "maliki" | "shafii" | "hanbali" | "community" | "unknown";
+
+/**
+ * AP22 EA-11/12/14: structured Janazah wishes. Fixed rules are shown as information and never asked.
+ * Missing in folders from before; read through janazahStructured() (lib/vorsorge/janazah-wishes.ts).
+ */
+export interface JanazahStructuredWishes {
+  version: 1;
+  delayPriority: JanazahDelayPriority | "";
+  school: MadhhabChoice | "";
+  prayerWishes: JanazahPrayerWish[];
+  /** Only with "leader": who should lead the prayer, if possible. */
+  prayerLeader: string;
+  notifyPeople: PersonRef[];
+  notifyGroups: JanazahNotifyGroup[];
+  notifyWays: JanazahNotifyWay[];
+  includePeople: PersonRef[];
+  womenParticipation: WomenParticipation | "";
+}
+
+export type BurialPlaceKind = "germany" | "repatriation" | "open";
+
+export interface BurialChoice {
+  kind: BurialPlaceKind | "";
+  /** Repatriation only: ISO 3166-1 alpha-2 (Kosovo = XK) or "other". */
+  country?: string;
+  /** Repatriation with "other": the country as text. */
+  countryOther?: string;
+}
+
+export type BurialCriterion = "near_family" | "fast_burial" | "costs" | "muslim_graveyard" | "eternal_rest" | "homeland";
+
+/**
+ * AP22 EA-13.1: burial or repatriation as one guided decision, first wish and alternative as priority.
+ * Replaces the four yes/no answers of janazahWishes and burialPreference (D-22), which stay readable.
+ */
+export interface BurialDecision {
+  version: 1;
+  first: BurialChoice;
+  /** "none": no alternative wanted. */
+  alternative: { kind: BurialPlaceKind | "none" | ""; country?: string; countryOther?: string };
+  /** Federal state for the German checklist and the burial permit (Leichenpass). */
+  bundesland: string;
+  transport: "luft" | "strasse" | "unbekannt" | "";
+  criteria: BurialCriterion[];
+  muslimGraveyard: "wanted" | "if_possible" | "not_important" | "";
+  familyGraveStatus: "exists" | "none" | "unknown" | "";
+  /** The only free text: additional notes. */
+  notes: string;
+}
+
 export interface JanazahWishes {
+  /** AP22 EA-11/12/14 structured wishes; see JanazahStructuredWishes. */
+  wishes?: JanazahStructuredWishes;
+  /** AP22 EA-13.1 burial decision; see BurialDecision. */
+  burial?: BurialDecision;
   fullName: string;
   birthDate: string;
   locationRegion: string;
   trustedContact: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   peopleToNotify: string;
   mosqueCommunity: string;
   additionalContacts: string;
   islamicBurialDesired: boolean | null;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   noUnnecessaryDelay: boolean | null;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   ghusl: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   preferredGhuslPersons: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   genderSpecificWishes: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   kafan: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   janazahPrayer: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   burialGermany: boolean | null;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   repatriation: "yes" | "no" | "unsure" | "";
   preferredCemetery: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   muslimGraveyard: boolean | null;
   familyGrave: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   burialCountryNotes: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   repatriationNotes: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   documentNotes: string;
   preferredMosque: string;
   preferredFuneralDirector: string;
   culturalExclusions: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   peopleToInclude: string;
   messageToFamily: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   obligationsNotes: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   debtsAmanahNotes: string;
+  /** @deprecated AP22 EA-11–14: first version, kept and shown as "Früher eingetragen"; never overwritten. */
   donationWishes: string;
   additionalWishes: string;
 }
 
+export type GhuslWasher = "team" | "same_gender_person" | "wife" | "husband" | "undecided";
+export type GhuslPresence = "team_only" | "trusted_helper" | "spouse" | "family_decides";
+export type KafanCloth = "provided" | "own_prepared";
+export type KafanScent = "camphor" | "musk" | "no_preference";
+
+/**
+ * AP22 EA-11.2: Ghusl and Kafan, structured, in one place (D-20, D-21). The Janazah assistant and the page
+ * "Ghusl & Kafan" edit the same data. Read through ghuslKafanStructured() (lib/vorsorge/ghusl-kafan-wishes.ts).
+ */
+export interface GhuslKafanStructured {
+  version: 1;
+  washer: GhuslWasher | "";
+  /** With "same_gender_person": who, from "Familie & Kontakte" or by name. */
+  washerPeople: PersonRef[];
+  presence: GhuslPresence[];
+  /** With "trusted_helper": who. */
+  presencePeople: PersonRef[];
+  cloth: KafanCloth | "";
+  /** With "own_prepared": where the cloth is kept. Checked, never a code. */
+  clothLocation: string;
+  scent: KafanScent | "";
+  /** "Weitere Hinweise zur Waschung" (optional, short). */
+  ghuslNotes: string;
+}
+
 export interface GhuslKafanWishes {
+  /** AP22 EA-11.2 structured wishes. */
+  wishes?: GhuslKafanStructured;
+  /** @deprecated AP22 EA-11.2: free text of the first version, shown as "Früher eingetragen". */
   whoMayBePresent: string;
+  /** @deprecated see whoMayBePresent */
   preferredGhuslTeam: string;
+  /** Now "Zusätzliche Wünsche zur Würde" below the fixed rules (same field, new label). */
   dignityBoundaries: string;
+  /** @deprecated see whoMayBePresent */
   spouseNote: string;
   familyFarewell: "yes" | "no" | "conditional" | "";
   familyFarewellConditions: string;
   notes: string;
 }
 
+/** @deprecated AP22 EA-13.1: the burial decision lives in janazahWishes.burial; these answers stay readable as "Früher eingetragen". */
 export interface BurialPreference {
   burialGermanyPreferred: boolean | null;
   repatriationPreferred: boolean | null;

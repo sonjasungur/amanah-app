@@ -51,17 +51,18 @@ export const careDirectiveFields: FieldConfig[] = [
 
 export { janazahFields } from "@/lib/modules/janazah-sections";
 
+/**
+ * Plain fields of "Ghusl & Kafan" that remain after AP22 EA-11.2. The page and the Janazah assistant use
+ * the structured editor (components/vorsorge/ghusl-kafan-editor.tsx); the free texts whoMayBePresent,
+ * preferredGhuslTeam and spouseNote are shown there as "Früher eingetragen".
+ */
 export const ghuslKafanFields: FieldConfig[] = [
-  // AP22 EA-01.3: the ⓘ help module with the existing Ghusl texts (lib/help/registry.ts).
-  { key: "whoMayBePresent", fieldHelp: "ghusl-anwesende", label: "Wer darf anwesend sein?", type: "textarea" },
-  { key: "preferredGhuslTeam", fieldHelp: "ghusl-waschung", label: "Bevorzugtes Ghusl-Team", type: "text" },
-  { key: "dignityBoundaries", fieldHelp: "ghusl-wuerde", label: "Würde / Schamgrenzen", type: "textarea" },
-  { key: "spouseNote", label: "Ehepartner-Hinweis", type: "textarea" },
-  { key: "familyFarewell", label: "Familie darf Abschied nehmen?", type: "select", options: [
+  { key: "dignityBoundaries", fieldHelp: "ghusl-wuerde", label: "Zusätzliche Wünsche zur Würde (optional)", type: "textarea" },
+  { key: "familyFarewell", label: "Darf meine Familie mich vor dem Schließen des Leichentuchs noch einmal sehen?", type: "select", options: [
     { value: "yes", label: "Ja" }, { value: "no", label: "Nein" }, { value: "conditional", label: "Unter Bedingungen" },
   ]},
   { key: "familyFarewellConditions", label: "Bedingungen", type: "textarea" },
-  { key: "notes", label: "Notizen", type: "textarea" },
+  { key: "notes", label: "Zusätzliche Hinweise", type: "textarea" },
 ];
 
 export const burialFields: FieldConfig[] = [

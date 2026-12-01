@@ -28,7 +28,7 @@ const SECTION_LABELS: Record<string, string> = {
 };
 
 /** Bookkeeping, no use to a reader. */
-const HIDDEN_FIELDS = new Set(["id", "schemaVersion", "reviewStatus", "currentStep", "index", "phase", "completedAt", "areaUpdatedAt", "flowStep", "flowPausedAt", "personLinks", "reviewedAt"]);
+const HIDDEN_FIELDS = new Set(["id", "version", "schemaVersion", "reviewStatus", "currentStep", "index", "phase", "completedAt", "areaUpdatedAt", "flowStep", "flowPausedAt", "personLinks", "reviewedAt"]);
 
 const FIELD_LABELS: Record<string, string> = {
   additionalContacts: "Weitere Kontakte", additionalWishes: "Weitere Wünsche", adoptedChildren: "Adoptierte Kinder", allergies: "Allergien",
@@ -59,6 +59,8 @@ const FIELD_LABELS: Record<string, string> = {
   stepchildren: "Stiefkinder", substitutePerson: "Ersatzperson", title: "Titel", trustedContact: "Vertrauensperson", type: "Art", value: "Wert", wantsIslamicDistribution: "Wunsch nach islamischer Verteilung", whatsappMessage: "WhatsApp-Nachricht", whoMayBePresent: "Wer dabei sein darf",
   whoSpeaksToDoctors: "Wer mit Ärzten spricht", wishes: "Wünsche",
   hasChildren: "Kinder vorhanden", expectedChild: "Erwartetes Kind", unclearParentage: "Kind außerhalb der Ehe oder ungeklärte Abstammung", missingRelative: "Verschollene Angehörige", otherSpecialCircumstances: "Weitere besondere Umstände",
+  // AP22 Welle 2 B: structured Janazah, Ghusl, Kafan and burial wishes.
+  washer: "Wer die Waschung übernehmen soll", washerPeople: "Personen für die Waschung", presence: "Wer bei der Waschung dabei sein soll", presencePeople: "Vertraute Person bei der Waschung", cloth: "Leichentuch", clothLocation: "Aufbewahrungsort des Leichentuchs", scent: "Duft", ghuslNotes: "Weitere Hinweise zur Waschung", delayPriority: "Wenn abgewogen werden muss", school: "Rechtsschule", prayerWishes: "Wünsche zum Totengebet", prayerLeader: "Wer das Gebet leiten soll", notifyPeople: "Personen, die informiert werden sollen", notifyGroups: "Gruppen, die informiert werden sollen", notifyWays: "Wie informiert werden soll", includePeople: "Personen, die einbezogen werden sollen", womenParticipation: "Teilnahme der Frauen", first: "Erster Wunsch", alternative: "Alternative", bundesland: "Bundesland", transport: "Transportart", criteria: "Entscheidungskriterien", familyGraveStatus: "Familiengrab", country: "Land", countryOther: "Anderes Land",
 };
 
 const VALUE_LABELS: Record<string, string> = { ...ASSET_TYPES, ...OWNERSHIP, ...MORTGAGE };

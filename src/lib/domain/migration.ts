@@ -6,6 +6,8 @@ import { sanitizeBequests } from "@/lib/testament/bequests";
 import { normalizeVorsorgeMeta } from "@/lib/vorsorge/meta";
 import { normalizePowerOfAttorney } from "@/lib/vorsorge/power-of-attorney";
 import { normalizeDigitalLegacy } from "@/lib/vorsorge/digital-legacy";
+import { normalizeGhuslKafan } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { normalizeJanazahWishes } from "@/lib/vorsorge/janazah-wishes";
 import { toIsoDate } from "@/lib/utils/date-input";
 
 /** Birth dates typed as TT.MM.JJJJ in earlier versions become ISO; anything else stays as typed. */
@@ -105,7 +107,9 @@ export function normalizeData(data: Partial<AmanahOrdnerData>): AmanahOrdnerData
     vorsorgeMeta: normalizeVorsorgeMeta(merged.vorsorgeMeta),
     userProfile: { ...merged.userProfile, birthDate: isoIfDate(merged.userProfile?.birthDate) },
     emergencyCard: { ...merged.emergencyCard, birthDate: isoIfDate(merged.emergencyCard?.birthDate) },
-    janazahWishes: { ...merged.janazahWishes, birthDate: isoIfDate(merged.janazahWishes?.birthDate) },
+    // AP22 EA-11–14: old free texts stay untouched; structured parts are cleaned if present.
+    janazahWishes: normalizeJanazahWishes({ ...merged.janazahWishes, birthDate: isoIfDate(merged.janazahWishes?.birthDate) }),
+    ghuslKafan: normalizeGhuslKafan(merged.ghuslKafan),
     checkProgress: normalizeCheckProgress(merged.checkProgress ?? defaultAmanahData.checkProgress),
   };
 }

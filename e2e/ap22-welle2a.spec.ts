@@ -111,7 +111,8 @@ test("EA-17.1: a wording help is taken into the letter with one click", async ({
 test("EA-01.3: the ⓘ help opens on Ghusl & Kafan and shows the review status", async ({ page }) => {
   await page.goto("/dashboard/ghusl-kafan");
   await page.waitForLoadState("networkidle");
-  const button = page.getByRole("button", { name: "Erklärung: Wer darf anwesend sein?" });
+  // AP22 Welle 2 B: the field is now the structured question "Wer soll bei der Waschung dabei sein?".
+  const button = page.getByRole("button", { name: "Erklärung: Wer soll bei der Waschung dabei sein?" });
   await expect(button).toHaveAttribute("aria-expanded", "false");
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");

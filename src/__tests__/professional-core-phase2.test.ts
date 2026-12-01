@@ -13,23 +13,24 @@ function read(rel: string): string {
 }
 
 describe("janazah-sections: structure", () => {
-  it("defines exactly 5 sections in the correct order", () => {
-    expect(janazahSections).toHaveLength(5);
+  it("defines exactly 6 sections in the correct order (AP22 Welle 2 B)", () => {
+    expect(janazahSections).toHaveLength(6);
     expect(janazahSections.map((s) => s.id)).toEqual([
       "grunddaten",
       "benachrichtigung",
-      "ghusl-janazah",
+      "ghusl-kafan",
+      "gebet",
       "beisetzung",
       "persoenlich",
     ]);
   });
 
-  it("each section has id, title, description and fields", () => {
+  it("each section has id, title, description and fields or a structured editor", () => {
     for (const section of janazahSections) {
       expect(section.id).toBeTruthy();
       expect(section.title).toBeTruthy();
       expect(section.description).toBeTruthy();
-      expect(section.fields.length).toBeGreaterThan(0);
+      expect(section.fields.length > 0 || Boolean(section.editor)).toBe(true);
     }
   });
 });

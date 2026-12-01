@@ -1,6 +1,7 @@
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData, DocumentType, VorsorgeAreaId } from "@/lib/domain/types";
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
+import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
 
 /**
  * The six areas of the guided Vorsorge. A status only says whether the person entered the core
@@ -127,7 +128,7 @@ export const VORSORGE_AREAS: readonly VorsorgeArea[] = [
           d.janazahWishes.burialGermany !== null || d.janazahWishes.repatriation !== "" || filled(d.burialPreference.cityPlz),
       },
     ],
-    optional: [{ label: "Wünsche zu Ghusl und Kafan", done: (d) => filled(d.ghuslKafan.whoMayBePresent) }],
+    optional: [{ label: "Wünsche zu Ghusl und Kafan", done: (d) => hasGhuslKafanContent(d) }],
   },
   {
     id: "dokumente",

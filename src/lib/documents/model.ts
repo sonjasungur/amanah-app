@@ -5,6 +5,9 @@ import { DOCUMENT_CHECKLIST, DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/docum
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
+import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
+import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -422,18 +425,19 @@ export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {
 /** Sections of the Janazah wishes that hold the person's own entries. */
 function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
   const j = data.janazahWishes;
-  const g = data.ghuslKafan;
+  const w = janazahStructured(j);
   const b = data.burialPreference;
   return [
-    section("Das Wichtigste zuerst", [rows([["Name", docValue(j.fullName)], ["Islamische Bestattung gewünscht", docValue(j.islamicBurialDesired)], ["Ohne unnötige Verzögerung", docValue(j.noUnnecessaryDelay)], ["Region", docValue(j.locationRegion)]])], { icon: "info" }),
+    section("Das Wichtigste zuerst", [rows([["Name", docValue(j.fullName)], ["Bestattung nach islamischen Regeln", j.islamicBurialDesired === true ? "Ja, ausdrücklich gewünscht" : docValue(j.islamicBurialDesired)], ["Wenn abgewogen werden muss", w.delayPriority ? DELAY_LABELS[w.delayPriority] : null], ["Region", docValue(j.locationRegion)]])], { icon: "info" }),
     section("Wen die Familie ansprechen soll", [
       contacts([textContact(j.trustedContact, "Vertrauensperson für die Janazah"), textContact(j.preferredMosque || j.mosqueCommunity, "Moschee oder Gemeinde"), textContact(j.preferredFuneralDirector, "Bestatter"), textContact(b.contactPerson, "Ansprechperson für die Beisetzung")]),
-      rows([["Bitte informieren", docValue(j.peopleToNotify)], ["Weitere Kontakte", docValue(j.additionalContacts)]]),
+      // AP22 EA-12.1 / D-08: people from "Familie & Kontakte"; the old text follows as "früher eingetragen".
+      rows([...janazahEditorRows(data, "notify"), ["Weitere Kontakte", docValue(j.additionalContacts)]]),
     ], { icon: "people" }),
-    section("Ghusl und Kafan", [
-      rows([["Ghusl", docValue(j.ghusl)], ["Bevorzugte Personen", docValue(j.preferredGhuslPersons) ?? docValue(g.preferredGhuslTeam)], ["Wünsche zu Frauen und Männern", docValue(j.genderSpecificWishes)], ["Wer anwesend sein darf", docValue(g.whoMayBePresent)], ["Würde und Privatsphäre", docValue(g.dignityBoundaries)], ["Kafan", docValue(j.kafan)], ["Abschied der Familie", enumValue(g.familyFarewell, YES_NO_UNSURE)], ["Bedingungen", docValue(g.familyFarewellConditions)]]),
-    ], { icon: "water" }),
-    section("Janazah-Gebet", [rows([["Wunsch zum Gebet", docValue(j.janazahPrayer)], ["Moschee", docValue(j.preferredMosque)], ["Dabei sein sollen", docValue(j.peopleToInclude)]])], { icon: "prayer" }),
+    // AP22 EA-11.2: one place for Ghusl and Kafan (D-20, D-21); old texts of both former places follow.
+    section("Ghusl und Kafan", [rows(janazahEditorRows(data, "ghuslKafan"))], { icon: "water" }),
+    // The first two prayer rows (confirmation, priority) already stand in "Das Wichtigste zuerst".
+    section("Janazah-Gebet", [rows(janazahEditorRows(data, "prayer").slice(2))], { icon: "prayer" }),
     section("Bestattung oder Überführung", [
       rows([["Beisetzung in Deutschland", docValue(j.burialGermany)], ["Überführung", enumValue(j.repatriation, YES_NO_UNSURE)], ["Friedhof", docValue(j.preferredCemetery)], ["Muslimisches Gräberfeld", docValue(j.muslimGraveyard)], ["Familiengrab", docValue(j.familyGrave)], ["Ort / PLZ", docValue(b.cityPlz)], ["Hinweise zum Land", docValue(j.burialCountryNotes)], ["Hinweise zur Überführung", docValue(j.repatriationNotes)], ["Unterlagen", docValue(j.documentNotes)]]),
     ], { icon: "place" }),
@@ -454,7 +458,8 @@ function janazahSteps(data: AmanahOrdnerData): DocSection | null {
   items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." });
   items.push(mosque ? { title: `Moschee informieren: ${mosque}`, detail: "Waschung und Janazah-Gebet absprechen." } : { title: "Eine Moschee oder Gemeinde informieren", detail: "Waschung und Janazah-Gebet absprechen." });
   if (j.repatriation === "yes") items.push({ title: "Überführung ansprechen", detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || "Der Bestatter kennt Ablauf und Unterlagen." });
-  if (docValue(j.peopleToNotify)) items.push({ title: "Diese Menschen benachrichtigen", detail: j.peopleToNotify.trim() });
+  const notify = [...personRefNames(janazahStructured(j).notifyPeople, data.familyMembers), docValue(j.peopleToNotify)].filter(Boolean).join(" · ");
+  if (notify) items.push({ title: "Diese Menschen benachrichtigen", detail: notify });
   return { title: "Nächste Schritte für die Familie", icon: "steps", note: "Eine Orientierung aus meinen Angaben. Fristen und Formalitäten klärt der Bestatter.", blocks: [{ kind: "steps", items }] };
 }
 

@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { ModuleForm } from "@/components/modules/module-form";
 import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
+import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
+import { JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
+import type { JanazahEditor } from "@/lib/modules/janazah-sections";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getJanazahSections, graveNameSuggestion, janazahSections, visibleJanazahFields } from "@/lib/modules/janazah-sections";
@@ -45,7 +48,8 @@ function isSectionComplete(
   const criticalFieldsBySection: Record<string, string[]> = {
     grunddaten: ["fullName", "trustedContact"],
     benachrichtigung: [],
-    "ghusl-janazah": ["islamicBurialDesired"],
+    "ghusl-kafan": [],
+    gebet: ["islamicBurialDesired"],
     beisetzung: [],
     persoenlich: [],
   };
@@ -61,6 +65,20 @@ function getInitialStep(values: Record<string, unknown>): number {
     if (!isSectionComplete(janazahSections[i].id, values)) return i;
   }
   return 0;
+}
+
+/** AP22 EA-11–13: structured editors; they write to the same data as the pages "Ghusl & Kafan" and "Bestattung". */
+function StepEditor({ editor }: { editor: JanazahEditor }) {
+  switch (editor) {
+    case "notify":
+      return <JanazahNotifyEditor />;
+    case "ghuslKafan":
+      return <GhuslKafanEditor />;
+    case "prayer":
+      return <JanazahPrayerEditor />;
+    default:
+      return null;
+  }
 }
 
 interface JanazahGuidedFlowProps {
@@ -208,24 +226,12 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
               </Button>
             </div>
           )}
-          {section.fields.some((f) => f.key === "preferredMosque") &&
-            !String(values.preferredMosque ?? "").trim() &&
-            String(values.mosqueCommunity ?? "").trim() !== "" && (
-              <div className="mb-5 rounded-xl border border-border bg-accent-soft px-4 py-3 text-sm" data-testid="janazah-mosque-takeover">
-                <p className="text-foreground">
-                  Früher eingetragen: <span className="font-semibold">{String(values.mosqueCommunity)}</span>
-                </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="mt-2"
-                  onClick={() => handleChange("preferredMosque", String(values.mosqueCommunity).trim())}
-                >
-                  Als Moschee oder Gemeinde übernehmen
-                </Button>
-              </div>
-            )}
+          {section.editor && section.editor !== "notify" && <StepEditor editor={section.editor} />}
+          {section.editor === "notify" && (
+            <div className="mb-6">
+              <StepEditor editor="notify" />
+            </div>
+          )}
           <ModuleForm
             section="janazahWishes"
             fields={section.fields}

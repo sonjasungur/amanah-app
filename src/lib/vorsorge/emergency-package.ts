@@ -4,6 +4,7 @@ import { ASSET_TYPES } from "@/lib/testament/asset-labels";
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 
 /**
@@ -121,18 +122,19 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
     case "janazah": {
       const j = data.janazahWishes;
       const repatriation = { yes: "Ja", no: "Nein", unsure: "Noch unsicher", "": "" }[j.repatriation];
+      // AP22 EA-11/12: structured wishes first, old answers as "früher eingetragen" (nothing entered disappears).
+      const prayer = janazahEditorRows(data, "prayer");
       return rows([
-        ["Islamische Bestattung gewünscht", yesNo(j.islamicBurialDesired)],
-        ["Ohne unnötige Verzögerung", yesNo(j.noUnnecessaryDelay)],
+        ...prayer.slice(0, 2),
         ["Vertrauensperson", j.trustedContact],
         ["Moschee", j.preferredMosque || j.mosqueCommunity],
         ["Bestatter", j.preferredFuneralDirector || card.preferredFuneralDirector],
         ["Beisetzung in Deutschland", yesNo(j.burialGermany)],
         ["Überführung", repatriation],
         ["Friedhof", j.preferredCemetery],
-        ["Wer bei der Waschung dabei sein darf", data.ghuslKafan.whoMayBePresent],
-        ["Ghusl", j.ghusl],
-        ["Wer informiert werden soll", j.peopleToNotify],
+        ...janazahEditorRows(data, "ghuslKafan"),
+        ...prayer.slice(2).filter(([label]) => label !== "Moschee oder Gemeinde"),
+        ...janazahEditorRows(data, "notify"),
       ]);
     }
     case "nachricht":

@@ -1,11 +1,15 @@
 import type { FieldConfig } from "@/components/modules/module-form";
 import { t, type Locale } from "@/lib/i18n/translations";
 
+/** Structured editors (AP22 EA-11–13) shown in a step in addition to the plain fields. */
+export type JanazahEditor = "notify" | "ghuslKafan" | "prayer" | "burial";
+
 export interface JanazahSection {
   id: string;
   title: string;
   description: string;
   fields: FieldConfig[];
+  editor?: JanazahEditor;
 }
 
 export function getJanazahSections(locale: string): JanazahSection[] {
@@ -33,8 +37,9 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       id: "benachrichtigung",
       title: t(loc, "janazah.section.benachrichtigung.title"),
       description: t(loc, "janazah.section.benachrichtigung.desc"),
+      // AP22 EA-12.1 / D-08: people to notify come from "Familie & Kontakte" (editor); the old text stays as "Früher eingetragen".
+      editor: "notify",
       fields: [
-        { key: "peopleToNotify", label: t(loc, "janazah.field.peopleToNotify"), type: "textarea", testId: "janazah-peopleToNotify" },
         // AP22 EA-12.2: merged into "preferredMosque". Shown only while an earlier entry differs from it, so no value is lost.
         { key: "mosqueCommunity", label: t(loc, "janazah.field.mosqueCommunity.legacy"), helpText: t(loc, "janazah.field.mosqueCommunity.legacyHelp"), type: "text", testId: "janazah-mosqueCommunity", showWhenLegacyDiffers: "preferredMosque" },
         { key: "preferredFuneralDirector", help: "moschee-bestatter", label: t(loc, "janazah.field.preferredFuneralDirector"), type: "text", testId: "janazah-preferredFuneralDirector" },
@@ -42,19 +47,20 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       ],
     },
     {
-      id: "ghusl-janazah",
-      title: t(loc, "janazah.section.ghuslJanazah.title"),
-      description: t(loc, "janazah.section.ghuslJanazah.desc"),
-      fields: [
-        { key: "islamicBurialDesired", label: t(loc, "janazah.field.islamicBurialDesired"), type: "boolean", testId: "janazah-islamicBurialDesired" },
-        { key: "noUnnecessaryDelay", label: t(loc, "janazah.field.noUnnecessaryDelay"), type: "boolean", testId: "janazah-noUnnecessaryDelay" },
-        { key: "ghusl", help: "ghusl", label: t(loc, "janazah.field.ghusl"), type: "textarea", testId: "janazah-ghusl" },
-        { key: "preferredGhuslPersons", help: "ghusl-personen", label: t(loc, "janazah.field.preferredGhuslPersons"), type: "text", testId: "janazah-preferredGhuslPersons" },
-        { key: "genderSpecificWishes", help: "ghusl-personen", label: t(loc, "janazah.field.genderSpecificWishes"), type: "textarea", testId: "janazah-genderSpecificWishes" },
-        { key: "kafan", help: "kafan", label: t(loc, "janazah.field.kafan"), type: "textarea", testId: "janazah-kafan" },
-        { key: "janazahPrayer", help: "janazah-gebet", label: t(loc, "janazah.field.janazahPrayer"), type: "textarea", testId: "janazah-janazahPrayer" },
-        { key: "preferredMosque", help: "moschee-bestatter", label: t(loc, "janazah.field.preferredMosque"), type: "text", testId: "janazah-preferredMosque" },
-      ],
+      // AP22 EA-11.2: Ghusl and Kafan in one place (D-20, D-21), shared with the page "Ghusl & Kafan".
+      id: "ghusl-kafan",
+      title: t(loc, "janazah.section.ghuslKafan.title"),
+      description: t(loc, "janazah.section.ghuslKafan.desc"),
+      editor: "ghuslKafan",
+      fields: [],
+    },
+    {
+      // AP22 EA-11/12/14: prayer, priority, legal school, mosque (one field) and the women of the family.
+      id: "gebet",
+      title: t(loc, "janazah.section.gebet.title"),
+      description: t(loc, "janazah.section.gebet.desc"),
+      editor: "prayer",
+      fields: [],
     },
     {
       id: "beisetzung",
@@ -86,7 +92,7 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       title: t(loc, "janazah.section.persoenlich.title"),
       description: t(loc, "janazah.section.persoenlich.desc"),
       fields: [
-        { key: "peopleToInclude", label: t(loc, "janazah.field.peopleToInclude"), type: "textarea", testId: "janazah-peopleToInclude" },
+        // "peopleToInclude" is chosen from contacts in the prayer step now (AP22 EA-14.2); the old text stays visible there.
         { key: "messageToFamily", label: t(loc, "janazah.field.messageToFamily"), type: "textarea", testId: "janazah-messageToFamily" },
         { key: "obligationsNotes", label: t(loc, "janazah.field.obligationsNotes"), type: "textarea", testId: "janazah-obligationsNotes" },
         { key: "debtsAmanahNotes", help: "schulden-amanah", label: t(loc, "janazah.field.debtsAmanahNotes"), type: "textarea", testId: "janazah-debtsAmanahNotes" },
