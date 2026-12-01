@@ -68,6 +68,9 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
         "src/app/wissen/redaktion/page.tsx",
         "src/components/knowledge/zentrum/centre-ui.tsx",
         "src/modules/islamic-knowledge/legacy-overview.ts",
+        // Fast Track Strang C: field help article links and the context links from the forms (both server only).
+        "src/lib/help/registry.ts",
+        "src/lib/knowledge/context-links.ts",
       ].sort(),
     );
     for (const f of importers) {

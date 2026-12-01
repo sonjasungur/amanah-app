@@ -1,5 +1,5 @@
 import { HADITH_COLLECTION_LABELS, SOURCE_LEVEL_LABELS, allSources, fullArticleReviewsComplete, requiredFullArticleReviews, sourceLevelCounts, type FullArticle, type SourceLevel } from "./index";
-import { FULL_ARTICLES } from "./index";
+import { ENTRY_ARTICLE, FULL_ARTICLES } from "./index";
 import { getCentreArticle, getRubric } from "./rubrics";
 import { STATUS_LABELS } from "../workflow";
 
@@ -98,12 +98,17 @@ export function relatedTopics(a: FullArticle, limit = 4): FullArticle[] {
 // EA-05.3: search over titles, texts and sources. Runs on the server (GET form), no external service.
 // ---------------------------------------------------------------------------------------------------------------
 
-/** Lower case, without diacritics and without the transliteration marks ʿ ʾ ' ’, so "Wasiyya" finds "Waṣiyya". */
+/**
+ * Lower case, without diacritics and without the transliteration marks ʿ ʾ ' ’, so "Wasiyya" finds "Waṣiyya".
+ * Arabic: without vowel signs, tatweel and with plain alif, so "الموت" finds "ٱلْمَوْتِ".
+ */
 export function normaliseSearch(t: string): string {
   return t
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+    .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
     .replace(/[ʿʾ'’`´]/g, "")
     .replace(/ß/g, "ss")
     .replace(/\s+/g, " ")
@@ -121,8 +126,15 @@ export interface CentreSearchHit {
 
 function sourceTexts(a: FullArticle): string[] {
   return [
-    ...a.sources.quran.flatMap((q) => [`Qurʾān ${q.surah}:${q.ayah}`, `Sure ${q.surah} Vers ${q.ayah}`, q.germanVerbatim]),
-    ...a.sources.hadith.flatMap((h) => [`${HADITH_COLLECTION_LABELS[h.collection]} ${h.number}`, `${h.collection} ${h.number}`, h.narrator, h.summary, h.germanRendering ?? ""]),
+    ...a.sources.quran.flatMap((q) => [`Qurʾān ${q.surah}:${q.ayah}`, `Sure ${q.surah} Vers ${q.ayah}`, q.germanVerbatim, q.arabic ?? ""]),
+    ...a.sources.hadith.flatMap((h) => [
+      `${HADITH_COLLECTION_LABELS[h.collection]} ${h.number}`,
+      `${h.collection} ${h.number}`,
+      h.narrator,
+      h.summary,
+      h.germanRendering ?? "",
+      h.arabicExcerpt ?? "",
+    ]),
     ...a.sources.tafsir.flatMap((t) => [`Tafsīr Ibn Kaṯīr ${t.surah}:${t.ayah}`, t.summary]),
     ...(a.sources.fatwa ?? []).flatMap((f) => [f.author, f.work, f.question, f.summary]),
     ...a.sources.law.map((l) => l.title),
@@ -151,7 +163,10 @@ function snippetOf(text: string, terms: string[]): string {
   return `${start > 0 ? "… " : ""}${cut}${start + 200 < plain.length ? " …" : ""}`;
 }
 
-export function searchCentre(query: string, articles: readonly FullArticle[] = FULL_ARTICLES): CentreSearchHit[] {
+/** Every article the centre shows: the 33 articles and the entry page. */
+export const SEARCHABLE_ARTICLES: readonly FullArticle[] = ENTRY_ARTICLE ? [...FULL_ARTICLES, ENTRY_ARTICLE] : FULL_ARTICLES;
+
+export function searchCentre(query: string, articles: readonly FullArticle[] = SEARCHABLE_ARTICLES): CentreSearchHit[] {
   const terms = normaliseSearch(query)
     .split(" ")
     .filter((t) => t.length >= 2);

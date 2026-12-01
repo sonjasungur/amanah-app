@@ -144,12 +144,13 @@ describe("EA-05.7: editorial overview", () => {
     const links = container.querySelectorAll('[data-testid="customer-view-link"]');
     expect(links.length).toBe(33);
     for (const l of links) expect(l.getAttribute("href")).toMatch(/^\/wissen\/zentrum\/artikel\//);
-    expect(container.querySelector('[data-testid="centre-count"]')?.textContent).toContain("33 Beiträge im Wissenszentrum");
+    expect(container.querySelector('[data-testid="centre-count"]')?.textContent).toContain("Bestand: 33 Beiträge im Wissenszentrum");
+    // Fast Track Strang C (EA-05.7 rest): the older catalog is archive, not stock, grouped by successor.
     const legacy = container.querySelector('[data-testid="legacy-catalog"]')!;
-    expect(legacy.textContent).toContain("Älterer Katalog (wird abgelöst) – 44 Einträge");
+    expect(legacy.textContent).toContain("Archiv: älterer Katalog (44 Einträge, nicht Bestand)");
     expect(legacy.querySelectorAll('[data-testid="legacy-entry"]').length).toBe(44);
     expect(legacy.querySelectorAll('[data-testid="legacy-replaced-by"]').length).toBeGreaterThan(10);
-    expect(legacy.querySelectorAll('[data-testid="legacy-duplicate"]').length).toBeGreaterThan(5);
+    expect(legacy.querySelectorAll('[data-testid="archive-group"]').length).toBeGreaterThan(5);
     // No empty heading for an area without catalog entries (F. Akhira).
     expect(legacy.textContent).not.toContain("F. ");
     previewOff();

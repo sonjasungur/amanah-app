@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { getCentreArticle, getRubric, relatedFatwaAnswers } from "@/modules/islamic-knowledge/full-articles/rubrics";
-import { relatedTopics } from "@/modules/islamic-knowledge/full-articles/centre";
+import { centreReviewState, relatedTopics } from "@/modules/islamic-knowledge/full-articles/centre";
 import { ArrowLeft } from "lucide-react";
 import { ArticleBody, OpenQuestions, SourceList, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -20,6 +20,8 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
   const rubric = article.rubric ? getRubric(article.rubric) : undefined;
   const fatwas = relatedFatwaAnswers(article.id);
   const related = relatedTopics(article);
+  // EA-05.6/C5: contested statements are marked as unreviewed until the article is reviewed as a whole.
+  const reviewed = centreReviewState(article).stage === "geprueft";
   return (
     <div className="wz min-h-screen" data-testid="centre-article" lang="de">
       {/* Night-blue head, then a white reading column of about 70 characters; gold only as accent. */}
@@ -47,13 +49,20 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
           {article.differingOpinions && (
             <section className="wz-card rounded-2xl p-5 sm:p-6" data-testid="differing-opinions">
               <h2 className="wz-serif text-[1.35rem] text-[var(--wz-green)] mb-2">Unterschiedliche Auffassungen im Überblick</h2>
-              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--wz-gold-text)] mb-1.5">Zusammenfassung der Redaktion</p>
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--wz-gold-text)] mb-1.5" data-testid="differing-opinions-label">
+                Zusammenfassung der Redaktion{reviewed ? "" : " · nicht fachlich geprüft"}
+              </p>
               <p>{article.differingOpinions}</p>
             </section>
           )}
           {fatwas.length > 0 && (
             <section className="wz-card rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 !border-l-[var(--wz-gold)]" data-testid="related-fatwas">
               <h2 className="wz-serif text-[1.35rem] text-[var(--wz-green)]">Fatwas und Gelehrtenantworten zu diesem Thema</h2>
+              {!reviewed && (
+                <p className="text-sm text-[var(--wz-muted)]" data-testid="related-fatwas-note">
+                  Wiedergegeben zur Orientierung, nicht als Empfehlung der Redaktion; die fachliche Prüfung steht aus.
+                </p>
+              )}
               <ul className="space-y-2">
                 {fatwas.map((f) => (
                   <li key={f.question}>

@@ -25,6 +25,10 @@ const FORBIDDEN = [
   "lib/knowledge/patientenverfuegung.ts",
   // AP22 EA-01.3: field help texts are served by /api/help/[id], never bundled.
   "lib/help/registry.ts",
+  // Fast Track Strang C: the research files behind the help texts and the server-side context links.
+  "lib/help/content/",
+  "lib/knowledge/context-links.ts",
+  "modules/islamic-knowledge/legacy-overview.ts",
 ];
 
 const walk = (dir: string): string[] =>
