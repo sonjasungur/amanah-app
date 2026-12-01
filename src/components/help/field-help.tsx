@@ -54,7 +54,7 @@ function AreaTags({ areas }: { areas?: HelpArea[] }) {
   return (
     <>
       {areas.map((a) => (
-        <span key={a} className="ml-1 inline-block rounded border border-foreground/40 px-1.5 text-[0.7rem] font-semibold text-foreground" data-testid={`field-help-tag-${a}`}>
+        <span key={a} className="ml-1 inline-block rounded border border-foreground/40 px-1.5 text-xs font-semibold text-foreground" data-testid={`field-help-tag-${a}`}>
           {AREA_LABEL[a]}
         </span>
       ))}
@@ -135,7 +135,7 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
               {/* One help system, two roles: ⓘ = explanation with sources; "?" = neutral fill-in help only. */}
               <span className="block text-xs text-muted" data-testid="field-help-role">Erklärung mit Quellen</span>
             </span>
-            <button type="button" aria-label="Erklärung schließen" className="text-muted hover:text-foreground" onClick={close}>
+            <button type="button" aria-label="Erklärung schließen" className="inline-grid h-7 w-7 place-items-center rounded-full text-muted hover:text-foreground" onClick={close}>
               <X size={16} aria-hidden />
             </button>
           </span>
@@ -155,7 +155,9 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
               <Part title="Was du entscheidest" testId="field-help-entscheidung" areas={help.teilBereiche?.entscheidung}>{help.entscheidung}</Part>
               {help.beispiele && help.beispiele.length > 0 && (
                 <span className="mt-2 block" data-testid="field-help-beispiele">
-                  <b>Beispiele:</b>
+                  <b>Beispiele</b>
+                  <AreaTags areas={help.teilBereiche?.beispiele} />
+                  <b>:</b>
                   {help.beispiele.map((b) => (
                     <span key={b} className="mt-1 block pl-3 italic">
                       {b}
@@ -174,7 +176,9 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
               )}
               {help.quellen.length > 0 && (
                 <span className="mt-2 block" data-testid="field-help-quellen">
-                  <b>Quellen:</b>
+                  <b>Quellen</b>
+                  <AreaTags areas={help.teilBereiche?.quellen} />
+                  <b>:</b>
                   <span className="mt-1 block space-y-1">
                     {help.quellen.map((q) => (
                       <SourceLine key={q.text} q={q} />

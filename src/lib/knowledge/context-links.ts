@@ -4,6 +4,7 @@ import { isFieldHelpId } from "@/lib/help/types";
 import { getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { successorForLegacy } from "@/modules/islamic-knowledge/legacy-overview";
 import { isEditoriallyReleased } from "@/modules/islamic-knowledge/full-articles/release";
+import { visibleCentreArticle } from "@/modules/islamic-knowledge/full-articles/access";
 
 /**
  * AP22 EA-05.8: the knowledge-centre article that fits a form field or a topic, for links from the planning forms.
@@ -54,6 +55,10 @@ export function knowledgeLinkFor(fieldOrTopicId: string, options: { preview?: bo
   const article = articleId ? getCentreArticle(articleId) : undefined;
   if (!article) return null;
   // Owner decision 01.12.2026: outside the preview only an editorially released article (it opens there too).
-  if (!(options.preview ?? isKnowledgePreviewEnabled()) && !isEditoriallyReleased(article)) return null;
-  return { href: `/wissen/zentrum/artikel/${article.id}`, title: article.readerQuestion ?? article.title, articleId: article.id };
+  const preview = options.preview ?? isKnowledgePreviewEnabled();
+  if (!preview && !isEditoriallyReleased(article)) return null;
+  // Fable N4: the title from the visible form, so an unreleased reader question is never used as link text.
+  const visible = visibleCentreArticle(article.id, preview);
+  if (!visible) return null;
+  return { href: `/wissen/zentrum/artikel/${article.id}`, title: visible.readerQuestion ?? visible.title, articleId: article.id };
 }

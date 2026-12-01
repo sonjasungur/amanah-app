@@ -113,6 +113,14 @@ if (mode === "public-release") {
   }
 }
 
+{
+  // Fable Strang C M1: the same content check as in deploy-preflight.sh.
+  const { spawnSync } = await import("node:child_process");
+  const res = spawnSync("node", [join(root, "scripts/validate-islamic-release.mjs")], { encoding: "utf8" });
+  if (res.status === 0) ok("Islamische Inhaltsfreigabe: Inhaltsprüfung ohne Befund");
+  else fail(`Islamische Inhaltsfreigabe: ${(res.stderr || res.stdout).trim()}`);
+}
+
 // Owner decision 01.12.2026: editorial release of Islamic content after the internal source checks (Opus, Fable).
 // Agents prepare src/lib/release/islamische-inhalte.json with aktiv=false; any active entry needs both reports and
 // the owner's documented entry "religion-redaktionell" in docs/release/freigaben.json. Checked in every mode.

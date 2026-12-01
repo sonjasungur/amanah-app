@@ -72,6 +72,8 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
         // Fast Track Strang C: field help article links and the context links from the forms (both server only).
         "src/lib/help/registry.ts",
         "src/lib/knowledge/context-links.ts",
+        // Fable Strang C H3: subject areas derived from the delivered content (types only, server only).
+        "src/lib/release/derive-areas.ts",
       ].sort(),
     );
     for (const f of importers) {

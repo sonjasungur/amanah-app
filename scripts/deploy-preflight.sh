@@ -61,6 +61,12 @@ if [[ -f "$ENV_FILE" ]]; then
     else
       fail "production env validation failed"
     fi
+    # Fable Strang C M1: content check of the editorial release of Islamic content (hash, subject areas, hard blocks).
+    if node scripts/validate-islamic-release.mjs; then
+      pass "islamic content release check passed"
+    else
+      fail "islamic content release check failed"
+    fi
   else
     echo "⚠ node not installed — using bash env checks"
     [[ -n "${DATABASE_URL:-}" ]] && pass "DATABASE_URL set" || fail "DATABASE_URL missing"

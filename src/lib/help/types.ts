@@ -90,7 +90,7 @@ export interface FieldHelpView {
    * Fable 1-M3 (EA-01.4): which subject area each delivered part belongs to, so religious, medical and legal
    * statements are told apart per part, not only by a note at the end of the box.
    */
-  teilBereiche?: Partial<Record<"begriff" | "vorgabe" | "auffassungen" | "spielraum" | "entscheidung" | "fachauskunft" | "hinweis", HelpArea[]>>;
+  teilBereiche?: Partial<Record<"begriff" | "vorgabe" | "auffassungen" | "spielraum" | "entscheidung" | "fachauskunft" | "hinweis" | "beispiele" | "quellen", HelpArea[]>>;
   pruefstatus: FieldHelpReview;
   /** True when parts are withheld until review. */
   restricted: boolean;

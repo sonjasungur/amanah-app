@@ -8,7 +8,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import janazahResearch from "@/lib/help/content/hilfetexte-janazah.json";
 import krankheitResearch from "@/lib/help/content/hilfetexte-krankheit.json";
-import { allFieldHelpEntries, allResearchFieldHelp, getFieldHelp, HELP_TEXT_VERSION, isHelpReleased, parseFieldHelpFile, toFieldHelpView } from "@/lib/help/registry";
+import { allFieldHelpEntries, allResearchFieldHelp, getFieldHelp, HELP_TEXT_VERSION, isHelpReleased, parseFieldHelpFile, sourceCheckIssues, toFieldHelpView } from "@/lib/help/registry";
+import { detectAreas } from "@/lib/release/content-areas";
 import sourceCheck from "@/lib/help/content/korrekturen-quellenpruefung-20261201.json";
 import { ALL_FIELD_HELP_IDS, HELP_FIELD_IDS, HELP_FIELD_INFO, isFieldHelpId } from "@/lib/help/types";
 import { knowledgeArticleIdFor, knowledgeLinkFor, TOPIC_ARTICLES } from "@/lib/knowledge/context-links";
@@ -545,7 +546,8 @@ describe("Opus source check (owner decision 01.12.2026): corrections, withheld s
     const { AkhiraSection } = await import("@/components/marketing/akhira-section");
     const home = render(<AkhiraSection />).container.textContent ?? "";
     for (const t of ["Nützliches Wissen als gute Tat", "welche guten Taten nach dir weiterwirken"]) expect(home).not.toContain(t);
-    expect(home.match(/Ṣaḥīḥ Muslim 1631/g)?.length).toBe(2);
+    // Fable Strang C H1: the sourced wording only after release (gate "startseite-akhira").
+    expect(home).not.toContain("Muslim 1631");
   });
 
   it("help texts: a release opens the full text only for the released version", () => {
@@ -584,7 +586,7 @@ describe("Opus source check: older stock withheld, release check in validate-rel
     for (const id of HELP_FIELD_IDS) {
       const r = list.inhalte.find((x) => x.id === id)!;
       const areas = getFieldHelp(id).bereiche.map((b) => ({ islamisch: "religion", medizinisch: "medizin", rechtlich: "recht" })[b]);
-      expect([...r.fachgebiete].sort(), id).toEqual([...areas].sort());
+      for (const a of areas) expect(r.fachgebiete, id).toContain(a);
     }
     const src = readFileSync("scripts/validate-release.mjs", "utf8");
     expect(src).toContain('const AREA_ENTRY = { religion: "religion-redaktionell", medizin: "medizin", recht: "recht" }');
@@ -609,10 +611,10 @@ describe("Opus source check: older stock withheld, release check in validate-rel
 
   it("1-M3/1-N1: each part names its subject area; one help system with two clearly separated roles", async () => {
     const view = toFieldHelpView(getFieldHelp("medicalWishes.whoSpeaksToDoctors"), { preview: true, availableArticles: new Set() });
-    expect(view.teilBereiche?.entscheidung).toEqual(["rechtlich"]);
+    expect(view.teilBereiche?.entscheidung).toContain("rechtlich");
     const vent = toFieldHelpView(getFieldHelp("medicalWishes.ventilation"), { preview: true, availableArticles: new Set() });
     expect(vent.teilBereiche?.begriff).toContain("medizinisch");
-    if (vent.vorgabe) expect(vent.teilBereiche?.vorgabe).toEqual(["islamisch"]);
+    if (vent.vorgabe) expect(vent.teilBereiche?.vorgabe).toContain("islamisch");
     // Without the preview no part and no area per part is sent.
     expect(toFieldHelpView(getFieldHelp("medicalWishes.ventilation"), { preview: false, availableArticles: new Set() }).teilBereiche).toBeUndefined();
     const { FieldHelp, clearFieldHelpCache } = await import("@/components/help/field-help");
@@ -636,5 +638,153 @@ describe("Opus source check: older stock withheld, release check in validate-rel
     const src = readFileSync("scripts/validate-release.mjs", "utf8");
     expect(src).toContain("src/lib/release/islamische-inhalte.json");
     expect(src).toContain('f.id === "religion-redaktionell"');
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+describe("Fable code review Strang C (H1–H4, M1–M6, N1–N6)", () => {
+  const ALL = { religion: true, medizin: true, recht: true };
+  const fullRelease = (a: (typeof FULL_ARTICLES)[number]) => ({
+    id: a.id,
+    art: "artikel" as const,
+    version: a.version,
+    hash: articleContentHash(a),
+    teile: Object.fromEntries(statementsOf(a).map((x) => [x.id, contentHash(x.value)])),
+    pruefung: "redaktionell_quellengeprueft" as const,
+    opusBericht: "o",
+    fableBericht: "f",
+    datum: "2026-12-02",
+    aktiv: true,
+  });
+
+  it("H1: without release the home page carries neither sourced statement, only the neutral wording", async () => {
+    const { AkhiraSection } = await import("@/components/marketing/akhira-section");
+    const html = render(<AkhiraSection />).container.innerHTML;
+    for (const t of ["Muslim 1631", "nach dem Tod weiterwirkt", "deren Lohn", "Nützliches Wissen als gute Tat"]) expect(html).not.toContain(t);
+    expect(html).toContain("Was Sadaqa Jariya ist.");
+  });
+
+  it("H2: no worked case is ever public – kind beispiel, money with shares, the named paragraphs", () => {
+    for (const a of [...FULL_ARTICLES, ENTRY_ARTICLE!]) {
+      const pub = publicArticle(a, [fullRelease(a)], ALL);
+      for (const p of pub.sections.flatMap((s) => s.paragraphs)) {
+        expect(p.kind, `${a.id}: ${p.text.slice(0, 50)}`).not.toBe("beispiel");
+        expect(/\d[\d.,]*\s*(Euro|€)/.test(p.text) && /\d+\s*\/\s*\d+|Anteil|Pflichtteil|Erbteil|erben|erhält|je\b/i.test(p.text), `${a.id}: ${p.text.slice(0, 60)}`).toBe(false);
+      }
+    }
+    expect(isCalculationStatement("x", "erben Ehemann und jedes Kind zu gleichen Teilen (§ 1931 Abs. 4): je 40.000 Euro")).toBe(true);
+    expect(isCalculationStatement("x", "Ehefrau 1/2 (100.000 Euro), jedes Kind 1/6 (rund 33.333 Euro)")).toBe(true);
+    expect(isCalculationStatement("x", "Pflichtteilsrechnung: 45.000 € gegen 50.000 €")).toBe(true);
+  });
+
+  it("H3: subject areas derived from the content, never narrower; empty means all three (fail-closed)", async () => {
+    const { articleAreas, helpAreas } = await import("@/lib/release/derive-areas");
+    const list = (await import("@/lib/release/islamische-inhalte.json")).default as unknown as { inhalte: { id: string; art: string; fachgebiete: string[]; fachgebieteAbgeleitet: string[] }[] };
+    for (const a of [...FULL_ARTICLES, ENTRY_ARTICLE!]) {
+      const r = list.inhalte.find((x) => x.art === "artikel" && x.id === a.id)!;
+      expect(r.fachgebieteAbgeleitet, a.id).toEqual(articleAreas(a));
+      for (const x of articleAreas(a)) expect(r.fachgebiete, a.id).toContain(x);
+    }
+    for (const id of ALL_FIELD_HELP_IDS) {
+      const r = list.inhalte.find((x) => x.art === "hilfetext" && x.id === id)!;
+      expect(r.fachgebieteAbgeleitet, id).toEqual(helpAreas(getFieldHelp(id)));
+      for (const x of helpAreas(getFieldHelp(id))) expect(r.fachgebiete, id).toContain(x);
+    }
+    expect(list.inhalte.find((x) => x.id === "p25-b-krankheit-tod")!.fachgebiete).toContain("medizin");
+    expect(list.inhalte.find((x) => x.id === "medicalWishes.openQuestionsLawyer")!.fachgebiete).toContain("recht");
+    const { isReleased: rel } = await import("@/lib/release/release-list");
+    const e = { id: "x", art: "hilfetext" as const, version: "v", hash: "h", fachgebiete: [], pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o", fableBericht: "f", datum: "d", aktiv: true };
+    expect(rel("hilfetext", "x", "v", "h", [e], { religion: true, medizin: false, recht: false })).toBe(false);
+    expect(rel("hilfetext", "x", "v", "h", [e], ALL)).toBe(true);
+  });
+
+  it("H4/N4: rubric page and context links use only the visible (released) objects", () => {
+    const rubric = readFileSync("src/app/wissen/zentrum/rubrik/[nr]/page.tsx", "utf8");
+    expect(rubric).not.toMatch(/getCentreArticle\(/);
+    expect(rubric).toContain("byId.get(a.id)");
+    expect(readFileSync("src/app/wissen/zentrum/page.tsx", "utf8")).not.toMatch(/getCentreArticle\(/);
+    expect(readFileSync("src/lib/knowledge/context-links.ts", "utf8")).toContain("visible.readerQuestion ?? visible.title");
+  });
+
+  it("M1: the content check rejects the three cases of the Fable simulation", async () => {
+    const { mkdtempSync, writeFileSync } = await import("node:fs");
+    const { spawnSync } = await import("node:child_process");
+    const dir = mkdtempSync(`${process.cwd()}/node_modules/.cache-fast-c-`);
+    try {
+      const list = JSON.parse(readFileSync("src/lib/release/islamische-inhalte.json", "utf8"));
+      list.fachgebiete = { religion: true, medizin: false, recht: false };
+      const on = (id: string, patch: Record<string, unknown> = {}) => {
+        const r = list.inhalte.find((x: { id: string }) => x.id === id);
+        Object.assign(r, { aktiv: true, pruefung: "redaktionell_quellengeprueft", opusBericht: "o.md", fableBericht: "f.md", datum: "2026-12-02", hash: "0".repeat(32) }, patch);
+      };
+      on("medicalWishes.openQuestionsLawyer", { fachgebiete: [] });
+      on("p25-b-krankheit-tod", { fachgebiete: ["religion"] });
+      on("p25-e-erbrecht-vergleich");
+      writeFileSync(`${dir}/list.json`, JSON.stringify(list));
+      writeFileSync(`${dir}/freigaben.json`, JSON.stringify({ freigaben: [{ id: "religion-redaktionell", status: "freigegeben", pruefer: "Owner", datum: "2026-12-02", dokument: "x" }] }));
+      const res = spawnSync("node", ["scripts/validate-islamic-release.mjs", "--list", `${dir}/list.json`, "--freigaben", `${dir}/freigaben.json`], { encoding: "utf8" });
+      expect(res.status).toBe(1);
+      expect(res.stderr).toContain("medicalWishes.openQuestionsLawyer: Fachgebiet medizin nicht freigegeben");
+      expect(res.stderr).toContain("p25-b-krankheit-tod: Fachgebiet medizin fehlt in der Markierung");
+      expect(res.stderr).toContain("p25-e-erbrecht-vergleich: hart gesperrter Artikel");
+      expect(spawnSync("node", ["scripts/validate-islamic-release.mjs"], { encoding: "utf8" }).status).toBe(0);
+      expect(readFileSync("scripts/deploy-preflight.sh", "utf8")).toContain("node scripts/validate-islamic-release.mjs");
+    } finally {
+      (await import("node:fs")).rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("M2: a 'geprueft' flag in a research file never releases a help text past the list", () => {
+    const e = { ...getFieldHelp("janazah.ghusl"), pruefstatus: "geprueft" as const };
+    expect(toFieldHelpView(e, { preview: false, availableArticles: new Set() }).restricted).toBe(true);
+  });
+
+  it("M3: the content hash covers headings, reviews, sub-topics, cross references and FAQ topics", () => {
+    const a = FULL_ARTICLES.find((x) => x.id === "p26-c-faq")!;
+    const h = articleContentHash(a);
+    expect(articleContentHash({ ...a, sections: a.sections.map((s, i) => (i === 0 ? { ...s, title: s.title + "!" } : s)) })).not.toBe(h);
+    expect(articleContentHash({ ...a, reviews: [{ kind: "scholar", reviewer: "x", reviewedAt: "2026-12-02", version: a.version }] })).not.toBe(h);
+    expect(articleContentHash({ ...a, subtopicIds: [] })).not.toBe(h);
+    expect(articleContentHash({ ...a, relatedArticles: ["x"] })).not.toBe(h);
+  });
+
+  it("M4: the preview switches stay off in production at runtime", async () => {
+    const { isEditorialPreviewEnabled, isKnowledgePreviewEnabled } = await import("@/lib/flags/knowledge-preview");
+    vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
+    vi.stubEnv("AMANAH_INTERNAL_TOOLS", "true");
+    vi.stubEnv("NODE_ENV", "production");
+    const prod = [isKnowledgePreviewEnabled(), isEditorialPreviewEnabled()];
+    vi.stubEnv("AMANAH_DEPLOYMENT_ENV", "staging");
+    const staging = [isKnowledgePreviewEnabled(), isEditorialPreviewEnabled()];
+    vi.unstubAllEnvs();
+    expect(prod).toEqual([false, false]);
+    expect(staging).toEqual([true, true]);
+  });
+
+  it("M5: without the preview no preview banner; old addresses lead to a released successor", () => {
+    for (const f of ["page.tsx", "artikel/[id]/page.tsx", "rubrik/[nr]/page.tsx", "suche/page.tsx", "vers/[ref]/page.tsx"]) {
+      const src = readFileSync(`src/app/wissen/zentrum/${f}`, "utf8");
+      expect(src, f).toContain("{preview && <PreviewNote />}");
+      expect(src, f).not.toContain("(Vorschau)");
+    }
+    expect(readFileSync("src/app/wissen/islam/[slug]/page.tsx", "utf8")).toContain("visibleSuccessorForLegacy(slug, isKnowledgePreviewEnabled())");
+  });
+
+  it("M6: parts carry medicine/law where their wording says so, also guidance, examples and sources", () => {
+    const vent = toFieldHelpView(getFieldHelp("medicalWishes.ventilation"), { preview: true, availableArticles: new Set() });
+    if (vent.vorgabe && /Gerät|Beatmung|Hirn/.test(vent.vorgabe)) expect(vent.teilBereiche?.vorgabe).toContain("medizinisch");
+    const lawyer = toFieldHelpView(getFieldHelp("medicalWishes.openQuestionsLawyer"), { preview: true, availableArticles: new Set() });
+    if (lawyer.beispiele?.some((b) => b.includes("§"))) expect(lawyer.teilBereiche?.beispiele).toContain("rechtlich");
+    // Word boundaries: "besondere" is no probe, "registrieren" no register.
+    expect(detectAreas("besondere Hinweise registrieren")).toEqual([]);
+  });
+
+  it("N1/N3: withheld knowledge entries are never production-safe; every overlay correction still applies", async () => {
+    const { isProductionSafe } = await import("@/lib/knowledge/safety");
+    const { getAllEntries } = await import("@/lib/knowledge/entries");
+    for (const e of getAllEntries().filter((x) => ["kb-janazah-begriffe", "kb-ghusl-kafan", "kb-sadaqa-jariya", "kb-janazah-deutschland"].includes(x.id))) {
+      expect(isProductionSafe({ ...e, reviewedStatus: "orientation" }), e.id).toBe(false);
+    }
+    expect(sourceCheckIssues()).toEqual([]);
   });
 });

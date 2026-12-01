@@ -20,6 +20,9 @@ describe("P2.7 knowledge centre: preview only, nothing published", () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(isKnowledgePreviewEnabled()).toBe(false);
     vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
+    // Fable Strang C M4: never in production at runtime; on staging (production build) only with the switch.
+    expect(isKnowledgePreviewEnabled()).toBe(false);
+    vi.stubEnv("AMANAH_DEPLOYMENT_ENV", "staging");
     expect(isKnowledgePreviewEnabled()).toBe(true);
     vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "1");
     expect(isKnowledgePreviewEnabled()).toBe(false);

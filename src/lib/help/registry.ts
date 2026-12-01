@@ -7,6 +7,7 @@ import krankheitResearch from "./content/hilfetexte-krankheit.json";
 import sourceCheck from "./content/korrekturen-quellenpruefung-20261201.json";
 import { isActiveWithhold } from "@/modules/islamic-knowledge/full-articles/withheld";
 import { contentHash, isEditoriallyReleased, isReleased } from "@/modules/islamic-knowledge/full-articles/release";
+import { detectAreas } from "@/lib/release/content-areas";
 import { HELP_FIELD_IDS, HELP_FIELD_INFO, type HelpArea, type HelpFieldId } from "./field-ids";
 import type { FieldHelpEntry, FieldHelpId, FieldHelpReview, FieldHelpSource, FieldHelpView, LegacyFieldHelpId } from "./types";
 import { ALL_FIELD_HELP_IDS, FIELD_HELP_IDS } from "./types";
@@ -228,6 +229,8 @@ function loadResearch(): Record<HelpFieldId, FieldHelpEntry> {
         ...e,
         artikelSlug: artikelKandidaten.find((slug) => Boolean(getCentreArticle(slug))),
         bereiche,
+        // Fable N2: neutral parts are decided after the areas are merged with field-ids.ts.
+        unkritisch: bereiche.length ? [] : e.unkritisch,
       };
     }
   }
@@ -284,6 +287,27 @@ export function applySourceCheck(entry: FieldHelpEntry, overlay: Overlay | undef
   return e;
 }
 
+/**
+ * Fable N3: corrections or withheld parts of the overlay that no longer match their text (they would silently not
+ * apply). Must be empty (test).
+ */
+export function sourceCheckIssues(): string[] {
+  const issues: string[] = [];
+  const check = (id: string, entry: FieldHelpEntry | undefined, o: Overlay | undefined) => {
+    if (!entry || !o) return;
+    const parts = entry as unknown as Record<string, string | undefined>;
+    for (const [teil, r] of Object.entries(o.replace ?? {})) if (parts[teil] !== r.old && parts[teil] !== r.new) issues.push(`${id}.${teil}: Korrektur passt nicht mehr`);
+    for (const w of o.withheldParts ?? []) {
+      const base = o.replace?.[w.teil]?.new ?? parts[w.teil];
+      if (base && !base.includes(w.text)) issues.push(`${id}.${w.teil}: zurückgestellter Teil nicht gefunden`);
+    }
+  };
+  const research = loadResearch();
+  for (const [id, o] of Object.entries(OVERLAY.felder)) check(id, research[id as HelpFieldId], o);
+  for (const [id, o] of Object.entries(OVERLAY.alt)) if (id in LEGACY_ENTRIES) check(id, LEGACY_ENTRIES[id as LegacyFieldHelpId], o);
+  return issues;
+}
+
 const RESEARCH_ENTRIES = Object.fromEntries(
   Object.entries(loadResearch()).map(([id, entry]) => [id, applySourceCheck(entry, OVERLAY.felder[id])]),
 ) as Record<HelpFieldId, FieldHelpEntry>;
@@ -327,29 +351,29 @@ export function allFieldHelpEntries(): FieldHelpEntry[] {
   return ALL_FIELD_HELP_IDS.map(getFieldHelp);
 }
 
-const LEGAL = /§|BGB|TPG|deutsche[mn]? Recht|rechtlich|Vollmacht|Notvertretung|Schweigepflicht|Patientenverfügung|Organspendeausweis|Register/i;
-const MEDICAL = /ärzt|Arzt|medizin|Leitlinie|Bundesärztekammer|Sedierung|Beatmung|Reanimation|Wiederbelebung|Sonde|PEG|Infusion|Hirntod|Palliativ|Morphin|Schmerz|Luftnot|Grundpflege/i;
-
 /**
- * Fable 1-M3: subject area of each part. "vorgabe" and "auffassungen" are the Islamic parts by structure; the other
- * parts take medicine and law from the entry's own review areas where their text speaks of them, Islam otherwise.
+ * Fable 1-M3 / Strang C M6: subject areas of each part from its own wording (lib/release/content-areas.ts, word
+ * boundaries), for every part including "vorgabe" and "auffassungen"; Islam where a part is from the Islamic sources.
  */
 export function partAreas(entry: FieldHelpEntry): NonNullable<FieldHelpView["teilBereiche"]> {
   const out: NonNullable<FieldHelpView["teilBereiche"]> = {};
   const parts = ["begriff", "vorgabe", "auffassungen", "spielraum", "entscheidung", "fachauskunft", "hinweis"] as const;
+  const areasOf = (text: string, islamic: boolean): HelpArea[] => {
+    const found = detectAreas(text);
+    return [
+      ...(islamic || (!found.length && entry.bereiche.includes("islamisch")) ? (["islamisch"] as HelpArea[]) : []),
+      ...(found.includes("medizin") ? (["medizinisch"] as HelpArea[]) : []),
+      ...(found.includes("recht") ? (["rechtlich"] as HelpArea[]) : []),
+    ];
+  };
   for (const p of parts) {
     const text = (entry as unknown as Record<string, string | undefined>)[p];
     if (!text) continue;
-    if (p === "vorgabe" || p === "auffassungen") {
-      out[p] = ["islamisch"];
-      continue;
-    }
-    const areas: HelpArea[] = [];
-    if (entry.bereiche.includes("medizinisch") && MEDICAL.test(text)) areas.push("medizinisch");
-    if (entry.bereiche.includes("rechtlich") && LEGAL.test(text)) areas.push("rechtlich");
-    if (!areas.length && entry.bereiche.includes("islamisch")) areas.push("islamisch");
+    const areas = areasOf(text, p === "vorgabe" || p === "auffassungen");
     if (areas.length) out[p] = areas;
   }
+  if (entry.beispiele?.length) out.beispiele = areasOf(entry.beispiele.join(" "), false);
+  if (entry.quellen.length) out.quellen = areasOf(entry.quellen.map((q) => `${q.text} ${q.art ?? ""}`).join(" "), false);
   return out;
 }
 
@@ -360,7 +384,8 @@ export function partAreas(entry: FieldHelpEntry): NonNullable<FieldHelpView["tei
  */
 export function toFieldHelpView(entry: FieldHelpEntry, options: { preview: boolean; availableArticles: ReadonlySet<string> }): FieldHelpView {
   // Owner decision 01.12.2026: a specialist review, the editorial release after the source checks, or the preview.
-  const full = entry.pruefstatus === "geprueft" || isHelpReleased(entry) || options.preview;
+  // Fable Strang C M2: only the release list releases (never a "geprueft" flag in a research file), or the preview.
+  const full = isHelpReleased(entry) || options.preview;
   const artikelHref = entry.artikelSlug && options.availableArticles.has(entry.artikelSlug) ? `/wissen/zentrum/artikel/${entry.artikelSlug}` : undefined;
   const show = (part: "begriff" | "entscheidung") => full || entry.unkritisch.includes(part);
   return {

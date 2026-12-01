@@ -66,7 +66,8 @@ export function isReleased(
 ): boolean {
   const r = activeEntry(art, id, version, entries);
   // 8-H2: a text with a medical or legal part goes out only when every subject area it touches is released.
-  const fachgebiete: Fachgebiet[] = r?.fachgebiete?.length ? r.fachgebiete : ["religion"];
+  // Fable H3: fail-closed – an entry without subject areas needs all three released.
+  const fachgebiete: Fachgebiet[] = r?.fachgebiete?.length ? r.fachgebiete : ["religion", "medizin", "recht"];
   return Boolean(r && r.hash === hash && fachgebiete.every((f) => areas[f]));
 }
 

@@ -18,7 +18,7 @@ import { CentreHero } from "@/components/knowledge/zentrum/centre-ui";
  * Ibn Kaṯīr summary where the article has one, the article's own explanation). 404 unless the preview switch is on.
  */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Qurʾān-Vers (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Qurʾān-Vers — Wasiyya", robots: { index: false, follow: false } };
 
 /** Verses with an editorial title and the Surah's name (the design sample). Others are named by Surah and verse. */
 const SAMPLES: Record<string, { article: string; surahName: string; title: string }> = {
@@ -83,7 +83,7 @@ export default async function VerseSamplePage({ params }: { params: Promise<{ re
 
   return (
     <div className="wz min-h-screen" data-testid="verse-sample" lang="de">
-      <PreviewNote />
+      {preview && <PreviewNote />}
       <CentreHero
         crumbs={[
           { href: "/wissen/zentrum", label: "Islamisches Wissen" },
@@ -234,8 +234,9 @@ export default async function VerseSamplePage({ params }: { params: Promise<{ re
               )}
             </dl>
             <p className="mt-4 text-sm text-[var(--wz-muted)]">
-              Entwurf · Qurʾān-Stelle redaktionell: {SOURCE_LEVEL_LABELS[verse.status.level]}
-              {tafsir ? ` · Tafsīr-Zusammenfassung redaktionell: ${SOURCE_LEVEL_LABELS[tafsir.status.level]}` : ""} · fachliche Prüfung durch Gelehrte steht aus.
+              {preview ? "Entwurf · " : ""}Qurʾān-Stelle redaktionell: {SOURCE_LEVEL_LABELS[verse.status.level]}
+              {tafsir ? ` · Tafsīr-Zusammenfassung redaktionell: ${SOURCE_LEVEL_LABELS[tafsir.status.level]}` : ""}
+              {preview ? " · redaktionelle Quellenprüfung und Freigabe stehen aus." : ""}
             </p>
           </section>
 

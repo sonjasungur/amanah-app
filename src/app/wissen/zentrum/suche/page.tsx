@@ -13,7 +13,7 @@ import { CentreHero, CentreSearchForm, ReviewState } from "@/components/knowledg
  * the drafts never reach browser code and no external service is involved. 404 unless the preview switch is on.
  */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Suche im Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Suche im Wissenszentrum — Wasiyya", robots: { index: false, follow: false } };
 
 const EXAMPLES = ["Ghusl", "Drittel", "Schulden", "4:11", "Buḫārī", "Pflichtteil", "Trauer"];
 
@@ -27,7 +27,7 @@ export default async function CentreSearchPage({ searchParams }: { searchParams:
   const hits = query ? searchCentre(query, searchable) : [];
   return (
     <div className="wz min-h-screen" data-testid="centre-search">
-      <PreviewNote />
+      {preview && <PreviewNote />}
       <CentreHero
         crumbs={[{ href: "/wissen/zentrum", label: "Islamisches Wissen" }, { label: "Suche" }]}
         eyebrow="Suche im Wissenszentrum"

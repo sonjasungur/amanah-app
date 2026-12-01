@@ -11,7 +11,7 @@ import { CentreHero, CentreSearchForm, ReviewState } from "@/components/knowledg
 
 /** P2.7 knowledge centre, one article. Preview of unpublished drafts: 404 unless the preview switch is on. */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Wissenszentrum — Wasiyya", robots: { index: false, follow: false } };
 
 export default async function CentreArticlePage({ params }: { params: Promise<{ id: string }> }) {
   const preview = isKnowledgePreviewEnabled();
@@ -32,7 +32,7 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
   return (
     <div className="wz min-h-screen" data-testid="centre-article" lang="de">
       {/* Night-blue head, then a white reading column of about 70 characters; gold only as accent. */}
-      <PreviewNote />
+      {preview && <PreviewNote />}
       <CentreHero
         crumbs={[
           { href: "/wissen/zentrum", label: "Islamisches Wissen" },

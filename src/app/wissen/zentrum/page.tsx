@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, Feather, Landmark, Scale, ScrollText, Users } from "lucide-react";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
-import { RUBRICS, articlesInRubric, getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
+import { RUBRICS, articlesInRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { ArticleBody, MixedText, SourceList } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
 import { CentreSearchForm } from "@/components/knowledge/zentrum/centre-ui";
@@ -14,7 +14,7 @@ import { CentreSearchForm } from "@/components/knowledge/zentrum/centre-ui";
  * questions and the family examples further down. Only existing texts. 404 unless the preview switch is on.
  */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Wissenszentrum — Wasiyya", robots: { index: false, follow: false } };
 
 /** The three main topics the owner named, each leading straight to its key article. */
 const MAIN_TOPICS = [
@@ -59,7 +59,8 @@ export default function KnowledgeCentrePage() {
   const preview = isKnowledgePreviewEnabled();
   if (!preview && !isCentreOpen(preview)) notFound();
   const entry = visibleEntryArticle(preview);
-  const visibleIds = new Set(visibleCentreArticles(preview).map((a) => a.id));
+  const visibleArticles = visibleCentreArticles(preview);
+  const visibleIds = new Set(visibleArticles.map((a) => a.id));
   // The existing short answer of the entry article: its first paragraph opens the page, the rest stays in the full answer.
   const answer = entry?.sections.find((s) => s.key === "einleitung")?.paragraphs[0]?.text ?? "";
   // Phones show the first two sentences at once and the rest on request, so the first topic stays in view.
@@ -68,7 +69,7 @@ export default function KnowledgeCentrePage() {
   const answerRest = cut.slice(2).join(" ");
   return (
     <div className="wz min-h-screen" data-testid="knowledge-centre">
-      <PreviewNote />
+      {preview && <PreviewNote />}
 
       {/* Opening: question, short answer and the three main topics together */}
       <section className="wz-hero border-b border-[var(--wz-line)]" aria-labelledby="frage">
@@ -186,7 +187,7 @@ export default function KnowledgeCentrePage() {
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {t.articleIds.slice(0, 2).map((id) => {
-                        const a = visibleIds.has(id) ? getCentreArticle(id) : undefined;
+                        const a = visibleArticles.find((x) => x.id === id);
                         return a ? (
                           <Link key={id} href={`/wissen/zentrum/artikel/${id}`} className="wz-text-link">
                             {a.readerQuestion ?? a.title}

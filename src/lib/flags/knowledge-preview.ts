@@ -1,3 +1,5 @@
+import { getDeploymentEnv } from "@/lib/deployment-env";
+
 /**
  * P2.7: the knowledge centre (entry page, six rubrics, full articles) is a preview of unpublished drafts.
  * It is reachable without signing in, but only where this switch is on: in local development or with
@@ -6,6 +8,8 @@
  * Publishing needs an explicit owner decision and its own change.
  */
 export function isKnowledgePreviewEnabled(): boolean {
+  // Fable Strang C M4: never in production, whatever the variable says (checked at runtime, not only at deploy).
+  if (getDeploymentEnv() === "production") return false;
   return process.env.NODE_ENV === "development" || process.env.AMANAH_KNOWLEDGE_PREVIEW === "true";
 }
 
@@ -17,5 +21,6 @@ export function isKnowledgePreviewEnabled(): boolean {
  * pass them through. These pages do not check the environment themselves at runtime.
  */
 export function isEditorialPreviewEnabled(): boolean {
+  if (getDeploymentEnv() === "production") return false;
   return isKnowledgePreviewEnabled() || process.env.AMANAH_INTERNAL_TOOLS === "true";
 }

@@ -19,7 +19,7 @@ import {
 } from "@/modules/islamic-knowledge";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { successorForLegacy } from "@/modules/islamic-knowledge/legacy-overview";
+import { visibleSuccessorForLegacy } from "@/modules/islamic-knowledge/legacy-overview";
 
 export function generateStaticParams() {
   return getPublishedArticles().map((a) => ({ slug: a.slug }));
@@ -47,7 +47,8 @@ export default async function IslamicKnowledgeArticlePage({ params }: { params: 
     // switch is on (staging behind its password, local development). No slug is prerendered (none is published), so
     // the switch is read when the server first renders the slug, never at build time. connection() must not be used
     // here: in this statically generated route it fails with DYNAMIC_SERVER_USAGE (Playwright 01.12.2026).
-    const successor = isKnowledgePreviewEnabled() ? successorForLegacy(slug) : undefined;
+    // Fable M5: also after the successor's editorial release, not only in the preview.
+    const successor = visibleSuccessorForLegacy(slug, isKnowledgePreviewEnabled());
     if (successor) redirect(`/wissen/zentrum/artikel/${successor.id}`);
     notFound();
   }

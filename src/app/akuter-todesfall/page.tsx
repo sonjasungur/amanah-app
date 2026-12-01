@@ -1,6 +1,6 @@
 import { Disclaimer } from "@/components/ui/disclaimer";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { linkButtonClassName } from "@/components/ui/button";
 import { TopicFunctionLinks, TopicHero } from "@/components/marketing/topic-page";
 import { publicPageMetadata } from "@/lib/seo/public-pages";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
@@ -73,7 +73,9 @@ export default function AkuterTodesfallPage() {
 
         <div className="mt-10 rounded-2xl gold-frame bg-card p-6 text-center">
           <p className="text-sm text-muted mb-4">Dieser Bereich ist kostenlos und ohne Verkaufsdruck.</p>
-          <Link href="/wissen"><Button variant="outline">Wissen zu Janazah</Button></Link>
+          <Link href="/wissen" className={linkButtonClassName({ variant: "outline" })}>
+            Wissen zu Janazah
+          </Link>
         </div>
 
         <div className="mt-8"><Disclaimer type="islamic" /></div>

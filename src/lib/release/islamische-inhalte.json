@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Redaktionelle Quellenfreigabe islamischer Inhalte nach Owner-Entscheidung vom 01.12.2026 (ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md). Agenten bereiten Einträge vor; nur der Owner setzt pruefung=redaktionell_quellengeprueft nach bestandener Opus- und Fable-Prüfung, trägt fableBericht und datum ein und setzt aktiv=true. Eine Freigabe gilt nur für genau diese Version. Erbrechner/Erbvergleich (19a–19e), Unterthema rechenbeispiele und Absätze der Art beispiel bleiben unabhängig davon gesperrt. Liegt in src/, weil docs/ nicht Teil des Server-Images ist. Fable H2 (01.12.2026): Eine Freigabe ist an den Inhalts-Hash gebunden (hash = articleContentHash bzw. helpContentHash) und je Aussage an teile {Aussagen-id: Hash}; nur dort genannte Aussagen werden ausgeliefert. 8-H2 (Fable 01.12.2026): fachgebiete je Eintrag; ausgeliefert wird nur, wenn jedes genannte Fachgebiet oben unter fachgebiete freigegeben ist (Owner; Gegenstück in docs/release/freigaben.json: religion-redaktionell, medizin, recht).",
+  "_hinweis": "Redaktionelle Quellenfreigabe islamischer Inhalte nach Owner-Entscheidung vom 01.12.2026 (ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md). Agenten bereiten Einträge vor; nur der Owner setzt pruefung=redaktionell_quellengeprueft nach bestandener Opus- und Fable-Prüfung, trägt fableBericht und datum ein und setzt aktiv=true. Eine Freigabe gilt nur für genau diese Version. Erbrechner/Erbvergleich (19a–19e), Unterthema rechenbeispiele und Absätze der Art beispiel, das Unterthema rechenbeispiele, gesperrte Artikel und jede Stelle mit durchgerechneten Anteilen/Beträgen bleiben unabhängig davon gesperrt (src/lib/release/sperren.json). Liegt in src/, weil docs/ nicht Teil des Server-Images ist. Fable H2 (01.12.2026): Eine Freigabe ist an den Inhalts-Hash gebunden (hash = articleContentHash bzw. helpContentHash) und je Aussage an teile {Aussagen-id: Hash}; nur dort genannte Aussagen werden ausgeliefert. 8-H2 (Fable 01.12.2026): fachgebiete je Eintrag; ausgeliefert wird nur, wenn jedes genannte Fachgebiet oben unter fachgebiete freigegeben ist (Owner; Gegenstück in docs/release/freigaben.json: religion-redaktionell, medizin, recht). Fehlen fachgebiete oder sind sie leer, braucht der Eintrag alle drei Fachgebiete (fail-closed).",
   "fachgebiete": {
     "religion": false,
     "medizin": false,
@@ -11,6 +11,10 @@
       "art": "artikel",
       "version": 4,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -30,6 +34,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -43,6 +51,10 @@
       "art": "artikel",
       "version": 5,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -60,6 +72,12 @@
       "version": 6,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -76,6 +94,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -93,6 +117,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -107,6 +134,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -123,6 +156,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -138,6 +177,10 @@
       "art": "artikel",
       "version": 5,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -157,6 +200,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -170,6 +217,10 @@
       "art": "artikel",
       "version": 5,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -188,6 +239,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -201,6 +255,10 @@
       "art": "artikel",
       "version": 6,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -220,6 +278,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -234,6 +296,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -252,6 +320,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -266,6 +338,12 @@
       "version": 3,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -281,6 +359,10 @@
       "art": "artikel",
       "version": 6,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -300,6 +382,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -313,6 +399,10 @@
       "art": "artikel",
       "version": 4,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -330,6 +420,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -348,6 +444,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -361,6 +461,9 @@
       "art": "artikel",
       "version": 4,
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -378,6 +481,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -391,6 +497,10 @@
       "art": "artikel",
       "version": 4,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -410,6 +520,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -423,7 +537,12 @@
       "art": "artikel",
       "version": 7,
       "fachgebiete": [
-        "religion"
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
       ],
       "hash": null,
       "teile": null,
@@ -439,6 +558,12 @@
       "version": 8,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -455,6 +580,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -470,6 +601,10 @@
       "art": "artikel",
       "version": 7,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -489,6 +624,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -502,6 +641,10 @@
       "art": "artikel",
       "version": 8,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -521,6 +664,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -534,6 +681,10 @@
       "art": "artikel",
       "version": 6,
       "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "recht"
       ],
@@ -552,6 +703,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -564,6 +718,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -580,6 +737,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -592,6 +752,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -609,6 +772,10 @@
         "religion",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -621,6 +788,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -637,6 +807,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -649,6 +822,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -665,6 +841,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -677,6 +856,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -693,6 +875,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -705,6 +890,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -721,6 +909,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -733,6 +924,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -749,6 +943,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -761,6 +958,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -777,6 +977,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -791,6 +994,9 @@
       "fachgebiete": [
         "religion"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -803,6 +1009,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "medizin",
         "recht"
@@ -823,6 +1034,11 @@
         "medizin",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -835,6 +1051,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "medizin",
         "recht"
@@ -855,6 +1076,11 @@
         "medizin",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -867,6 +1093,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "medizin",
         "recht"
@@ -887,6 +1118,11 @@
         "medizin",
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -899,6 +1135,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion",
         "medizin",
         "recht"
@@ -916,6 +1157,12 @@
       "version": "qp-20261201",
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -930,6 +1177,9 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
         "religion"
       ],
       "hash": null,
@@ -947,6 +1197,10 @@
         "religion",
         "medizin"
       ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -959,6 +1213,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -975,6 +1234,9 @@
       "fachgebiete": [
         "recht"
       ],
+      "fachgebieteAbgeleitet": [
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -988,6 +1250,12 @@
       "version": "qp-20261201",
       "fachgebiete": [
         "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -1002,7 +1270,12 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
-        "medizin"
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
       ],
       "hash": null,
       "pruefung": "ausstehend",
@@ -1016,6 +1289,7 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [],
+      "fachgebieteAbgeleitet": [],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -1027,7 +1301,14 @@
       "id": "medicalWishes.openQuestionsLawyer",
       "art": "hilfetext",
       "version": "qp-20261201",
-      "fachgebiete": [],
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -1039,7 +1320,12 @@
       "id": "medicalWishes.openQuestionsImam",
       "art": "hilfetext",
       "version": "qp-20261201",
-      "fachgebiete": [],
+      "fachgebiete": [
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -1054,6 +1340,27 @@
       "fachgebiete": [
         "religion",
         "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": null,
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "startseite-akhira",
+      "art": "seite",
+      "version": 1,
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
       ],
       "hash": null,
       "pruefung": "ausstehend",

@@ -1,4 +1,5 @@
-import type { FullArticle } from "./index";
+import type { FullArticle, ParagraphKind } from "./index";
+import sperren from "@/lib/release/sperren.json";
 import { FACHGEBIETE, RELEASE_ENTRIES, activeEntry, contentHash, isReleased, type Fachgebiet, type ReleaseEntry } from "@/lib/release/release-list";
 
 export { RELEASE_ENTRIES, contentHash, isReleased, type ReleaseEntry, type ReleaseKind } from "@/lib/release/release-list";
@@ -21,12 +22,14 @@ export { RELEASE_ENTRIES, contentHash, isReleased, type ReleaseEntry, type Relea
  * "rechenbeispiele", every statement on CALCULATION_BLOCKLIST (Opus/Fable, any paragraph kind) and every text that
  * works out shares in money (pattern), whatever its kind.
  */
-export const BLOCKED_SUBTOPICS: ReadonlySet<string> = new Set(["rechenbeispiele"]);
+export const BLOCKED_SUBTOPICS: ReadonlySet<string> = new Set(sperren.unterthemen);
+/** Fable Strang C H2: worked cases are blocked by kind as well, whatever their wording. */
+export const BLOCKED_PUBLIC_KINDS: ReadonlySet<ParagraphKind> = new Set(sperren.absatzarten as ParagraphKind[]);
 /**
  * Coordination decision 01.12.2026 (source check v3, M8): the general comparison Islam/BGB is legal content for the
  * law firm's review; the whole article is never released until that review.
  */
-export const BLOCKED_ARTICLES: ReadonlySet<string> = new Set(["p25-e-erbrecht-vergleich"]);
+export const BLOCKED_ARTICLES: ReadonlySet<string> = new Set(sperren.artikel);
 
 /**
  * Statements with worked-out shares (Opus KORREKTURLISTE, reason 19a–19e; confirmed by Fable H2), by article and the
@@ -51,9 +54,16 @@ export const CALCULATION_BLOCKLIST: readonly { articleId: string; start: string 
 
 /** Any text that works out a share in money ("1/8 = 30.000 Euro") or a share fraction calculation. */
 const CALCULATION_PATTERN = /\d+\s*\/\s*\d+\s*(=|·|x|×)\s*[\d.]+\s*(Euro|€)|\d+\s*\/\s*\d+\s*\+\s*\d+\s*\/\s*\d+/;
+/** Fable H2: any money amount together with a share, an heir's portion or a compulsory portion. */
+const MONEY = /\d[\d.,]*\s*(Euro|€)/;
+const SHARE = /\d+\s*\/\s*\d+|\b(Anteil\w*|Pflichtteil\w*|Erbteil\w*|erben|erbt|erhält|erhalten|je)\b/i;
 
 export function isCalculationStatement(articleId: string, text: string): boolean {
-  return CALCULATION_BLOCKLIST.some((b) => b.articleId === articleId && text.startsWith(b.start)) || CALCULATION_PATTERN.test(text);
+  return (
+    CALCULATION_BLOCKLIST.some((b) => b.articleId === articleId && text.startsWith(b.start)) ||
+    CALCULATION_PATTERN.test(text) ||
+    (MONEY.test(text) && SHARE.test(text))
+  );
 }
 
 /** Every deliverable statement of an article (already without withheld statements), with its id. */
@@ -67,9 +77,12 @@ export function statementsOf(a: FullArticle): { id: string; value: unknown }[] {
   return out;
 }
 
-/** Hash of the whole delivered article: what a release entry's `hash` must equal. */
+/**
+ * Hash of the whole delivered article (Fable M3): every field, so headings, cross references, related articles, FAQ
+ * topics, rubric, reviews and sub-topics cannot change after a release without voiding it.
+ */
 export function articleContentHash(a: FullArticle): string {
-  return contentHash({ id: a.id, version: a.version, title: a.title, statements: statementsOf(a) });
+  return contentHash(a);
 }
 
 export function isEditoriallyReleased(
@@ -105,7 +118,7 @@ export function publicArticle(
     readerQuestion: field("readerQuestion") as string | undefined,
     openQuestions: [],
     sections: a.sections
-      .map((s, i) => ({ ...s, paragraphs: s.paragraphs.filter((p, j) => released(`p:${i}.${j}`) && !p.blocked19 && !isCalculationStatement(a.id, p.text)) }))
+      .map((s, i) => ({ ...s, paragraphs: s.paragraphs.filter((p, j) => released(`p:${i}.${j}`) && !p.blocked19 && !BLOCKED_PUBLIC_KINDS.has(p.kind) && !isCalculationStatement(a.id, p.text)) }))
       .filter((s) => s.paragraphs.length > 0),
     faq: (a.faq ?? []).filter((f, i) => released(`faq:${i}`) && !isCalculationStatement(a.id, f.answer)),
     topics: (a.topics ?? []).filter((t, i) => released(`topic:${i}`) && !isCalculationStatement(a.id, `${t.withoutRegulation} ${t.nextStep}`)),

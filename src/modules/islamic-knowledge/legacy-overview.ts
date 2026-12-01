@@ -1,6 +1,7 @@
 import { KNOWLEDGE_CATALOG } from "./catalog";
 import { FULL_ARTICLES, type FullArticle } from "./full-articles";
 import type { KnowledgeArticleRecord } from "./types";
+import { visibleCentreArticle } from "./full-articles/access";
 
 /**
  * AP22 EA-05.7: the knowledge centre (33 articles) is the one stock. The older catalog (KNOWLEDGE_CATALOG, 44 entries:
@@ -140,6 +141,12 @@ const ARCHIVED_IDS = new Set(legacyCatalogOverview().filter((e) => e.successor).
 /** True for a catalog entry that a centre article took over: it is archive, not stock, and not delivered on its own. */
 export function isArchivedCatalogEntry(id: string): boolean {
   return ARCHIVED_IDS.has(id);
+}
+
+/** Fable M5: the successor only where the reader can open it (preview, or once the successor is released). */
+export function visibleSuccessorForLegacy(idOrSlug: string, preview: boolean): { id: string; title: string } | undefined {
+  const s = successorForLegacy(idOrSlug);
+  return s && visibleCentreArticle(s.id, preview) ? s : undefined;
 }
 
 /** The centre article an old catalog entry leads to, by catalog id or old slug (e.g. /wissen/islam/[slug]). */

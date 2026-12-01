@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { isCentreOpen, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
-import { RUBRICS, articlesInRubric, getCentreArticle, getRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
+import { RUBRICS, articlesInRubric, getRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { ArticleLink, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
 import { CentreHero, CentreSearchForm, ReviewState } from "@/components/knowledge/zentrum/centre-ui";
 
 /** P2.7 knowledge centre, one rubric. Preview of unpublished drafts: 404 unless the preview switch is on. */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Wissenszentrum — Wasiyya", robots: { index: false, follow: false } };
 
 export default async function RubricPage({ params }: { params: Promise<{ nr: string }> }) {
   const preview = isKnowledgePreviewEnabled();
@@ -19,13 +19,15 @@ export default async function RubricPage({ params }: { params: Promise<{ nr: str
   if (!rubric) notFound();
   const visible = visibleCentreArticles(preview);
   const visibleIds = new Set(visible.map((a) => a.id));
-  const articles = articlesInRubric(rubric.nr).filter((a) => visibleIds.has(a.id));
+  // Fable H4: the visible (public) objects themselves, so only released statements reach the page.
+  const byId = new Map(visible.map((a) => [a.id, a]));
+  const articles = articlesInRubric(rubric.nr).flatMap((a) => (byId.has(a.id) ? [byId.get(a.id)!] : []));
   // Rubric 6: the questions of every FAQ, grouped by topic, each linking to its answer and sources.
   const faq = rubric.nr === 6 ? visible.flatMap((a) => (a.faq ?? []).map((f) => ({ ...f, articleId: a.id }))) : [];
   const topics = [...new Set(faq.map((f) => f.topic))];
   return (
     <div className="wz min-h-screen" data-testid="knowledge-rubric">
-      <PreviewNote />
+      {preview && <PreviewNote />}
       <CentreHero
         crumbs={[{ href: "/wissen/zentrum", label: "Islamisches Wissen" }, { label: `Rubrik ${rubric.nr}` }]}
         eyebrow={`Rubrik ${rubric.nr} von 6 · ${articles.length} ${articles.length === 1 ? "Beitrag" : "Beiträge"}`}
@@ -61,7 +63,7 @@ export default async function RubricPage({ params }: { params: Promise<{ nr: str
                         </Link>
                       ))}
                       {f.relatedArticleIds.map((id) => {
-                        const a = getCentreArticle(id);
+                        const a = visibleIds.has(id) ? byId.get(id) : undefined;
                         return a ? (
                           <Link key={id} href={`/wissen/zentrum/artikel/${id}`} className="wz-text-link">
                             {a.readerQuestion ?? a.title}
