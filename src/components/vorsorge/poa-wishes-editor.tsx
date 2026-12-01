@@ -19,7 +19,8 @@ import {
 import { isSecretLike } from "@/lib/validation/secret-like";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { Input, Label, Select } from "@/components/ui/input";
+import { GuardedTextarea } from "@/components/vorsorge/guarded-text";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
 
 const OTHER = "__other";
@@ -198,7 +199,6 @@ export function PoaWishesEditor() {
   const store = useAmanahStore();
   const poa = store.powerOfAttorney;
   const wishes = powerOfAttorneyWishes(poa);
-  const notesSecret = isSecretLike(wishes.additionalNotes);
 
   const save = (patch: Partial<PowerOfAttorneyWishes>) => {
     const current = useAmanahStore.getState().powerOfAttorney;
@@ -288,18 +288,8 @@ export function PoaWishesEditor() {
         />
         <div>
           <Label htmlFor={`${uid}-notes`}>Zusätzliche Hinweise</Label>
-          <Textarea
-            id={`${uid}-notes`}
-            value={wishes.additionalNotes}
-            onChange={(e) => save({ additionalNotes: e.target.value })}
-            aria-describedby={notesSecret ? `${uid}-notes-error` : undefined}
-            data-testid="poa-notes"
-          />
-          {notesSecret && (
-            <p id={`${uid}-notes-error`} role="alert" className="text-sm text-danger mt-1">
-              Das sieht nach Zugangsdaten oder einer Nummer aus. Bitte entfernen; es wird nicht gedruckt.
-            </p>
-          )}
+          {/* Owner order 01.12.2026: protected field, saved on leaving; a "sicher" secret is not saved. */}
+          <GuardedTextarea id={`${uid}-notes`} value={wishes.additionalNotes} onSave={(v) => save({ additionalNotes: v })} testId="poa-notes" />
         </div>
       </Card>
 

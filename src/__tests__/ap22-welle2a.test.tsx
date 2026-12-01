@@ -55,7 +55,7 @@ describe("Shared secret check (Datenlandkarte §5)", () => {
     ["DE89370400440532013000", "iban"],
     ["Karte 4111 1111 1111 1111", "card_number"],
     ["abandon ability able about above absent absorb abstract absurd abuse access accident", "seed_phrase"],
-  ])("flags %s", (text, kind) => {
+  ])("flags case %#", (text, kind) => {
     expect(findSecretLike(text).map((f) => f.kind)).toContain(kind);
   });
 

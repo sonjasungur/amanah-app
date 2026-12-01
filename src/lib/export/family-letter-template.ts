@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { moduleText } from "@/lib/content/module-texts";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getAllModuleProgress } from "@/lib/domain/validation";
@@ -18,6 +19,7 @@ function burialLabel(data: AmanahOrdnerData): string | null {
 }
 
 export function buildFamilyLetterTemplate(data: AmanahOrdnerData): string {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const name = data.emergencyCard?.name || data.userProfile?.name || "[Dein Name]";
   const ec1 = data.emergencyCard?.emergencyContact1;
   const ec2 = data.emergencyCard?.emergencyContact2;

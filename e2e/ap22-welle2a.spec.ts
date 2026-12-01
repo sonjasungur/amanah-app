@@ -53,6 +53,7 @@ test("EA-07: power-of-attorney wishes keep the old texts and save the new struct
   await page.getByTestId("poa-person-authorizedPerson").locator("select").selectOption("p1");
   await page.getByTestId("poa-area-finance").locator("select").first().selectOption("none");
   await page.getByTestId("poa-notes").fill("Bitte mit meiner Familie absprechen.");
+  await page.getByTestId("poa-notes").blur(); // protected field: saved on leaving (owner order 01.12.2026)
   await expect
     .poll(async () => {
       const s = await stored(page);

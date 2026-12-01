@@ -43,6 +43,7 @@ async function fillJanazah(page: Page, name: string) {
   await page.goto("/dashboard/janazah?schritt=0");
   await expect(async () => {
     await page.getByTestId("janazah-fullName").locator("input").fill(name);
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await expect(page.getByTestId("save-status-indicator").locator("visible=true").first()).toBeVisible({ timeout: 2000 });
     await page.waitForTimeout(600);
   }).toPass();

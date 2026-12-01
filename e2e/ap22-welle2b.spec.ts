@@ -107,7 +107,8 @@ test("Fable N2/M3/N9: secrets are not saved; estate print switch; central people
   await page.waitForLoadState("networkidle");
   await expect(async () => {
     await page.getByTestId("ghusl-notes").fill("PIN 123456");
-    await expect(page.getByTestId("guarded-text-error").first()).toBeVisible({ timeout: 1000 });
+    await page.getByTestId("ghusl-notes").blur();
+    await expect(page.getByTestId("guarded-text-blocked").first()).toContainText("Nicht gespeichert", { timeout: 1000 });
   }).toPass();
   expect((await stored(page)).ghuslKafan?.wishes?.ghuslNotes ?? "").not.toContain("123456");
   await page.goto("/dashboard/janazah?schritt=5");

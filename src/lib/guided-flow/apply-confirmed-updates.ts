@@ -3,6 +3,7 @@ import { defaultAmanahData } from "@/lib/domain/defaults";
 import { getNestedValue } from "@/lib/domain/validation";
 import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, isAllowedFieldPath } from "./config";
 import { isSecretLike } from "@/lib/validation/secret-like";
+import { hasSicher } from "@/lib/validation/secret-guard";
 import { digitalEntryFromHint } from "@/lib/vorsorge/digital-legacy";
 import { debtEntryFromHint } from "@/lib/vorsorge/estate";
 import type { SuggestedUpdate } from "./types";
@@ -82,6 +83,12 @@ export function applyConfirmedUpdates(
         result = { ...result, debtsAmanah: [...existing, debtEntryFromHint(id, hint)] };
       }
       applied.push(update.fieldPath);
+      continue;
+    }
+
+    // Owner order 01.12.2026: no IBAN, card number, PIN or password goes into the folder.
+    if (typeof update.value === "string" && hasSicher(update.value)) {
+      rejected.push(`${update.fieldPath} (enthält möglicherweise Zugangsdaten — nicht übernommen)`);
       continue;
     }
 

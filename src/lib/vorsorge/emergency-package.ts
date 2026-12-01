@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import type { AmanahOrdnerData, DocumentType } from "@/lib/domain/types";
 import { DOCUMENT_CHECKLIST, DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/documents";
 import { ASSET_TYPES } from "@/lib/testament/asset-labels";
@@ -170,6 +171,7 @@ export function buildPackage(
   selected: ReadonlySet<PackageItemId>,
   confirmed: ReadonlySet<PackageItemId>,
 ): Record<PackagePart, PackageSection[]> {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const result: Record<PackagePart, PackageSection[]> = { notfall: [], todesfall: [] };
   for (const item of PACKAGE_ITEMS) {
     if (!selected.has(item.id)) continue;

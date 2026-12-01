@@ -38,10 +38,10 @@ function typeChars(el: HTMLElement, text: string) {
   });
 }
 
-const EXAMPLES = ["Tresor PIN 4711", "Karte 4111 1111 1111 1111", "DE89 3704 0044 0532 0130 00", "Code 887766"];
+const EXAMPLES = ["Tresor PIN 4711", "Karte 4111 1111 1111 1111", "DE89 3704 0044 0532 0130 00", "Passwort: Xy7!abc9"];
 
 describe("R2: a secret typed character by character is never stored", () => {
-  it.each(EXAMPLES)("%s", async (secret) => {
+  it.each(EXAMPLES)("example %#", async (secret) => {
     const d = fresh();
     d.ghuslKafan = { ...d.ghuslKafan, notes: "Bitte ruhig" };
     useAmanahStore.setState({ ...d, saveStatus: "idle" });
@@ -55,28 +55,29 @@ describe("R2: a secret typed character by character is never stored", () => {
     expect(g.wishes?.ghuslNotes ?? "").toBe("");
     expect(g.notes).toBe("Bitte ruhig");
     const printed = JSON.stringify(buildJanazah(useAmanahStore.getState()));
-    for (const digits of ["471", "4111", "3704", "887"]) expect(printed).not.toContain(digits);
+    for (const part of ["471", "4111", "3704", "Xy7"]) expect(printed.includes(part), "printed part").toBe(false);
   });
 });
 
 describe("Print: beginnings of secrets are withheld; phone numbers are not", () => {
-  it.each(["Tresor PIN 471", "Karte 4111 1111 1111 111", "DE89 3704 0044 05", "Code 887", "Passwort: Sonne123"])("withholds %s", (t) => {
+  // Owner order 01.12.2026: "sicher" and "verdacht" are both withheld in print (IBAN beginning, card form, "…-Code").
+  it.each(["Tresor PIN 471", "Karte 4111 1111 1111 111", "DE89 3704 0044 05", "Tresor-Code 8877", "Passwort: Sonne123"])("withholds case %#", (t) => {
     expect(printSafe(t)).toBe(SECRET_WITHHELD);
   });
 
   it("N17: phone numbers in contact notes are allowed (also Luhn-valid ones)", () => {
-    for (const t of ["Bestatter Yilmaz 0711 1234567", "Imam +49 170 12345678", "Tel. 0049 711 123456789", "Büro 0711 4111 1111 1111"]) expect(looksSecret(t), t).toBe(false);
+    for (const t of ["Bestatter Yilmaz 0711 1234567", "Imam +49 170 12345678", "Tel. 0049 711 123456789", "Büro 0711 4111 1111 1111"]) expect(looksSecret(t), "phone case").toBe(false);
     expect(looksSecret("PIN 0711 1234567")).toBe(true);
   });
 
   it("Janazah document and emergency package withhold a stored partial secret", () => {
     const d = fresh();
     d.janazahWishes = { ...d.janazahWishes, additionalContacts: "Tresor PIN 471", messageToFamily: "DE89 3704 0044 05" };
-    d.ghuslKafan = { ...d.ghuslKafan, notes: "Code 887" };
+    d.ghuslKafan = { ...d.ghuslKafan, notes: "Tresor-Code 8877" };
     d.janazahWishes.burial = { ...deriveBurialDecision(d), notes: "Karte 4111 1111 1111 111" };
     const doc = JSON.stringify(buildJanazah(d));
     const pkg = JSON.stringify(buildPackage(d, new Set(["janazah"]), new Set()));
-    for (const out of [doc, pkg]) for (const digits of ["471", "3704", "887", "4111"]) expect(out).not.toContain(digits);
+    for (const out of [doc, pkg]) for (const part of ["471", "3704", "8877", "4111"]) expect(out.includes(part), "printed part").toBe(false);
     expect(doc).toContain(SECRET_WITHHELD);
   });
 });

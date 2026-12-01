@@ -7,6 +7,7 @@ import { ModuleForm } from "@/components/modules/module-form";
 import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
 import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
+import { hasRefusedGuardedFields } from "@/components/vorsorge/guarded-text";
 import { EstatePrintChoice, JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
 import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
 import { CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
@@ -146,6 +147,11 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
   );
 
   const handleNext = async () => {
+    // Owner order: do not move on silently while a protected field holds a change that was not saved.
+    if (hasRefusedGuardedFields()) {
+      setSaveErrorMsg("Eine Eingabe wurde nicht gespeichert, weil sie nach einer Nummer oder einem Code aussieht. Bitte entferne den markierten Teil oder speichere ohne ihn.");
+      return;
+    }
     setIsSaving(true);
     setSaveErrorMsg(null);
     await flushPendingSave();
@@ -164,6 +170,10 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
   };
 
   const handlePreview = async () => {
+    if (hasRefusedGuardedFields()) {
+      setSaveErrorMsg("Eine Eingabe wurde nicht gespeichert, weil sie nach einer Nummer oder einem Code aussieht. Bitte entferne den markierten Teil oder speichere ohne ihn.");
+      return;
+    }
     setIsSaving(true);
     setSaveErrorMsg(null);
     await flushPendingSave();

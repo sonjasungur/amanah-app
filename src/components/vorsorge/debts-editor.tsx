@@ -16,7 +16,7 @@ import {
   PRIORITY_LABELS,
   debtDetail,
   debtTitle,
-  estateTextFindings,
+  estateBlocked, estateTextFindings,
   groupDebts,
   parseAmount,
 } from "@/lib/vorsorge/estate";
@@ -61,7 +61,7 @@ export function DebtsEditor() {
   const findings = estateTextFindings({ description: draft.description, person: draft.person, locationHint: draft.locationHint, note: draft.note });
   const amount = parseAmount(draft.amount);
   const amountInvalid = draft.amount.trim() !== "" && amount === null;
-  const blocked = !draft.description.trim() || Object.keys(findings).length > 0 || amountInvalid;
+  const blocked = !draft.description.trim() || estateBlocked(findings) || amountInvalid;
 
   const reset = () => {
     setEditingId(null);

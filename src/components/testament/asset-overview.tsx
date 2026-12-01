@@ -6,7 +6,7 @@ import type { AssetEntry, DocumentType } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { ASSET_PRINT_TITLE, ASSET_TYPES, CURRENCIES, MORTGAGE, OWNERSHIP } from "@/lib/testament/asset-labels";
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
-import { ASSET_GROUPS, NO_SECRETS_NOTE, assetDetail, estateTextFindings, formatAmount, parseAmount } from "@/lib/vorsorge/estate";
+import { ASSET_GROUPS, NO_SECRETS_NOTE, assetDetail, estateBlocked, estateTextFindings, formatAmount, parseAmount } from "@/lib/vorsorge/estate";
 import { ContactChoice } from "@/components/vorsorge/contact-choice";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -61,7 +61,7 @@ export function AssetOverview() {
   const findings = estateTextFindings({ description: draft.description, locationHint: draft.locationHint, contactName: draft.contactName });
   const amount = parseAmount(draft.amount);
   const amountInvalid = draft.amount.trim() !== "" && amount === null;
-  const blocked = !draft.description.trim() || Object.keys(findings).length > 0 || amountInvalid;
+  const blocked = !draft.description.trim() || estateBlocked(findings) || amountInvalid;
 
   const reset = () => {
     setEditingId(null);

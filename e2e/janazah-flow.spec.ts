@@ -16,8 +16,13 @@ test.describe("Janazah wishes persistence", () => {
     // Input made before hydration never reaches the store: repeat it until it is really stored.
     await expect(async () => {
       await page.getByTestId("janazah-fullName").locator("input").fill(JANAZAH_SAMPLE.fullName);
+      await page.getByTestId("janazah-fullName").locator("input").blur();
       await page.getByTestId("janazah-locationRegion").locator("input").fill(JANAZAH_SAMPLE.locationRegion);
+      await page.getByTestId("janazah-locationRegion").locator("input").blur();
       await page.getByTestId("janazah-trustedContact").locator("input").fill(JANAZAH_SAMPLE.trustedContact);
+      await page.getByTestId("janazah-trustedContact").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
+      // Protected fields are saved when leaving the field (owner order 01.12.2026).
+      await page.getByTestId("janazah-trustedContact").locator("input").blur();
       const stored = await page.evaluate(() => JSON.stringify(Object.values({ ...localStorage })));
       expect(stored).toContain(JANAZAH_SAMPLE.fullName);
       expect(stored).toContain(JANAZAH_SAMPLE.locationRegion);

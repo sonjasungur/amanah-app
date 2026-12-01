@@ -1,11 +1,12 @@
-import { isSecretLike } from "@/lib/validation/secret-like";
+import { BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret } from "@/lib/validation/secret-guard";
 
-/** Shown below a free text that looks like a password, PIN or account number. The text is then not printed. */
+/** Below a text that looks like a password, PIN or account number (same check as the printout, Fable N21). */
 export function SecretHint({ value, id }: { value: string; id?: string }) {
-  if (!isSecretLike(value)) return null;
+  const a = assessSecret(value);
+  if (a.level === "none") return null;
   return (
     <p id={id} role="alert" className="text-sm text-danger mt-1">
-      Das sieht nach Zugangsdaten oder einer Nummer aus. Bitte entfernen; es wird nicht gedruckt.
+      {a.level === "block" ? `${a.message} ${BLOCKED_MESSAGE}` : WARN_MESSAGE}
     </p>
   );
 }

@@ -40,15 +40,18 @@ describe("N2 free texts in Janazah, Ghusl and burial", () => {
     expect(screen.getAllByTestId("guarded-text-error").length).toBeGreaterThan(0);
     act(() => {
       fireEvent.change(screen.getByTestId("ghusl-notes"), { target: { value: "PIN 123456" } });
+      fireEvent.blur(screen.getByTestId("ghusl-notes"));
     });
     expect((screen.getByTestId("ghusl-notes") as HTMLTextAreaElement).value).toBe("PIN 123456");
     expect(useAmanahStore.getState().ghuslKafan.wishes?.ghuslNotes ?? "").toBe("");
     act(() => {
       fireEvent.change(screen.getByTestId("ghusl-notes"), { target: { value: "Narbe am Arm" } });
+      fireEvent.blur(screen.getByTestId("ghusl-notes"));
     });
     expect(useAmanahStore.getState().ghuslKafan.wishes!.ghuslNotes).toBe("Narbe am Arm");
     act(() => {
       fireEvent.change(screen.getByTestId("ghusl-kafan-notes"), { target: { value: "Bitte ruhig" } });
+      fireEvent.blur(screen.getByTestId("ghusl-kafan-notes"));
     });
     expect(useAmanahStore.getState().ghuslKafan.notes).toBe("Bitte ruhig");
   });

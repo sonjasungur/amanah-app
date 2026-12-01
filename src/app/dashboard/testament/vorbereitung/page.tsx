@@ -16,6 +16,7 @@ import { janazahStructured, SCHOOL_LABELS } from "@/lib/vorsorge/janazah-wishes"
 import { childCounts } from "@/lib/testament/children";
 import { DonationsReference } from "@/components/vorsorge/estate-summary";
 import { donationSummary } from "@/lib/vorsorge/estate";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
 import { SUNNI_NUCLEAR_FAMILY_V1, calculateFaraid, isRuleSetDisplayable } from "@/lib/inheritance";
@@ -256,7 +257,7 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
         <h2 id="preparation-assets-heading" className="text-lg font-bold text-primary">Anlage: Vermögensbestandsaufnahme (keine Verfügung)</h2>
         <p className="text-sm font-semibold">Diese Anlage gehört nicht zu deinen Wünschen oben. Sie ist kein Testament und bestimmt nichts darüber, wer etwas erhält.</p>
         <p className="text-xs text-muted">{ASSET_PRINT_NOTICE}</p>
-        <AssetPrintEntries assets={data.assets} />
+        <AssetPrintEntries assets={sanitizeForOutput(data).assets} />
         <Link href="/dashboard/vermoegen" className="no-print text-sm text-primary font-semibold hover:underline inline-flex items-center min-h-[44px]">
           Bestandsaufnahme ändern
         </Link>

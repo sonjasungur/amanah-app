@@ -1,5 +1,4 @@
-import { findSecretLike, type SecretFinding } from "@/lib/validation/secret-like";
-import { printSafe } from "@/lib/validation/secret-guard";
+import { BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret, printSafe } from "@/lib/validation/secret-guard";
 import type { AmanahOrdnerData, AssetEntry, DebtAmanahItem, DebtStatus, DocumentType } from "@/lib/domain/types";
 import { ASSET_TYPES, CURRENCIES, DOCUMENT_TYPES } from "@/lib/testament/asset-labels";
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
@@ -100,13 +99,26 @@ export function normalizeDebts(raw: unknown): DebtAmanahItem[] {
 }
 
 /** Findings for the free texts of an entry, per field. Saving is blocked while there is one. */
-export function estateTextFindings(fields: Record<string, string | undefined>): Record<string, SecretFinding[]> {
-  const result: Record<string, SecretFinding[]> = {};
+export interface EstateFinding {
+  level: "warn" | "block";
+  message: string;
+}
+
+/**
+ * Fable N21: the same check as the printout (lib/validation/secret-guard.ts). "block" stops saving;
+ * "warn" is saved and shown with the note that it will not be printed.
+ */
+export function estateTextFindings(fields: Record<string, string | undefined>): Record<string, EstateFinding[]> {
+  const result: Record<string, EstateFinding[]> = {};
   for (const [key, value] of Object.entries(fields)) {
-    const findings = findSecretLike(value);
-    if (findings.length) result[key] = findings;
+    const a = assessSecret(value);
+    if (a.level !== "none") result[key] = [{ level: a.level, message: a.level === "block" ? `${a.message} ${BLOCKED_MESSAGE}` : WARN_MESSAGE }];
   }
   return result;
+}
+
+export function estateBlocked(findings: Record<string, EstateFinding[]>): boolean {
+  return Object.values(findings).some((list) => list.some((f) => f.level === "block"));
 }
 
 const safe = (v: string | undefined): string | null => {

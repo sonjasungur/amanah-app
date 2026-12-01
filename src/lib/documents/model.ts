@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import type { AmanahOrdnerData, FamilyRole } from "@/lib/domain/types";
 import { checkBirthDate, formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 import { ASSET_TYPES, MORTGAGE, OWNERSHIP } from "@/lib/testament/asset-labels";
@@ -353,6 +354,7 @@ function walletCard(data: AmanahOrdnerData, options: DocOptions): WalletCardData
 
 /** One A4 sheet for helpers and, on its own page, a fold card for the wallet. */
 export function buildNotfallkarte(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const name = docValue(c.name);
   const birth = dateForDocument(c.birthDate).display;
@@ -398,6 +400,7 @@ function peopleContacts(data: AmanahOrdnerData, only?: FamilyRole[]): DocContact
 
 /** Everything a helper needs in the first hours, without the wishes for the time after death. */
 export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const name = docValue(c.name);
   const birth = dateForDocument(c.birthDate).display;
@@ -522,6 +525,7 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
 
 /** Personal wishes for washing, prayer and burial, with the people to call and the next steps. */
 export function buildJanazah(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const j = data.janazahWishes;
   return finish({
     id: "janazah",
@@ -565,6 +569,7 @@ function erbprofilSections(data: AmanahOrdnerData): (DocSection | null)[] {
 
 /** Facts and questions for the talk with scholars, lawyer or notary. Never a will, never shares. */
 export function buildErbprofil(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const p = data.inheritanceProfile;
   return finish({
     id: "erbprofil",
@@ -604,6 +609,7 @@ export function letterParagraphs(body: string): string[] {
 }
 
 export function buildFamilienbrief(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4 / owner order: one cleaning step before every output.
   const f = data.familyMessage;
   const body = docValue(f.familyLetter);
   const letter: LetterData = {
@@ -647,6 +653,7 @@ function debtGroups(data: AmanahOrdnerData): [string, DocBlock][] {
 }
 
 export function buildSchulden(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   return finish({
     id: "schulden",
     title: "Schulden und Amanah",
@@ -687,6 +694,7 @@ const digitalList = (data: AmanahOrdnerData): DocBlock | null =>
 
 /** What exists and where the papers are. Amounts and free notes are deliberately left out. */
 export function buildVermoegen(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   return finish({
     id: "vermoegen",
     title: "Vermögensübersicht",
@@ -704,6 +712,7 @@ export function buildVermoegen(data: AmanahOrdnerData): DocModel {
  * ordered by time. General steps only; no individual legal advice.
  */
 export function buildLeitfaden(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const j = data.janazahWishes;
   const trusted = peopleContacts(data, ["vertrauensperson"]);
@@ -772,6 +781,7 @@ export const FULL_DOC_NOTICE = "Persönliche Übersicht: kein Testament, keine V
  * a legal document says in its heading what it is not.
  */
 export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const m = data.medicalWishes;
   const care = data.careDirective;

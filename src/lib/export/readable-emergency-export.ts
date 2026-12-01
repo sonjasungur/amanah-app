@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
 import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
@@ -41,6 +42,7 @@ function str(v: unknown): string {
 }
 
 export function buildReadableEmergencySections(data: AmanahOrdnerData): ReadableEmergencySections[] {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const bundle = createEmergencyExportBundle(data);
   const sanitized = sanitizeForExport(bundle.data) as AmanahOrdnerData;
   const ec = sanitized.emergencyCard ?? data.emergencyCard;

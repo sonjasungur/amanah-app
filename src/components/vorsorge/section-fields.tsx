@@ -3,6 +3,7 @@
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { ModuleForm, type FieldConfig } from "@/components/modules/module-form";
+import { isProtectedSection } from "@/lib/validation/protected-sections";
 
 function getNested(obj: Record<string, unknown>, path: string): unknown {
   return path.split(".").reduce<unknown>((cur, part) => (cur && typeof cur === "object" ? (cur as Record<string, unknown>)[part] : undefined), obj);
@@ -24,6 +25,7 @@ export function SectionFields({ section, fields }: { section: keyof AmanahOrdner
       section={section}
       fields={fields}
       values={flat}
+      guardSecrets={isProtectedSection(section)}
       onChange={(key, value) => {
         // Read the newest section: two quick changes must not overwrite each other.
         const latest = useAmanahStore.getState()[section] as unknown as Record<string, unknown>;

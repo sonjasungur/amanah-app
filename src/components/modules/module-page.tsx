@@ -8,6 +8,7 @@ import { Disclaimer } from "@/components/ui/disclaimer";
 import { HelpTip } from "@/components/ui/help-tip";
 import type { HelpTopicId } from "@/lib/content/help-topics";
 import { SaveBar } from "@/components/storage/save-bar";
+import { isProtectedSection } from "@/lib/validation/protected-sections";
 
 interface ModulePageProps {
   title: string;
@@ -61,7 +62,7 @@ export function ModulePage({ title, description, section, fields, disclaimerType
       <Card>
         <CardTitle>Deine Angaben</CardTitle>
         <p className="text-sm text-muted mb-4">Alle Felder sind freiwillig und werden automatisch gespeichert.</p>
-        <ModuleForm section={section} fields={fields} values={flatValues} onChange={handleChange} />
+        <ModuleForm section={section} fields={fields} values={flatValues} onChange={handleChange} guardSecrets={isProtectedSection(section)} />
       </Card>
       <SaveBar />
       {children}

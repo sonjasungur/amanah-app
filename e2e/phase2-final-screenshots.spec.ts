@@ -44,6 +44,7 @@ for (const vp of VIEWPORTS) {
       await page.waitForSelector('[data-testid="janazah-guided-flow"]');
       // Fill field to trigger saving state
       await page.getByTestId("janazah-fullName").locator("input").fill("Saving State Test");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       // Capture quickly before debounce settles
       await page.screenshot({ path: screenshotPath(`janazah-saving-${vp.name}`), fullPage: true });
     });
@@ -60,6 +61,7 @@ for (const vp of VIEWPORTS) {
         };
       });
       await page.getByTestId("janazah-fullName").locator("input").fill("Error State Test");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       await page.waitForTimeout(700);
       await page.screenshot({ path: screenshotPath(`janazah-save-error-${vp.name}`), fullPage: true });
     });

@@ -171,6 +171,7 @@ test.describe("API save error and retry", () => {
     await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
 
     await page.getByTestId("janazah-fullName").locator("input").fill("No Save User");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.getByTestId("janazah-next-button").click();
 
     await page.waitForFunction(() => {
@@ -306,6 +307,7 @@ test.describe("Local reset cancels pending debounce", () => {
 
     // Change a field (triggers debounce, does NOT yet save)
     await page.getByTestId("janazah-fullName").locator("input").fill("Changed Before Reset");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
 
     // Immediately navigate to settings (debounce ~400ms hasn't fired)
     await page.goto("/dashboard/einstellungen");
@@ -457,6 +459,7 @@ for (const vp of VIEWPORTS) {
       await page.goto("/dashboard/janazah?schritt=0");
       await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
       await page.getByTestId("janazah-fullName").locator("input").fill("Error viewport test");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       // Wait for error state from failing autosave.
       await page.waitForFunction(
         () =>
@@ -489,6 +492,7 @@ for (const vp of VIEWPORTS) {
       await page.goto("/dashboard/janazah?schritt=0");
       await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
       await page.getByTestId("janazah-fullName").locator("input").fill("Retry viewport");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       // First PUT fails on autosave.
       await page.waitForFunction(() => {
         const byTestId = document.querySelector('[data-testid="save-status-error"]');

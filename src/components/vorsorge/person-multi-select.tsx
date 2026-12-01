@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import type { PersonRef } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { personRefName, toggleMemberRef } from "@/lib/vorsorge/person-refs";
-import { isSecretLike } from "@/lib/validation/secret-like";
+import { assessSecret } from "@/lib/validation/secret-guard";
 import { SecretHint } from "@/components/vorsorge/secret-hint";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
@@ -36,7 +36,8 @@ export function PersonMultiSelect({
   const [typed, setTyped] = useState("");
   const typedRefs = value.filter((r) => !r.id || !members.some((m) => m.id === r.id));
 
-  const typedSecret = isSecretLike(typed);
+  // Fable N21: the same check as the printout.
+  const typedSecret = assessSecret(typed).level === "block";
   const addTyped = () => {
     const name = typed.trim();
     if (!name || typedSecret || value.some((r) => !r.id && r.name.toLowerCase() === name.toLowerCase())) return;
