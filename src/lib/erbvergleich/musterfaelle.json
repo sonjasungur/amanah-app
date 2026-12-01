@@ -1,0 +1,2454 @@
+{
+ "titel": "R4 Musterfälle Erbvergleich (40)",
+ "stand": "2026-12-01",
+ "hinweis": "UNGEPRÜFT – Entwurf zur anwaltlichen und fachlichen Prüfung. Erwartungen aus eigener Nachrechnung (Claude Code), nicht von Kanzlei oder Fachperson bestätigt.",
+ "annahmen": "Erbfall nach deutschem Erbstatut, soweit kein AK gesetzt; Erblasser muslimisch; Anteile vom Nachlass nach Bestattung, Schulden und Vermächtnissen; keine Waṣiyya; Pflichtteil als Quote ohne Schenkungen.",
+ "faelle": [
+  {
+   "id": "MF-01",
+   "kategorie": "kanzlei",
+   "titel": "Kanzlei Fall 1: Ehemann verstirbt; Ehefrau, ein Sohn, eine Tochter (ZGG)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/4",
+      "tochter": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/8",
+      "tochter": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/12",
+      "tochter": "7/24"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "SOHN_TOCHTER_2_ZU_1",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "sohn": "ueber_pflichtteil",
+     "tochter": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: § 1931 Abs. 1 Ehefrau 1/4 + § 1371 Abs. 1 1/4 = 1/2; Kinder teilen 1/2 → je 1/4; PT = Hälfte (Ehefrau großer PT 1/4). IS: Ehefrau mit Kindern 1/8 (R2-031); Rest 7/8 im Verhältnis 2:1 → Sohn 14/24 = 7/12, Tochter 7/24 (R2-033). Testament nach IS: Ehefrau 1/8 < 1/4 → Zusatzpflichtteil 1/4 − 1/8 = 1/8 (§ 2305). Deckt sich mit Kanzleiunterlage.",
+   "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
+  },
+  {
+   "id": "MF-02",
+   "kategorie": "kanzlei",
+   "titel": "Kanzlei Fall 2: Ehefrau verstirbt; Ehemann, zwei Töchter, Vater, Mutter (ʿAwl, ZGG)",
+   "input": {
+    "erblasser": {
+     "sex": "f"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter1": "1/4",
+      "tochter2": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter1": "1/8",
+      "tochter2": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/5",
+      "tochter1": "4/15",
+      "tochter2": "4/15",
+      "vater": "2/15",
+      "mutter": "2/15"
+     },
+     "awl": true,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ELTERN_NEBEN_KINDERN",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/20",
+     "tochter1": "ueber_pflichtteil",
+     "vater": "nur_durch_testament",
+     "mutter": "nur_durch_testament"
+    }
+   },
+   "rechenweg": "DE: Ehemann 1/4 + 1/4 = 1/2; Töchter je 1/4; Eltern durch erste Ordnung ausgeschlossen (§ 1930), kein PT. IS: 1/4 + 2/3 + 1/6 + 1/6 = 15/12 → ʿAwl auf 15: Ehemann 3/15 = 1/5, Töchter 8/15 (je 4/15), Vater 2/15, Mutter 2/15 (R2-063). Testament: Ehemann 1/5 < 1/4 → ZP 1/4 − 1/5 = 1/20. Deckt sich mit Kanzleiunterlage.",
+   "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
+  },
+  {
+   "id": "MF-03",
+   "kategorie": "kanzlei",
+   "titel": "Kanzlei Fall 3: Ehemann verstirbt; nichtmuslimische Ehefrau, Sohn, Tochter (ZGG)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte",
+      "otherReligion": true
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/4",
+      "tochter": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/8",
+      "tochter": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet_mit_vorbehalt",
+     "anteile": {
+      "sohn": "2/3",
+      "tochter": "1/3"
+     },
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-070",
+      "R2-062"
+     ]
+    },
+    "konflikte": [
+     "GUETERRECHTLICHE_LOESUNG",
+     "ERBHINDERNIS_RELIGION",
+     "SOHN_TOCHTER_2_ZU_1"
+    ],
+    "testament": {
+     "ehegatte": "gueterrechtliche_loesung 1/8",
+     "sohn": "ueber_pflichtteil 3/16",
+     "tochter": "ueber_pflichtteil 3/16"
+    }
+   },
+   "rechenweg": "DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Ehefrau erbt wegen Religionsverschiedenheit nicht und schließt niemanden aus (R2-070, R2-062) → Sohn 2/3, Tochter 1/3 (der Rechner selbst sperrt den Fall, Produktsperre A7; der Vergleich zeigt die Werte mit Vorbehalt). Testament: Ehefrau weder Erbin noch Vermächtnisnehmerin → § 1371 Abs. 2: Zugewinnausgleich (nicht bezifferbar) + kleiner PT 1/2 × 1/4 = 1/8; PT der Kinder dann aus dem nicht erhöhten Ehegattenerbteil: 1/2 × 3/4 / 2 = 3/16 je Kind (R1-016). ABWEICHUNG zur Kanzleiunterlage v1.2: dort steht für die Kinder „Pflichtteil 1/8“; nach R1-016 sind es 3/16 – Ergebnis „über Pflichtteil“ unverändert.",
+   "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
+  },
+  {
+   "id": "MF-04",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (ZGG), zwei Söhne",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn1",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "sohn2",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn1": "1/4",
+      "sohn2": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn1": "1/8",
+      "sohn2": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn1": "7/16",
+      "sohn2": "7/16"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8"
+    }
+   },
+   "rechenweg": "DE: 1/4 + 1/4 = 1/2 Ehefrau, Söhne je 1/4. IS: 1/8; Rest 7/8 zu gleichen Teilen 7/16. ZP Ehefrau 1/4 − 1/8 = 1/8."
+  },
+  {
+   "id": "MF-05",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (Gütertrennung), ein Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "guetertrennung"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/2"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/8"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8"
+    }
+   },
+   "rechenweg": "DE: § 1931 Abs. 4 – ein Kind: Ehegatte und Kind zu gleichen Teilen 1/2 (R1-020); PT je 1/4. IS: 1/8 und 7/8. ZP 1/4 − 1/8 = 1/8."
+  },
+  {
+   "id": "MF-06",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (Gütertrennung), Sohn, Tochter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "guetertrennung"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/3",
+      "sohn": "1/3",
+      "tochter": "1/3"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/6",
+      "sohn": "1/6",
+      "tochter": "1/6"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/12",
+      "tochter": "7/24"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "SOHN_TOCHTER_2_ZU_1",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/24",
+     "tochter": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: § 1931 Abs. 4 – zwei Kinder: je 1/3; PT je 1/6. IS wie MF-01. ZP Ehefrau 1/6 − 1/8 = 4/24 − 3/24 = 1/24; Tochter 7/24 > 4/24."
+  },
+  {
+   "id": "MF-07",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (Gütertrennung), zwei Söhne, eine Tochter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn1",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "sohn2",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "guetertrennung"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/4",
+      "sohn1": "1/4",
+      "sohn2": "1/4",
+      "tochter": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/8",
+      "sohn1": "1/8",
+      "sohn2": "1/8",
+      "tochter": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn1": "7/20",
+      "sohn2": "7/20",
+      "tochter": "7/40"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "SOHN_TOCHTER_2_ZU_1",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "ueber_pflichtteil",
+     "tochter": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: ab drei Kindern bleibt es bei 1/4 (§ 1931 Abs. 1); Kinder teilen 3/4 → je 1/4; PT je 1/8. IS: 1/8; Rest 7/8 in 5 Teilen (2+2+1): Söhne je 14/40 = 7/20, Tochter 7/40. Ehefrau 1/8 = PT 1/8 → kein Zusatzpflichtteil (Grenzfall Gleichheit)."
+  },
+  {
+   "id": "MF-08",
+   "kategorie": "standard",
+   "titel": "Frau: Ehemann (ZGG), ein Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "f"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/2"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/4",
+      "sohn": "3/4"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: 1/4 + 1/4 = 1/2. IS: Ehemann mit Kind 1/4 (R2-030), Sohn Rest 3/4. Ehemann 1/4 = großer PT 1/4 → kein ZP."
+  },
+  {
+   "id": "MF-09",
+   "kategorie": "standard",
+   "titel": "Frau: Ehemann (ZGG), eine Tochter, Vater",
+   "input": {
+    "erblasser": {
+     "sex": "f"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter": "1/2"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/4",
+      "tochter": "1/2",
+      "vater": "1/4"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "ELTERN_NEBEN_KINDERN",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "vater": "nur_durch_testament",
+     "ehegatte": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: Ehemann 1/2, Tochter 1/2, Vater ausgeschlossen (§ 1930). IS: Ehemann 1/4, Tochter 1/2, Vater 1/6 + Rest 1/12 = 1/4 (R2-035)."
+  },
+  {
+   "id": "MF-10",
+   "kategorie": "standard",
+   "titel": "Mann ohne Ehefrau: ein Sohn, drei Töchter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter3",
+      "sex": "f",
+      "alive": true
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "1/4",
+      "tochter1": "1/4",
+      "tochter2": "1/4",
+      "tochter3": "1/4"
+     },
+     "pflichtteile": {
+      "sohn": "1/8",
+      "tochter1": "1/8",
+      "tochter2": "1/8",
+      "tochter3": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "2/5",
+      "tochter1": "1/5",
+      "tochter2": "1/5",
+      "tochter3": "1/5"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "SOHN_TOCHTER_2_ZU_1"
+    ],
+    "testament": {
+     "tochter1": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: vier Kinder je 1/4, PT 1/8. IS: 5 Teile (2+1+1+1): Sohn 2/5, Töchter je 1/5 > 1/8."
+  },
+  {
+   "id": "MF-11",
+   "kategorie": "standard",
+   "titel": "Mann ohne Ehefrau und Kinder: Vater und Mutter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [],
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "vater": "1/2",
+      "mutter": "1/2"
+     },
+     "pflichtteile": {
+      "vater": "1/4",
+      "mutter": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "mutter": "1/3",
+      "vater": "2/3"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [],
+    "testament": {
+     "mutter": "ueber_pflichtteil",
+     "vater": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: zweite Ordnung, Eltern je 1/2 (§ 1925 Abs. 2), PT je 1/4. IS: Mutter ohne Kinder und Geschwister 1/3 (R2-036), Vater Rest 2/3. Kein codierter Konflikt; Mutter 1/3 > 1/4."
+  },
+  {
+   "id": "MF-12",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (ZGG), nur der Vater lebt",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "3/4",
+      "vater": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "3/8",
+      "vater": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/4",
+      "vater": "3/4"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "vater": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: Ehefrau neben zweiter Ordnung 1/2 + 1/4 = 3/4; Rest 1/4: Mutter vorverstorben ohne Abkömmlinge → ihre Hälfte an den Vater (§ 1925 Abs. 3 S. 2) → Vater 1/4. PT Ehefrau 3/8, Vater 1/8. IS: Ehefrau ohne Kinder 1/4, Vater Rest 3/4. ZP 3/8 − 1/4 = 1/8."
+  },
+  {
+   "id": "MF-13",
+   "kategorie": "standard",
+   "titel": "Mann: nur der Vater",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [],
+    "vater": {
+     "id": "vater",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "vater": "1"
+     },
+     "pflichtteile": {
+      "vater": "1/2"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "vater": "1"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [],
+    "testament": {
+     "vater": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: Vater allein (Mutter ohne Abkömmlinge vorverstorben), PT 1/2. IS: Vater als Resterbe 1."
+  },
+  {
+   "id": "MF-14",
+   "kategorie": "standard",
+   "titel": "Mann ohne Ehefrau: zwei Söhne, Vater, Mutter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn1",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "sohn2",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn1": "1/2",
+      "sohn2": "1/2"
+     },
+     "pflichtteile": {
+      "sohn1": "1/4",
+      "sohn2": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "vater": "1/6",
+      "mutter": "1/6",
+      "sohn1": "1/3",
+      "sohn2": "1/3"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "ELTERN_NEBEN_KINDERN"
+    ],
+    "testament": {
+     "sohn1": "ueber_pflichtteil",
+     "vater": "nur_durch_testament"
+    }
+   },
+   "rechenweg": "DE: Söhne je 1/2, Eltern ausgeschlossen. IS: Vater 1/6, Mutter 1/6, Söhne Rest 2/3 → je 1/3 > PT 1/4."
+  },
+  {
+   "id": "MF-15",
+   "kategorie": "standard",
+   "titel": "Frau: Ehemann (ZGG), zwei Töchter, Mutter (ʿAwl auf 13)",
+   "input": {
+    "erblasser": {
+     "sex": "f"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter1": "1/4",
+      "tochter2": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter1": "1/8",
+      "tochter2": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "3/13",
+      "mutter": "2/13",
+      "tochter1": "4/13",
+      "tochter2": "4/13"
+     },
+     "awl": true,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ELTERN_NEBEN_KINDERN",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/52"
+    }
+   },
+   "rechenweg": "IS: 1/4 + 1/6 + 2/3 = 13/12 → ʿAwl: 3/13, 2/13, 8/13 (je 4/13). DE: Ehemann 1/2, großer PT 1/4. ZP 1/4 − 3/13 = 13/52 − 12/52 = 1/52 (vgl. Beispiel in R1-032)."
+  },
+  {
+   "id": "MF-16",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (ZGG), Sohn, Tochter, Vater, Mutter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/4",
+      "tochter": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/8",
+      "tochter": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "vater": "1/6",
+      "mutter": "1/6",
+      "sohn": "13/36",
+      "tochter": "13/72"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ELTERN_NEBEN_KINDERN",
+     "SOHN_TOCHTER_2_ZU_1",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "tochter": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "IS: feste Anteile 1/8 + 1/6 + 1/6 = 11/24; Rest 13/24 im Verhältnis 2:1 → Sohn 26/72 = 13/36, Tochter 13/72. Tochter 13/72 > PT 9/72. DE wie MF-01."
+  },
+  {
+   "id": "MF-17",
+   "kategorie": "standard",
+   "titel": "Mann: Ehefrau (ZGG), eine Tochter, Vater, Mutter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter": "1/2"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "tochter": "1/2",
+      "mutter": "1/6",
+      "vater": "5/24"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ELTERN_NEBEN_KINDERN",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "tochter": "ueber_pflichtteil",
+     "mutter": "nur_durch_testament"
+    }
+   },
+   "rechenweg": "IS: 3/24 + 12/24 + 4/24 + 4/24 = 23/24; Rest 1/24 an den Vater → 5/24. DE: Ehefrau 1/2, Tochter 1/2."
+  },
+  {
+   "id": "MF-18",
+   "kategorie": "standard",
+   "titel": "Mann ohne Ehefrau: zwei Töchter, Vater",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "tochter1": "1/2",
+      "tochter2": "1/2"
+     },
+     "pflichtteile": {
+      "tochter1": "1/4",
+      "tochter2": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "tochter1": "1/3",
+      "tochter2": "1/3",
+      "vater": "1/3"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "ELTERN_NEBEN_KINDERN"
+    ],
+    "testament": {
+     "tochter1": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "IS: Töchter 2/3 (je 1/3), Vater 1/6 + Rest 1/6 = 1/3. DE: Töchter je 1/2, PT 1/4 < 1/3."
+  },
+  {
+   "id": "MF-19",
+   "kategorie": "standard",
+   "titel": "Frau: Ehemann (ZGG), zwei Söhne",
+   "input": {
+    "erblasser": {
+     "sex": "f"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn1",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "sohn2",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn1": "1/4",
+      "sohn2": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn1": "1/8",
+      "sohn2": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/4",
+      "sohn1": "3/8",
+      "sohn2": "3/8"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "IS: Ehemann 1/4, Söhne je 3/8. DE: 1/2, je 1/4. Ehemann 1/4 = PT."
+  },
+  {
+   "id": "MF-20",
+   "kategorie": "standard",
+   "titel": "Mann: ein Sohn, zwei vollbürtige Brüder leben (Eltern verstorben)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [
+     {
+      "id": "bruder1",
+      "sex": "m",
+      "alive": true,
+      "seite": "voll"
+     },
+     {
+      "id": "bruder2",
+      "sex": "m",
+      "alive": true,
+      "seite": "voll"
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "1"
+     },
+     "pflichtteile": {
+      "sohn": "1/2"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "1"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [],
+    "testament": {
+     "sohn": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: erste Ordnung schließt Geschwister aus (§ 1930). IS: Sohn schließt Geschwister aus (R2-060). Gleiches Ergebnis."
+  },
+  {
+   "id": "MF-21",
+   "kategorie": "sonderfall",
+   "titel": "Mann ohne Ehefrau: Sohn, Tochter, vorverstorbene Tochter mit zwei Kindern (Repräsentation)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": false,
+      "children": [
+       {
+        "id": "enkel1",
+        "sex": "m",
+        "alive": true
+       },
+       {
+        "id": "enkelin2",
+        "sex": "f",
+        "alive": true
+       }
+      ]
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "1/3",
+      "tochter1": "1/3",
+      "enkel1": "1/6",
+      "enkelin2": "1/6"
+     },
+     "pflichtteile": {
+      "sohn": "1/6",
+      "tochter1": "1/6",
+      "enkel1": "1/12",
+      "enkelin2": "1/12"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "2/3",
+      "tochter1": "1/3"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "ENTERBT_PFLICHTTEIL",
+     "SOHN_TOCHTER_2_ZU_1",
+     "ENKEL_REPRAESENTATION"
+    ],
+    "testament": {
+     "enkel1": "pflichtteil_enterbt 1/12",
+     "enkelin2": "pflichtteil_enterbt 1/12"
+    }
+   },
+   "rechenweg": "DE: drei Stämme je 1/3; Stamm der vorverstorbenen Tochter an ihre Kinder je 1/6 (§ 1924 Abs. 3, R1-003); PT je Hälfte. IS: Tochterkinder sind ḏawū l-arḥām und neben dem Sohn ausgeschlossen (R2-065) → Sohn 2/3, Tochter 1/3. Testament nach IS enterbt die Enkel → voller PT je 1/12."
+  },
+  {
+   "id": "MF-22",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Ehefrau (ZGG), Tochter, Enkel über vorverstorbenen Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": false,
+      "children": [
+       {
+        "id": "enkel",
+        "sex": "m",
+        "alive": true
+       }
+      ]
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter": "1/4",
+      "enkel": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter": "1/8",
+      "enkel": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "gesperrt",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-034"
+     ]
+    },
+    "konflikte": [
+     "ENKEL_REPRAESENTATION"
+    ]
+   },
+   "rechenweg": "DE: zwei Stämme; Enkel tritt an die Stelle des Sohnes (1/4). IS: Sohneskinder ohne lebenden Sohn – Konsensregel R2-034, im Rechner nicht umgesetzt → gesperrt (keine Schulabweichung, daher „gesperrt“ statt „Fachprüfung“)."
+  },
+  {
+   "id": "MF-23",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Mutter lebt, Vater verstorben, vollbürtiger Bruder, väterliche Halbschwester",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    },
+    "geschwister": [
+     {
+      "id": "bruder",
+      "sex": "m",
+      "alive": true,
+      "seite": "voll"
+     },
+     {
+      "id": "halbschwester",
+      "sex": "f",
+      "alive": true,
+      "seite": "vaeterlich"
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "mutter": "1/2",
+      "bruder": "1/4",
+      "halbschwester": "1/4"
+     },
+     "pflichtteile": {
+      "mutter": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-036",
+      "R2-039",
+      "R2-040",
+      "R2-041",
+      "R2-053",
+      "R2-062"
+     ]
+    },
+    "konflikte": [
+     "GESCHWISTER_ABWEICHUNG"
+    ]
+   },
+   "rechenweg": "DE: Beispiel aus R1-006: Mutter 1/2; Hälfte des Vaters an seine Abkömmlinge nach Stämmen: Bruder 1/4, Halbschwester 1/4. Nur die Mutter ist pflichtteilsberechtigt. IS: Geschwister ohne Sohn/Vater außerhalb des Konsensumfangs (Art der Geschwister, R2-036 offen) → Fachprüfung."
+  },
+  {
+   "id": "MF-24",
+   "kategorie": "sonderfall",
+   "titel": "Mann: beide Eltern verstorben, vollbürtiger Bruder, väterliche Halbschwester",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [],
+    "vater": {
+     "id": "vater",
+     "alive": false
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": false
+    },
+    "geschwister": [
+     {
+      "id": "bruder",
+      "sex": "m",
+      "alive": true,
+      "seite": "voll"
+     },
+     {
+      "id": "halbschwester",
+      "sex": "f",
+      "alive": true,
+      "seite": "vaeterlich"
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "bruder": "3/4",
+      "halbschwester": "1/4"
+     },
+     "pflichtteile": {},
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-036",
+      "R2-039",
+      "R2-040",
+      "R2-041",
+      "R2-053",
+      "R2-062"
+     ]
+    },
+    "konflikte": [
+     "GESCHWISTER_ABWEICHUNG"
+    ]
+   },
+   "rechenweg": "DE: R1-006: Vaterhälfte 1/2 → Bruder 1/4, Halbschwester 1/4; Mutterhälfte 1/2 nur an den Bruder (einziger Abkömmling der Mutter) → Bruder 3/4. Kein Pflichtteil für Geschwister. IS: Fachprüfung (Geschwister)."
+  },
+  {
+   "id": "MF-25",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Ehefrau (ZGG), Vater, Mutter, keine Kinder (ʿUmariyyatān)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "3/4",
+      "vater": "1/8",
+      "mutter": "1/8"
+     },
+     "pflichtteile": {
+      "ehegatte": "3/8",
+      "vater": "1/16",
+      "mutter": "1/16"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "gesperrt",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-080"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: 1/2 + 1/4 = 3/4; Eltern teilen 1/4 → je 1/8. IS: ʿUmariyyatān – Konsens der vier Schulen (Mutter 1/3 des Restes, R2-080), im Rechner noch nicht umgesetzt → gesperrt (Begründung nach R2 §4 A2 korrigiert). Erwartung nach Umsetzung (nicht getestet): Ehefrau 1/4, Mutter 1/4, Vater 1/2."
+  },
+  {
+   "id": "MF-26",
+   "kategorie": "sonderfall",
+   "titel": "Mann: nur Ehefrau (ZGG), keine Verwandten der 1./2. Ordnung, keine Großeltern",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/2"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-064",
+      "R2-065",
+      "R2-051"
+     ]
+    },
+    "konflikte": [
+     "BRUCHTEILE_GEHEN_NICHT_AUF"
+    ]
+   },
+   "rechenweg": "DE: § 1931 Abs. 2 – Ehegatte allein (keine Erhöhung nötig). IS: Ehefrau 1/4, Rest ohne Resterben – Radd/Staatskasse je Schule verschieden (R2-064) → Fachprüfung; Testament mit 1/4 allein führt zu § 2088 (R1-046)."
+  },
+  {
+   "id": "MF-27",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Mutter und eine Tochter (Radd)",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "tochter": "1"
+     },
+     "pflichtteile": {
+      "tochter": "1/2"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-064",
+      "R2-065",
+      "R2-051"
+     ]
+    },
+    "konflikte": [
+     "BRUCHTEILE_GEHEN_NICHT_AUF"
+    ]
+   },
+   "rechenweg": "DE: Tochter allein (erste Ordnung). IS: 1/2 + 1/6 = 2/3, Rest 1/3 ohne Resterben → Radd streitig (R2-064) → Fachprüfung."
+  },
+  {
+   "id": "MF-28",
+   "kategorie": "sonderfall",
+   "titel": "Mann: dritte Ordnung – väterlicher Großvater und Tante (väterlich), mütterliche Linie erloschen",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [],
+    "grosselternLeben": true,
+    "grosseltern": {
+     "vaeterlich": {
+      "grossvater": {
+       "id": "grossvater_v",
+       "alive": true
+      },
+      "grossmutter": {
+       "id": "grossmutter_v",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": [
+       {
+        "id": "tante",
+        "sex": "f",
+        "alive": true
+       }
+      ]
+     },
+     "muetterlich": {
+      "grossvater": {
+       "id": "grossvater_m",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_m",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": []
+     }
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "sonderfall",
+     "anteile": {
+      "grossvater_v": "1/2",
+      "tante": "1/2"
+     },
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-27"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-037",
+      "R2-038",
+      "R2-082"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: mütterliches Großelternpaar ohne Abkömmlinge weggefallen → väterliches Paar erbt allein (§ 1926 Abs. 4); Großvater 1/2, Hälfte der Großmutter an ihre Tochter (Tante) 1/2 (§ 1926 Abs. 3). Kein Pflichtteil. AK-27 → nur zur Prüfung. IS: Großeltern ohne Eltern – je Schule verschieden → Fachprüfung."
+  },
+  {
+   "id": "MF-29",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Ehefrau (ZGG), nur mütterliche Großmutter lebt",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft",
+    "grosselternLeben": true,
+    "grosseltern": {
+     "vaeterlich": {
+      "grossvater": {
+       "id": "grossvater_v",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_v",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": []
+     },
+     "muetterlich": {
+      "grossvater": {
+       "id": "grossvater_m",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_m",
+       "alive": true
+      },
+      "gemeinsameAbkoemmlinge": []
+     }
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "sonderfall",
+     "anteile": {
+      "ehegatte": "3/4",
+      "grossmutter_m": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "3/8"
+     },
+     "ausschluesse": [
+      "AK-27"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-037",
+      "R2-038",
+      "R2-082"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Ehegatte neben Großeltern 1/2 + 1/4 = 3/4; Rest 1/4 an die mütterliche Linie, Anteil des Großvaters (ohne Abkömmlinge) an die Großmutter → 1/4. Kein Fall des § 1931 Abs. 1 S. 2. Großeltern ohne Pflichtteil. AK-27."
+  },
+  {
+   "id": "MF-30",
+   "kategorie": "ausschluss",
+   "titel": "Mann: Ehefrau (ZGG), väterlicher Großvater und Tante – § 1931 Abs. 1 S. 2",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft",
+    "grosselternLeben": true,
+    "grosseltern": {
+     "vaeterlich": {
+      "grossvater": {
+       "id": "grossvater_v",
+       "alive": true
+      },
+      "grossmutter": {
+       "id": "grossmutter_v",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": [
+       {
+        "id": "tante",
+        "sex": "f",
+        "alive": true
+       }
+      ]
+     },
+     "muetterlich": {
+      "grossvater": {
+       "id": "grossvater_m",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_m",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": []
+     }
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-27"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-037",
+      "R2-038",
+      "R2-082"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Großvater trifft mit Abkömmling von Großeltern neben dem Ehegatten zusammen → § 1931 Abs. 1 S. 2 (Anteil der Tante an den Ehegatten; Zusammenspiel mit § 1371 nicht geprüft) → keine Zahlen. IS: Fachprüfung."
+  },
+  {
+   "id": "MF-31",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Ehefrau (ZGG), keine Großeltern mehr, aber eine Tante",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [],
+    "gueterstand": "zugewinngemeinschaft",
+    "grosselternLeben": false,
+    "grosseltern": {
+     "vaeterlich": {
+      "grossvater": {
+       "id": "grossvater_v",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_v",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": [
+       {
+        "id": "tante",
+        "sex": "f",
+        "alive": true
+       }
+      ]
+     },
+     "muetterlich": {
+      "grossvater": {
+       "id": "grossvater_m",
+       "alive": false
+      },
+      "grossmutter": {
+       "id": "grossmutter_m",
+       "alive": false
+      },
+      "gemeinsameAbkoemmlinge": []
+     }
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "sonderfall",
+     "anteile": {
+      "ehegatte": "1"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/2"
+     },
+     "ausschluesse": [
+      "AK-27"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-064",
+      "R2-065",
+      "R2-051"
+     ]
+    },
+    "konflikte": [
+     "BRUCHTEILE_GEHEN_NICHT_AUF"
+    ]
+   },
+   "rechenweg": "DE: § 1931 Abs. 2 – keine Großeltern: Ehegatte allein; Tante erbt nicht. AK-27 wegen Verwandter der dritten Ordnung. IS: Ehefrau 1/4, Tante ḏawū l-arḥām, Rest → Radd/Staatskasse streitig."
+  },
+  {
+   "id": "MF-32",
+   "kategorie": "ausschluss",
+   "titel": "AK-02: türkische Staatsangehörigkeit; Ehefrau (ZGG), Sohn, Tochter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "ausschlusskriterien": [
+     "AK-02"
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-02"
+     ]
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/12",
+      "tochter": "7/24"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [],
+    "testament": {
+     "ehegatte": "nicht_bewertet"
+    }
+   },
+   "rechenweg": "DE: Nachlassabkommen – beweglicher Nachlass nach türkischem Recht (R1-091) → keine deutschen Quoten. IS unverändert wie MF-01. Ohne deutsches Ergebnis keine Konfliktbewertung."
+  },
+  {
+   "id": "MF-33",
+   "kategorie": "ausschluss",
+   "titel": "AK-09: zwei Ehefrauen, ein Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     },
+     {
+      "id": "ehegatte2"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-09"
+     ]
+    },
+    "islamisch": {
+     "status": "gesperrt",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-087"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Mehrehe – Ehegattenerbrecht und Aufteilung ungeklärt (R1-026). IS: Ehefrauen teilen 1/8 (Konsens R2-087), aber Produktsperre wegen deutschem Recht."
+  },
+  {
+   "id": "MF-34",
+   "kategorie": "ausschluss",
+   "titel": "AK-07: Güterstand unbekannt; Ehefrau, Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "unbekannt"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-07"
+     ]
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/8"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Ehegattenquote hängt vom Güterstand ab → nicht berechnet. IS: 1/8, Sohn 7/8."
+  },
+  {
+   "id": "MF-35",
+   "kategorie": "sonderfall",
+   "titel": "AK-08: Gütergemeinschaft; Ehefrau, zwei Söhne",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn1",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "sohn2",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "guetergemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "sonderfall",
+     "anteile": {
+      "ehegatte": "1/4",
+      "sohn1": "3/8",
+      "sohn2": "3/8"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/8",
+      "sohn1": "3/16",
+      "sohn2": "3/16"
+     },
+     "ausschluesse": [
+      "AK-08"
+     ]
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn1": "7/16",
+      "sohn2": "7/16"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "DE: keine pauschale Erhöhung, Ehegatte 1/4, Söhne je 3/8 (R1-021); Nachlassmasse (Anteil am Gesamtgut) nicht prüfbar → AK-08. Ehefrau 1/8 = PT 1/8."
+  },
+  {
+   "id": "MF-36",
+   "kategorie": "ausschluss",
+   "titel": "AK-25: Schwangerschaft beim Erbfall; Ehefrau (ZGG), Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "sonderumstaende": {
+     "ungeborenesKind": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-25"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-084"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Zahl der Kinder offen (§ 1923 Abs. 2). IS: Rückbehalt je Schule verschieden (R2-084)."
+  },
+  {
+   "id": "MF-37",
+   "kategorie": "ausschluss",
+   "titel": "AK-20: Adoptiv-/Stiefkind; Sohn",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     }
+    ],
+    "sonderumstaende": {
+     "adoptivStiefPflegekinder": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "nicht_berechenbar",
+     "anteile": {},
+     "pflichtteile": {},
+     "ausschluesse": [
+      "AK-20"
+     ]
+    },
+    "islamisch": {
+     "status": "fachpruefung_noetig",
+     "anteile": {},
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-025"
+     ]
+    },
+    "konflikte": []
+   },
+   "rechenweg": "DE: Erbrecht hängt von Adoptionsart ab (§§ 1754, 1770). IS: kein Erbrecht, Waṣiyya möglich – Schulpositionen offen (R2-025)."
+  },
+  {
+   "id": "MF-38",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Sohn, Tochter, nichtmuslimischer Vater, muslimische Mutter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "vater": {
+     "id": "vater",
+     "alive": true,
+     "otherReligion": true
+    },
+    "mutter": {
+     "id": "mutter",
+     "alive": true
+    }
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "sohn": "1/2",
+      "tochter": "1/2"
+     },
+     "pflichtteile": {
+      "sohn": "1/4",
+      "tochter": "1/4"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet_mit_vorbehalt",
+     "anteile": {
+      "mutter": "1/6",
+      "sohn": "5/9",
+      "tochter": "5/18"
+     },
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-070",
+      "R2-062"
+     ]
+    },
+    "konflikte": [
+     "ERBHINDERNIS_RELIGION",
+     "ELTERN_NEBEN_KINDERN",
+     "SOHN_TOCHTER_2_ZU_1"
+    ],
+    "testament": {
+     "vater": "kein_pflichtteilsrecht",
+     "tochter": "ueber_pflichtteil"
+    }
+   },
+   "rechenweg": "IS: Vater erbt wegen Religionsverschiedenheit nicht (R2-070) und schließt niemanden aus; Mutter mit Kindern 1/6; Rest 5/6 2:1 → Sohn 10/18 = 5/9, Tochter 5/18. Tochter 5/18 = 10/36 > PT 9/36. DE: Eltern neben Kindern ausgeschlossen; Vater ohne Pflichtteil."
+  },
+  {
+   "id": "MF-39",
+   "kategorie": "sonderfall",
+   "titel": "Mann: Ehefrau (ZGG), Sohn, nichtmuslimische Tochter",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "sohn",
+      "sex": "m",
+      "alive": true
+     },
+     {
+      "id": "tochter",
+      "sex": "f",
+      "alive": true,
+      "otherReligion": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft"
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/2",
+      "sohn": "1/4",
+      "tochter": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "sohn": "1/8",
+      "tochter": "1/8"
+     },
+     "ausschluesse": []
+    },
+    "islamisch": {
+     "status": "berechnet_mit_vorbehalt",
+     "anteile": {
+      "ehegatte": "1/8",
+      "sohn": "7/8"
+     },
+     "awl": false,
+     "fachpruefungRegeln": [
+      "R2-070",
+      "R2-062"
+     ]
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ENTERBT_PFLICHTTEIL",
+     "ERBHINDERNIS_RELIGION",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "tochter": "pflichtteil_enterbt 1/8"
+    }
+   },
+   "rechenweg": "IS: Tochter ausgeschlossen → Ehefrau 1/8, Sohn 7/8. DE: wie MF-01. Testament nach IS: Ehefrau ZP 1/8; Tochter enterbt → PT 1/8 (Ehefrau bleibt Erbin, daher großer PT/erhöhte Quote)."
+  },
+  {
+   "id": "MF-40",
+   "kategorie": "sonderfall",
+   "titel": "AK-13/AK-19: minderjährige Erben und Schenkungen; Ehefrau (ZGG), zwei Töchter, Vater",
+   "input": {
+    "erblasser": {
+     "sex": "m"
+    },
+    "ehegatten": [
+     {
+      "id": "ehegatte"
+     }
+    ],
+    "kinder": [
+     {
+      "id": "tochter1",
+      "sex": "f",
+      "alive": true
+     },
+     {
+      "id": "tochter2",
+      "sex": "f",
+      "alive": true
+     }
+    ],
+    "gueterstand": "zugewinngemeinschaft",
+    "vater": {
+     "id": "vater",
+     "alive": true
+    },
+    "ausschlusskriterien": [
+     "AK-19",
+     "AK-13"
+    ]
+   },
+   "erwartet": {
+    "deutsch": {
+     "status": "sonderfall",
+     "anteile": {
+      "ehegatte": "1/2",
+      "tochter1": "1/4",
+      "tochter2": "1/4"
+     },
+     "pflichtteile": {
+      "ehegatte": "1/4",
+      "tochter1": "1/8",
+      "tochter2": "1/8"
+     },
+     "ausschluesse": [
+      "AK-13",
+      "AK-19"
+     ]
+    },
+    "islamisch": {
+     "status": "berechnet",
+     "anteile": {
+      "ehegatte": "1/8",
+      "tochter1": "1/3",
+      "tochter2": "1/3",
+      "vater": "5/24"
+     },
+     "awl": false,
+     "fachpruefungRegeln": []
+    },
+    "konflikte": [
+     "UNTER_PFLICHTTEIL",
+     "ELTERN_NEBEN_KINDERN",
+     "EHEGATTE_ABWEICHUNG"
+    ],
+    "testament": {
+     "ehegatte": "zusatzpflichtteil 1/8",
+     "vater": "nur_durch_testament"
+    }
+   },
+   "rechenweg": "DE: Quoten exakt, aber Werte (Schenkungen § 2325) und Gestaltung (§ 1638) anwaltlich → Status sonderfall. IS: 3/24 + 16/24 + 4/24 = 23/24, Rest 1/24 an Vater → 5/24."
+  }
+ ]
+}
