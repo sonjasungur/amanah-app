@@ -1,6 +1,6 @@
 import { moduleText } from "@/lib/content/module-texts";
 import type { GuidedQuestion } from "./types";
-import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH } from "./config";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, DIRECTIVE_LOCATION_PATH, DOCTOR_CONTACTS_APPEND_PATH } from "./config";
 
 export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
@@ -52,18 +52,6 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     critical: false,
   },
   {
-    id: "gf-doc-location",
-    moduleId: "krankheit",
-    fieldPath: "medicalWishes.documentLocation",
-    questionText: "Wo findet deine Familie wichtige Dokumente?",
-    helpText: "Ort oder Hinweis — z. B. Ordner zu Hause, Tresor, Anwalt. Keine Passwörter.",
-    sensitivity: "low",
-    expectedAnswerType: "location",
-    canSkip: true,
-    priority: 5,
-    critical: true,
-  },
-  {
     id: "gf-medical-hints",
     moduleId: "krankheit",
     fieldPath: "medicalWishes.medicalWishes",
@@ -72,7 +60,7 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     sensitivity: "medium",
     expectedAnswerType: "freeform",
     canSkip: true,
-    priority: 6,
+    priority: 5,
     critical: false,
     safetyNotice: "Keine medizinische Beratung — nur dokumentieren, was du mit Arzt besprochen hast.",
   },
@@ -85,9 +73,23 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     sensitivity: "medium",
     expectedAnswerType: "boolean",
     canSkip: true,
-    priority: 7,
+    priority: 6,
     critical: true,
     safetyNotice: "Keine Rechtsberatung — nur Status dokumentieren.",
+  },
+  {
+    // Fable 8-M2: asks for the place of the Patientenverfügung itself and writes it into the document list.
+    // Not asked when there is none (flow-engine.ts).
+    id: "gf-doc-location",
+    moduleId: "krankheit",
+    fieldPath: DIRECTIVE_LOCATION_PATH,
+    questionText: "Wo liegt deine Patientenverfügung?",
+    helpText: "Ort oder Hinweis — z. B. Ordner zu Hause, bei einer Vertrauensperson, in der Hausarztpraxis. Keine Passwörter.",
+    sensitivity: "low",
+    expectedAnswerType: "location",
+    canSkip: true,
+    priority: 7,
+    critical: true,
   },
   {
     id: "gf-vollmacht-status",
@@ -129,9 +131,9 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-who-speaks-doctors",
     moduleId: "krankheit",
-    fieldPath: "medicalWishes.whoSpeaksToDoctors",
-    questionText: "Wer soll im Krankheitsfall mit Ärzten sprechen dürfen?",
-    helpText: "Name und Beziehung — zur Vorbereitung, nicht als medizinische Entscheidung.",
+    fieldPath: DOCTOR_CONTACTS_APPEND_PATH,
+    questionText: "Mit wem sollen Ärzte im Krankheitsfall sprechen können?",
+    helpText: "Name einer Vertrauensperson. Das ist keine Vollmacht und keine Entbindung von der Schweigepflicht.",
     sensitivity: "medium",
     expectedAnswerType: "person",
     canSkip: true,

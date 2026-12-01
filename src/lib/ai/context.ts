@@ -70,6 +70,11 @@ const FIELD_LABELS: Record<string, string> = {
   "janazahWishes.trustedContact": "Vertrauensperson für die Janazah",
   "computed:ghuslKafan": "Wünsche zu Ghusl und Kafan",
   "computed:burial": "Ort der Beisetzung",
+  "computed:medicalTreatment": "Wünsche zur Behandlung",
+  "documents.patientenverfuegung.location": "Wo liegt die Patientenverfügung",
+  "medicalWishes.wishes.doctorContacts": "Vertrauensperson für Gespräche mit Ärzten (neu)",
+  "computed:barzakhFirstCheck": "Was die Familie zuerst prüfen soll",
+  "computed:medicalReligious": "Religiöse Wünsche bei Krankheit",
 };
 
 export function labelForField(path: string): string {
@@ -79,7 +84,7 @@ export function labelForField(path: string): string {
 export function moduleTitle(moduleId: ModuleId): string {
   const titles: Record<ModuleId, string> = {
     notfallkarte: "Notfallkarte",
-    krankheit: "Krankheit & Patientenverfügung",
+    krankheit: "Wünsche bei Krankheit",
     vollmacht: "Vorsorgevollmacht",
     betreuung: "Betreuungsverfügung",
     janazah: "Janazah-Wünsche",

@@ -26,6 +26,7 @@ const QUESTION_TEMPLATES: Record<string, string> = {
   "janazahWishes.preferredFuneralDirector": "Welchen Bestatter möchtest du für die Janazah-Vorbereitung benennen?",
   "powerOfAttorney.authorizedPerson": "Wer soll im Krankheitsfall für dich entscheiden dürfen?",
   "medicalWishes.medicalWishes": "Welche medizinischen Wünsche möchtest du dokumentieren — zur Orientierung, nicht als ärztliche Beratung?",
+  "computed:medicalTreatment": "Welche medizinischen Wünsche möchtest du dokumentieren — zur Orientierung, nicht als ärztliche Beratung?",
   "familyMessage.familyLetter": "Möchtest du deiner Familie einen persönlichen Brief hinterlassen?",
 };
 

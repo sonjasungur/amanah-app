@@ -20,16 +20,20 @@ export const emergencyCardFields: FieldConfig[] = [
   { key: "hasJanazahWishes", label: "Janazah-Wünsche vorhanden?", type: "boolean" },
 ];
 
+/**
+ * AP22 EA-08: the page "Krankheit" uses the structured editor (components/vorsorge/medical-wishes-editor.tsx).
+ * These are its remaining own-words fields, also used by the guided Vorsorge. whoSpeaksToDoctors and
+ * documentLocation are old texts ("Früher eingetragen"): people and the place of the Patientenverfügung
+ * have their central places (D-09, D-24, Fable 8-M2).
+ */
 export const medicalFields: FieldConfig[] = [
-  { key: "medicalWishes", help: "patientenverfuegung", label: "Medizinische Wünsche", type: "textarea" },
-  { key: "religiousWishes", label: "Religiöse Wünsche", type: "textarea" },
-  { key: "imamSeelsorge", label: "Imam / Seelsorge", type: "text" },
-  { key: "dignityBoundaries", help: "schamgrenzen", label: "Schamgrenzen / Pflege", type: "textarea" },
-  { key: "whoSpeaksToDoctors", label: "Wer darf mit Ärzten sprechen?", type: "text" },
-  { key: "documentLocation", help: "patientenverfuegung", label: "Wo liegt die offizielle Patientenverfügung?", type: "text" },
-  { key: "openQuestionsDoctor", label: "Offene Fragen an Arzt", type: "textarea" },
-  { key: "openQuestionsLawyer", label: "Offene Fragen an Anwalt", type: "textarea" },
-  { key: "openQuestionsImam", label: "Offene Fragen an Imam", type: "textarea" },
+  { key: "medicalWishes", label: "Was ist dir bei einer Behandlung sonst noch wichtig? (optional)", type: "textarea", helpText: "Das ist keine Patientenverfügung." },
+  { key: "religiousWishes", label: "Weitere religiöse Wünsche (optional)", type: "textarea" },
+  { key: "imamSeelsorge", label: "Imam oder Seelsorgerin, die gerufen werden soll", type: "text" },
+  { key: "dignityBoundaries", help: "schamgrenzen", label: "Weitere Wünsche zu Würde und Privatsphäre (optional)", type: "textarea" },
+  { key: "openQuestionsDoctor", label: "Offene Fragen an deine Ärztin oder deinen Arzt", type: "textarea" },
+  { key: "openQuestionsLawyer", label: "Offene Fragen an Anwalt oder Notar", type: "textarea" },
+  { key: "openQuestionsImam", label: "Offene Fragen an einen Imam", type: "textarea" },
 ];
 
 /**
@@ -41,12 +45,15 @@ export const powerOfAttorneyFields: FieldConfig[] = [
   { key: "substitutePerson", label: "Ersatzperson", type: "text" },
 ];
 
+/**
+ * Fable 1-M1: the people are chosen on the page (PersonPicker, ContactChoice), the housing wish is a
+ * choice (components/vorsorge/care-directive-editor.tsx); these are the remaining notes.
+ */
 export const careDirectiveFields: FieldConfig[] = [
-  { key: "preferredGuardian", help: "betreuungsverfuegung", label: "Gewünschter Betreuer", type: "text" },
-  { key: "excludedGuardian", label: "Nicht gewünschter Betreuer", type: "text" },
-  { key: "religiousWishes", label: "Religiöse Wünsche", type: "textarea" },
-  { key: "careHousingWishes", label: "Pflege- / Wohnwünsche", type: "textarea" },
-  { key: "languageFamilyNotes", label: "Sprach- / Familienhinweise", type: "textarea" },
+  { key: "preferredGuardian", help: "betreuungsverfuegung", label: "Gewünschter Betreuer (Name)", type: "text" },
+  { key: "careHousingWishes", label: "Weitere Wünsche zu Pflege und Wohnen (optional)", type: "textarea" },
+  { key: "religiousWishes", label: "Weitere religiöse Wünsche für die Betreuung (optional)", type: "textarea" },
+  { key: "languageFamilyNotes", label: "Hinweise zu Sprache und Familie (optional)", type: "textarea" },
 ];
 
 export { janazahFields } from "@/lib/modules/janazah-sections";
@@ -102,12 +109,13 @@ export const inheritanceFields: FieldConfig[] = [
 ];
 
 export const barzakhFields: FieldConfig[] = [
-  { key: "familyFirstCheck", label: "Was Familie zuerst prüfen soll", type: "textarea" },
+  // Fable 1-M1: the list "Was zuerst prüfen" is chosen above (barzakh/page.tsx); this is the note to it.
+  { key: "familyFirstCheck", label: "Weitere Hinweise, was deine Familie zuerst prüfen soll (optional)", type: "textarea" },
   // AP22 D-14/D-16: debts and Sadaqa Jariya are read from their central pages (barzakh/page.tsx).
   { key: "desiredDuas", label: "Gewünschte Duas", type: "textarea" },
-  { key: "culturalExclusions", label: "Kulturelle Praktiken, die ich nicht möchte", type: "textarea" },
+  // D-19: cultural exclusions are entered once in the Janazah wishes; the old Barzakh text is "früher eingetragen".
   // Fable N9 / D-08: people to contact are read from the Janazah wishes (barzakh/page.tsx).
-  { key: "messageToFamily", label: "Nachricht an Familie", type: "textarea" },
+  { key: "messageToFamily", label: "Nachricht an Familie", type: "textarea", helpText: "Deinen ausführlichen Brief schreibst du im Familienbrief." },
 ];
 
 export const sadaqaFields: FieldConfig[] = [

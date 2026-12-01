@@ -1,6 +1,6 @@
 import type { FieldConfig } from "@/components/modules/module-form";
 import type { AmanahOrdnerData, VorsorgeAreaId } from "@/lib/domain/types";
-import { emergencyCardFields, medicalFields } from "@/lib/modules/fields";
+import { emergencyCardFields } from "@/lib/modules/fields";
 import { janazahFields } from "@/lib/modules/janazah-sections";
 import { getAllAreaStates } from "@/lib/vorsorge/areas";
 
@@ -8,7 +8,7 @@ import { getAllAreaStates } from "@/lib/vorsorge/areas";
  * One guided path through the six areas. Every step reuses the fields and editors of the existing
  * pages, so a value entered here is the same value on the page and vice versa. No step is required.
  */
-export type FlowStepKind = "fields" | "people" | "contacts" | "attorney" | "janazah" | "ghuslKafan" | "burial" | "documents" | "assets" | "debts" | "digital";
+export type FlowStepKind = "fields" | "people" | "contacts" | "medical" | "attorney" | "janazah" | "ghuslKafan" | "burial" | "documents" | "assets" | "debts" | "digital";
 
 export interface FlowStep {
   id: string;
@@ -68,14 +68,10 @@ export const FLOW_STEPS: readonly FlowStep[] = [
     id: "krankheit",
     area: "gesundheit",
     title: "Was ist dir bei schwerer Krankheit wichtig?",
-    help: "Schreibe in eigenen Worten. Das ist keine Patientenverfügung, hilft aber beim Gespräch mit Ärzten und Familie.",
-    kind: "fields",
+    help: "Wähle, was du schon weißt, oder schreibe in eigenen Worten. Das ist keine Patientenverfügung, hilft aber beim Gespräch mit Ärzten und Familie.",
+    // AP22 EA-08: the same structured editor as the page "Wünsche bei Krankheit" (core part).
+    kind: "medical",
     section: "medicalWishes",
-    fields: pick(medicalFields, ["medicalWishes", "religiousWishes", "imamSeelsorge"], {
-      medicalWishes: "Deine Wünsche zur Behandlung",
-      religiousWishes: "Deine religiösen Wünsche",
-      imamSeelsorge: "Imam oder Seelsorge, die gerufen werden soll",
-    }),
   },
   {
     id: "vollmacht",

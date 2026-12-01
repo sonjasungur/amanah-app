@@ -14,6 +14,9 @@ export const PROTECTED_SECTIONS = [
   "barzakhPlan",
   "digitalLegacy",
   "powerOfAttorney",
+  // AP22 EA-08 / Fable 1-M1: the new and remaining free texts of "Krankheit" and "Betreuung".
+  "medicalWishes",
+  "careDirective",
 ] as const;
 
 export function isProtectedSection(section: string): boolean {

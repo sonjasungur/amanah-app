@@ -5,6 +5,8 @@ import { ASSET_TYPES } from "@/lib/testament/asset-labels";
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { medicalWishesRows } from "@/lib/vorsorge/medical-wishes";
+import { printSafe } from "@/lib/validation/secret-guard";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { assetDetail, debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
@@ -108,7 +110,9 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ...powerOfAttorneyRows(data).map(([label, value]) => [label === "Vorgesehene Person" ? "Vorgesehene Person (Vollmacht)" : label, value ?? ""] as [string, string]),
         ["Patientenverfügung vorhanden", yesNo(card.hasPatientenverfuegung)],
         ["Vorsorgevollmacht vorhanden", yesNo(card.hasVorsorgevollmacht)],
-        ["Wo liegt die Patientenverfügung", data.medicalWishes.documentLocation || docLocation(data, "patientenverfuegung")],
+        // Fable 8-M2: only the document list; the old general "Ort von Dokumenten" is never printed as this place.
+        ["Wo liegt die Patientenverfügung", docLocation(data, "patientenverfuegung")],
+        ["Ort von Dokumenten (früher eingetragen)", printSafe(data.medicalWishes.documentLocation) ?? ""],
         ["Vorsorgevollmacht", docLocation(data, "vorsorgevollmacht")],
       ]);
     case "dokumente":
@@ -118,9 +122,8 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Krankheiten", card.illnesses],
         ["Medikamente", card.medications],
         ["Allergien", card.allergies],
-        ["Wünsche zur Behandlung", data.medicalWishes.medicalWishes],
-        ["Religiöse Wünsche", data.medicalWishes.religiousWishes],
-        ["Imam / Seelsorge", data.medicalWishes.imamSeelsorge],
+        // AP22 EA-08: structured wishes, own words and old texts, as in the PDF (keine Patientenverfügung).
+        ...medicalWishesRows(data).map(([label, value]) => [label, value ?? ""] as [string, string]),
       ]);
     case "janazah": {
       const j = data.janazahWishes;

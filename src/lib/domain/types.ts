@@ -44,12 +44,67 @@ export interface EmergencyCard {
   hasJanazahWishes: boolean | null;
 }
 
+/** AP22 EA-08 (Recherche KRANKHEIT-PATIENTENVERFUEGUNG.md §6, U1–U10): choices, never a pre-selected option. */
+export type LifeSustainingChoice = "all_sensible" | "no_prolonging" | "talk_first" | "unsure" | "no_answer";
+export type VentilationChoice = "yes" | "bridge_only" | "no" | "talk" | "no_answer";
+export type NutritionChoice = "yes" | "relief_only" | "no_with_care" | "talk" | "no_answer";
+export type ResuscitationChoice = "yes" | "unexpected_only" | "no" | "talk" | "no_answer";
+export type PainSedationChoice = "strong_relief" | "stay_awake" | "sedation_if_needed" | "time_before_sedation" | "accept_shortening" | "no_shortening" | "talk";
+export type OrganDonationChoice = "yes" | "no" | "family_with_imam" | "undecided";
+export type OrganDonationPriority = "donation" | "directive" | "unknown";
+export type PlaceOfDeathChoice = "home" | "hospital" | "hospice" | "no_preference" | "talk";
+export type EndOfLifeReligiousChoice = "talqin" | "qibla" | "recitation" | "call_imam" | "prayer_support" | "muslim_relatives_only" | "all_relatives_welcome" | "halal_food";
+export type ChaplaincyChoice = "yes" | "muslim_only" | "no";
+export type CareGenderChoice = "women" | "men" | "any";
+export type DignityChoice = "same_gender_doctors" | "cover_body" | "relative_present";
+
+/**
+ * AP22 EA-08: structured wishes for serious illness. Wishes only, no Patientenverfügung (§ 1827 BGB).
+ * Missing in folders from before; read through medicalStructured() (lib/vorsorge/medical-wishes.ts).
+ * Where the Patientenverfügung is kept lives in documents[] (D-24); who acts in health matters lives
+ * in the power-of-attorney wishes (D-09).
+ */
+export interface MedicalWishesStructured {
+  version: 1;
+  lifeSustainingGeneral: LifeSustainingChoice | "";
+  ventilation: VentilationChoice | "";
+  artificialNutrition: NutritionChoice | "";
+  resuscitation: ResuscitationChoice | "";
+  painAndSedation: PainSedationChoice[];
+  organDonation: OrganDonationChoice | "";
+  organDonationPriority: OrganDonationPriority | "";
+  placeOfDeath: PlaceOfDeathChoice | "";
+  endOfLifeReligious: EndOfLifeReligiousChoice[];
+  chaplaincy: ChaplaincyChoice | "";
+  careGender: CareGenderChoice | "";
+  dignity: DignityChoice[];
+  /** Trusted people for talks with doctors (D-09), from "Familie & Kontakte" or typed. No power of attorney. */
+  doctorContacts: PersonRef[];
+}
+
 export interface MedicalWishes {
+  /** AP22 EA-08 structured wishes. */
+  wishes?: MedicalWishesStructured;
+  /** Now "Was ist dir bei einer Behandlung sonst noch wichtig?" after the choices (same field, U1). */
   medicalWishes: string;
+  /** Now "Weitere religiöse Wünsche" after the choices (same field, U2). */
   religiousWishes: string;
+  /** Imam or chaplain: the name as text, with imamSeelsorgeId when chosen from "Familie & Kontakte" (U3). */
   imamSeelsorge: string;
+  imamSeelsorgeId?: string;
+  /** Now "Weitere Wünsche zu Würde und Privatsphäre" after the choices (same field, U4). */
   dignityBoundaries: string;
+  /**
+   * @deprecated AP22 EA-08 (U5, D-09): free text of the first version; the people are in wishes.doctorContacts.
+   * Kept and shown as "Früher eingetragen", never overwritten.
+   */
   whoSpeaksToDoctors: string;
+  /**
+   * @deprecated AP22 EA-08 (U6, D-24, Fable 8-M2): the place of the Patientenverfügung lives in
+   * documents[patientenverfuegung]. The assistant once wrote a general "place of important documents"
+   * here, so old values are shown and printed as "Ort von Dokumenten (früher eingetragen)", never as the
+   * place of the Patientenverfügung.
+   */
   documentLocation: string;
   openQuestionsDoctor: string;
   openQuestionsLawyer: string;
@@ -113,10 +168,18 @@ export interface PowerOfAttorney {
   wishes?: PowerOfAttorneyWishes;
 }
 
+export type CareHousingChoice = "home" | "with_family" | "facility_muslim" | "facility_ok" | "undecided";
+
 export interface CareDirective {
   preferredGuardian: string;
+  /** Name as text; excludedGuardianId when chosen from "Familie & Kontakte" (D-10, D-31). */
   excludedGuardian: string;
+  excludedGuardianId?: string;
+  /** Now "Weitere religiöse Wünsche für die Betreuung"; the wishes from "Krankheit" are shown above (D-27). */
   religiousWishes: string;
+  /** AP22 EA-01.2: where the person would like to live when care is needed. */
+  careHousing?: CareHousingChoice | "";
+  /** Now "Weitere Wünsche zu Pflege und Wohnen" after the choice (same field). */
   careHousingWishes: string;
   languageFamilyNotes: string;
 }
@@ -481,11 +544,17 @@ export interface InheritanceProfile {
   openQuestionsLawyer: string;
 }
 
+export type BarzakhFirstCheck = "debts_amanah" | "will_wasiyya" | "documents" | "digital" | "insurance" | "contracts" | "sadaqa";
+
 export interface BarzakhPlan {
+  /** AP22 EA-01.2: what the family should check first, as a list (links to the central areas). */
+  firstChecks?: BarzakhFirstCheck[];
+  /** Now "Weitere Hinweise, was zuerst zu prüfen ist" after the list (same field). */
   familyFirstCheck: string;
   importantDebtsAmanah: string;
   desiredDuas: string;
   desiredSadaqaJariya: string;
+  /** @deprecated D-19: entered once in janazahWishes.culturalExclusions; shown as "Früher eingetragen". */
   culturalExclusions: string;
   peopleToContact: string;
   messageToFamily: string;

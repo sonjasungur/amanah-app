@@ -1,10 +1,16 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getNestedValue, isFieldFilled } from "@/lib/domain/validation";
 import { GUIDED_QUESTION_PLAN, getQuestionById } from "./question-plan";
+import { DIRECTIVE_LOCATION_PATH } from "./config";
+import { directiveDocument, directiveStatus } from "@/lib/vorsorge/medical-wishes";
 import { computeFlowProgress } from "./progress";
 import type { GuidedQuestion, NextQuestionResponse } from "./types";
 
 export function isQuestionAnswered(data: AmanahOrdnerData, question: GuidedQuestion): boolean {
+  if (question.fieldPath === DIRECTIVE_LOCATION_PATH) {
+    // Fable 8-M2: no place to ask for when there is no Patientenverfügung.
+    return isFieldFilled(directiveDocument(data)?.location) || directiveStatus(data) === "fehlt";
+  }
   const value = getNestedValue(data, question.fieldPath);
   return isFieldFilled(value);
 }
