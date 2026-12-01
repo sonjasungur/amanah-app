@@ -1,3 +1,4 @@
+import "server-only";
 import { compare, div, frac, mul, ONE, sub, sum, ZERO, type Fraction } from "./fraction";
 import { SUNNI_NUCLEAR_FAMILY_V1 } from "./rulesets";
 import type { CalculationStep, FaraidCaseInput, FaraidResult, HeirKey, HeirShare, RuleSet } from "./types";

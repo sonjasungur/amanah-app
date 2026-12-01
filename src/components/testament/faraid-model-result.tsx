@@ -1,3 +1,4 @@
+import "server-only";
 import { Fragment } from "react";
 import { isRuleSetDisplayable, toString as fractionText, type FaraidResult, type HeirKey } from "@/lib/inheritance";
 

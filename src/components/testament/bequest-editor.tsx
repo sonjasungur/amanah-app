@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import type { BequestWish, YesNoUnsure } from "@/lib/domain/types";
-import { isRuleSetDisplayable, type RuleSet } from "@/lib/inheritance";
 import { BEQUEST_KINDS, bequestFromDraft, bequestToDraft, describeBequestSubject, percentTotal, validateBequestDraft, type BequestDraft } from "@/lib/testament/bequests";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
@@ -169,9 +168,13 @@ export function BequestEditor({ bequests, onChange }: { bequests: BequestWish[];
  * The wishes in the conversation paper. The questions about the one-third rule and bequests to
  * heirs are religious content: like the shares, they appear only after a recorded scholar review.
  */
-export function BequestSummary({ bequests, ruleSet, featureEnabled }: { bequests: BequestWish[]; ruleSet: RuleSet; featureEnabled: boolean }) {
+/**
+ * faraidFreigegeben: computed on the server with isRuleSetDisplayable (src/lib/inheritance is server-only and must not
+ * reach the client bundle).
+ */
+export function BequestSummary({ bequests, faraidFreigegeben }: { bequests: BequestWish[]; faraidFreigegeben: boolean }) {
   if (bequests.length === 0) return null;
-  const scholarQuestions = isRuleSetDisplayable(ruleSet, featureEnabled);
+  const scholarQuestions = faraidFreigegeben;
   return (
     <div className="mt-3" data-testid="bequest-summary">
       <p className="text-sm font-medium">Unverbindliche Wünsche zur fachlichen Prüfung (nichts davon ist damit geregelt)</p>

@@ -1,3 +1,4 @@
+import "server-only";
 import { calculateFaraid } from "./calculate";
 import { toString as fractionText } from "./fraction";
 import { SUNNI_NUCLEAR_FAMILY_V1 } from "./rulesets";
