@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import faelle from "./fixtures/erbvergleich-musterfaelle.json";
-import { vergleiche, type ErbvergleichInput } from "@/lib/erbvergleich";
+import { erbvergleichIntern } from "@/lib/erbvergleich/intern";
+import type { ErbvergleichInput, TestamentFolge, VergleichsZeile } from "@/lib/erbvergleich/types";
 import { toString as t, type Fraction } from "@/lib/inheritance/fraction";
 
 /**
@@ -22,13 +23,14 @@ describe("R4 Musterfälle – Umfang", () => {
 });
 
 describe.each(faelle.faelle.map((f) => [f.id, f] as [string, Fall]))("%s", (_id, fall) => {
-  const ergebnis = vergleiche(fall.input as unknown as ErbvergleichInput);
+  const ergebnis = erbvergleichIntern(fall.input as unknown as ErbvergleichInput, { zweck: "pruefung" });
   if (ergebnis.status !== "ergebnis") throw new Error(`${fall.id}: ${JSON.stringify(ergebnis)}`);
   const r = ergebnis;
   const e = fall.erwartet as typeof fall.erwartet & {
     islamisch: { internePruefwerte?: Record<string, string> };
     testament?: Record<string, string>;
     ausschlagung?: Record<string, string>;
+    intern?: { konflikte: string[]; testament: Record<string, string> };
   };
 
   it(`deutsch: ${fall.titel}`, () => {
@@ -49,24 +51,40 @@ describe.each(faelle.faelle.map((f) => [f.id, f] as [string, Fall]))("%s", (_id,
 
   it("Konflikte und Testamentsfolgen", () => {
     expect(r.konflikte.map((k) => k.code).sort()).toEqual([...e.konflikte].sort());
-    const pruefe = (erwartet: Record<string, string> | undefined, feld: "beiTestamentNachIslam" | "beiAusschlagungDesEhegatten") => {
-      for (const [person, erwartung] of Object.entries(erwartet ?? {})) {
-        const zeile = r.zeilen.find((z) => z.personId === person);
-        expect(zeile, person).toBeDefined();
-        const [art, quote] = erwartung.split(" ");
-        const f = zeile![feld];
-        expect(f?.art, `${person} ${feld}`).toBe(art);
-        if (quote && f) {
-          // "ueber_pflichtteil 3/16": compares with the Pflichtteil of that variant.
-          const q = "quote" in f ? f.quote : "kleinerPflichtteil" in f ? f.kleinerPflichtteil : undefined;
-          if (q) expect(t(q), person).toBe(quote);
-        }
+    const vergleicheFolge = (wer: string, f: TestamentFolge | undefined, erwartung: string, pflichtteil: Fraction | null) => {
+      const [art, quote] = erwartung.trim().split(" ");
+      expect(f?.art, wer).toBe(art);
+      if (quote && f) {
+        // "ueber_pflichtteil 3/16": compares with the Pflichtteil of the row.
+        const q = "quote" in f ? f.quote : "kleinerPflichtteil" in f ? f.kleinerPflichtteil : pflichtteil;
+        expect(q && t(q), wer).toBe(quote);
       }
     };
-    pruefe(e.testament, "beiTestamentNachIslam");
-    pruefe(e.ausschlagung, "beiAusschlagungDesEhegatten");
-    // M8: the "disclaimer" variant exists exactly when the spouse (Zugewinngemeinschaft) is below the large Pflichtteil.
-    expect(r.zeilen.some((z) => z.beiAusschlagungDesEhegatten), "Ausschlagungsvariante").toBe(e.ausschlagungsvariante);
+    const pruefeTestament = (zeilen: VergleichsZeile[], erwartet: Record<string, string> | undefined, wo: string) => {
+      for (const [person, erwartung] of Object.entries(erwartet ?? {})) {
+        const zeile = zeilen.find((z) => z.personId === person);
+        expect(zeile, `${wo} ${person}`).toBeDefined();
+        vergleicheFolge(`${wo} ${person}`, zeile!.beiTestamentNachIslam, erwartung, zeile!.pflichtteil);
+      }
+    };
+    pruefeTestament(r.zeilen, e.testament, "Testament");
+    // NP-1: "<ohne Anwachsung> | <mit Anwachsung>"
+    for (const [person, erwartung] of Object.entries(e.ausschlagung ?? {})) {
+      const zeile = r.zeilen.find((z) => z.personId === person)!;
+      const [ohne, mit] = erwartung.split("|");
+      vergleicheFolge(`${person} ohne Anwachsung`, zeile.pruefszenarioAusschlagung?.ohneAnwachsung, ohne, null);
+      vergleicheFolge(`${person} mit Anwachsung`, zeile.pruefszenarioAusschlagung?.mitAnwachsung, mit, null);
+    }
+    // M8/NP-2: the "disclaimer" variant exists exactly when an inheriting spouse lives in Zugewinngemeinschaft.
+    expect(r.zeilen.some((z) => z.pruefszenarioAusschlagung), "Ausschlagungsvariante").toBe(e.ausschlagungsvariante);
+    // NP-6: internal review evaluation (never shown to users).
+    if (e.intern) {
+      expect(r.pruefszenarioInternePruefwerte, "interne Prüfung").toBeDefined();
+      expect(r.pruefszenarioInternePruefwerte!.konflikte.map((k) => k.code).sort()).toEqual([...e.intern.konflikte].sort());
+      pruefeTestament(r.pruefszenarioInternePruefwerte!.zeilen, e.intern.testament, "intern");
+    } else {
+      expect(r.pruefszenarioInternePruefwerte).toBeUndefined();
+    }
   });
 
   it("jeder Konflikt und jeder Rechenschritt trägt Regel-IDs", () => {

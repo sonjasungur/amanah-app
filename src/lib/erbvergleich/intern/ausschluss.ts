@@ -1,4 +1,5 @@
-import type { AkId } from "./types";
+import "server-only";
+import type { AkId } from "../types";
 
 /**
  * Exclusion criteria R1 §10 (AK-01 to AK-28), shortened. Source: ap21-rechtsgrundlagen/R1-DEUTSCHES-ERBRECHT.md §10.

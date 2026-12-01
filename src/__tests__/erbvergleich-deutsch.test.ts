@@ -1,27 +1,31 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as oeffentlich from "@/lib/erbvergleich";
+import { erbvergleichFuerNutzer } from "@/lib/erbvergleich";
 import {
   AUSSCHLUSSKRITERIEN,
-  berechneDeutsch,
   darfAngezeigtWerden,
   ERBVERGLEICH_PRUEFUNG,
   ERBVERGLEICH_VERSION,
+  erbvergleichIntern,
   isErbvergleichDisplayable,
   isErbvergleichEnabled,
-  nutzeransicht,
   pruefeEingabe,
-  SONDERUMSTAENDE,
-  vergleiche,
-  type AkId,
-  type Erbvergleich,
-  type ErbvergleichErgebnis,
-  type ErbvergleichInput,
-} from "@/lib/erbvergleich";
+} from "@/lib/erbvergleich/intern";
+import { berechneDeutsch } from "@/lib/erbvergleich/intern/deutsch";
+import { berechneFaraidSeite } from "@/lib/erbvergleich/intern/faraid-seite";
+import { nutzeransicht } from "@/lib/erbvergleich/intern/schalter";
+import { SONDERUMSTAENDE, type AkId, type Erbvergleich, type ErbvergleichErgebnis, type ErbvergleichInput } from "@/lib/erbvergleich/types";
+import faelle from "./fixtures/erbvergleich-musterfaelle.json";
 import { add, ONE, ZERO, compare, toString as t, type Fraction } from "@/lib/inheritance/fraction";
 import { calculateFaraid } from "@/lib/inheritance/calculate";
 import { SUNNI_NUCLEAR_FAMILY_V1 } from "@/lib/inheritance/rulesets";
 import type { FaraidCaseInput } from "@/lib/inheritance/types";
 
-const kind = (id: string, sex: "m" | "f", alive = true, children: ErbvergleichInput["kinder"] = []) => ({ id, sex, alive, children });
+/** Internal entry in the review context (Owner-Vorgabe: tests run through erbvergleichIntern). */
+const vergleiche = (input: ErbvergleichInput) => erbvergleichIntern(input, { zweck: "pruefung" });
+
+const kind = (id: string, sex: "m" | "f", alive = true, children: ErbvergleichInput["kinder"] = []) => ({ id, sex, alive, children, ...(alive ? { otherReligion: false } : {}) });
+const lebt = (id: string) => ({ id, alive: true, otherReligion: false });
 const alleAk = (ja: AkId[] = []) => Object.fromEntries(Object.keys(AUSSCHLUSSKRITERIEN).map((id) => [id, ja.includes(id as AkId)])) as Record<AkId, boolean>;
 const keineSonderumstaende = () => Object.fromEntries(SONDERUMSTAENDE.map((k) => [k, false])) as ErbvergleichInput["sonderumstaende"];
 /** A complete input: every decision-relevant fact answered (all "no" unless overridden). */
@@ -37,7 +41,7 @@ const base = (over: Partial<ErbvergleichInput> = {}): ErbvergleichInput => ({
   sonderumstaende: keineSonderumstaende(),
   ...over,
 });
-const ehefrau = { id: "e", sex: "f" as const };
+const ehefrau = { id: "e", sex: "f" as const, otherReligion: false };
 const summe = (r: Record<string, Fraction>) => Object.values(r).reduce(add, ZERO);
 const text = (r: Record<string, Fraction>) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, t(v)]));
 const ergebnis = (r: ErbvergleichErgebnis): Erbvergleich => {
@@ -60,7 +64,7 @@ describe("berechneDeutsch", () => {
     const faelle: ErbvergleichInput[] = [
       base({ ehegatten: [ehefrau], gueterstand: "zugewinngemeinschaft", kinder: [kind("a", "m"), kind("b", "f"), kind("c", "f")] }),
       base({ ehegatten: [ehefrau], gueterstand: "guetertrennung", kinder: [kind("a", "m"), kind("b", "f", false, [kind("b1", "m"), kind("b2", "m")])] }),
-      base({ ehegatten: [ehefrau], gueterstand: "zugewinngemeinschaft", mutter: { id: "mutter", alive: true }, geschwister: [{ ...kind("x", "m"), seite: "muetterlich" }, { ...kind("y", "f"), seite: "vaeterlich" }] }),
+      base({ ehegatten: [ehefrau], gueterstand: "zugewinngemeinschaft", mutter: lebt("mutter"), geschwister: [{ ...kind("x", "m"), seite: "muetterlich" }, { ...kind("y", "f"), seite: "vaeterlich" }] }),
     ];
     for (const f of faelle) {
       const r = berechneDeutsch(f);
@@ -136,10 +140,10 @@ describe("Eingabeprüfung (H1, H2, N5)", () => {
 
   it("H1 (Fable-Szenario): Großvater in der Struktur lebt, Angabe „Leben Großeltern?“ fehlt bzw. widerspricht → nicht berechnet", () => {
     const grosseltern = {
-      vaeterlich: { grossvater: { id: "gv", alive: true }, grossmutter: { id: "gm", alive: false }, gemeinsameAbkoemmlinge: [] },
+      vaeterlich: { grossvater: lebt("gv"), grossmutter: { id: "gm", alive: false }, gemeinsameAbkoemmlinge: [] },
       muetterlich: { grossvater: { id: "gv2", alive: false }, grossmutter: { id: "gm2", alive: false }, gemeinsameAbkoemmlinge: [] },
     };
-    const fall = { kinder: [kind("s", "m")], mutter: { id: "mutter", alive: true }, grosseltern };
+    const fall = { kinder: [kind("s", "m")], mutter: lebt("mutter"), grosseltern };
     const ohneAngabe = { ...base(fall) } as Partial<ErbvergleichInput>;
     delete ohneAngabe.grosselternLeben;
     expect(vergleiche(ohneAngabe as ErbvergleichInput).status).toBe("fehlend");
@@ -153,7 +157,7 @@ describe("Eingabeprüfung (H1, H2, N5)", () => {
   });
 
   it("N5: doppelte IDs und unbekannte AK-ID → eingabefehler statt Exception", () => {
-    const doppelt = vergleiche(base({ ehegatten: [{ id: "x", sex: "f" }], gueterstand: "zugewinngemeinschaft", kinder: [kind("x", "m")] }));
+    const doppelt = vergleiche(base({ ehegatten: [{ id: "x", sex: "f", otherReligion: false }], gueterstand: "zugewinngemeinschaft", kinder: [kind("x", "m")] }));
     expect(doppelt).toEqual({ status: "eingabefehler", fehler: ["Doppelte Personen-ID: x"] });
     const unbekannt = vergleiche(base({ kinder: [kind("s", "m")], ausschlusskriterien: { ...alleAk(), "AK-99": true } as Record<AkId, boolean> }));
     expect(unbekannt.status).toBe("eingabefehler");
@@ -162,18 +166,18 @@ describe("Eingabeprüfung (H1, H2, N5)", () => {
 
 describe("Farāʾiḍ-Seite: Sperren (M2, M3, N8)", () => {
   it("M2: Erblasserin mit zwei Ehegatten → gesperrt", () => {
-    const r = ergebnis(vergleiche(base({ erblasser: { sex: "f" }, ehegatten: [{ id: "e1", sex: "m" }, { id: "e2", sex: "m" }], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m")] })));
+    const r = ergebnis(vergleiche(base({ erblasser: { sex: "f" }, ehegatten: [{ id: "e1", sex: "m", otherReligion: false }, { id: "e2", sex: "m", otherReligion: false }], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m")] })));
     expect(r.islamisch.status).toBe("gesperrt");
     expect(r.islamisch.anteile).toEqual({});
   });
 
   it("N8: Ehegatte gleichen Geschlechts → gesperrt", () => {
-    const r = ergebnis(vergleiche(base({ ehegatten: [{ id: "e", sex: "m" }], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m")] })));
+    const r = ergebnis(vergleiche(base({ ehegatten: [{ id: "e", sex: "m", otherReligion: false }], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m")] })));
     expect(r.islamisch.status).toBe("gesperrt");
   });
 
   it("M3: beide Eltern und Großeltern leben → Fachprüfung (R2-038 offen), keine Anteile", () => {
-    const r = ergebnis(vergleiche(base({ kinder: [kind("s", "m")], vater: { id: "vater", alive: true }, mutter: { id: "mutter", alive: true }, grosselternLeben: true })));
+    const r = ergebnis(vergleiche(base({ kinder: [kind("s", "m")], vater: lebt("vater"), mutter: lebt("mutter"), grosselternLeben: true })));
     expect(r.islamisch.status).toBe("fachpruefung_noetig");
     expect(r.islamisch.fachpruefung.flatMap((f) => f.ruleIds)).toContain("R2-038");
     expect(text(r.islamisch.internePruefwerte)).toEqual({ vater: "1/6", mutter: "1/6", s: "2/3" });
@@ -187,26 +191,132 @@ describe("Farāʾiḍ-Seite: Sperren (M2, M3, N8)", () => {
   });
 });
 
-describe("M8: Ausschlagungsvariante (Fable-Szenario)", () => {
-  it("Ehefrau (ZGG), 2 Söhne, 2 Töchter, Vater, Mutter: Töchter über dem Pflichtteil nur ohne Ausschlagung", () => {
+describe("M8/NP-1/NP-2: Ausschlagungsvariante mit und ohne Anwachsung", () => {
+  const folge = (r: Erbvergleich, id: string) => r.zeilen.find((z) => z.personId === id)!.pruefszenarioAusschlagung!;
+  const quote = (f: { art: string; quote?: Fraction }) => (f.quote ? t(f.quote) : f.art);
+
+  it("Fable-Szenario Ehefrau (ZGG), 2 Söhne, 2 Töchter, Eltern: Töchter nur ohne Anwachsung unter dem Pflichtteil", () => {
+    const r = ergebnis(vergleiche(base({ ehegatten: [ehefrau], gueterstand: "zugewinngemeinschaft", kinder: [kind("s1", "m"), kind("s2", "m"), kind("t1", "f"), kind("t2", "f")], vater: lebt("vater"), mutter: lebt("mutter") })));
+    expect(t(r.zeilen.find((z) => z.personId === "t1")!.islamisch!)).toBe("13/144");
+    expect(quote(folge(r, "t1").ohneAnwachsung as never)).toBe("1/288"); // 3/32 − 13/144
+    expect(folge(r, "t1").mitAnwachsung.art).toBe("ueber_pflichtteil"); // 13/144 ÷ 7/8 = 13/126 > 3/32
+    const k = r.konflikte.find((x) => x.code === "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG")!;
+    expect(k.personIds).toEqual(["t1", "t2"]);
+    expect(k.text).toContain("§§ 2094, 2096");
+    expect(k.text).toContain("Mit Anwachsung lägen sie darüber");
+  });
+
+  it("Ehefrau (ZGG), 2 Söhne, 1 Tochter, Eltern: Tochter auch mit Anwachsung darunter (1/840), ohne 1/60", () => {
+    const r = ergebnis(vergleiche(base({ ehegatten: [ehefrau], gueterstand: "zugewinngemeinschaft", kinder: [kind("s1", "m"), kind("s2", "m"), kind("t", "f")], vater: lebt("vater"), mutter: lebt("mutter") })));
+    expect(quote(folge(r, "t").ohneAnwachsung as never)).toBe("1/60");
+    expect(quote(folge(r, "t").mitAnwachsung as never)).toBe("1/840");
+    expect(r.konflikte.find((x) => x.code === "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG")!.text).toContain("Auch mit Anwachsung darunter: t.");
+  });
+
+  it("NP-2: Erblasserin, Ehemann (ZGG, genau auf dem großen Pflichtteil), Sohn, Tochter, Eltern – Variante wird trotzdem gerechnet", () => {
     const r = ergebnis(
-      vergleiche(
-        base({
-          ehegatten: [ehefrau],
-          gueterstand: "zugewinngemeinschaft",
-          kinder: [kind("s1", "m"), kind("s2", "m"), kind("t1", "f"), kind("t2", "f")],
-          vater: { id: "vater", alive: true },
-          mutter: { id: "mutter", alive: true },
-        })
-      )
+      vergleiche(base({ erblasser: { sex: "f" }, ehegatten: [{ id: "e", sex: "m", otherReligion: false }], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m"), kind("t", "f")], vater: lebt("vater"), mutter: lebt("mutter") }))
     );
-    const t1 = r.zeilen.find((z) => z.personId === "t1")!;
-    expect(t(t1.islamisch!)).toBe("13/144");
-    expect(t1.beiTestamentNachIslam.art).toBe("ueber_pflichtteil");
-    expect(t1.beiAusschlagungDesEhegatten).toEqual({ art: "zusatzpflichtteil", quote: expect.anything() });
-    const f = t1.beiAusschlagungDesEhegatten!;
-    if (f.art === "zusatzpflichtteil") expect(t(f.quote)).toBe("1/288"); // 3/32 − 13/144 = 27/288 − 26/288
-    expect(r.konflikte.find((k) => k.code === "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG")?.personIds).toEqual(["t1", "t2"]);
+    expect(r.zeilen.find((z) => z.personId === "e")!.beiTestamentNachIslam.art).toBe("ueber_pflichtteil");
+    expect(t(r.zeilen.find((z) => z.personId === "t")!.islamisch!)).toBe("5/36");
+    expect(quote(folge(r, "t").ohneAnwachsung as never)).toBe("7/144"); // 3/16 − 5/36
+    expect(quote(folge(r, "t").mitAnwachsung as never)).toBe("1/432"); // 3/16 − 5/27
+    expect(folge(r, "e").ohneAnwachsung.art).toBe("gueterrechtliche_loesung");
+  });
+});
+
+describe("NP-3: technische Sperre", () => {
+  it("die Teilrechner sind nicht öffentlich exportiert und prüfen ihre Eingabe selbst", () => {
+    // Exactly one public entry (Owner-Vorgabe 01.12.2026).
+    expect(Object.keys(oeffentlich).sort()).toEqual(["erbvergleichFuerNutzer"]);
+    const unvollstaendig = { erblasser: { sex: "m" }, ehegatten: [], kinder: [kind("s", "m")] } as unknown as ErbvergleichInput;
+    expect(berechneDeutsch(unvollstaendig)).toMatchObject({ status: "nicht_berechenbar", anteile: {} });
+    expect(berechneFaraidSeite(unvollstaendig)).toMatchObject({ status: "gesperrt", anteile: {} });
+    // H1 scenario directly: grandfather alive in the structure, answer "no" → no numbers.
+    const grosseltern = {
+      vaeterlich: { grossvater: lebt("gv"), grossmutter: { id: "gm", alive: false }, gemeinsameAbkoemmlinge: [] },
+      muetterlich: { grossvater: { id: "gv2", alive: false }, grossmutter: { id: "gm2", alive: false }, gemeinsameAbkoemmlinge: [] },
+    };
+    expect(berechneFaraidSeite(base({ kinder: [kind("s", "m")], mutter: lebt("mutter"), grosseltern })).anteile).toEqual({});
+  });
+
+  it("nutzeransicht() liefert im gesperrten Zustand für keinen der 40 Musterfälle Zahlen", () => {
+    for (const fall of faelle.faelle) {
+      const r = vergleiche(fall.input as unknown as ErbvergleichInput);
+      expect(nutzeransicht(r, { AMANAH_ERBVERGLEICH: "true" }), fall.id).toBeNull();
+      expect(nutzeransicht(r, {}), fall.id).toBeNull();
+    }
+    expect(nutzeransicht({ status: "fehlend", fehlend: ["x"] })).toBeNull();
+  });
+
+  it("erbvergleichFuerNutzer() liefert gesperrt nur { gesperrt, grund } – auch mit gesetztem Schalter", () => {
+    vi.stubEnv("AMANAH_ERBVERGLEICH", "true");
+    try {
+      for (const fall of faelle.faelle) {
+        const r = erbvergleichFuerNutzer(fall.input as unknown as ErbvergleichInput);
+        expect(r, fall.id).toEqual({ gesperrt: true, grund: "gesperrt" });
+      }
+      expect(erbvergleichFuerNutzer({} as ErbvergleichInput)).toEqual({ gesperrt: true, grund: "fehlende_angaben" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("erbvergleichIntern() nur im Prüfkontext und nie in der Produktion außerhalb von Tests", () => {
+    const fall = base({ kinder: [kind("s", "m")] });
+    expect(() => erbvergleichIntern(fall, undefined as never)).toThrow(/Prüfkontext/);
+    expect(() => erbvergleichIntern(fall, { zweck: "anzeige" } as never)).toThrow(/Prüfkontext/);
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VITEST", "");
+    try {
+      expect(() => erbvergleichIntern(fall, { zweck: "pruefung" })).toThrow(/Produktion/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
+describe("Kanzleifall 3 – dauerhafter Regressionstest (Owner-Vorgabe)", () => {
+  it("Ausschlussfall: islamisch Fachprüfung nötig; intern güterrechtliche Lösung und Kinderpflichtteil 3/16", () => {
+    const r = ergebnis(
+      vergleiche(base({ ehegatten: [{ id: "ehefrau", sex: "f", otherReligion: true }], gueterstand: "zugewinngemeinschaft", kinder: [kind("sohn", "m"), kind("tochter", "f")] }))
+    );
+    expect(r.deutsch.status).toBe("berechnet");
+    expect(r.islamisch.status).toBe("fachpruefung_noetig");
+    expect(r.islamisch.anteile).toEqual({});
+    expect(r.zeilen.every((z) => z.beiTestamentNachIslam.art === "nicht_bewertet")).toBe(true);
+    const intern = r.pruefszenarioInternePruefwerte!;
+    const zeile = (id: string) => intern.zeilen.find((z) => z.personId === id)!;
+    expect(zeile("ehefrau").beiTestamentNachIslam).toEqual({ art: "gueterrechtliche_loesung", kleinerPflichtteil: expect.anything() });
+    const f = zeile("ehefrau").beiTestamentNachIslam;
+    if (f.art === "gueterrechtliche_loesung") expect(t(f.kleinerPflichtteil)).toBe("1/8");
+    expect(t(zeile("sohn").pflichtteil!)).toBe("3/16");
+    expect(t(zeile("tochter").pflichtteil!)).toBe("3/16");
+    expect(intern.konflikte.map((k) => k.code)).toContain("GUETERRECHTLICHE_LOESUNG");
+    expect(erbvergleichFuerNutzer(base({ ehegatten: [{ id: "ehefrau", sex: "f", otherReligion: true }], gueterstand: "zugewinngemeinschaft", kinder: [kind("sohn", "m"), kind("tochter", "f")] }))).toEqual({ gesperrt: true, grund: "gesperrt" });
+  });
+});
+
+describe("NP-4/NP-5: Eingabeprüfung", () => {
+  it("unbekannter Güterstand → eingabefehler", () => {
+    const r = vergleiche(base({ ehegatten: [ehefrau], gueterstand: "foo" as never, kinder: [kind("s", "m")] }));
+    expect(r).toEqual({ status: "eingabefehler", fehler: ["Unbekannter Güterstand: foo"] });
+  });
+
+  it("fehlende Religionsangabe einer lebenden Person → fehlend", () => {
+    const r = vergleiche(base({ kinder: [{ id: "s", sex: "m", alive: true, children: [] }], mutter: { id: "mutter", alive: true } }));
+    expect(r.status).toBe("fehlend");
+    if (r.status === "fehlend") expect(r.fehlend).toEqual(["Religion von mutter (gleich oder anders als die verstorbene Person)", "Religion von s (gleich oder anders als die verstorbene Person)"]);
+  });
+
+  it("Ehegatte ohne ID und fehlerhafte Großeltern-Struktur → eingabefehler statt TypeError", () => {
+    expect(vergleiche(base({ ehegatten: [{ sex: "f", otherReligion: false } as never], gueterstand: "zugewinngemeinschaft", kinder: [kind("s", "m")] })).status).toBe("eingabefehler");
+    expect(() => vergleiche(base({ kinder: [kind("s", "m")], grosseltern: { vaeterlich: {} } as never }))).not.toThrow();
+    expect(vergleiche(base({ kinder: [kind("s", "m")], grosseltern: { vaeterlich: {} } as never })).status).toBe("eingabefehler");
+    const r = vergleiche(
+      base({ kinder: [kind("s", "m")], grosseltern: { vaeterlich: { grossvater: { id: "a" } as never, grossmutter: { id: "b", alive: false }, gemeinsameAbkoemmlinge: [] }, muetterlich: { grossvater: { id: "c", alive: false }, grossmutter: { id: "d", alive: false }, gemeinsameAbkoemmlinge: [] } } })
+    );
+    expect(r.status).toBe("fehlend");
   });
 });
 
@@ -238,9 +348,10 @@ describe("Schalter und Anzeige (M4)", () => {
     expect(darfAngezeigtWerden(sonderfall, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
     const fehlend = vergleiche({} as ErbvergleichInput);
     expect(darfAngezeigtWerden(fehlend, true, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBe(false);
-    const ansicht = nutzeransicht(fall);
+    const ansicht = nutzeransicht(fall, { AMANAH_ERBVERGLEICH: "true" }, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)!;
     expect(Object.keys(ansicht.zeilen[0]).sort()).toEqual(["gesetzlich", "islamisch", "personId", "rolle"]);
-    expect(JSON.stringify(ansicht)).not.toMatch(/pflichtteil"|beiTestament|zusatzpflichtteil/);
+    expect(JSON.stringify(ansicht)).not.toMatch(/pflichtteil"|beiTestament|zusatzpflichtteil|intern/);
+    expect(nutzeransicht(sonderfall, { AMANAH_ERBVERGLEICH: "true" }, { kanzlei: p, fachperson: p }, geprueftesRegelwerk)).toBeNull();
   });
 });
 

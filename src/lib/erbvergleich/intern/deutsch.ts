@@ -1,6 +1,8 @@
+import "server-only";
 import { add, div, frac, isZero, mul, ONE, sub, ZERO, type Fraction } from "@/lib/inheritance/fraction";
 import { akVerhindertQuoten } from "./ausschluss";
-import type { Abkoemmling, AkId, DeutschesErgebnis, ErbvergleichInput, Grosselternpaar, Rechenschritt, Vorfahr } from "./types";
+import { pruefeEingabe } from "./pruefung";
+import type { Abkoemmling, AkId, DeutschesErgebnis, ErbvergleichInput, Grosselternpaar, Rechenschritt, Vorfahr } from "../types";
 
 /**
  * German statutory succession (orders 1–3 with representation), spouse share by marital property regime and
@@ -110,6 +112,11 @@ export function abgeleiteteAusschluesse(input: ErbvergleichInput): AkId[] {
 }
 
 export function berechneDeutsch(input: ErbvergleichInput, opts: DeutschOptionen = {}): DeutschesErgebnis {
+  // NP-3: the partial calculator checks the input itself – no numbers for incomplete or malformed input.
+  const pruefung = pruefeEingabe(input);
+  if (pruefung.fehler.length || pruefung.fehlend.length) {
+    return { status: "nicht_berechenbar", ordnung: 0, anteile: {}, pflichtteile: {}, ausschluesse: [], gruende: [...pruefung.fehler, ...pruefung.fehlend], schritte: [] };
+  }
   const ausschluesse = abgeleiteteAusschluesse(input);
   const schritte: Rechenschritt[] = [];
   const gruende: string[] = [];

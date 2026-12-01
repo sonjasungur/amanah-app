@@ -1,6 +1,7 @@
+import "server-only";
 import { SUNNI_NUCLEAR_FAMILY_V1 } from "@/lib/inheritance/rulesets";
 import type { RuleSet } from "@/lib/inheritance/types";
-import type { Erbvergleich, ErbvergleichErgebnis, VergleichsZeile } from "./types";
+import type { Erbvergleich, ErbvergleichErgebnis, VergleichsZeile } from "../types";
 import { ERBVERGLEICH_VERSION } from "./vergleich";
 
 /**
@@ -56,7 +57,7 @@ export function darfAngezeigtWerden(
   return isErbvergleichDisplayable(enabled, pruefung, ruleSet) && ergebnis.deutsch.status === "berechnet" && ergebnis.islamisch.status === "berechnet";
 }
 
-/** Fields users may see at all (after darfAngezeigtWerden): shares only, conflicts as a question without figures. */
+/** Fields users may see at all: shares only, conflicts as a question without figures. */
 export interface NutzerZeile {
   personId: string;
   rolle: string;
@@ -64,7 +65,19 @@ export interface NutzerZeile {
   gesetzlich: VergleichsZeile["gesetzlich"];
 }
 
-export function nutzeransicht(v: Erbvergleich): { zeilen: NutzerZeile[]; fragen: string[] } {
+/**
+ * The only path from the comparison towards users (Fable NP-3). It enforces the lock itself: without
+ * darfAngezeigtWerden() – switch, both reviews for this version, reviewed rule set, case "berechnet" on both sides –
+ * it returns null. Even then it never contains Pflichtteil quotas, testament consequences or internal review values.
+ */
+export function nutzeransicht(
+  ergebnis: ErbvergleichErgebnis,
+  env: Record<string, string | undefined> = process.env,
+  pruefung: ErbvergleichPruefung = ERBVERGLEICH_PRUEFUNG,
+  ruleSet: RuleSet = SUNNI_NUCLEAR_FAMILY_V1
+): { zeilen: NutzerZeile[]; fragen: string[] } | null {
+  if (!darfAngezeigtWerden(ergebnis, isErbvergleichEnabled(env), pruefung, ruleSet)) return null;
+  const v: Erbvergleich = ergebnis;
   return {
     zeilen: v.zeilen.map(({ personId, rolle, islamisch, gesetzlich }) => ({ personId, rolle, islamisch, gesetzlich })),
     fragen: v.konflikte.length ? ["Bitte anwaltlich prüfen lassen: Verhältnis der gewünschten Verteilung zum Pflichtteil (§§ 2303, 2305 BGB) und zum Güterstand."] : [],

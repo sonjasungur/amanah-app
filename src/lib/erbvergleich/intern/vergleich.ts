@@ -1,10 +1,11 @@
-import { compare, isZero, sub, ZERO, type Fraction } from "@/lib/inheritance/fraction";
+import "server-only";
+import { compare, div, isZero, ONE, sub, ZERO, type Fraction } from "@/lib/inheritance/fraction";
 import { berechneDeutsch, MUTTER_ID, VATER_ID } from "./deutsch";
 import { berechneFaraidSeite, lebendeAndersglaeubige } from "./faraid-seite";
 import { pruefeEingabe } from "./pruefung";
-import type { Abkoemmling, ErbvergleichErgebnis, ErbvergleichInput, Konflikt, TestamentFolge, VergleichsZeile } from "./types";
+import type { Abkoemmling, Bewertung, DeutschesErgebnis, ErbvergleichErgebnis, ErbvergleichInput, FaraidSeite, Konflikt, TestamentFolge, VergleichsZeile } from "../types";
 
-export const ERBVERGLEICH_VERSION = "0.2.0";
+export const ERBVERGLEICH_VERSION = "0.3.0";
 
 function rollen(input: ErbvergleichInput): Map<string, string> {
   const r = new Map<string, string>();
@@ -47,45 +48,39 @@ function folgeFuer(t: Fraction | null, g: Fraction | null, pt: Fraction | null, 
   return gt0(t) && isZero(g) ? { art: "nur_durch_testament" } : { art: "kein_pflichtteilsrecht" };
 }
 
-/**
- * Compares German statutory succession with farāʾiḍ. Checks the input first: malformed input → "eingabefehler",
- * unanswered or contradictory facts → "fehlend" (never treated as "no"; Fable H1, H2, N5).
- * The result is for internal review only; see darfAngezeigtWerden() and nutzeransicht() in schalter.ts.
- */
-export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
-  const { fehler, fehlend } = pruefeEingabe(input);
-  if (fehler.length) return { status: "eingabefehler", fehler };
-  if (fehlend.length) return { status: "fehlend", fehlend };
-
-  const deutsch = berechneDeutsch(input);
-  const islamisch = berechneFaraidSeite(input);
-  const rolle = rollen(input);
+/** One evaluation of a set of farāʾiḍ shares against the German result (used for users' cases and for internal review values). */
+function bewerte(input: ErbvergleichInput, deutsch: DeutschesErgebnis, klein: DeutschesErgebnis | undefined, islamisch: FaraidSeite, tMap: Record<string, Fraction> | null, rolle: Map<string, string>): Bewertung {
   const konflikte: Konflikt[] = [];
   const ehegatte = input.ehegatten.length === 1 ? input.ehegatten[0] : undefined;
-  const islamBerechnet = islamisch.status === "berechnet";
+  const islamBerechnet = tMap !== null;
+  const anteile = tMap ?? {};
   const deutschBerechnet = deutsch.status !== "nicht_berechenbar";
-  const zgg = input.gueterstand === "zugewinngemeinschaft";
 
-  // Scenario "will copying the farāʾiḍ shares": a spouse in Zugewinngemeinschaft who receives nothing triggers § 1371 Abs. 2.
-  const ehegatteLeer = Boolean(ehegatte && islamBerechnet && !gt0(islamisch.anteile[ehegatte.id]));
-  const kleinerModus = deutschBerechnet && ehegatteLeer && zgg;
-  const klein = deutschBerechnet && ehegatte && zgg ? berechneDeutsch(input, { ohneZugewinnErhoehung: true }) : undefined;
+  // A spouse in Zugewinngemeinschaft who receives nothing triggers § 1371 Abs. 2 (güterrechtliche Lösung).
+  const ehegatteLeer = Boolean(ehegatte && islamBerechnet && !gt0(anteile[ehegatte.id]));
+  const kleinerModus = Boolean(deutschBerechnet && ehegatteLeer && klein);
   const ptBasis = kleinerModus && klein ? klein : deutsch;
 
-  // M8: a spouse (Zugewinngemeinschaft) below the large Pflichtteil may disclaim (§ 1371 Abs. 3) and claim the
-  // Zugewinnausgleich plus the small Pflichtteil; the other Pflichtteile are then computed from the non-increased share.
-  const tE = ehegatte && islamBerechnet ? islamisch.anteile[ehegatte.id] : undefined;
-  const ptE = ehegatte ? deutsch.pflichtteile[ehegatte.id] : undefined;
-  const ausschlagungMoeglich = Boolean(!kleinerModus && klein && ehegatte && tE && ptE && gt0(tE) && compare(tE, ptE) < 0);
+  // NP-1/NP-2: a spouse in Zugewinngemeinschaft who inherits may always disclaim (§ 1371 Abs. 3) and claim the
+  // Zugewinnausgleich plus the small Pflichtteil; the other Pflichtteile then follow from the non-increased share.
+  // What happens to the disclaimed share depends on the will (Ersatzerbe § 2096, Anwachsung § 2094) – both variants.
+  const tE = ehegatte && islamBerechnet ? anteile[ehegatte.id] : undefined;
+  const ausschlagung = Boolean(!kleinerModus && klein && ehegatte && tE && gt0(tE));
+  const rest = ausschlagung && tE ? sub(ONE, tE) : ONE;
 
-  const ids = [...new Set([...Object.keys(deutsch.anteile), ...Object.keys(islamisch.anteile), ...islamisch.ausgeschlossenWegenReligion])];
+  const ids = [...new Set([...Object.keys(deutsch.anteile), ...Object.keys(anteile), ...islamisch.ausgeschlossenWegenReligion])];
   const zeilen: VergleichsZeile[] = ids.map((id) => {
-    const t = islamBerechnet ? (islamisch.anteile[id] ?? ZERO) : null;
+    const t = islamBerechnet ? (anteile[id] ?? ZERO) : null;
     const g = deutschBerechnet ? (deutsch.anteile[id] ?? ZERO) : null;
     const pt = deutschBerechnet ? (ptBasis.pflichtteile[id] ?? null) : null;
     const istEhegatte = Boolean(ehegatte && id === ehegatte.id);
     const zeile: VergleichsZeile = { personId: id, rolle: rolle.get(id) ?? id, islamisch: t, gesetzlich: g, pflichtteil: pt, beiTestamentNachIslam: folgeFuer(t, g, pt, kleinerModus && istEhegatte) };
-    if (ausschlagungMoeglich && klein) zeile.beiAusschlagungDesEhegatten = folgeFuer(t, g, klein.pflichtteile[id] ?? null, istEhegatte);
+    if (ausschlagung && klein && t) {
+      const ptK = klein.pflichtteile[id] ?? null;
+      zeile.pruefszenarioAusschlagung = istEhegatte
+        ? { ohneAnwachsung: folgeFuer(t, g, ptK, true), mitAnwachsung: folgeFuer(t, g, ptK, true) }
+        : { ohneAnwachsung: folgeFuer(t, g, ptK, false), mitAnwachsung: folgeFuer(isZero(t) ? t : div(t, rest), g, ptK, false) };
+    }
     return zeile;
   });
 
@@ -103,15 +98,17 @@ export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
       ruleIds: ["R1-016", "R1-017", "R1-018"],
     });
   }
-  const unterBeiAusschlagung = zeilen
-    .filter((z) => z.personId !== ehegatte?.id && ["zusatzpflichtteil", "pflichtteil_enterbt"].includes(z.beiAusschlagungDesEhegatten?.art ?? "") && z.beiTestamentNachIslam.art === "ueber_pflichtteil")
-    .map((z) => z.personId);
-  if (unterBeiAusschlagung.length) {
+  const unterArt = (f?: TestamentFolge) => f?.art === "zusatzpflichtteil" || f?.art === "pflichtteil_enterbt";
+  const betroffen = zeilen.filter((z) => z.personId !== ehegatte?.id && z.beiTestamentNachIslam.art === "ueber_pflichtteil" && unterArt(z.pruefszenarioAusschlagung?.ohneAnwachsung));
+  if (betroffen.length) {
+    const auchMit = betroffen.filter((z) => unterArt(z.pruefszenarioAusschlagung?.mitAnwachsung)).map((z) => z.personId);
     konflikte.push({
       code: "UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG",
-      personIds: unterBeiAusschlagung,
-      text: "Schlägt der Ehegatte (Zugewinngemeinschaft) aus, steigen die übrigen Pflichtteile (nicht erhöhter Ehegattenerbteil); diese Personen lägen dann unter ihrem Pflichtteil.",
-      ruleIds: ["R1-017", "R1-016", "R1-032"],
+      personIds: betroffen.map((z) => z.personId),
+      text:
+        "Schlägt der Ehegatte (Zugewinngemeinschaft) aus, steigen die übrigen Pflichtteile (nicht erhöhter Ehegattenerbteil). Diese Personen können dann unter ihrem Pflichtteil liegen – abhängig davon, ob der ausgeschlagene Erbteil einem Ersatzerben zufällt oder den übrigen Erben anwächst (§§ 2094, 2096 BGB) und wie der angewachsene Teil bei § 2305 BGB zählt (Kanzleifrage). " +
+        (auchMit.length ? `Auch mit Anwachsung darunter: ${auchMit.join(", ")}.` : "Mit Anwachsung lägen sie darüber."),
+      ruleIds: ["R1-017", "R1-016", "R1-032", "R1-047", "R1-048"],
     });
   }
   const andersglaeubig = lebendeAndersglaeubige(input);
@@ -124,17 +121,17 @@ export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
     });
   }
   if (islamBerechnet && deutschBerechnet) {
-    const eltern = [input.vater?.id ?? VATER_ID, input.mutter?.id ?? MUTTER_ID].filter((id) => gt0(islamisch.anteile[id]) && !gt0(deutsch.anteile[id]));
+    const eltern = [input.vater?.id ?? VATER_ID, input.mutter?.id ?? MUTTER_ID].filter((id) => gt0(anteile[id]) && !gt0(deutsch.anteile[id]));
     if (eltern.length && deutsch.ordnung === 1) {
       konflikte.push({ code: "ELTERN_NEBEN_KINDERN", personIds: eltern, text: "Eltern erben islamisch neben Kindern, gesetzlich nicht (§ 1930 BGB) und ohne Pflichtteil: nur durch Testament.", ruleIds: ["R2-035", "R2-036", "R1-002", "R1-029"] });
     }
-    const soehne = input.kinder.filter((k) => k.sex === "m" && gt0(islamisch.anteile[k.id]));
-    const toechter = input.kinder.filter((k) => k.sex === "f" && gt0(islamisch.anteile[k.id]));
+    const soehne = input.kinder.filter((k) => k.sex === "m" && gt0(anteile[k.id]));
+    const toechter = input.kinder.filter((k) => k.sex === "f" && gt0(anteile[k.id]));
     if (soehne.length && toechter.length) {
       konflikte.push({ code: "SOHN_TOCHTER_2_ZU_1", personIds: [...soehne, ...toechter].map((k) => k.id), text: "Sohn erhält islamisch das Doppelte der Tochter; gesetzlich gleiche Teile. Testamentarisch zulässig, Pflichtteil bleibt.", ruleIds: ["R2-033", "R1-003", "R1-079"] });
     }
     if (ehegatte && !islamisch.ausgeschlossenWegenReligion.includes(ehegatte.id)) {
-      const ti = islamisch.anteile[ehegatte.id] ?? ZERO;
+      const ti = anteile[ehegatte.id] ?? ZERO;
       const gi = deutsch.anteile[ehegatte.id] ?? ZERO;
       if (compare(ti, gi) !== 0) {
         konflikte.push({ code: "EHEGATTE_ABWEICHUNG", personIds: [ehegatte.id], text: "Ehegattenanteil islamisch und gesetzlich verschieden.", ruleIds: [input.erblasser.sex === "m" ? "R2-031" : "R2-030", "R1-013", input.gueterstand === "guetertrennung" ? "R1-020" : "R1-014"] });
@@ -145,12 +142,35 @@ export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
     const kinderIds = new Set(input.kinder.map((k) => k.id));
     const enkel = Object.keys(deutsch.anteile).filter((id) => !kinderIds.has(id) && (rolle.get(id) ?? "").startsWith("Enkel"));
     if (enkel.length) konflikte.push({ code: "ENKEL_REPRAESENTATION", personIds: enkel, text: "Enkel über ein vorverstorbenes Kind erben gesetzlich (Eintrittsrecht); islamisch nur eingeschränkt (Sohneskinder) oder als ḏawū l-arḥām.", ruleIds: ["R1-003", "R2-034", "R2-065"] });
-    const geschw = (input.geschwister ?? []).map((g) => g.id).filter((id) => gt0(deutsch.anteile[id]) || (islamBerechnet && gt0(islamisch.anteile[id])));
+    const geschw = (input.geschwister ?? []).map((g) => g.id).filter((id) => gt0(deutsch.anteile[id]) || (islamBerechnet && gt0(anteile[id])));
     if (geschw.length) konflikte.push({ code: "GESCHWISTER_ABWEICHUNG", personIds: geschw, text: "Geschwister erben gesetzlich in der zweiten Ordnung nach Stämmen; islamisch nach Art der Geschwister, oft ausgeschlossen (Vater, Sohn).", ruleIds: ["R1-006", "R2-039", "R2-040", "R2-041", "R2-060"] });
   }
   if (islamisch.fachpruefung.some((f) => f.ruleIds.includes("R2-064"))) {
     konflikte.push({ code: "BRUCHTEILE_GEHEN_NICHT_AUF", personIds: [], text: "Islamische Quoten ergeben ohne Radd nicht 1: im Testament droht § 2088 BGB (Rest gesetzlich), wenn die Eingesetzten nicht ausdrücklich alleinige Erben sind.", ruleIds: ["R2-064", "R1-046"] });
   }
+  return { zeilen, konflikte };
+}
+
+/**
+ * Compares German statutory succession with farāʾiḍ – for the INTERNAL review package only. Checks the input first:
+ * malformed input → "eingabefehler", unanswered or contradictory facts → "fehlend" (never treated as "no").
+ * The only path towards users is nutzeransicht() in schalter.ts, which enforces the lock itself (Fable NP-3).
+ */
+export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
+  const { fehler, fehlend } = pruefeEingabe(input);
+  if (fehler.length) return { status: "eingabefehler", fehler };
+  if (fehlend.length) return { status: "fehlend", fehlend };
+
+  const deutsch = berechneDeutsch(input);
+  const islamisch = berechneFaraidSeite(input);
+  const rolle = rollen(input);
+  const ehegatte = input.ehegatten.length === 1 ? input.ehegatten[0] : undefined;
+  const klein = deutsch.status !== "nicht_berechenbar" && ehegatte && input.gueterstand === "zugewinngemeinschaft" ? berechneDeutsch(input, { ohneZugewinnErhoehung: true }) : undefined;
+
+  const haupt = bewerte(input, deutsch, klein, islamisch, islamisch.status === "berechnet" ? islamisch.anteile : null, rolle);
+  // NP-6: cases needing review (e.g. Kanzlei case 3) are also evaluated with the internal review values, so the
+  // reviewers see the German consequences (güterrechtliche Lösung, Pflichtteil 3/16) – never shown to users.
+  const intern = islamisch.status !== "berechnet" && Object.keys(islamisch.internePruefwerte).length > 0 ? bewerte(input, deutsch, klein, islamisch, islamisch.internePruefwerte, rolle) : undefined;
 
   return {
     status: "ergebnis",
@@ -158,8 +178,9 @@ export function vergleiche(input: ErbvergleichInput): ErbvergleichErgebnis {
     reviewStatus: "unreviewed_draft",
     deutsch,
     islamisch,
-    zeilen,
-    konflikte,
+    zeilen: haupt.zeilen,
+    konflikte: haupt.konflikte,
+    ...(intern ? { pruefszenarioInternePruefwerte: intern } : {}),
     schritte: [...deutsch.schritte, ...islamisch.schritte],
   };
 }

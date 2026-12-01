@@ -1,7 +1,7 @@
 {
  "titel": "R4 Musterfälle Erbvergleich (40)",
  "stand": "2026-12-01",
- "version": "0.2.0",
+ "version": "0.3.0",
  "hinweis": "UNGEPRÜFT – Entwurf zur anwaltlichen und fachlichen Prüfung. Erwartungen aus eigener Nachrechnung (Claude Code), nicht von Kanzlei oder Fachperson bestätigt.",
  "annahmen": "Erbfall nach deutschem Erbstatut, soweit kein AK gesetzt; Erblasser muslimisch; Anteile vom Nachlass nach Bestattung, Schulden und Vermächtnissen; keine Waṣiyya; Pflichtteil als Quote ohne Schenkungen.",
  "faelle": [
@@ -16,6 +16,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -23,12 +24,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -118,9 +121,9 @@
     },
     "ausschlagungsvariante": true,
     "ausschlagung": {
-     "ehegatte": "gueterrechtliche_loesung 1/8",
-     "sohn": "ueber_pflichtteil 3/16",
-     "tochter": "ueber_pflichtteil 3/16"
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "sohn": "ueber_pflichtteil | ueber_pflichtteil",
+     "tochter": "ueber_pflichtteil | ueber_pflichtteil"
     }
    },
    "rechenweg": "DE: § 1931 Abs. 1 Ehefrau 1/4 + § 1371 Abs. 1 1/4 = 1/2; Kinder teilen 1/2 → je 1/4; PT = Hälfte (Ehefrau großer PT 1/4). IS: Ehefrau mit Kindern 1/8 (R2-031); Rest 7/8 im Verhältnis 2:1 → Sohn 14/24 = 7/12, Tochter 7/24 (R2-033). Testament nach IS: Ehefrau 1/8 < 1/4 → Zusatzpflichtteil 1/4 − 1/8 = 1/8 (§ 2305). Deckt sich mit Kanzleiunterlage. Ausschlagungsvariante (§ 1371 Abs. 3): Ehefrau Zugewinnausgleich + kleiner PT 1/8; Kinder-PT aus nicht erhöhtem Erbteil je 3/16 – Sohn 7/12 und Tochter 7/24 bleiben darüber.",
@@ -137,6 +140,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "m"
      }
     ],
@@ -144,21 +148,25 @@
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -264,12 +272,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -353,9 +363,21 @@
     "konflikte": [
      "ERBHINDERNIS_RELIGION"
     ],
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": false,
+    "intern": {
+     "konflikte": [
+      "GUETERRECHTLICHE_LOESUNG",
+      "ERBHINDERNIS_RELIGION",
+      "SOHN_TOCHTER_2_ZU_1"
+     ],
+     "testament": {
+      "ehegatte": "gueterrechtliche_loesung 1/8",
+      "sohn": "ueber_pflichtteil 3/16",
+      "tochter": "ueber_pflichtteil 3/16"
+     }
+    }
    },
-   "rechenweg": "Ausschlussfall. DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Die Ehefrau erbt wegen Religionsverschiedenheit nicht (R2-070, vier Schulen); dass sie niemanden ausschließt (R2-062), ist je Schule nicht belegt (R2 §3: offen) → Status „Fachprüfung nötig“, keine Anteile. Nur intern (internePruefwerte): Sohn 2/3, Tochter 1/3. Hinweis für die Kanzlei (nur Dokumentation, nicht berechnet): Erhielte die Ehefrau nichts, griffe § 1371 Abs. 2 – Zugewinnausgleich (nicht bezifferbar) und kleiner Pflichtteil 1/8; die Kinder hätten dann je 3/16 Pflichtteil (R1-016). Die Kanzleiunterlage ist dazu in Fassung 1.3 korrigiert (vorher 1/8).",
+   "rechenweg": "Ausschlussfall. DE gesetzlich wie MF-01 (Religion unerheblich, R1-042). IS: Die Ehefrau erbt wegen Religionsverschiedenheit nicht (R2-070, vier Schulen); dass sie niemanden ausschließt (R2-062), ist je Schule nicht belegt (R2 §3: offen) → Status „Fachprüfung nötig“, keine Anteile. Nur intern (internePruefwerte): Sohn 2/3, Tochter 1/3. Hinweis für die Kanzlei (nur Dokumentation, nicht berechnet): Erhielte die Ehefrau nichts, griffe § 1371 Abs. 2 – Zugewinnausgleich (nicht bezifferbar) und kleiner Pflichtteil 1/8; die Kinder hätten dann je 3/16 Pflichtteil (R1-016). Die Kanzleiunterlage ist dazu in Fassung 1.3 korrigiert (vorher 1/8). Interne Prüfung (NP-6): mit den internen Werten erhält die Ehefrau nichts → GUETERRECHTLICHE_LOESUNG, kleiner Pflichtteil 1/8; Kinderpflichtteil je 3/16 (höchstens 56.250 € bei 300.000 €, weniger nach Abzug des Zugewinnausgleichs); Sohn 2/3 und Tochter 1/3 darüber.",
    "quelle": "ap5-kanzlei/pdf-20261127/quelle/kanzlei.html, Abschnitt 6"
   },
   {
@@ -369,6 +391,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -376,12 +399,14 @@
      {
       "id": "sohn1",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn2",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -481,6 +506,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -488,7 +514,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -585,6 +612,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -592,12 +620,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -699,6 +729,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -706,17 +737,20 @@
      {
       "id": "sohn1",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn2",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -820,6 +854,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "m"
      }
     ],
@@ -827,7 +862,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -908,7 +944,7 @@
     "testament": {
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: 1/4 + 1/4 = 1/2. IS: Ehemann mit Kind 1/4 (R2-030), Sohn Rest 3/4. Ehemann 1/4 = großer PT 1/4 → kein ZP."
   },
@@ -923,6 +959,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "m"
      }
     ],
@@ -930,12 +967,14 @@
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
@@ -1014,7 +1053,7 @@
      "vater": "nur_durch_testament",
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": true
    },
    "rechenweg": "DE: Ehemann 1/2, Tochter 1/2, Vater ausgeschlossen (§ 1930). IS: Ehemann 1/4, Tochter 1/2, Vater 1/6 + Rest 1/12 = 1/4 (R2-035)."
   },
@@ -1031,22 +1070,26 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter3",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -1148,11 +1191,13 @@
     "kinder": [],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -1237,13 +1282,15 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
     "kinder": [],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
@@ -1337,7 +1384,8 @@
     "kinder": [],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
@@ -1424,21 +1472,25 @@
      {
       "id": "sohn1",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn2",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -1527,6 +1579,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "m"
      }
     ],
@@ -1534,12 +1587,14 @@
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -1548,7 +1603,8 @@
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -1641,6 +1697,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -1648,21 +1705,25 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -1746,12 +1807,12 @@
     },
     "ausschlagungsvariante": true,
     "ausschlagung": {
-     "ehegatte": "gueterrechtliche_loesung 1/8",
-     "tochter": "zusatzpflichtteil 1/144",
-     "sohn": "ueber_pflichtteil 3/16"
+     "ehegatte": "gueterrechtliche_loesung 1/8 | gueterrechtliche_loesung 1/8",
+     "tochter": "zusatzpflichtteil 1/144 | ueber_pflichtteil",
+     "sohn": "ueber_pflichtteil | ueber_pflichtteil"
     }
    },
-   "rechenweg": "IS: feste Anteile 1/8 + 1/6 + 1/6 = 11/24; Rest 13/24 im Verhältnis 2:1 → Sohn 26/72 = 13/36, Tochter 13/72. Tochter 13/72 > PT 9/72. DE wie MF-01. Ausschlagungsvariante: Ehefrau schlägt aus → Kinder gesetzlich je 3/8, PT je 3/16 = 27/144; Tochter 13/72 = 26/144 liegt darunter → Zusatzpflichtteil 1/144 (Konflikt UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG)."
+   "rechenweg": "IS: feste Anteile 1/8 + 1/6 + 1/6 = 11/24; Rest 13/24 im Verhältnis 2:1 → Sohn 26/72 = 13/36, Tochter 13/72. Tochter 13/72 > PT 9/72. DE wie MF-01. Ausschlagungsvariante: Ehefrau schlägt aus → Kinder gesetzlich je 3/8, PT je 3/16 = 27/144; Tochter 13/72 = 26/144 liegt darunter → Zusatzpflichtteil 1/144 – NUR ohne Anwachsung (Ersatzerbe für die Ehefrau). Wächst der ausgeschlagene Erbteil an (§ 2094), erhält die Tochter 13/72 ÷ 7/8 = 13/63 und liegt über 3/16. Konflikt UNTER_PFLICHTTEIL_BEI_AUSSCHLAGUNG mit dieser Annahme; Kanzleifrage, wie der angewachsene Teil bei § 2305 zählt."
   },
   {
    "id": "MF-17",
@@ -1764,6 +1825,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -1771,16 +1833,19 @@
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -1875,17 +1940,20 @@
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
@@ -1976,6 +2044,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "m"
      }
     ],
@@ -1983,12 +2052,14 @@
      {
       "id": "sohn1",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn2",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -2072,7 +2143,7 @@
     "testament": {
      "ehegatte": "ueber_pflichtteil"
     },
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": true
    },
    "rechenweg": "IS: Ehemann 1/4, Söhne je 3/8. DE: 1/2, je 1/4. Ehemann 1/4 = PT."
   },
@@ -2089,7 +2160,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -2105,12 +2177,14 @@
       "id": "bruder1",
       "sex": "m",
       "alive": true,
+      "otherReligion": false,
       "seite": "voll"
      },
      {
       "id": "bruder2",
       "sex": "m",
       "alive": true,
+      "otherReligion": false,
       "seite": "voll"
      }
     ],
@@ -2194,12 +2268,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
@@ -2209,12 +2285,14 @@
        {
         "id": "enkel1",
         "sex": "m",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        },
        {
         "id": "enkelin2",
         "sex": "f",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        }
       ]
      }
@@ -2318,6 +2396,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -2325,7 +2404,8 @@
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn",
@@ -2335,7 +2415,8 @@
        {
         "id": "enkel",
         "sex": "m",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        }
       ]
      }
@@ -2436,19 +2517,22 @@
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [
      {
       "id": "bruder",
       "sex": "m",
       "alive": true,
+      "otherReligion": false,
       "seite": "voll"
      },
      {
       "id": "halbschwester",
       "sex": "f",
       "alive": true,
+      "otherReligion": false,
       "seite": "vaeterlich"
      }
     ],
@@ -2548,12 +2632,14 @@
       "id": "bruder",
       "sex": "m",
       "alive": true,
+      "otherReligion": false,
       "seite": "voll"
      },
      {
       "id": "halbschwester",
       "sex": "f",
       "alive": true,
+      "otherReligion": false,
       "seite": "vaeterlich"
      }
     ],
@@ -2638,17 +2724,20 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
     "kinder": [],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -2731,6 +2820,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -2826,7 +2916,8 @@
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -2835,7 +2926,8 @@
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -2930,7 +3022,8 @@
      "vaeterlich": {
       "grossvater": {
        "id": "grossvater_v",
-       "alive": true
+       "alive": true,
+       "otherReligion": false
       },
       "grossmutter": {
        "id": "grossmutter_v",
@@ -2940,7 +3033,8 @@
        {
         "id": "tante",
         "sex": "f",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        }
       ]
      },
@@ -3033,6 +3127,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3067,7 +3162,8 @@
       },
       "grossmutter": {
        "id": "grossmutter_m",
-       "alive": true
+       "alive": true,
+       "otherReligion": false
       },
       "gemeinsameAbkoemmlinge": []
      }
@@ -3151,6 +3247,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3170,7 +3267,8 @@
      "vaeterlich": {
       "grossvater": {
        "id": "grossvater_v",
-       "alive": true
+       "alive": true,
+       "otherReligion": false
       },
       "grossmutter": {
        "id": "grossmutter_v",
@@ -3180,7 +3278,8 @@
        {
         "id": "tante",
         "sex": "f",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        }
       ]
      },
@@ -3270,6 +3369,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3299,7 +3399,8 @@
        {
         "id": "tante",
         "sex": "f",
-        "alive": true
+        "alive": true,
+        "otherReligion": false
        }
       ]
      },
@@ -3395,6 +3496,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3402,12 +3504,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3498,10 +3602,12 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      },
      {
       "id": "ehegatte2",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3509,7 +3615,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3595,6 +3702,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3602,7 +3710,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3689,6 +3798,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3696,12 +3806,14 @@
      {
       "id": "sohn1",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "sohn2",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3802,6 +3914,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -3809,7 +3922,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3897,7 +4011,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3984,12 +4099,14 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
@@ -3999,7 +4116,8 @@
     },
     "mutter": {
      "id": "mutter",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "geschwister": [],
     "grosselternLeben": false,
@@ -4072,7 +4190,19 @@
     "konflikte": [
      "ERBHINDERNIS_RELIGION"
     ],
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": false,
+    "intern": {
+     "konflikte": [
+      "ERBHINDERNIS_RELIGION",
+      "ELTERN_NEBEN_KINDERN",
+      "SOHN_TOCHTER_2_ZU_1"
+     ],
+     "testament": {
+      "vater": "kein_pflichtteilsrecht",
+      "mutter": "nur_durch_testament",
+      "tochter": "ueber_pflichtteil 1/4"
+     }
+    }
    },
    "rechenweg": "IS: Vater erbt wegen Religionsverschiedenheit nicht (R2-070); R2-062 je Schule offen → Fachprüfung, keine Anteile. Intern: Mutter 1/6, Rest 5/6 2:1 → Sohn 5/9, Tochter 5/18. DE: Eltern neben Kindern ausgeschlossen, Kinder je 1/2."
   },
@@ -4087,6 +4217,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -4094,7 +4225,8 @@
      {
       "id": "sohn",
       "sex": "m",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter",
@@ -4184,7 +4316,20 @@
     "konflikte": [
      "ERBHINDERNIS_RELIGION"
     ],
-    "ausschlagungsvariante": false
+    "ausschlagungsvariante": false,
+    "intern": {
+     "konflikte": [
+      "UNTER_PFLICHTTEIL",
+      "ENTERBT_PFLICHTTEIL",
+      "ERBHINDERNIS_RELIGION",
+      "EHEGATTE_ABWEICHUNG"
+     ],
+     "testament": {
+      "ehegatte": "zusatzpflichtteil 1/8",
+      "tochter": "pflichtteil_enterbt 1/8",
+      "sohn": "ueber_pflichtteil 1/8"
+     }
+    }
    },
    "rechenweg": "IS: Tochter erbt wegen Religionsverschiedenheit nicht; R2-062 offen → Fachprüfung. Intern: Ehefrau 1/8, Sohn 7/8. DE wie MF-01; bei einem Testament nach den internen Werten hätte die Tochter den vollen Pflichtteil 1/8 (nicht ausgewertet, weil islamisch nicht berechnet)."
   },
@@ -4199,6 +4344,7 @@
     "ehegatten": [
      {
       "id": "ehegatte",
+      "otherReligion": false,
       "sex": "f"
      }
     ],
@@ -4206,17 +4352,20 @@
      {
       "id": "tochter1",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      },
      {
       "id": "tochter2",
       "sex": "f",
-      "alive": true
+      "alive": true,
+      "otherReligion": false
      }
     ],
     "vater": {
      "id": "vater",
-     "alive": true
+     "alive": true,
+     "otherReligion": false
     },
     "mutter": {
      "id": "mutter",

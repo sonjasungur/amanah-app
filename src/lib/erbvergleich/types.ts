@@ -2,6 +2,7 @@ import type { Fraction } from "@/lib/inheritance/fraction";
 
 /**
  * R4 Erbvergleich (AP21): German statutory succession compared with farāʾiḍ.
+ * Types only. The public entry is erbvergleichFuerNutzer() in ./index.ts; the calculation core lives in ./intern/.
  * UNGEPRÜFT – Entwurf zur anwaltlichen und fachlichen Prüfung. Never shown to users while locked (see schalter.ts).
  * Rule IDs refer to docs/qa/produktion-20261125/ap21-rechtsgrundlagen/R1-regeln.json (R1-xxx, AK-xx) and R2-regeln.json (R2-0xx).
  */
@@ -14,7 +15,10 @@ export interface Abkoemmling {
   sex: Sex;
   /** Alive at the time of the succession. A predeceased person is represented by their own descendants. */
   alive: boolean;
-  /** Different religion than the (Muslim) deceased. Irrelevant under German law (R1-042), impediment under R2-070. */
+  /**
+   * Different religion than the (Muslim) deceased. Irrelevant under German law (R1-042), impediment under R2-070.
+   * Required for every living person (pruefeEingabe, Fable NP-4); optional in the type only for predeceased persons.
+   */
   otherReligion?: boolean;
   children?: Abkoemmling[];
 }
@@ -191,11 +195,19 @@ export interface VergleichsZeile {
   pflichtteil: Fraction | null;
   beiTestamentNachIslam: TestamentFolge;
   /**
-   * Set when the spouse (Zugewinngemeinschaft) receives less than the large Pflichtteil and may therefore disclaim
-   * (§ 1371 Abs. 3): the result for this person in that variant (Pflichtteile from the non-increased spouse share).
-   * `beiTestamentNachIslam` then only holds "ohne Ausschlagung" (Fable M8).
+   * INTERNES PRÜFSZENARIO (rechtlich ungeklärt, nur für Kanzlei/Fachperson, nie in einem nutzerfähigen Ergebnis).
+   * Set whenever the spouse (Zugewinngemeinschaft) inherits and may therefore disclaim (§ 1371 Abs. 3; Fable M8, NP-2):
+   * the result for this person in that variant (Pflichtteile from the non-increased spouse share). Two sub-variants,
+   * because the disclaimed share goes to a substitute heir (§ 2096) or accrues to the other heirs (§ 2094) depending on
+   * the will (NP-1): ohneAnwachsung = own share unchanged; mitAnwachsung = own share ÷ (1 − spouse share).
+   * `beiTestamentNachIslam` only holds "ohne Ausschlagung".
    */
-  beiAusschlagungDesEhegatten?: TestamentFolge;
+  pruefszenarioAusschlagung?: { ohneAnwachsung: TestamentFolge; mitAnwachsung: TestamentFolge };
+}
+
+export interface Bewertung {
+  zeilen: VergleichsZeile[];
+  konflikte: Konflikt[];
 }
 
 export type ErbvergleichErgebnis =
@@ -211,5 +223,10 @@ export interface Erbvergleich {
   islamisch: FaraidSeite;
   zeilen: VergleichsZeile[];
   konflikte: Konflikt[];
+  /**
+   * INTERNES PRÜFSZENARIO (NP-6): the same evaluation with `islamisch.internePruefwerte` for cases needing review
+   * (e.g. Kanzlei case 3). Never part of a user-facing result.
+   */
+  pruefszenarioInternePruefwerte?: Bewertung;
   schritte: Rechenschritt[];
 }

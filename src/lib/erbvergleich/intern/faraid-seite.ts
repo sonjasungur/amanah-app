@@ -1,8 +1,10 @@
+import "server-only";
 import { calculateFaraid } from "@/lib/inheritance/calculate";
 import { div, frac, type Fraction } from "@/lib/inheritance/fraction";
 import type { FaraidCaseInput, HeirKey } from "@/lib/inheritance/types";
 import { hatErben, MUTTER_ID, VATER_ID } from "./deutsch";
-import type { Abkoemmling, ErbvergleichInput, FachpruefungHinweis, FaraidSeite, Rechenschritt } from "./types";
+import { pruefeEingabe } from "./pruefung";
+import type { Abkoemmling, ErbvergleichInput, FachpruefungHinweis, FaraidSeite, Rechenschritt } from "../types";
 
 /**
  * Farāʾiḍ side of the comparison. Uses the existing calculateFaraid (rule set sunni-nuclear-family) unchanged and only
@@ -63,7 +65,10 @@ export function zuFaraidInput(input: ErbvergleichInput, ohneAndersglaeubige: boo
     father: Boolean(vater),
     mother: Boolean(mutter),
     siblings: geschwister.length,
-    grandparents: Boolean(input.grosselternLeben),
+    // NP-3/H1: the answer and the third-order structure both count (they are checked for agreement in pruefeEingabe).
+    grandparents:
+      Boolean(input.grosselternLeben) ||
+      Boolean(input.grosseltern && [input.grosseltern.vaeterlich, input.grosseltern.muetterlich].some((p) => p?.grossvater?.alive || p?.grossmutter?.alive)),
     // Children of a predeceased son (sonsChildren); children of a predeceased daughter are ḏawū l-arḥām (R2-065).
     sonsChildren: input.kinder.some((k) => !k.alive && k.sex === "m" && (k.children ?? []).some(hatErben)),
     differentReligionHeirs: andersglaeubig,
@@ -118,6 +123,11 @@ const RADD: FachpruefungHinweis = {
 };
 
 export function berechneFaraidSeite(input: ErbvergleichInput): FaraidSeite {
+  // NP-3: the partial calculator checks the input itself – no numbers for incomplete or malformed input.
+  const pruefung = pruefeEingabe(input);
+  if (pruefung.fehler.length || pruefung.fehlend.length) {
+    return { status: "gesperrt", anteile: {}, awl: false, internePruefwerte: {}, ausgeschlossenWegenReligion: [], fachpruefung: [], sperrgruende: [...pruefung.fehler, ...pruefung.fehlend], schritte: [], regelwerk: "" };
+  }
   const mitReligion = zuFaraidInput(input, false);
   const religionsSperre = mitReligion.fi.differentReligionHeirs;
   // Internal review values may leave the persons of another religion out; users never see them (Fable M3, M4).

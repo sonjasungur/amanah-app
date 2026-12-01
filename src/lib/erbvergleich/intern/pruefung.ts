@@ -1,5 +1,8 @@
+import "server-only";
 import { AUSSCHLUSSKRITERIEN } from "./ausschluss";
-import { SONDERUMSTAENDE, type Abkoemmling, type AkId, type ErbvergleichInput } from "./types";
+import { SONDERUMSTAENDE, type Abkoemmling, type AkId, type ErbvergleichInput, type Grosselternpaar, type Gueterstand, type Vorfahr } from "../types";
+
+const GUETERSTAENDE: readonly Gueterstand[] = ["zugewinngemeinschaft", "guetertrennung", "guetergemeinschaft", "wahl_zugewinngemeinschaft", "unbekannt"];
 
 /**
  * Input check before any calculation (Fable H1, H2, N5).
@@ -23,11 +26,23 @@ export function pruefeEingabe(input: ErbvergleichInput): { fehler: string[]; feh
   if (!Array.isArray(i.geschwister)) fehlend.push("Geschwister (keine oder Angaben)");
   if (!istBool(i.grosselternLeben)) fehlend.push("Leben Großeltern?");
 
+  const idOk = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+  // NP-4: the religion of every person who could inherit must be answered explicitly (same as faraid-mapping.ts).
+  const religion = (p: { id?: string; otherReligion?: unknown } | undefined, wer: string) => {
+    if (p && !istBool(p.otherReligion)) fehlend.push(`Religion von ${p.id ?? wer} (gleich oder anders als die verstorbene Person)`);
+  };
   if (Array.isArray(i.ehegatten)) {
     if (i.ehegatten.length > 0 && !i.gueterstand) fehlend.push("Güterstand");
+    if (i.ehegatten.length > 0 && i.gueterstand && !GUETERSTAENDE.includes(i.gueterstand)) fehler.push(`Unbekannter Güterstand: ${String(i.gueterstand)}`);
     i.ehegatten.forEach((e, n) => {
+      if (!idOk(e?.id)) fehler.push(`Ehegatte ${n + 1} ohne ID`);
       if (!sex(e?.sex)) fehlend.push(`Geschlecht des Ehegatten ${e?.id ?? n + 1}`);
+      religion(e, `Ehegatte ${n + 1}`);
     });
+  }
+  for (const [p, wer] of [[i.vater, "Vater"], [i.mutter, "Mutter"]] as const) {
+    if (p && !idOk(p.id)) fehler.push(`${wer} ohne ID`);
+    if (p?.alive) religion(p, wer);
   }
 
   // Exclusion criteria: a complete yes/no list, unknown IDs are input errors.
@@ -58,6 +73,7 @@ export function pruefeEingabe(input: ErbvergleichInput): { fehler: string[]; feh
       ids.push(p.id);
       if (!sex(p.sex)) fehlend.push(`Geschlecht von ${p.id}`);
       if (!istBool(p.alive)) fehlend.push(`Lebt ${p.id}?`);
+      if (p.alive) religion(p, p.id);
       if (p.alive === false && !Array.isArray(p.children)) fehlend.push(`Abkömmlinge von ${p.id} (keine oder Angaben)`);
       baum(p.children, wo);
     }
@@ -72,18 +88,34 @@ export function pruefeEingabe(input: ErbvergleichInput): { fehler: string[]; feh
   if (i.mutter?.id) ids.push(i.mutter.id);
 
   // H1: the grandparent answer and the third-order structure must agree.
-  const gp = i.grosseltern;
-  if (gp) {
-    const paare = [gp.vaeterlich, gp.muetterlich];
-    for (const p of paare) {
-      ids.push(p.grossvater.id, p.grossmutter.id);
-      baum(p.gemeinsameAbkoemmlinge, "Großeltern");
-      baum(p.nurGrossvater, "Großeltern");
-      baum(p.nurGrossmutter, "Großeltern");
-    }
-    const lebt = paare.some((p) => p.grossvater.alive || p.grossmutter.alive);
-    if (istBool(i.grosselternLeben) && lebt !== i.grosselternLeben) {
-      fehlend.push("Widerspruch: Angabe „Leben Großeltern?“ passt nicht zu den eingetragenen Großeltern");
+  // NP-5: a malformed third-order structure is an input error, not a TypeError.
+  const gp = i.grosseltern as unknown;
+  if (gp !== undefined) {
+    const g = gp as Record<string, unknown>;
+    const paarOk = (p: unknown): p is Grosselternpaar => {
+      const q = p as Record<string, unknown> | null;
+      const vorfahrOk = (v: unknown) => Boolean(v && typeof v === "object" && idOk((v as Vorfahr).id));
+      const listeOk = (l: unknown) => l === undefined || Array.isArray(l);
+      return Boolean(q && typeof q === "object" && vorfahrOk(q.grossvater) && vorfahrOk(q.grossmutter) && Array.isArray(q.gemeinsameAbkoemmlinge) && listeOk(q.nurGrossvater) && listeOk(q.nurGrossmutter));
+    };
+    if (!g || typeof g !== "object" || !paarOk(g.vaeterlich) || !paarOk(g.muetterlich)) {
+      fehler.push("Großeltern: Angaben unvollständig oder fehlerhaft (je Seite Großvater, Großmutter mit ID und Liste der Abkömmlinge)");
+    } else {
+      const paare = [g.vaeterlich as Grosselternpaar, g.muetterlich as Grosselternpaar];
+      for (const p of paare) {
+        for (const v of [p.grossvater, p.grossmutter]) {
+          ids.push(v.id);
+          if (!istBool(v.alive)) fehlend.push(`Lebt ${v.id}?`);
+          else if (v.alive) religion(v, v.id);
+        }
+        baum(p.gemeinsameAbkoemmlinge, "Großeltern");
+        baum(p.nurGrossvater, "Großeltern");
+        baum(p.nurGrossmutter, "Großeltern");
+      }
+      const lebt = paare.some((p) => p.grossvater.alive === true || p.grossmutter.alive === true);
+      if (istBool(i.grosselternLeben) && lebt !== i.grosselternLeben) {
+        fehlend.push("Widerspruch: Angabe „Leben Großeltern?“ passt nicht zu den eingetragenen Großeltern");
+      }
     }
   }
 
