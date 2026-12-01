@@ -3,6 +3,7 @@
  * S6 false alarms. All test data is synthetic (test card numbers, IBANs with computed check digits).
  * Test names and assertion messages never contain the values.
  */
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PATCH as amanahPATCH, PUT as amanahPUT, GET as amanahGET } from "@/app/api/amanah/route";
 import { defaultAmanahData } from "@/lib/domain/defaults";
@@ -388,7 +389,7 @@ describe("N22 / N23 / N26", () => {
       "form:rule-texts:PRAYER_RULES.2",
       "form:rule-texts:WOMEN_RULES.3",
     ]);
-    for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d|al-Muġnī, Bd\. \d|Bidāya(t al-muǧtahid)?, Bd\. \d/);
+    for (const r of all.filter((x) => x.status === "belegt")) expect(r.text, r.id).toMatch(/Ṣaḥīḥ (al-Buḫārī|Muslim) \d|al-Muġnī(, Bd\.)? \d|Bidāya(t al-muǧtahid)?, Bd\. \d/);
   });
 });
 
@@ -451,5 +452,48 @@ describe("Fable review 5: U1 and N29", () => {
     }
     expect(compared).toBeGreaterThan(2500);
     expect(missed, "generated texts the old rule recognised and the new one does not").toBe(0);
+  });
+});
+
+describe("Fable review 5: N28, N30, U3 (rule-info)", () => {
+  beforeEach(() => {
+    resetRateLimits();
+    resetServerRepository();
+    clearOutbox();
+    globalThis.__amanahMemoryStore = undefined;
+    delete process.env.AMANAH_SERVER_STORAGE;
+    delete process.env.DATABASE_URL;
+  });
+
+  it("N28: date fields take only a date (server 422), and outputs check them", async () => {
+    const card = (birthDate: string) => ({ emergencyCard: { ...fresh().emergencyCard, birthDate } }) as Partial<AmanahOrdnerData>;
+    expect((await checkSecretWrite(card(`12.03.1956 ${PIN}`), async () => null)).invalidDates).toEqual([{ path: "emergencyCard.birthDate" }]);
+    for (const ok of ["", "1956-03-12", "12.03.1956", "2026-12-01T10:00:00.000Z"]) expect((await checkSecretWrite(card(ok), async () => null)).invalidDates, "valid date").toEqual([]);
+    const { demoAmanahData } = await import("@/lib/domain/demo-data");
+    expect((await checkSecretWrite(demoAmanahData, async () => null)).invalidDates).toEqual([]);
+    const cookie = await registerVerified(BASE, `f5-${crypto.randomUUID()}@test.invalid`, "testpass1");
+    const res = await write("PUT", { ...fresh(), ...card(PIN) }, cookie);
+    expect(res.status).toBe(422);
+    const body = await res.json();
+    expect(body.code).toBe("invalid_date");
+    expect(JSON.stringify(body).includes("4711")).toBe(false);
+    const out = sanitizeForOutput({ ...fresh(), ...card(PIN) } as AmanahOrdnerData);
+    expect(JSON.stringify(out).includes("4711")).toBe(false);
+  });
+
+  it("N30: the answer names at most 50 places and the total", async () => {
+    const { secretWriteRejected } = await import("@/lib/server/secret-write-check");
+    const debts = Array.from({ length: 200 }, (_, i) => ({ id: `d${i}`, type: "debt_owed", description: PIN })) as unknown as AmanahOrdnerData["debtsAmanah"];
+    const res = await secretWriteRejected({ debtsAmanah: debts }, async () => null);
+    const body = await res!.json();
+    expect(res!.status).toBe(422);
+    expect(body.findings).toHaveLength(50);
+    expect(body.total).toBe(200);
+  });
+
+  it("U3: the stand-in text without preview promises the editorial source check, not an expert review", () => {
+    const src = readFileSync("src/components/vorsorge/rule-info.tsx", "utf8");
+    expect(src).toContain("erscheinen hier nach der redaktionellen Quellenprüfung");
+    expect(src).not.toContain("nach der fachlichen Prüfung");
   });
 });

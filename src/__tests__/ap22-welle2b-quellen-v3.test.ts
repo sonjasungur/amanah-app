@@ -32,7 +32,8 @@ describe("Quellenprüfung v3, Strang B", () => {
   it("rule texts carry the v3 wordings; presenceSpouse is removed and the option is neutral", () => {
     const text = (id: string) => [...Object.values(rules.RULE_SETS).flat(), ...Object.values(rules.OPTION_NOTES)].find((r) => r.id === `form:rule-texts:${id}`)?.text;
     expect(text("GHUSL_RULES.1")).toContain("seiner verstorbenen Tochter an (Ṣaḥīḥ al-Buḫārī 1253)");
-    expect(text("KAFAN_RULES.1")).toContain("Nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 388)");
+    // Fable N31: the single sentence of WIDERSPRUECHE W01.
+    expect(text("KAFAN_RULES.1")).toBe("Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt.");
     expect(text("PRAYER_RULES.1")).toContain("‚Betet über euren Gefährten‘ (Ṣaḥīḥ al-Buḫārī 2289)");
     expect(text("PRAYER_RULES.3")).toContain("so ist es ein Übel, das ihr von euren Nacken ablegt");
     expect(text("WOMEN_RULES.1")?.startsWith("Als Saʿd ibn Abī Waqqāṣ starb")).toBe(true);

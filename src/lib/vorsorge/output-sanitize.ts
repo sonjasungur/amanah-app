@@ -1,6 +1,6 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { outputSafe } from "@/lib/validation/secret-guard";
-import { NOT_FREE_TEXT_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
+import { ID_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 
 /**
  * Fable R4 / S7: one place that cleans the data before any output (PDF documents incl. "Nächste
@@ -9,10 +9,11 @@ import { NOT_FREE_TEXT_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/pro
  * (lib/validation/protected-sections.ts: Janazah … power of attorney, family letter, emergency card,
  * medical wishes, care directive, documents incl. their storage place, inheritance profile, testament,
  * instructions, family members, profile, family conversation) is checked: a "sicher" hit withholds the
- * text, a "verdacht" hit only its own part (Fable S6). Stored data is not changed. Ids and dates stay.
+ * text, a "verdacht" hit only its own part (Fable S6). Stored data is not changed. Ids stay.
  */
 function clean(value: unknown, key = ""): unknown {
-  if (typeof value === "string") return NOT_FREE_TEXT_KEY.test(key) ? value : outputSafe(value);
+  // Dates are checked like every text (Fable N28); only ids stay as they are.
+  if (typeof value === "string") return ID_KEY.test(key) ? value : outputSafe(value);
   if (Array.isArray(value)) return value.map((v) => clean(v, key));
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, clean(v, k)]));

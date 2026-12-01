@@ -40,7 +40,11 @@ export const GHUSL_RULES: readonly RuleText[] = [
 
 export const KAFAN_RULES: readonly RuleText[] = [
   // W01: Ibn Qudāma's position, not a general rule. Costs under German law (§ 1968 BGB): law firm, no legal advice here.
-  rule("form:rule-texts:KAFAN_RULES.1", "Nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 388) ist das Leichentuch Pflicht; es wird aus dem Nachlass genommen, und zwar vor Schulden, Vermächtnis und Erbe.", "belegt"),
+  rule(
+    "form:rule-texts:KAFAN_RULES.1",
+    "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt.",
+    "belegt",
+  ),
   rule("form:rule-texts:KAFAN_RULES.2", "Der Prophet ﷺ wurde in drei weiße jemenitische Baumwolltücher gehüllt, ohne Hemd und ohne Turban (Ṣaḥīḥ al-Buḫārī 1264).", "belegt"),
   rule(
     "form:rule-texts:KAFAN_RULES.3",

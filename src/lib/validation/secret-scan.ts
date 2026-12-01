@@ -1,5 +1,5 @@
 import { ART_LABELS, detectSecrets, removeSicher, type SecretArt } from "@/lib/validation/secret-guard";
-import { NOT_FREE_TEXT_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
+import { DATE_KEY, ID_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 
 /**
  * Walking a folder for the secret check, shared by the server (lib/server/secret-write-check.ts) and
@@ -14,11 +14,13 @@ export interface SecretPathFinding {
 
 export const KEY_MARK = "{Schlüssel}";
 
-export type FolderText = { path: string; text: string };
+/** `date`: the value of a date field (checked for the date format, Fable N28). */
+export type FolderText = { path: string; text: string; date?: true };
 
 export function collectTexts(value: unknown, path: string, out: FolderText[] = [], key = ""): FolderText[] {
   if (typeof value === "string") {
-    if (!NOT_FREE_TEXT_KEY.test(key)) out.push({ path, text: value });
+    if (DATE_KEY.test(key)) out.push({ path, text: value, date: true });
+    else if (!ID_KEY.test(key)) out.push({ path, text: value });
   } else if (typeof value === "number") {
     if (Number.isFinite(value) && Math.abs(value) >= 1e11) out.push({ path, text: String(Math.trunc(Math.abs(value))) });
   } else if (Array.isArray(value)) {
@@ -45,8 +47,8 @@ export function sicherFindings(data: Partial<Record<string, unknown>>, known?: S
   const findings: SecretPathFinding[] = [];
   for (const section of SECRET_CHECKED_SECTIONS) {
     if (!(section in data)) continue;
-    for (const { path, text } of collectTexts(data[section], section)) {
-      if (known?.has(text)) continue;
+    for (const { path, text, date } of collectTexts(data[section], section)) {
+      if (date || known?.has(text)) continue;
       for (const hit of detectSecrets(text)) if (hit.klasse === "sicher") findings.push({ path, art: hit.art });
     }
   }

@@ -15,7 +15,7 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
   if (!result.preview) {
     return (
       <p className="rounded-xl border border-border px-4 py-3 text-sm text-muted" role="note" data-testid={testId ? `${testId}-restricted` : undefined}>
-        Die religiösen Erläuterungen zu diesem Teil erscheinen hier nach der fachlichen Prüfung. Bis dahin klären Imam, Gemeinde oder Waschteam die Einzelheiten.
+        Die religiösen Erläuterungen zu diesem Teil erscheinen hier nach der redaktionellen Quellenprüfung. Bis dahin klären Imam, Gemeinde oder Waschteam die Einzelheiten.
       </p>
     );
   }

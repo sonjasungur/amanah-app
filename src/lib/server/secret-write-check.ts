@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { detectSecrets, type SecretArt } from "@/lib/validation/secret-guard";
-import { SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
+import { isDateValue, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 import { collectTexts as texts } from "@/lib/validation/secret-scan";
 import { MAX_FOLDER_BODY_BYTES } from "@/lib/server/folder-access";
 
@@ -52,8 +52,13 @@ function storedTexts(existing: Partial<AmanahOrdnerData> | null): { texts: Set<s
 export interface SecretWriteResult {
   secrets: SecretWriteFinding[];
   tooLong: TooLongFinding[];
+  /** Fable N28: new values of date fields that are no date. */
+  invalidDates: TooLongFinding[];
   tooMuch: boolean;
 }
+
+/** Fable N30: an answer names at most this many places, plus the total. */
+export const MAX_FINDINGS_IN_ANSWER = 50;
 
 /**
  * New texts with a "sicher" hit, new texts that are too long, and whether the new text is too much.
@@ -64,7 +69,7 @@ export async function checkSecretWrite(
   loadExisting: () => Promise<Partial<AmanahOrdnerData> | null>,
   detect: typeof detectSecrets = detectSecrets,
 ): Promise<SecretWriteResult> {
-  const result: SecretWriteResult = { secrets: [], tooLong: [], tooMuch: false };
+  const result: SecretWriteResult = { secrets: [], tooLong: [], invalidDates: [], tooMuch: false };
   const cache: { stored?: ReturnType<typeof storedTexts> } = {};
   const load = async () => (cache.stored ??= storedTexts(await loadExisting()));
   const known = async (text: string) => (await load()).texts.has(text);
@@ -72,8 +77,12 @@ export async function checkSecretWrite(
   let recounted = false;
   for (const section of SECRET_CHECKED_SECTIONS) {
     if (!(section in incoming)) continue;
-    for (const { path, text } of texts(incoming[section], section)) {
+    for (const { path, text, date } of texts(incoming[section], section)) {
       if (cache.stored?.texts.has(text)) continue;
+      if (date) {
+        if (!isDateValue(text) && !(await known(text))) result.invalidDates.push({ path });
+        continue;
+      }
       if (text.length > MAX_TEXT_CHARS) {
         if (await known(text)) continue;
         // Only a text that was already this long may stay this long; it is checked like any other.
@@ -112,8 +121,8 @@ export function newSecretFindings(incoming: Partial<AmanahOrdnerData>, existing:
   const findings: SecretWriteFinding[] = [];
   for (const section of SECRET_CHECKED_SECTIONS) {
     if (!(section in incoming)) continue;
-    for (const { path, text } of texts(incoming[section], section)) {
-      if (stored.has(text)) continue;
+    for (const { path, text, date } of texts(incoming[section], section)) {
+      if (date || stored.has(text)) continue;
       for (const hit of detectSecrets(text)) if (hit.klasse === "sicher") findings.push({ path, art: hit.art });
     }
   }
@@ -122,6 +131,10 @@ export function newSecretFindings(incoming: Partial<AmanahOrdnerData>, existing:
 
 export const SECRET_REJECTED_ERROR = "Nicht gespeichert: Ein Text sieht nach einer IBAN, Kartennummer, PIN oder einem Passwort aus. Bitte entferne die Nummer oder den Code.";
 export const TEXT_TOO_LONG_ERROR = "Nicht gespeichert: Ein Text ist zu lang. Bitte kürze ihn.";
+export const INVALID_DATE_ERROR = "Nicht gespeichert: Ein Datumsfeld enthält kein Datum.";
+
+const answer = (error: string, code: string, findings: readonly object[], status: number) =>
+  NextResponse.json({ error, code, findings: findings.slice(0, MAX_FINDINGS_IN_ANSWER), total: findings.length }, { status });
 
 /** The refusal for a write, or null. */
 export async function secretWriteRejected(
@@ -129,9 +142,8 @@ export async function secretWriteRejected(
   loadExisting: () => Promise<Partial<AmanahOrdnerData> | null>,
 ): Promise<NextResponse | null> {
   const r = await checkSecretWrite(incoming, loadExisting);
-  if (r.tooLong.length || r.tooMuch) {
-    return NextResponse.json({ error: TEXT_TOO_LONG_ERROR, code: "text_too_long", findings: r.tooLong }, { status: 413 });
-  }
+  if (r.tooLong.length || r.tooMuch) return answer(TEXT_TOO_LONG_ERROR, "text_too_long", r.tooLong, 413);
+  if (r.invalidDates.length) return answer(INVALID_DATE_ERROR, "invalid_date", r.invalidDates, 422);
   if (!r.secrets.length) return null;
-  return NextResponse.json({ error: SECRET_REJECTED_ERROR, code: "secret_detected", findings: r.secrets }, { status: 422 });
+  return answer(SECRET_REJECTED_ERROR, "secret_detected", r.secrets, 422);
 }

@@ -37,8 +37,21 @@ export const SECRET_CHECKED_SECTIONS = [
   "familyConversation",
 ] as const;
 
-/** Keys whose values are ids, dates or times, never free text. */
-export const NOT_FREE_TEXT_KEY = /(^id$|Id$|Ids$|^birthDate$|Date$|At$|^updatedAt$|^lastSaved$)/;
+/** Keys whose values are ids (never printed, not checked). */
+export const ID_KEY = /(^id$|Id$|Ids$)/;
+
+/**
+ * Keys whose values are dates or times (Fable N28): the server accepts only a date there, outputs
+ * check them like every text.
+ */
+export const DATE_KEY = /(^birthDate$|Date$|At$|^lastSaved$)/;
+
+/** Empty, ISO date or time (2026-12-01, 2026-12, 2026-12-01T10:00:00.000Z) or German date (01.12.2026). */
+const DATE_VALUE = /^(?:|\d{4}-\d{2}(?:-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:?\d{2})?)?)?|\d{1,2}\.\d{1,2}\.\d{4})$/;
+
+export function isDateValue(value: string): boolean {
+  return DATE_VALUE.test(value.trim());
+}
 
 export function isProtectedSection(section: string): boolean {
   return (SECRET_CHECKED_SECTIONS as readonly string[]).includes(section);
