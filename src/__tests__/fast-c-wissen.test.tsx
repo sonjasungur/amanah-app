@@ -225,7 +225,7 @@ describe("C1: 32 researched help texts in the registry", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ help: view }), { status: 200 })));
     render(<FieldHelp id="medicalWishes.resuscitation" label="Wiederbelebung" />);
     fireEvent.click(screen.getByRole("button", { name: "Erklärung: Wiederbelebung" }));
-    await waitFor(() => expect(screen.getByTestId("field-help-restricted").textContent).toContain("erscheint hier nach der fachlichen Prüfung"));
+    await waitFor(() => expect(screen.getByTestId("field-help-restricted").textContent).toContain("erscheint hier nach der redaktionellen Quellenprüfung"));
     expect(screen.queryByTestId("field-help-begriff")).toBeNull();
   });
 });
@@ -605,6 +605,31 @@ describe("Opus source check: older stock withheld, release check in validate-rel
     const text = render(Page()).container.textContent ?? "";
     for (const t of ["Arzt rufen", "Engste Angehörige informieren", "Bestatter oder Moschee kontaktieren"]) expect(text).toContain(t);
     for (const t of ["Ghusl und Kafan ansprechen", "Janazah-Gebet vorbereiten", "Friedhofsgenehmigung", "Bestattungsgenehmigung"]) expect(text).not.toContain(t);
+  });
+
+  it("1-M3/1-N1: each part names its subject area; one help system with two clearly separated roles", async () => {
+    const view = toFieldHelpView(getFieldHelp("medicalWishes.whoSpeaksToDoctors"), { preview: true, availableArticles: new Set() });
+    expect(view.teilBereiche?.entscheidung).toEqual(["rechtlich"]);
+    const vent = toFieldHelpView(getFieldHelp("medicalWishes.ventilation"), { preview: true, availableArticles: new Set() });
+    expect(vent.teilBereiche?.begriff).toContain("medizinisch");
+    if (vent.vorgabe) expect(vent.teilBereiche?.vorgabe).toEqual(["islamisch"]);
+    // Without the preview no part and no area per part is sent.
+    expect(toFieldHelpView(getFieldHelp("medicalWishes.ventilation"), { preview: false, availableArticles: new Set() }).teilBereiche).toBeUndefined();
+    const { FieldHelp, clearFieldHelpCache } = await import("@/components/help/field-help");
+    clearFieldHelpCache();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ help: view }), { status: 200 })));
+    render(<FieldHelp id="medicalWishes.whoSpeaksToDoctors" label="Vertrauensperson" />);
+    fireEvent.click(screen.getByRole("button", { name: "Erklärung: Vertrauensperson" }));
+    await waitFor(() => expect(screen.getByTestId("field-help-entscheidung").querySelector('[data-testid="field-help-tag-rechtlich"]')?.textContent).toBe("Recht"));
+    expect(screen.getByTestId("field-help-role").textContent).toBe("Erklärung mit Quellen");
+    // 1-N1: the area notes use the foreground colour (no low-contrast warning tone).
+    expect(screen.getByTestId("field-help-bereich-rechtlich").className).not.toContain("text-warning");
+    // The "?" is the neutral fill-in help only, and a field never has both.
+    const { HelpTip } = await import("@/components/ui/help-tip");
+    render(<HelpTip topic="ghusl" />);
+    fireEvent.click(screen.getByRole("button", { name: "Hilfe: Ghusl" }));
+    expect(screen.getByTestId("help-tip-role").textContent).toBe("Ausfüllhilfe");
+    expect(readFileSync("src/components/modules/module-form.tsx", "utf8")).toMatch(/field\.fieldHelp \? <FieldHelp[^:]*: field\.help && <HelpTip/);
   });
 
   it("validate-release refuses an active Islamic release without the owner's entry religion-redaktionell", () => {

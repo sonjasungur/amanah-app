@@ -86,6 +86,11 @@ export interface FieldHelpView {
   quellen: FieldHelpSource[];
   artikelHref?: string;
   bereiche: HelpArea[];
+  /**
+   * Fable 1-M3 (EA-01.4): which subject area each delivered part belongs to, so religious, medical and legal
+   * statements are told apart per part, not only by a note at the end of the box.
+   */
+  teilBereiche?: Partial<Record<"begriff" | "vorgabe" | "auffassungen" | "spielraum" | "entscheidung" | "fachauskunft" | "hinweis", HelpArea[]>>;
   pruefstatus: FieldHelpReview;
   /** True when parts are withheld until review. */
   restricted: boolean;
@@ -97,6 +102,9 @@ export const REVIEW_LABEL: Record<FieldHelpReview, string> = {
 };
 
 /** Marks for medical and legal content in the help box. */
+/** Short labels shown next to each part of the help box (Fable 1-M3). */
+export const AREA_LABEL: Record<HelpArea, string> = { islamisch: "Islam", medizinisch: "Medizin", rechtlich: "Recht" };
+
 export const AREA_NOTE: Record<Exclude<HelpArea, "islamisch">, string> = {
   medizinisch: "Enthält medizinische Angaben – keine ärztliche Beratung.",
   rechtlich: "Enthält rechtliche Angaben – keine Rechtsberatung.",

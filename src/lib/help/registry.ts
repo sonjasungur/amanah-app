@@ -327,6 +327,32 @@ export function allFieldHelpEntries(): FieldHelpEntry[] {
   return ALL_FIELD_HELP_IDS.map(getFieldHelp);
 }
 
+const LEGAL = /§|BGB|TPG|deutsche[mn]? Recht|rechtlich|Vollmacht|Notvertretung|Schweigepflicht|Patientenverfügung|Organspendeausweis|Register/i;
+const MEDICAL = /ärzt|Arzt|medizin|Leitlinie|Bundesärztekammer|Sedierung|Beatmung|Reanimation|Wiederbelebung|Sonde|PEG|Infusion|Hirntod|Palliativ|Morphin|Schmerz|Luftnot|Grundpflege/i;
+
+/**
+ * Fable 1-M3: subject area of each part. "vorgabe" and "auffassungen" are the Islamic parts by structure; the other
+ * parts take medicine and law from the entry's own review areas where their text speaks of them, Islam otherwise.
+ */
+export function partAreas(entry: FieldHelpEntry): NonNullable<FieldHelpView["teilBereiche"]> {
+  const out: NonNullable<FieldHelpView["teilBereiche"]> = {};
+  const parts = ["begriff", "vorgabe", "auffassungen", "spielraum", "entscheidung", "fachauskunft", "hinweis"] as const;
+  for (const p of parts) {
+    const text = (entry as unknown as Record<string, string | undefined>)[p];
+    if (!text) continue;
+    if (p === "vorgabe" || p === "auffassungen") {
+      out[p] = ["islamisch"];
+      continue;
+    }
+    const areas: HelpArea[] = [];
+    if (entry.bereiche.includes("medizinisch") && MEDICAL.test(text)) areas.push("medizinisch");
+    if (entry.bereiche.includes("rechtlich") && LEGAL.test(text)) areas.push("rechtlich");
+    if (!areas.length && entry.bereiche.includes("islamisch")) areas.push("islamisch");
+    if (areas.length) out[p] = areas;
+  }
+  return out;
+}
+
 /**
  * What may leave the server. Religious, medical and legal parts, examples and sources only when reviewed or in the
  * preview (staging behind password, local development); otherwise only the parts the entry marks as neutral.
@@ -342,6 +368,7 @@ export function toFieldHelpView(entry: FieldHelpEntry, options: { preview: boole
     ...(show("begriff") ? { begriff: entry.begriff } : {}),
     ...(show("entscheidung") && entry.entscheidung ? { entscheidung: entry.entscheidung } : {}),
     bereiche: entry.bereiche,
+    ...(full ? { teilBereiche: partAreas(entry) } : {}),
     pruefstatus: entry.pruefstatus,
     restricted: !full,
     quellen: full ? entry.quellen : [],

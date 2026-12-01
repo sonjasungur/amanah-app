@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Info, X } from "lucide-react";
-import { AREA_NOTE, REVIEW_LABEL, isFieldHelpId, type FieldHelpId, type FieldHelpSource, type FieldHelpView } from "@/lib/help/types";
+import { AREA_LABEL, AREA_NOTE, REVIEW_LABEL, isFieldHelpId, type FieldHelpId, type FieldHelpSource, type FieldHelpView, type HelpArea } from "@/lib/help/types";
 
 /** Help texts change only with a release, so one request per text and page load is enough. */
 const cache = new Map<string, Promise<FieldHelpView | null>>();
@@ -48,11 +48,27 @@ function SourceLine({ q }: { q: FieldHelpSource }) {
   );
 }
 
-function Part({ title, children, testId }: { title: string; children?: React.ReactNode; testId: string }) {
+/** Fable 1-M3/1-N1: every part names its subject area in a high-contrast tag (Islam, Medizin, Recht). */
+function AreaTags({ areas }: { areas?: HelpArea[] }) {
+  if (!areas?.length) return null;
+  return (
+    <>
+      {areas.map((a) => (
+        <span key={a} className="ml-1 inline-block rounded border border-foreground/40 px-1.5 text-[0.7rem] font-semibold text-foreground" data-testid={`field-help-tag-${a}`}>
+          {AREA_LABEL[a]}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function Part({ title, children, testId, areas }: { title: string; children?: React.ReactNode; testId: string; areas?: HelpArea[] }) {
   if (!children) return null;
   return (
     <span className="mt-2 block" data-testid={testId}>
-      <b>{title}:</b> {children}
+      <b>{title}</b>
+      <AreaTags areas={areas} />
+      <b>:</b> {children}
     </span>
   );
 }
@@ -114,7 +130,11 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
           }}
         >
           <span className="flex items-start justify-between gap-3">
-            <strong className="text-primary-dark">{label}</strong>
+            <span>
+              <strong className="text-primary-dark">{label}</strong>
+              {/* One help system, two roles: ⓘ = explanation with sources; "?" = neutral fill-in help only. */}
+              <span className="block text-xs text-muted" data-testid="field-help-role">Erklärung mit Quellen</span>
+            </span>
             <button type="button" aria-label="Erklärung schließen" className="text-muted hover:text-foreground" onClick={close}>
               <X size={16} aria-hidden />
             </button>
@@ -126,12 +146,13 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
               {help.begriff && (
                 <span className="mt-1 block" data-testid="field-help-begriff">
                   {help.begriff}
+                  <AreaTags areas={help.teilBereiche?.begriff} />
                 </span>
               )}
-              <Part title="Islamische Vorgabe" testId="field-help-vorgabe">{help.vorgabe}</Part>
-              <Part title="Auffassungen" testId="field-help-auffassungen">{help.auffassungen}</Part>
-              <Part title="Spielraum" testId="field-help-spielraum">{help.spielraum}</Part>
-              <Part title="Was du entscheidest" testId="field-help-entscheidung">{help.entscheidung}</Part>
+              <Part title="Islamische Grundlagen" testId="field-help-vorgabe" areas={help.teilBereiche?.vorgabe}>{help.vorgabe}</Part>
+              <Part title="Auffassungen" testId="field-help-auffassungen" areas={help.teilBereiche?.auffassungen}>{help.auffassungen}</Part>
+              <Part title="Spielraum" testId="field-help-spielraum" areas={help.teilBereiche?.spielraum}>{help.spielraum}</Part>
+              <Part title="Was du entscheidest" testId="field-help-entscheidung" areas={help.teilBereiche?.entscheidung}>{help.entscheidung}</Part>
               {help.beispiele && help.beispiele.length > 0 && (
                 <span className="mt-2 block" data-testid="field-help-beispiele">
                   <b>Beispiele:</b>
@@ -142,13 +163,13 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
                   ))}
                 </span>
               )}
-              <Part title="Mit einer Fachperson klären" testId="field-help-fachauskunft">{help.fachauskunft}</Part>
-              <Part title="Wichtig" testId="field-help-hinweis">{help.hinweis}</Part>
+              <Part title="Mit einer Fachperson klären" testId="field-help-fachauskunft" areas={help.teilBereiche?.fachauskunft}>{help.fachauskunft}</Part>
+              <Part title="Wichtig" testId="field-help-hinweis" areas={help.teilBereiche?.hinweis}>{help.hinweis}</Part>
               {help.restricted && (
                 <span className="mt-2 block text-muted" data-testid="field-help-restricted">
                   {help.begriff || help.entscheidung
-                    ? "Die ausführliche Erklärung mit Quellen erscheint hier nach der fachlichen Prüfung."
-                    : "Die Erklärung zu diesem Feld erscheint hier nach der fachlichen Prüfung."}
+                    ? "Die ausführliche Erklärung mit Quellen erscheint hier nach der redaktionellen Quellenprüfung."
+                    : "Die Erklärung zu diesem Feld erscheint hier nach der redaktionellen Quellenprüfung."}
                 </span>
               )}
               {help.quellen.length > 0 && (
@@ -169,7 +190,7 @@ export function FieldHelp({ id, label }: { id: FieldHelpId; label: string }) {
                 </span>
               )}
               {help.bereiche.filter((b) => b !== "islamisch").map((b) => (
-                <span key={b} className="mt-2 block text-xs font-semibold text-warning" data-testid={`field-help-bereich-${b}`}>
+                <span key={b} className="mt-2 block text-xs font-semibold text-foreground" data-testid={`field-help-bereich-${b}`}>
                   {AREA_NOTE[b as keyof typeof AREA_NOTE]}
                 </span>
               ))}
