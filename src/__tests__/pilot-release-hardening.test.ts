@@ -75,7 +75,7 @@ describe("public content hardening", () => {
 describe("deployment source safety checks", () => {
   it("has explicit GitHub remote URL validation script", () => {
     const script = read("scripts/verify-deploy-remote.sh");
-    expect(script).toContain("github.com/sonjasungur/amanah-app");
+    expect(script).toMatch(/EXPECTED_REPO_SHA256="[0-9a-f]{64}"/);
     expect(script).toContain("Refusing deployment");
   });
 
@@ -95,6 +95,8 @@ describe("release validator modes", () => {
     NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED: "false",
     AMANAH_AI_ENABLED: "false",
     NEXT_PUBLIC_AMANAH_AI_ENABLED: "false",
+    // T-2: an AI key inherited from the developer shell must not leak into the production check.
+    OPENAI_API_KEY: "",
     NEXT_PUBLIC_SITE_URL: "https://example.test",
     NEXT_PUBLIC_APP_URL: "https://example.test",
     DATABASE_URL: "postgresql://amanah:supersecretlongpass@postgres:5432/amanah?schema=public",

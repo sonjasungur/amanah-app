@@ -23,7 +23,7 @@ AmanahOrdner verbindet islamisches Wissen, Vorsorge, Testament-Vorbereitung, Kul
 ## Setup lokal
 
 ```bash
-git clone https://github.com/sonjasungur/amanah-app.git
+git clone https://github.com/<github-owner>/amanah-app.git
 cd amanah-app
 npm install
 cp .env.example .env.local

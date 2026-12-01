@@ -29,7 +29,7 @@ Optional: configure firewall (UFW) — allow SSH, 80, 443 only.
 ```bash
 sudo mkdir -p /opt/amanah-app
 sudo chown "$USER:$USER" /opt/amanah-app
-git clone https://github.com/sonjasungur/amanah-app.git /opt/amanah-app
+git clone https://github.com/<github-owner>/amanah-app.git /opt/amanah-app   # owner account: see owner runbook
 cd /opt/amanah-app
 ```
 
@@ -65,7 +65,7 @@ For a controlled private review (no public onboarding, no checkout, no external 
 
 Operational notes:
 
-- GitHub repository is the deployment source of truth: `https://github.com/sonjasungur/amanah-app.git`
+- GitHub repository is the deployment source of truth: `https://github.com/<github-owner>/amanah-app.git` (identified in `scripts/verify-deploy-remote.sh` by its SHA-256 fingerprint)
 - always run `./scripts/verify-deploy-remote.sh` before update/deploy
 - run DB migrations before app start (`prisma migrate deploy` is executed on app startup)
 - create a backup before every production update (`./scripts/backup-postgres.sh`)
@@ -151,7 +151,7 @@ Backups are stored in `backups/` (gitignored).
 ```bash
 cd /opt/amanah-app
 ./scripts/verify-deploy-remote.sh
-DEPLOY_REMOTE=$(git remote -v | awk '$3=="(fetch)" && $2 ~ /github\\.com[:/]sonjasungur\\/amanah-app(\\.git)?$/ {print $1; exit}')
+DEPLOY_REMOTE=$(./scripts/verify-deploy-remote.sh --print-remote)
 git pull --ff-only "$DEPLOY_REMOTE" main
 ./scripts/deploy-preflight.sh
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
@@ -172,7 +172,7 @@ If another app already uses ports 80/443 (e.g. on `gemeinsam1-prod`):
 ```bash
 cd /opt/amanah-app
 ./scripts/verify-deploy-remote.sh
-DEPLOY_REMOTE=$(git remote -v | awk '$3=="(fetch)" && $2 ~ /github\\.com[:/]sonjasungur\\/amanah-app(\\.git)?$/ {print $1; exit}')
+DEPLOY_REMOTE=$(./scripts/verify-deploy-remote.sh --print-remote)
 git pull --ff-only "$DEPLOY_REMOTE" main
 ./scripts/init-production-env.sh          # once — generates .env.production
 ./scripts/deploy-shared-server.sh         # app + postgres on localhost:3001
