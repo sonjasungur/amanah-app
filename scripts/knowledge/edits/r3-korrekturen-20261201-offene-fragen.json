@@ -1,0 +1,67 @@
+[
+ {
+  "articleId": "p27-f-fatwas",
+  "question": "R3 Nr. 1: Wie behandeln die ḥanafitische und die ḥanbalitische Schule nicht gezahlte Zakat im Nachlass (wie eine Schuld aus dem Gesamtnachlass oder nur bei Anordnung aus dem Drittel)? (R2-013, R2 §7 Frage 8)",
+  "for": "gelehrte",
+  "refs": []
+ },
+ {
+  "articleId": "p27-f-fatwas",
+  "question": "R3 Nr. 3: Ist der Nutzen von Ṣadaqa und Bittgebet für Verstorbene als einhellig zu bezeichnen, oder nur als Auffassung der wiedergegebenen Fatwas und Ibn Taymiyyas? Beleg aus Buḫārī/Muslim ergänzen.",
+  "for": "gelehrte",
+  "refs": []
+ },
+ {
+  "articleId": "p27-f-fatwas",
+  "question": "R3 Nr. 7: Sarg ohne Bedarf – verpönt nach IslamQA 34511, bei Frauen nach ḥanafitischer Lehre bevorzugt (Dār al-Iftāʾ 8092). Wie ist die Frage einzuordnen? Danach p27-c-bestattungswuensche und p27-f-fatwas angleichen.",
+  "for": "gelehrte",
+  "refs": [
+   "F-islamqa-34511",
+   "F-daralifta-en-8092"
+  ]
+ },
+ {
+  "articleId": "p27-f-fatwas",
+  "question": "R3 Nr. 6: Soll § 2046 BGB (Berichtigung der Nachlassverbindlichkeiten vor der Teilung) im Beispiel zitiert werden?",
+  "for": "jurist",
+  "refs": []
+ },
+ {
+  "articleId": "p25-d-persoenliche-wuensche",
+  "question": "R3 Nr. 22: Ist die Eile bei der Bestattung (Buḫārī 1315, Muslim 944a) Pflicht oder Empfehlung? Danach diesen Artikel und p25-c-vorbereitung angleichen.",
+  "for": "gelehrte",
+  "refs": []
+ },
+ {
+  "articleId": "p25-a-wasiyya",
+  "question": "R3 Nr. 10: Die Einstufungen zu Abū Dāwūd 3565 und 2870 stammen aus dem Hadith-Spiegel; vor Freigabe gegen Ṣaḥīḥ/Ḍaʿīf Sunan Abī Dāwūd (Druckausgabe) prüfen.",
+  "for": "gelehrte",
+  "refs": [
+   "AD3565",
+   "AD2870"
+  ]
+ },
+ {
+  "articleId": "p25-a-wasiyya",
+  "question": "R3 Nr. 11: at-Tirmiḏī 2121 ist die Fassung über ʿAmr ibn Ḫāriǧa (so auch der Spiegel); R2-020 nennt 2120, die Parallele über Abū Umāma. Beide Nummern sind richtig, aber verschiedene Fassungen. Soll die ergänzend angeführte Fassung bleiben oder gestrichen werden?",
+  "for": "redaktion",
+  "refs": [
+   "TI2121"
+  ]
+ },
+ {
+  "articleId": "p27-a-gesetzliche-erbfolge",
+  "question": "R3 Nr. 16: Die ʿawl-Aussage folgt R2-063 (Mehrheit seit ʿUmar, Ibn ʿAbbās dagegen); den Beleg als eigene Quelle in den Artikel aufnehmen.",
+  "for": "redaktion",
+  "refs": []
+ },
+ {
+  "articleId": "p27-a-gesetzliche-erbfolge",
+  "question": "R3 Nr. 19: Ergänzung zu § 1930 und § 1371 Abs. 2 BGB (kleiner Pflichtteil, Zugewinnausgleich) juristisch prüfen.",
+  "for": "jurist",
+  "refs": [
+   "L-BGB-1930",
+   "L-BGB-1371"
+  ]
+ }
+]

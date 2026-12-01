@@ -1280,7 +1280,7 @@
      "paragraphs": [
       {
        "kind": "hadith",
-       "text": "Den Tod bedenken. Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb). Zu Ibn ʿUmar sagte er: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“ Ibn ʿUmar selbst folgerte daraus: Nimm von deiner Gesundheit für deine Krankheit und von deinem Leben für deinen Tod (Buḫārī 6416).",
+       "text": "Den Tod bedenken. Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb). Zu Ibn ʿUmar sagte er: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“ Ibn ʿUmar selbst folgerte daraus: Nimm von deiner Gesundheit für deine Krankheit und von deinem Leben für deinen Tod (Buḫārī 6416).",
        "refs": [
         "TI2307",
         "B6416"
@@ -2599,7 +2599,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": [],
    "relatedArticles": [
     "p25-c-vorbereitung",
@@ -2797,7 +2797,7 @@
      "paragraphs": [
       {
        "kind": "fiqh",
-       "text": "Beim Sarg halten ihn nach der Fatwa der Dār al-Iftāʾ manche Gelehrte grundsätzlich für verpönt, bei Notwendigkeit aber nicht; nach hanafitischer Lehre wird er bei Frauen sogar unabhängig davon bevorzugt. Bei der Überführung steht nach IslamQA 8852 die Mehrheitsmeinung (nur aus triftigem Grund) neben der vom Ständigen Komitee genannten, an Bedingungen geknüpften Ausnahme. Wie eine mehrtägige Überführung aus Deutschland zu bewerten ist, ist eine Frage an Gelehrte.",
+       "text": "Beim Sarg halten ihn nach der Fatwa der Dār al-Iftāʾ (Nr. 8092) manche Gelehrte ohne Bedarf für verpönt, bei Notwendigkeit aber nicht; dieselbe Fatwa nennt die hanafitische Auffassung, die ihn bei Frauen bevorzugt. Eine einhellige Auffassung gibt es dazu nach den hier gelesenen Quellen nicht. Bei der Überführung steht nach IslamQA 8852 die Mehrheitsmeinung (nur aus triftigem Grund) neben der vom Ständigen Komitee genannten, an Bedingungen geknüpften Ausnahme. Wie eine mehrtägige Überführung aus Deutschland zu bewerten ist, ist eine Frage an Gelehrte.",
        "refs": [
         "F-daralifta-8092",
         "F-islamqa-8852"
@@ -3534,7 +3534,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -4437,7 +4437,7 @@
         "Q4:11",
         "Q4:12"
        ],
-       "text": "Komplexere Fälle verlangen eine fachliche Berechnung. Wer den Rest erhält, wenn keine Söhne da sind (ʿaṣaba), was geschieht, wenn die festen Anteile zusammen mehr als das Ganze ergeben (ʿawl, etwa Ehefrau, zwei Töchter und beide Eltern: 3/24 + 16/24 + 4/24 + 4/24 = 27/24), und was mit einem Rest ohne Restberechtigten geschieht (radd, etwa nur Ehemann und eine Tochter: 1/4 + 1/2), ist in den hier gelesenen Quellen nicht abschließend belegt. Dieser Artikel rechnet deshalb nur Fälle vor, deren Anteile unmittelbar aus den Versen folgen."
+       "text": "Komplexere Fälle verlangen eine fachliche Berechnung. Übersteigen die festen Anteile das Ganze, werden nach der Mehrheit der Gelehrten alle Anteile verhältnismäßig gekürzt (ʿawl, seit ʿUmar; Ibn ʿAbbās widersprach): etwa Ehefrau, zwei Töchter und beide Eltern, 3/24 + 16/24 + 4/24 + 4/24 = 27/24, also Ehefrau 3/27, Töchter 16/27, Eltern je 4/27. Wer den Rest erhält, wenn keine Söhne da sind (ʿaṣaba), und was mit einem Rest ohne Restberechtigten geschieht (radd, etwa nur Ehemann und eine Tochter: 1/4 + 1/2), beantworten die Rechtsschulen verschieden; das ist in den hier gelesenen Quellen nicht abschließend belegt. Dieser Artikel rechnet deshalb nur Fälle vor, deren Anteile unmittelbar aus den Versen folgen."
       }
      ]
     },
@@ -4507,7 +4507,7 @@
         "L-BGB-2303",
         "L-BGB-2305"
        ],
-       "text": "Mit einem wirksamen Testament kannst du dich an den islamischen Anteilen orientieren, aber nicht unbegrenzt. Werden Abkömmlinge, Eltern oder der Ehegatte durch Testament von der Erbfolge ausgeschlossen, können sie den Pflichtteil verlangen: die Hälfte des Wertes ihres gesetzlichen Erbteils (§ 2303 BGB). Wer als Erbe weniger als diese Hälfte erhält, kann den fehlenden Wert verlangen (§ 2305 BGB). Geschwister nennt § 2303 BGB nicht."
+       "text": "Mit einem wirksamen Testament kannst du dich an den islamischen Anteilen orientieren, aber nicht unbegrenzt. Werden Abkömmlinge, Eltern oder der Ehegatte durch Testament von der Erbfolge ausgeschlossen, können sie den Pflichtteil verlangen: die Hälfte des Wertes ihres gesetzlichen Erbteils (§ 2303 BGB). Wer als Erbe weniger als diese Hälfte erhält, kann den fehlenden Wert verlangen (§ 2305 BGB). Geschwister nennt § 2303 BGB nicht. Eltern haben neben Kindern keinen Pflichtteil, weil sie dann nicht gesetzliche Erben sind (§ 1930 BGB). Erhält der Ehegatte bei Zugewinngemeinschaft weder Erbteil noch Vermächtnis, kann er den Ausgleich des Zugewinns und den kleinen Pflichtteil verlangen; die Pflichtteile der Kinder steigen dann (§ 1371 Abs. 2 BGB)."
       }
      ]
     },
@@ -4593,7 +4593,7 @@
         "Q4:11",
         "T4:11"
        ],
-       "text": "Islamische Anteile: Er hat keine Kinder, und die Eltern beerben ihn, also erhält die Mutter 1/3 (4:11) = 30.000 Euro; der Vater nimmt nach Ibn Kaṯīr den Rest von 60.000 Euro, das Doppelte der Mutter. Probe: 90.000. Gegenüberstellung: Mutter 45.000 statt 30.000, Vater 45.000 statt 60.000 Euro; der Anteil der Mutter liegt über ihrem Pflichtteil. Hätte er zwei oder mehr Geschwister, sänke der Anteil der Mutter nach 4:11 auf 1/6; die Geschwister erben neben dem Vater nichts. Nach dem BGB erben Geschwister ebenfalls nicht, solange beide Eltern leben."
+       "text": "Islamische Anteile: Er hat keine Kinder, und die Eltern beerben ihn, also erhält die Mutter 1/3 (4:11) = 30.000 Euro; der Vater nimmt nach Ibn Kaṯīr den Rest von 60.000 Euro, das Doppelte der Mutter. Probe: 90.000. Gegenüberstellung: Mutter 45.000 statt 30.000, Vater 45.000 statt 60.000 Euro; der Anteil der Mutter liegt über ihrem Pflichtteil. Hätte er zwei oder mehr Geschwister, sänke der Anteil der Mutter nach der Mehrheit der Gelehrten auf 1/6 (vgl. 4:11, „Brüder“); die Geschwister erben neben dem Vater nichts. Nach dem BGB erben Geschwister ebenfalls nicht, solange beide Eltern leben."
       },
       {
        "kind": "beispiel",
@@ -5171,10 +5171,23 @@
      "refs": [
       "B6764"
      ]
+    },
+    {
+     "question": "R3 Nr. 16: Die ʿawl-Aussage folgt R2-063 (Mehrheit seit ʿUmar, Ibn ʿAbbās dagegen); den Beleg als eigene Quelle in den Artikel aufnehmen.",
+     "for": "redaktion",
+     "refs": []
+    },
+    {
+     "question": "R3 Nr. 19: Ergänzung zu § 1930 und § 1371 Abs. 2 BGB (kleiner Pflichtteil, Zugewinnausgleich) juristisch prüfen.",
+     "for": "jurist",
+     "refs": [
+      "L-BGB-1930",
+      "L-BGB-1371"
+     ]
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -5331,7 +5344,7 @@
         "L-BGB-1937",
         "L-BGB-1939"
        ],
-       "text": "Die Begriffe decken sich nicht. Die islamische Waṣiyya ist das Vermächtnis bis zu einem Drittel, vor allem für Nichterben und gute Zwecke; die Erbanteile stehen fest. Im BGB bestimmt das Testament die Erben (Erbeinsetzung), und ein „Vermächtnis“ ist eine Zuwendung an jemanden, der nicht Erbe wird. Wenn du islamisch geprägte Wünsche festhältst, lass sie daher in die Begriffe des BGB übersetzen. Dass ein Testament vorher fachlich geprüft wird, entspricht dem Gedanken aus 2:182, Unrecht im Vermächtnis zu vermeiden."
+       "text": "Die Begriffe decken sich nicht. Die islamische Waṣiyya ist das Vermächtnis bis zu einem Drittel, vor allem für Nichterben und gute Zwecke; die Erbanteile stehen fest. Im BGB bestimmt das Testament die Erben (Erbeinsetzung), und ein „Vermächtnis“ ist eine Zuwendung an jemanden, der nicht Erbe wird. Wenn du islamisch geprägte Wünsche festhältst, lass sie daher in die Begriffe des BGB übersetzen. Dass ein Testament vorher fachlich geprüft wird, entspricht dem Gedanken aus 2:182, Unrecht im Vermächtnis zu vermeiden (Erläuterung der Redaktion)."
       },
       {
        "kind": "kontext",
@@ -6390,7 +6403,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -6419,7 +6432,7 @@
       },
       {
        "kind": "einleitung",
-       "text": "Diese Freiheit hat zwei Grenzen, die in den Quellen klar benannt sind: Das Vermächtnis soll höchstens ein Drittel des Nachlasses umfassen, und es soll nicht an jemanden gehen, der ohnehin erbt. Für die zweite Grenze steht der Hadith aus Sunan Abī Dāwūd: „Allah hat jedem Berechtigten sein Recht gegeben. Daher gibt es kein Vermächtnis für einen Erben.“ Beide Grenzen schützen die Familie."
+       "text": "Diese Freiheit hat zwei Grenzen, die in den Quellen klar benannt sind: Das Vermächtnis soll höchstens ein Drittel des Nachlasses umfassen, und es soll nicht an jemanden gehen, der ohnehin erbt. Für die zweite Grenze steht der Hadith aus Sunan Abī Dāwūd (Nr. 2870; al-Albānī: ḥasan ṣaḥīḥ, Šuʿaib al-Arnaʾūṭ: ḥasan, Angaben laut Hadith-Spiegel, nicht gegen eine Druckausgabe geprüft): „Allah hat jedem Berechtigten sein Recht gegeben. Daher gibt es kein Vermächtnis für einen Erben.“ Beide Grenzen schützen die Familie."
       },
       {
        "kind": "einleitung",
@@ -6515,7 +6528,7 @@
        "refs": [
         "TI2121"
        ],
-       "text": "Die Fassung über ʿAmr ibn Ḫāriǧa, auf die sich Ibn Kaṯīr bei 2:180 bezieht, steht bei at-Tirmiḏī (Nr. 2121): Der Prophet ﷺ hielt eine Ansprache auf seiner Kamelstute und sagte: „Allah hat jedem Berechtigten sein Recht gegeben, und kein Vermächtnis für einen Erben.“ At-Tirmiḏī selbst nennt sie „ḥasan ṣaḥīḥ“; der Spiegel verzeichnet außerdem Aḥmad Muḥammad Šākir und al-Albānī mit „ṣaḥīḥ“, Baššār ʿAwwād Maʿrūf mit „ḥasan ṣaḥīḥ“ und Zubair ʿAlī Zaī mit „ḥasan“."
+       "text": "Die Fassung über ʿAmr ibn Ḫāriǧa, auf die sich Ibn Kaṯīr bei 2:180 bezieht, steht bei at-Tirmiḏī (Nr. 2121; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums): Der Prophet ﷺ hielt eine Ansprache auf seiner Kamelstute und sagte: „Allah hat jedem Berechtigten sein Recht gegeben, und kein Vermächtnis für einen Erben.“ At-Tirmiḏī selbst nennt sie „ḥasan ṣaḥīḥ“; der Spiegel verzeichnet außerdem Aḥmad Muḥammad Šākir und al-Albānī mit „ṣaḥīḥ“, Baššār ʿAwwād Maʿrūf mit „ḥasan ṣaḥīḥ“ und Zubair ʿAlī Zaī mit „ḥasan“."
       },
       {
        "kind": "hadith",
@@ -7768,10 +7781,25 @@
       "B2747",
       "T2:180"
      ]
+    },
+    {
+     "question": "R3 Nr. 10: Die Einstufungen zu Abū Dāwūd 3565 und 2870 stammen aus dem Hadith-Spiegel; vor Freigabe gegen Ṣaḥīḥ/Ḍaʿīf Sunan Abī Dāwūd (Druckausgabe) prüfen.",
+     "for": "gelehrte",
+     "refs": [
+      "AD3565",
+      "AD2870"
+     ]
+    },
+    {
+     "question": "R3 Nr. 11: at-Tirmiḏī 2121 ist die Fassung über ʿAmr ibn Ḫāriǧa (so auch der Spiegel); R2-020 nennt 2120, die Parallele über Abū Umāma. Beide Nummern sind richtig, aber verschiedene Fassungen. Soll die ergänzend angeführte Fassung bleiben oder gestrichen werden?",
+     "for": "redaktion",
+     "refs": [
+      "TI2121"
+     ]
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -7793,7 +7821,7 @@
      "paragraphs": [
       {
        "kind": "einleitung",
-       "text": "Zu den Fragen, die Muslime in Deutschland rund um Tod und Nachlass beschäftigen, gibt es zahlreiche Fatwas großer Institutionen. In mehreren Punkten stimmen sie überein: Schulden – auch nicht gezahlte Zakat – werden vor jedem Vermächtnis und vor der Erbteilung aus dem Nachlass beglichen. Ein Vermächtnis an einen Erben gilt nur, wenn die übrigen Erben nach dem Tod zustimmen. Ṣadaqa und Bittgebet für Verstorbene nützen ihnen nach einhelliger Auffassung. Und wer in einem Land lebt, dessen Recht die islamische Erbteilung nicht von selbst anwendet, darf – nach einer der hier wiedergegebenen Antworten muss er sogar – durch ein Testament vorsorgen."
+       "text": "Zu den Fragen, die Muslime in Deutschland rund um Tod und Nachlass beschäftigen, gibt es zahlreiche Fatwas großer Institutionen. Sie geben jeweils die Auffassung ihrer Verfasser wieder, nicht einen Konsens aller Gelehrten. Schulden gegenüber Menschen werden vor jedem Vermächtnis und vor der Erbteilung aus dem Nachlass beglichen. Ob auch nicht gezahlte Zakat wie eine solche Schuld gilt, beantworten die Rechtsschulen unterschiedlich: nach šāfiʿitischer Lehre ja, nach mālikitischer Lehre nur, wenn sie angeordnet wurde, und dann aus dem Drittel; die hier wiedergegebene Fatwa (IslamQA 270056) folgt der ersten Auffassung. Ein Vermächtnis an einen Erben ist ohne Zustimmung der übrigen Erben unwirksam. Stimmen sie nach dem Tod zu, gilt es nach der Mehrheit der Gelehrten; eine Minderheit sieht darin nur eine Schenkung der Zustimmenden. Ob eine Zustimmung schon zu Lebzeiten bindet, wird im mālikitischen Madhhab unterschiedlich beantwortet. Dass Ṣadaqa und Bittgebet Verstorbenen nützen, sagen die hier wiedergegebenen Fatwas und Ibn Taymiyya. Und wer in einem Land lebt, dessen Recht die islamische Erbteilung nicht von selbst anwendet, darf – nach einer der hier wiedergegebenen Antworten muss er sogar – durch ein Testament vorsorgen."
       },
       {
        "kind": "einleitung",
@@ -7853,7 +7881,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Zum Vermächtnis an Erben überliefert Abū Dāwūd (2870) von Abū Umāma den Satz: „Allah hat jedem, dem ein Recht zusteht, sein Recht gegeben; also gibt es kein Vermächtnis für einen Erben.“ Al-Albānī stuft diese Fassung als ḥasan ṣaḥīḥ ein, Šuʿaib al-Arnaʾūṭ als ḥasan (nach den Angaben im hadith-api-Spiegel).",
+       "text": "Zum Vermächtnis an Erben überliefert Abū Dāwūd (2870) von Abū Umāma den Satz: „Allah hat jedem, dem ein Recht zusteht, sein Recht gegeben; also gibt es kein Vermächtnis für einen Erben.“ Al-Albānī stuft diese Fassung als ḥasan ṣaḥīḥ ein, Šuʿaib al-Arnaʾūṭ als ḥasan (nach den Angaben im hadith-api-Spiegel, nicht gegen eine Druckausgabe geprüft).",
        "refs": [
         "AD2870"
        ]
@@ -7942,7 +7970,7 @@
       },
       {
        "kind": "fatwa",
-       "text": "Sarg: IslamQA Nr. 34511 (24.06.2003), Antwort auf das Testament eines Mannes, im Sarg beerdigt zu werden: Ohne Bedarf ist der Sarg nach einhelliger Auffassung verpönt; bei Bedarf (feuchter Boden u. Ä.) erlauben ihn manche. Zum gesetzlichen Sargzwang äußert sich Dār al-Iftāʾ al-Miṣriyya ausdrücklich: Fatwa Nr. 8092 (englisch, 03.03.2015) auf die Frage nach einer Sargbestattung gemäß staatlichen Vorschriften und Nr. 2241 sagen, die Verpöntheit entfalle bei Bedarf; als Bedarf gilt in Nr. 2241 auch, sich in die Gepflogenheiten des Landes einzufügen.",
+       "text": "Sarg: IslamQA Nr. 34511 (24.06.2003), Antwort auf das Testament eines Mannes, im Sarg beerdigt zu werden: Nach dieser Antwort ist der Sarg ohne Bedarf verpönt; bei Bedarf (feuchter Boden u. Ä.) erlauben ihn manche. Die Dār al-Iftāʾ (Nr. 8092) nennt außerdem die hanafitische Auffassung, die ihn bei Frauen bevorzugt. Zum gesetzlichen Sargzwang äußert sich Dār al-Iftāʾ al-Miṣriyya ausdrücklich: Fatwa Nr. 8092 (englisch, 03.03.2015) auf die Frage nach einer Sargbestattung gemäß staatlichen Vorschriften und Nr. 2241 sagen, die Verpöntheit entfalle bei Bedarf; als Bedarf gilt in Nr. 2241 auch, sich in die Gepflogenheiten des Landes einzufügen.",
        "refs": [
         "F-islamqa-34511",
         "F-daralifta-en-8092",
@@ -8067,7 +8095,7 @@
      "paragraphs": [
       {
        "kind": "beispiel",
-       "text": "Annahmen: Yusuf, 58, lebt in Köln, ist verheiratet (gesetzlicher Güterstand der Zugewinngemeinschaft) und hat einen Sohn und eine Tochter; seine Eltern sind verstorben. Er hat kein Testament und schuldet einem Freund 3.000 Euro. Ohne Testament gilt die gesetzliche Erbfolge des BGB; deren Quoten weichen von den islamischen Anteilen ab. Die Schuld müssen die Erben vor jeder Verteilung aus dem Nachlass begleichen – darin stimmen Fatwas und deutsches Recht überein."
+       "text": "Annahmen: Yusuf, 58, lebt in Köln, ist verheiratet (gesetzlicher Güterstand der Zugewinngemeinschaft) und hat einen Sohn und eine Tochter; seine Eltern sind verstorben. Er hat kein Testament und schuldet einem Freund 3.000 Euro. Ohne Testament gilt die gesetzliche Erbfolge des BGB; deren Quoten weichen von den islamischen Anteilen ab. Islamisch wird die Schuld vor Vermächtnis und Erbteilung aus dem Nachlass beglichen. Nach deutschem Recht haften die Erben für die Schulden des Verstorbenen (§ 1967 BGB); die Haftung lässt sich auf den Nachlass beschränken (§ 1975 BGB)."
       },
       {
        "kind": "beispiel",
@@ -8086,7 +8114,7 @@
      "paragraphs": [
       {
        "kind": "praxis",
-       "text": "Schreibe auf, welche Schulden, offenen Zakat-Beträge und anvertrauten Güter du hast, damit deine Erben sie vor der Teilung begleichen können. Kläre mit einem Notar oder Fachanwalt, wie ein Testament die islamische Teilung im Rahmen des deutschen Rechts absichern kann, und lass es formwirksam errichten."
+       "text": "Schreibe auf, welche Schulden, offenen Zakat-Beträge und anvertrauten Güter du hast, damit deine Erben Schulden vor der Teilung begleichen und mit Gelehrten klären können, wie mit offener Zakat zu verfahren ist. Kläre mit einem Notar oder Fachanwalt, wie ein Testament die islamische Teilung im Rahmen des deutschen Rechts absichern kann, und lass es formwirksam errichten."
       },
       {
        "kind": "praxis",
@@ -8540,10 +8568,33 @@
      "question": "Die Quellenregel nennt nur Qurʾān (Bubenheim & Elyas), Tafsir Ibn Kaṯīr und Hadith aus Bukhari und Muslim; dieser Artikel stützt sich auf 26 Fatwa- und Gelehrtenquellen (IslamQA, Dār al-Iftāʾ, islamweb, Ibn Bāz, Ibn Taymiyya), ebenso p27-c-bestattungswuensche (3) und p25-a-wasiyya (10): Sind Fatwas als eigene Quellenkategorie zugelassen, und wenn ja, mit welchen Anforderungen (Institution, Originalfundstelle, Datum)?",
      "for": "redaktion",
      "refs": []
+    },
+    {
+     "question": "R3 Nr. 1: Wie behandeln die ḥanafitische und die ḥanbalitische Schule nicht gezahlte Zakat im Nachlass (wie eine Schuld aus dem Gesamtnachlass oder nur bei Anordnung aus dem Drittel)? (R2-013, R2 §7 Frage 8)",
+     "for": "gelehrte",
+     "refs": []
+    },
+    {
+     "question": "R3 Nr. 3: Ist der Nutzen von Ṣadaqa und Bittgebet für Verstorbene als einhellig zu bezeichnen, oder nur als Auffassung der wiedergegebenen Fatwas und Ibn Taymiyyas? Beleg aus Buḫārī/Muslim ergänzen.",
+     "for": "gelehrte",
+     "refs": []
+    },
+    {
+     "question": "R3 Nr. 7: Sarg ohne Bedarf – verpönt nach IslamQA 34511, bei Frauen nach ḥanafitischer Lehre bevorzugt (Dār al-Iftāʾ 8092). Wie ist die Frage einzuordnen? Danach p27-c-bestattungswuensche und p27-f-fatwas angleichen.",
+     "for": "gelehrte",
+     "refs": [
+      "F-islamqa-34511",
+      "F-daralifta-en-8092"
+     ]
+    },
+    {
+     "question": "R3 Nr. 6: Soll § 2046 BGB (Berichtigung der Nachlassverbindlichkeiten vor der Teilung) im Beispiel zitiert werden?",
+     "for": "jurist",
+     "refs": []
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": [],
    "sources": {
     "quran": [

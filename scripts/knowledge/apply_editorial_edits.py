@@ -7,6 +7,11 @@ objects stay untouched, so the independent source checks of build-p26/build-p27 
 Every edit applies only if its `old` text matches the current text exactly; otherwise the run aborts.
 Open questions are appended to `openQuestions` (never a review level, never a release).
 
+Content corrections (Fast Track 01.12.2026, R3-Korrekturliste): an edit with a `correction` key (e.g.
+"R3-Korrekturliste Nr. 7") may change the text of a paragraph of any kind, including hadith, fiqh and fatwa
+paragraphs. Source objects are never touched. Every article with at least one correction gets its version raised
+by one; status stays DRAFT and reviews stay empty (a review always names the version it covers).
+
 Usage: python3 scripts/knowledge/apply_editorial_edits.py <edits.json> [open-questions.json]
 """
 import json
@@ -58,15 +63,22 @@ def main():
     questions = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")) if len(sys.argv) > 2 else []
     data = load()
     applied = 0
+    corrected = {}
     for e in edits:
         art = find_article(data, e["articleId"])
         target, key = locate(art, e)
-        if key == "text" and target.get("kind") not in EDITABLE:
+        if key == "text" and target.get("kind") not in EDITABLE and not e.get("correction"):
             raise SystemExit(f"{e['articleId']}: kind {target.get('kind')} may not be edited")
         if target[key] != e["old"]:
             raise SystemExit(f"{e['articleId']} {key}: old text differs")
         target[key] = e["new"]
         applied += 1
+        if e.get("correction"):
+            corrected[e["articleId"]] = art
+    for art in corrected.values():
+        if art.get("status") != "DRAFT" or art.get("reviews"):
+            raise SystemExit(f"{art['id']}: corrections only on unreviewed drafts")
+        art["version"] += 1
     added = 0
     for q in questions:
         art = find_article(data, q["articleId"])
@@ -79,7 +91,7 @@ def main():
             added += 1
     for k, p in FILES.items():
         p.write_text(json.dumps(data[k], ensure_ascii=False, indent=1) + ("\n" if p.read_text(encoding="utf-8").endswith("\n") else ""), encoding="utf-8")
-    print(f"edits applied: {applied}, open questions added: {added}")
+    print(f"edits applied: {applied}, open questions added: {added}, versions raised: {sorted(corrected)}")
 
 
 if __name__ == "__main__":

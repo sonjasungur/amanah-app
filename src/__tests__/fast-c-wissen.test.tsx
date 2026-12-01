@@ -346,3 +346,73 @@ describe("C4/C5: search over every article; unreviewed statements marked", () =>
     expect(container.querySelector('[data-testid="differing-opinions-label"]')?.textContent).toContain("nicht fachlich geprüft");
   });
 });
+
+// ---------------------------------------------------------------------------------------------
+describe("R3 corrections (Korrekturliste Wissenszentrum, 01.12.2026)", () => {
+  const a = (id: string) => getCentreArticle(id)!;
+  const para = (id: string, key: string, i: number) => a(id).sections.find((s) => s.key === key)!.paragraphs[i].text;
+
+  it("raises the version of every corrected article; all stay unreviewed drafts", () => {
+    const corrected = {
+      "p27-f-fatwas": 4,
+      "p27-c-bestattungswuensche": 4,
+      "p27-a-gesetzliche-erbfolge": 4,
+      "p27-b-quran-tod": 4,
+      "p25-a-wasiyya": 4,
+      "p25-e-testament-form-international": 4,
+      "p25-a-missverstaendnisse-rechtsschulen": 3,
+      "p25-a-schulden": 3,
+      "p25-c-vorbereitung": 3,
+      "p25-d-persoenliche-wuensche": 3,
+      "p25-d-verantwortung-kinder": 3,
+    };
+    for (const [id, v] of Object.entries(corrected)) expect({ id, v: a(id).version, status: a(id).status, reviews: a(id).reviews }).toEqual({ id, v, status: "DRAFT", reviews: [] });
+  });
+
+  it("states no school difference as consensus and gives fatwas as the view of their authors (Nr. 1, 2, 6, 7, 12, 20, 22)", () => {
+    const intro = para("p27-f-fatwas", "einleitung", 0);
+    expect(intro).not.toMatch(/stimmen sie überein|einhellig/);
+    expect(intro).toContain("nach mālikitischer Lehre nur, wenn sie angeordnet wurde");
+    expect(intro).toContain("eine Minderheit sieht darin nur eine Schenkung");
+    expect(para("p27-f-fatwas", "beispiel", 0)).toContain("§ 1975 BGB");
+    expect(para("p27-f-fatwas", "beispiel", 0)).not.toContain("stimmen Fatwas und deutsches Recht überein");
+    expect(para("p27-f-fatwas", "fatwa", 6)).not.toContain("einhellig");
+    expect(para("p27-c-bestattungswuensche", "auffassungen", 0)).toContain("hanafitische Auffassung");
+    expect(para("p25-a-missverstaendnisse-rechtsschulen", "thema", 2)).toContain("Minderheit hält es auch dann für nichtig");
+    expect(para("p25-a-schulden", "praxis", 2)).toContain("islamisch geboten");
+    expect(para("p25-d-persoenliche-wuensche", "auffassungen", 1)).not.toContain("einer Pflicht wie der zügigen Bestattung");
+    expect(a("p25-c-vorbereitung").summary).not.toContain("zügiges Handeln empfohlen ist");
+    expect(a("p25-d-persoenliche-wuensche").openQuestions.some((q) => q.question.startsWith("R3 Nr. 22"))).toBe(true);
+  });
+
+  it("source rule: Abū Dāwūd with grading and grader, at-Tirmiḏī only marked as supplementary (Nr. 4, 9, 10, 11, 23)", () => {
+    for (const art of FULL_ARTICLES) {
+      for (const h of art.sources.hadith) {
+        if (h.collection === "abudawud") expect(h.grading?.length, `${art.id} ${h.ref}`).toBeGreaterThan(0);
+        if (h.collection === "tirmidhi") {
+          const citing = art.sections.flatMap((s) => s.paragraphs).filter((p) => p.kind === "hadith" && p.refs?.includes(h.ref));
+          for (const p of citing) expect(p.text, `${art.id} ${h.ref}`).toContain("ergänzend angeführt, außerhalb der Quellenstrategie");
+        }
+      }
+    }
+    expect(para("p25-a-wasiyya", "einleitung", 1)).toContain("al-Albānī: ḥasan ṣaḥīḥ");
+    // 2121 is the ʿAmr ibn Ḫāriǧa narration (R2-020's 2120 is the Abū Umāma parallel): number kept, question recorded.
+    expect(a("p25-a-wasiyya").sources.hadith.find((h) => h.ref === "TI2121")?.narrator).toBe("ʿAmr ibn Ḫāriǧa");
+    expect(a("p25-a-wasiyya").openQuestions.some((q) => q.question.startsWith("R3 Nr. 11"))).toBe(true);
+  });
+
+  it("ʿawl as majority view and § 1371 Abs. 2 / § 1930 BGB in p27-a-gesetzliche-erbfolge (Nr. 16, 19)", () => {
+    expect(para("p27-a-gesetzliche-erbfolge", "auffassungen", 2)).toContain("nach der Mehrheit der Gelehrten alle Anteile verhältnismäßig gekürzt");
+    expect(para("p27-a-gesetzliche-erbfolge", "recht", 6)).toContain("§ 1371 Abs. 2 BGB");
+    expect(para("p27-a-gesetzliche-erbfolge", "recht", 6)).toContain("§ 1930 BGB");
+  });
+
+  it("the hadith card marks at-Tirmiḏī as supplementary and names the source of the gradings", async () => {
+    const { HadithCard } = await import("@/components/knowledge/zentrum/article-view");
+    const h = a("p27-b-quran-tod").sources.hadith.find((x) => x.collection === "tirmidhi")!;
+    const { container } = render(<HadithCard h={h} />);
+    expect(container.querySelector('[data-testid="hadith-supplementary"]')?.textContent).toContain("ergänzend");
+    expect(container.querySelector('[data-testid="hadith-meta"]')?.textContent).toContain("al-Albānī: ḥasan ṣaḥīḥ");
+    expect(container.querySelector('[data-testid="hadith-meta"]')?.textContent).toContain("nicht gegen eine Druckausgabe geprüft");
+  });
+});

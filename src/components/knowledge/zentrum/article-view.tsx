@@ -128,16 +128,29 @@ export function QuranCard({ q }: { q: QuranSource }) {
   );
 }
 
+/**
+ * Owner source strategy (Fast Track 01.12.2026): Buḫārī and Muslim count as ṣaḥīḥ; Abū Dāwūd only with its grading
+ * and who graded it; at-Tirmiḏī only as a supplementary source, marked as such.
+ */
 function grading(h: HadithSource): string {
   if (h.collection === "bukhari" || h.collection === "muslim") return `überliefert in ${HADITH_COLLECTION_LABELS[h.collection]} (ṣaḥīḥ)`;
-  return (h.grading ?? []).map((g) => `${g.by}: ${g.grade}`).join(" · ");
+  const grades = (h.grading ?? []).map((g) => `${g.by}: ${g.grade}`).join(" · ");
+  return grades ? `${grades} (Angaben laut Hadith-Spiegel, nicht gegen eine Druckausgabe geprüft)` : "keine Echtheitsbewertung erfasst";
 }
+
+/** Collections outside the source strategy may only be cited as supplementary. */
+export const SUPPLEMENTARY_COLLECTIONS: readonly string[] = ["tirmidhi"];
 
 export function HadithCard({ h }: { h: HadithSource }) {
   return (
     <div className="wz-card rounded-2xl p-5 sm:p-6 space-y-3" data-testid="hadith-card">
       <p className="text-sm font-semibold text-[var(--wz-ink)]" data-testid="hadith-reference">
         Hadith · {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number}
+        {SUPPLEMENTARY_COLLECTIONS.includes(h.collection) && (
+          <span className="ml-2 rounded-full bg-[var(--wz-gold-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--wz-gold-text)]" data-testid="hadith-supplementary">
+            ergänzend, außerhalb der Quellenstrategie
+          </span>
+        )}
       </p>
       {h.arabicExcerpt && (
         <div>

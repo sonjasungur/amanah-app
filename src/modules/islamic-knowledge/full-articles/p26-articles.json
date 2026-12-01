@@ -1496,7 +1496,7 @@
       },
       {
        "kind": "erklaerung",
-       "text": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr ist das Vermächtnis an Erben durch die Erbverse abgelöst, und ein Vermächtnis soll keinen Erben über seinen Anteil hinaus begünstigen."
+       "text": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr ist das Vermächtnis an Erben durch die Erbverse abgelöst, und ein Vermächtnis soll keinen Erben über seinen Anteil hinaus begünstigen. Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig."
       },
       {
        "kind": "erklaerung",
@@ -2146,7 +2146,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 2,
+   "version": 3,
    "reviews": []
   },
   {
@@ -2356,7 +2356,7 @@
       },
       {
        "kind": "praxis",
-       "text": "Entdeckst du nach dem Tod eines Angehörigen Schulden, geh ruhig vor: Verschaff dir zuerst einen Überblick und lass dich dann rechtlich beraten, bevor du Zahlungen leistest oder Erklärungen abgibst. Islamisch empfohlenes Begleichen und rechtliche Haftung sind zwei verschiedene Fragen. Kläre beide sorgfältig."
+       "text": "Entdeckst du nach dem Tod eines Angehörigen Schulden, geh ruhig vor: Verschaff dir zuerst einen Überblick und lass dich dann rechtlich beraten, bevor du Zahlungen leistest oder Erklärungen abgibst. Dass Schulden aus dem Nachlass beglichen werden, ist islamisch geboten; ob Erben darüber hinaus aus eigenem Vermögen zahlen sollen, ist eine eigene Frage. Die rechtliche Haftung ist davon getrennt zu prüfen (§§ 1967, 1975 BGB). Kläre beides sorgfältig."
       }
      ]
     },
@@ -2786,7 +2786,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 2,
+   "version": 3,
    "reviews": []
   },
   {
@@ -9825,7 +9825,7 @@
     "ik-janazah-hasten"
    ],
    "title": "Vorbereitung der Janāza: Würde, Ruhe und zügiges Handeln",
-   "summary": "Wenn ein Mensch stirbt, beginnen für Familie und Gemeinde die Aufgaben der Janāza: Waschung, Leichentuch, Gebet und Beisetzung. Der Artikel erklärt, was Qurʾān, Tafsīr Ibn Kaṯīr und die Sunna über die ersten Stunden sagen, warum zügiges Handeln empfohlen ist und welche Fragen für Muslime in Deutschland offen bleiben.",
+   "summary": "Wenn ein Mensch stirbt, beginnen für Familie und Gemeinde die Aufgaben der Janāza: Waschung, Leichentuch, Gebet und Beisetzung. Der Artikel erklärt, was Qurʾān, Tafsīr Ibn Kaṯīr und die Sunna über die ersten Stunden sagen, warum die Sunna zur Eile bei der Bestattung anhält (ob als Pflicht oder Empfehlung, ist eine offene Frage an Gelehrte) und welche Fragen für Muslime in Deutschland offen bleiben.",
    "sections": [
     {
      "key": "einleitung",
@@ -10367,7 +10367,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 2,
+   "version": 3,
    "reviews": []
   },
   {
@@ -12544,7 +12544,7 @@
       },
       {
        "kind": "erklaerung",
-       "text": "Ob und wieweit Angehörige an solche Wünsche religiös gebunden sind und was gilt, wenn ein Wunsch einer Pflicht wie der zügigen Bestattung entgegensteht, ist deshalb als offene Frage an Gelehrte festgehalten. Auch die Bewertung der Feuerbestattung ist in diesem Entwurf nicht belegt und wird hier nicht behandelt.",
+       "text": "Ob und wieweit Angehörige an solche Wünsche religiös gebunden sind und was gilt, wenn ein Wunsch einem Gebot wie der Eile bei der Bestattung (Buḫārī 1315, Muslim 944a) entgegensteht – ob diese Eile Pflicht oder Empfehlung ist, gehört ebenfalls zu den offenen Fragen –, ist deshalb als offene Frage an Gelehrte festgehalten. Auch die Bewertung der Feuerbestattung ist in diesem Entwurf nicht belegt und wird hier nicht behandelt.",
        "refs": []
       }
      ]
@@ -12997,10 +12997,15 @@
       "Q2:132",
       "B2740"
      ]
+    },
+    {
+     "question": "R3 Nr. 22: Ist die Eile bei der Bestattung (Buḫārī 1315, Muslim 944a) Pflicht oder Empfehlung? Danach diesen Artikel und p25-c-vorbereitung angleichen.",
+     "for": "gelehrte",
+     "refs": []
     }
    ],
    "status": "DRAFT",
-   "version": 2,
+   "version": 3,
    "reviews": []
   },
   {
@@ -14763,7 +14768,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Zu 66:6 sammelt Ibn Kaṯīr die Deutungen der frühen Gelehrten. ʿAlī versteht den Vers als Auftrag, die Angehörigen zu erziehen und zu lehren. Nach Ibn ʿAbbās bedeutet er, selbst im Gehorsam gegenüber Allah zu handeln und die Familie zum Gedenken an Allah anzuhalten; Muǧāhid spricht davon, der Familie die Gottesfurcht ans Herz zu legen. Qatāda beschreibt eine tätige Begleitung: zum Guten anhalten, vom Schlechten abhalten, mit Allahs Gebot beistehen und dabei helfen. Aḍ-Ḍaḥḥāk und Muqātil fassen es so zusammen, dass es Pflicht des Muslims sei, seine Angehörigen zu lehren, was Allah geboten und verboten hat. Ibn Kaṯīr führt in diesem Zusammenhang einen Hadith aus den Sammlungen von Aḥmad, Abū Dāwūd und at-Tirmiḏī über das Anhalten der Kinder zum Gebet an und berichtet, dass die Rechtsgelehrten Ähnliches für das Fasten sagten, damit das Kind sich an den Gottesdienst gewöhnt.",
+       "text": "Zu 66:6 sammelt Ibn Kaṯīr die Deutungen der frühen Gelehrten. ʿAlī versteht den Vers als Auftrag, die Angehörigen zu erziehen und zu lehren. Nach Ibn ʿAbbās bedeutet er, selbst im Gehorsam gegenüber Allah zu handeln und die Familie zum Gedenken an Allah anzuhalten; Muǧāhid spricht davon, der Familie die Gottesfurcht ans Herz zu legen. Qatāda beschreibt eine tätige Begleitung: zum Guten anhalten, vom Schlechten abhalten, mit Allahs Gebot beistehen und dabei helfen. Aḍ-Ḍaḥḥāk und Muqātil fassen es so zusammen, dass es Pflicht des Muslims sei, seine Angehörigen zu lehren, was Allah geboten und verboten hat. Ibn Kaṯīr führt in diesem Zusammenhang einen Hadith aus den Sammlungen von Aḥmad, Abū Dāwūd und at-Tirmiḏī über das Anhalten der Kinder zum Gebet an (von Ibn Kaṯīr angeführt; hier nicht als eigener Beleg verwendet) und berichtet, dass die Rechtsgelehrten Ähnliches für das Fasten sagten, damit das Kind sich an den Gottesdienst gewöhnt.",
        "refs": [
         "T66:6"
        ]
@@ -15400,7 +15405,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 2,
+   "version": 3,
    "reviews": []
   },
   {
