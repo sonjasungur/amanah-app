@@ -18,7 +18,48 @@ const PLACEHOLDER_PATTERNS = [
   /amanah_dev_password/i,
 ];
 
-const UNSAFE_AI_PROVIDERS = new Set(["openai-without-key"]);
+
+/**
+ * T-2 (Owner 01.12.2026): keine KI-Verarbeitung von Kundendaten in Produktion.
+ * Jede aktivierte KI-Konfiguration ist ein Fehler, keine Warnung.
+ * Erlaubt sind nur: Provider leer, "none", "disabled", "off" oder "rules"
+ * (lokale, deterministische Regeln ohne KI und ohne externe Uebertragung).
+ */
+export const ALLOWED_PRODUCTION_AI_PROVIDERS = ["", "none", "disabled", "off", "rules"];
+const AI_FLAG_NAMES = ["AMANAH_AI_ENABLED", "AI_ENABLED", "NEXT_PUBLIC_AMANAH_AI_ENABLED"];
+const AI_PROVIDER_NAMES = ["AMANAH_AI_PROVIDER", "AI_PROVIDER"];
+const AI_KEY_NAME_PATTERN =
+  /^(OPENAI|AZURE_OPENAI|ANTHROPIC|CLAUDE|GEMINI|GOOGLE_AI|GOOGLE_GENERATIVE_AI|MISTRAL|COHERE|GROQ|HUGGINGFACE|HF|TOGETHER|PERPLEXITY|DEEPSEEK|XAI|AMANAH_AI|AI)_(API_)?(KEY|TOKEN|SECRET)$/;
+
+export function collectProductionAiErrors(env: NodeJS.ProcessEnv): string[] {
+  const errors: string[] = [];
+  for (const name of AI_PROVIDER_NAMES) {
+    const value = (env[name] ?? "").trim().toLowerCase();
+    if (!ALLOWED_PRODUCTION_AI_PROVIDERS.includes(value)) {
+      errors.push(`${name}=${value} is not allowed in production (no AI processing of customer data; use rules or none)`);
+    }
+  }
+  for (const name of AI_FLAG_NAMES) {
+    const value = (env[name] ?? "").trim().toLowerCase();
+    if (value && value !== "false" && value !== "0" && value !== "off" && value !== "no") {
+      errors.push(`${name} must be false in production (no AI processing of customer data)`);
+    }
+  }
+  const embedding = (env.AMANAH_EMBEDDING_PROVIDER ?? "").trim().toLowerCase();
+  if (embedding && embedding !== "none" && embedding !== "disabled" && embedding !== "off") {
+    errors.push("AMANAH_EMBEDDING_PROVIDER must be none in production (no AI processing of customer data)");
+  }
+  const retrieval = (env.AMANAH_KNOWLEDGE_RETRIEVAL ?? "").trim().toLowerCase();
+  if (retrieval && retrieval !== "keyword") {
+    errors.push("AMANAH_KNOWLEDGE_RETRIEVAL must be keyword in production (embedding/hybrid send questions to an AI service)");
+  }
+  for (const name of Object.keys(env).sort()) {
+    if (AI_KEY_NAME_PATTERN.test(name) && (env[name] ?? "").trim()) {
+      errors.push(`${name} must not be set in production (no AI processing of customer data)`);
+    }
+  }
+  return errors;
+}
 
 export function isPlaceholderValue(value: string | undefined): boolean {
   if (!value || !value.trim()) return true;
@@ -137,18 +178,7 @@ export function validateProductionEnv(
     errors.push("AMANAH_SERVER_STORAGE must be postgres in production");
   }
 
-  const aiProvider = (env.AMANAH_AI_PROVIDER || env.AI_PROVIDER || "rules").toLowerCase();
-  if (aiProvider === "openai" && !env.OPENAI_API_KEY?.trim()) {
-    errors.push("AMANAH_AI_PROVIDER=openai requires OPENAI_API_KEY");
-  }
-
-  if (UNSAFE_AI_PROVIDERS.has(aiProvider)) {
-    errors.push(`Unsafe AI provider configuration: ${aiProvider}`);
-  }
-
-  if (aiProvider !== "rules" && aiProvider !== "mock") {
-    warnings.push(`AI provider is '${aiProvider}' — ensure consent gating is enabled`);
-  }
+  errors.push(...collectProductionAiErrors(env));
 
   if (!env.NEXT_PUBLIC_SITE_URL?.trim() && !env.NEXT_PUBLIC_APP_URL?.trim()) {
     warnings.push("NEXT_PUBLIC_SITE_URL or NEXT_PUBLIC_APP_URL should be set");

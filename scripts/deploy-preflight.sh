@@ -68,13 +68,21 @@ if [[ -f "$ENV_FILE" ]]; then
     [[ "${NEXT_PUBLIC_AUTH_MODE:-}" == "api" ]] && pass "NEXT_PUBLIC_AUTH_MODE=api" || fail "NEXT_PUBLIC_AUTH_MODE must be api"
     [[ "${NEXT_PUBLIC_STORAGE_MODE:-}" == "api" ]] && pass "NEXT_PUBLIC_STORAGE_MODE=api" || fail "NEXT_PUBLIC_STORAGE_MODE must be api"
     [[ "${AMANAH_SERVER_STORAGE:-}" == "postgres" ]] && pass "AMANAH_SERVER_STORAGE=postgres" || fail "AMANAH_SERVER_STORAGE must be postgres"
-    [[ "${AMANAH_AI_PROVIDER:-rules}" == "rules" || "${AMANAH_AI_PROVIDER:-}" == "rules" ]] && pass "AI provider rules (default)" || echo "⚠ AI provider: ${AMANAH_AI_PROVIDER:-unset}"
+    case "${AMANAH_AI_PROVIDER:-rules}" in
+      rules|none|disabled|off) pass "AI provider ${AMANAH_AI_PROVIDER:-rules} (no AI processing)" ;;
+      *) fail "AI provider ${AMANAH_AI_PROVIDER} is not allowed in production (T-2)" ;;
+    esac
+    case "${AMANAH_AI_ENABLED:-false}" in
+      false|0|"") pass "AMANAH_AI_ENABLED off" ;;
+      *) fail "AMANAH_AI_ENABLED must be false in production (T-2)" ;;
+    esac
   fi
 
+  # T-2 (Owner 01.12.2026): keine KI-Verarbeitung von Kundendaten in Produktion.
   if [[ -n "${OPENAI_API_KEY:-}" ]]; then
-    pass "OPENAI_API_KEY is set (value not logged)"
+    fail "OPENAI_API_KEY must not be set in production (no AI processing, value not logged)"
   else
-    pass "OPENAI_API_KEY empty — rules mode recommended"
+    pass "OPENAI_API_KEY empty"
   fi
 
   if grep -qE 'sk-[a-zA-Z0-9]{20,}' "$ENV_FILE" 2>/dev/null; then
