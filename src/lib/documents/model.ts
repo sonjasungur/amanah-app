@@ -10,7 +10,7 @@ import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
 import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
-import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle } from "@/lib/vorsorge/estate";
+import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle, donationSummary } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -449,13 +449,13 @@ function burialChecklistSections(data: AmanahOrdnerData, options: DocOptions): (
 function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (DocSection | null)[] {
   const j = data.janazahWishes;
   const w = janazahStructured(j);
-  const b = data.burialPreference;
   return [
     section("Das Wichtigste zuerst", [rows([["Name", docValue(j.fullName)], ["Bestattung nach islamischen Regeln", j.islamicBurialDesired === true ? "Ja, ausdrücklich gewünscht" : docValue(j.islamicBurialDesired)], ["Wenn abgewogen werden muss", w.delayPriority ? DELAY_LABELS[w.delayPriority] : null], ["Region", docValue(j.locationRegion)]])], { icon: "info" }),
     section("Wen die Familie ansprechen soll", [
-      contacts([textContact(j.trustedContact, "Vertrauensperson für die Janazah"), textContact(j.preferredMosque || j.mosqueCommunity, "Moschee oder Gemeinde"), textContact(j.preferredFuneralDirector, "Bestatter"), textContact(b.contactPerson, "Ansprechperson für die Beisetzung")]),
+      // Fable N9: the old burial contact (burialPreference.contactPerson) is printed once, as "früher eingetragen".
+      contacts([textContact(j.trustedContact, "Vertrauensperson für die Janazah"), textContact(j.preferredMosque || j.mosqueCommunity, "Moschee oder Gemeinde"), textContact(j.preferredFuneralDirector, "Bestatter")]),
       // AP22 EA-12.1 / D-08: people from "Familie & Kontakte"; the old text follows as "früher eingetragen".
-      rows([...janazahEditorRows(data, "notify"), ["Weitere Kontakte", docValue(j.additionalContacts)]]),
+      rows([...janazahEditorRows(data, "notify"), ["Hinweise zu Kontakten", docValue(j.additionalContacts)]]),
     ], { icon: "people" }),
     // AP22 EA-11.2: one place for Ghusl and Kafan (D-20, D-21); old texts of both former places follow.
     section("Ghusl und Kafan", [rows(janazahEditorRows(data, "ghuslKafan"))], { icon: "water" }),
@@ -547,7 +547,7 @@ export function buildJanazah(data: AmanahOrdnerData, options: DocOptions = {}): 
 function erbprofilSections(data: AmanahOrdnerData): (DocSection | null)[] {
   const p = data.inheritanceProfile;
   const touched = p.married !== null || p.sons > 0 || p.daughters > 0 || p.parentsAlive !== null;
-  const points = inheritanceConversationPoints(p);
+  const points = inheritanceConversationPoints(p, { hasSadaqaWishes: donationSummary(data).length > 0 });
   const pointList: DocBlock | null = points.length ? { kind: "list", items: points.map((title) => ({ title })) } : null;
   return [
     section("Familie", [

@@ -38,6 +38,10 @@ export function childCounts(data: Data): ChildCounts {
   const listed = (data.familyMembers ?? []).filter((m) => m.relationType === "kind").length;
   const contradictions: string[] = [];
   const prepComplete = prepSons !== null && prepDaughters !== null;
+  // Fable M5d: an explicit contradiction instead of a hidden one.
+  if (i.hasChildren === "nein" && data.testamentPreparation.legalFacts.minorChildren === "ja") {
+    contradictions.push("Widerspruch: „minderjährige Kinder: ja“, aber „keine lebenden Kinder“");
+  }
 
   if (prepComplete && profileHasAny && (prepSons !== profileSons || prepDaughters !== profileDaughters)) {
     contradictions.push(`Widerspruch: in der Vorbereitung ${prepSons} Söhne und ${prepDaughters} Töchter, im Erbprofil ${profileSons} Söhne und ${profileDaughters} Töchter`);

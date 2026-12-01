@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import type { GhuslKafanStructured, GhuslKafanWishes, JanazahWishes } from "@/lib/domain/types";
+import type { GhuslKafanStructured, GhuslKafanWishes } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import {
   FAMILY_FAREWELL_LABEL,
@@ -10,6 +10,7 @@ import {
   KAFAN_CLOTH_LABELS,
   KAFAN_SCENT_LABELS,
   ghuslKafanStructured,
+  clearLegacyGhuslText,
   legacyGhuslKafanEntries,
 } from "@/lib/vorsorge/ghusl-kafan-wishes";
 import { ResearchHelp } from "@/components/vorsorge/research-help";
@@ -18,8 +19,8 @@ import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group"
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
 import { RuleInfo, useOptionNotes, withNote } from "@/components/vorsorge/rule-info";
-import { SecretHint } from "@/components/vorsorge/secret-hint";
-import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { GuardedInput, GuardedTextarea } from "@/components/vorsorge/guarded-text";
+import { Label, Select } from "@/components/ui/input";
 
 /**
  * AP22 EA-11.2: Ghusl and Kafan. Used by the page "Ghusl & Kafan" and by the Janazah assistant, so
@@ -47,10 +48,8 @@ export function GhuslKafanEditor() {
 
   const legacy = legacyGhuslKafanEntries(store).map((e) => ({ id: `${e.section}.${e.key}`, label: e.label, value: e.value }));
   const deleteLegacy = (id: string) => {
-    const [section, key] = id.split(".");
-    const state = useAmanahStore.getState();
-    if (section === "janazahWishes") store.updateField("janazahWishes", { ...state.janazahWishes, [key as keyof JanazahWishes]: "" });
-    if (section === "ghuslKafan") store.updateField("ghuslKafan", { ...state.ghuslKafan, [key as keyof GhuslKafanWishes]: "" });
+    const entry = legacyGhuslKafanEntries(useAmanahStore.getState()).find((e) => `${e.section}.${e.key}` === id);
+    if (entry) store.updateSections(clearLegacyGhuslText(useAmanahStore.getState(), entry.value));
   };
 
   return (
@@ -98,8 +97,7 @@ export function GhuslKafanEditor() {
             <ResearchHelp helpKey="janazah.ghusl" label="Weitere Hinweise zur Waschung" />
           </div>
           <p className="text-xs text-muted mb-1.5">Zum Beispiel Verletzungen oder eine Operation, auf die das Waschteam achten sollte.</p>
-          <Textarea id={`${uid}-ghusl-notes`} value={w.ghuslNotes} maxLength={2000} onChange={(e) => save({ ghuslNotes: e.target.value })} data-testid="ghusl-notes" />
-          <SecretHint value={w.ghuslNotes} />
+          <GuardedTextarea id={`${uid}-ghusl-notes`} value={w.ghuslNotes} maxLength={2000} onSave={(v) => save({ ghuslNotes: v })} testId="ghusl-notes" />
         </div>
         <div>
           <div className="flex flex-wrap items-center">
@@ -107,8 +105,7 @@ export function GhuslKafanEditor() {
             <ResearchHelp helpKey="ghuslKafan.dignityBoundaries" fallback="ghusl-wuerde" label="Zusätzliche Wünsche zur Würde" />
           </div>
           <p className="text-xs text-muted mb-1.5">{notes.dignity ? `${notes.dignity} ` : ""}Hier ist Platz für Persönliches, z. B. „keine Fotos“.</p>
-          <Textarea id={`${uid}-dignity`} value={g.dignityBoundaries} onChange={(e) => setField({ dignityBoundaries: e.target.value })} data-testid="ghusl-dignity" />
-          <SecretHint value={g.dignityBoundaries} />
+          <GuardedTextarea id={`${uid}-dignity`} value={g.dignityBoundaries} onSave={(v) => setField({ dignityBoundaries: v })} testId="ghusl-dignity" />
         </div>
       </section>
 
@@ -122,8 +119,7 @@ export function GhuslKafanEditor() {
         {w.cloth === "own_prepared" && (
           <div className="ml-8">
             <Label htmlFor={`${uid}-cloth-location`}>Wo wird es aufbewahrt?</Label>
-            <Input id={`${uid}-cloth-location`} value={w.clothLocation} maxLength={300} onChange={(e) => save({ clothLocation: e.target.value })} data-testid="kafan-cloth-location" />
-            <SecretHint value={w.clothLocation} />
+            <GuardedInput id={`${uid}-cloth-location`} value={w.clothLocation} maxLength={300} onSave={(v) => save({ clothLocation: v })} testId="kafan-cloth-location" />
           </div>
         )}
         <RadioChoice legend="Duft" options={scentLabels} value={w.scent} onChange={(scent) => save({ scent })} testId="kafan-scent" />
@@ -141,14 +137,13 @@ export function GhuslKafanEditor() {
           {(g.familyFarewell === "conditional" || g.familyFarewellConditions.trim()) && (
             <div className="mt-2">
               <Label htmlFor={`${uid}-conditions`}>Bedingungen</Label>
-              <Textarea id={`${uid}-conditions`} value={g.familyFarewellConditions} onChange={(e) => setField({ familyFarewellConditions: e.target.value })} data-testid="ghusl-farewell-conditions" />
+              <GuardedTextarea id={`${uid}-conditions`} value={g.familyFarewellConditions} onSave={(v) => setField({ familyFarewellConditions: v })} testId="ghusl-farewell-conditions" />
             </div>
           )}
         </div>
         <div>
           <Label htmlFor={`${uid}-notes`}>Zusätzliche Hinweise</Label>
-          <Textarea id={`${uid}-notes`} value={g.notes} onChange={(e) => setField({ notes: e.target.value })} data-testid="ghusl-kafan-notes" />
-          <SecretHint value={g.notes} />
+          <GuardedTextarea id={`${uid}-notes`} value={g.notes} onSave={(v) => setField({ notes: v })} testId="ghusl-kafan-notes" />
         </div>
       </section>
 

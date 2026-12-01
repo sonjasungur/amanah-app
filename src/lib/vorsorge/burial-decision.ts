@@ -28,6 +28,15 @@ export const CRITERIA_LABELS: Record<BurialCriterion, string> = {
   homeland: "Verbundenheit mit dem Herkunftsland",
 };
 
+/** Offered criteria: "muslimisches Grabfeld" has its own question (Fable N9); old answers stay readable. */
+export const CRITERIA_OFFERED: Record<Exclude<BurialCriterion, "muslim_graveyard">, string> = {
+  near_family: CRITERIA_LABELS.near_family,
+  fast_burial: CRITERIA_LABELS.fast_burial,
+  costs: CRITERIA_LABELS.costs,
+  eternal_rest: CRITERIA_LABELS.eternal_rest,
+  homeland: CRITERIA_LABELS.homeland,
+};
+
 export const MUSLIM_GRAVEYARD_LABELS: Record<NonNullable<Exclude<BurialDecision["muslimGraveyard"], "">>, string> = {
   wanted: "Gewünscht",
   if_possible: "Wenn möglich",
@@ -225,6 +234,8 @@ export function burialRows(data: Data): [string, string | null][] {
     ["Muslimisches Grabfeld", d.muslimGraveyard ? MUSLIM_GRAVEYARD_LABELS[d.muslimGraveyard] : null],
     ["Gewünschter Friedhof", safe(text(j.preferredCemetery))],
     ["Familiengrab", d.familyGraveStatus ? FAMILY_GRAVE_LABELS[d.familyGraveStatus] + (d.familyGraveStatus === "exists" && text(j.familyGrave).trim() ? `: ${safe(text(j.familyGrave))}` : "") : null],
+    // Fable R1: the free text is always printed when it holds something, whatever the status says.
+    ["Familiengrab (eigene Angabe)", d.familyGraveStatus !== "exists" ? safe(text(j.familyGrave)) : null],
     ["Zusätzliche Hinweise", safe(d.notes)],
   ];
   for (const c of burialConflicts(data)) rows.push(["Bitte prüfen", c]);

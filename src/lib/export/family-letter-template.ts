@@ -2,7 +2,7 @@ import { moduleText } from "@/lib/content/module-texts";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getAllModuleProgress } from "@/lib/domain/validation";
 import { moduleConfigs } from "@/lib/modules/config";
-import { burialDecision, placeLabel } from "@/lib/vorsorge/burial-decision";
+import { burialDecision, effectiveAlternative, placeLabel } from "@/lib/vorsorge/burial-decision";
 
 const DISCLAIMER =
   "\n\n---\nHinweis: Dies ist ein persönlicher Entwurf zur Vorbereitung — keine Rechtsberatung, keine medizinische Beratung, keine Fatwa. Bitte mit Vertrauensperson, Imam/Gelehrten und ggf. Anwalt/Notar fachlich prüfen lassen.";
@@ -12,7 +12,8 @@ function burialLabel(data: AmanahOrdnerData): string | null {
   const d = burialDecision(data);
   const first = placeLabel(d.first);
   if (!first) return null;
-  const alternative = d.alternative.kind && d.alternative.kind !== "none" ? placeLabel(d.alternative) : null;
+  const alt = effectiveAlternative(d);
+  const alternative = alt.kind && alt.kind !== "none" ? placeLabel(alt) : null;
   return alternative ? `Erster Wunsch: ${first}; Alternative: ${alternative}` : `Erster Wunsch: ${first}`;
 }
 

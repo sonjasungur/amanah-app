@@ -106,7 +106,7 @@ export const barzakhFields: FieldConfig[] = [
   // AP22 D-14/D-16: debts and Sadaqa Jariya are read from their central pages (barzakh/page.tsx).
   { key: "desiredDuas", label: "Gewünschte Duas", type: "textarea" },
   { key: "culturalExclusions", label: "Kulturelle Praktiken, die ich nicht möchte", type: "textarea" },
-  { key: "peopleToContact", label: "Kontaktpersonen", type: "textarea" },
+  // Fable N9 / D-08: people to contact are read from the Janazah wishes (barzakh/page.tsx).
   { key: "messageToFamily", label: "Nachricht an Familie", type: "textarea" },
 ];
 
@@ -122,7 +122,7 @@ export const sadaqaFields: FieldConfig[] = [
   ]},
   { key: "monthlyAmount", label: "Monatlicher Wunschbetrag", type: "text" },
   { key: "oneTimeAmount", label: "Einmaliger Wunschbetrag", type: "text" },
-  { key: "personToVerify", label: "Person, die nach Tod prüfen soll", type: "text" },
+  // Fable N9 / D-07: chosen from "Familie & Kontakte" on the page (sadaqa-jariya/page.tsx).
   { key: "gemeinsam1Link", label: "Link zu einem Spendenprojekt (optional)", type: "text" },
 ];
 

@@ -20,8 +20,8 @@ import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group"
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
 import { PersonMultiSelect } from "@/components/vorsorge/person-multi-select";
 import { RuleInfo, useOptionNotes } from "@/components/vorsorge/rule-info";
-import { SecretHint } from "@/components/vorsorge/secret-hint";
-import { Input, Label } from "@/components/ui/input";
+import { GuardedInput } from "@/components/vorsorge/guarded-text";
+import { Label } from "@/components/ui/input";
 import { HelpTip } from "@/components/ui/help-tip";
 import { ResearchHelp } from "@/components/vorsorge/research-help";
 
@@ -87,7 +87,7 @@ function MosqueField() {
         <ResearchHelp helpKey="janazah.preferredMosque" label="Moschee oder Gemeinde" />
       </div>
       <p className="text-xs text-muted mb-1.5">Ein Feld für beides. Gebetet wird je nach Gemeinde in der Moschee, auf einem Gebetsplatz oder auf dem Friedhof.</p>
-      <Input id={`${uid}-mosque`} value={j.preferredMosque} onChange={(e) => setField({ preferredMosque: e.target.value })} data-testid="janazah-preferredMosque-input" />
+      <GuardedInput id={`${uid}-mosque`} value={j.preferredMosque} onSave={(v) => setField({ preferredMosque: v })} testId="janazah-preferredMosque-input" />
       {!j.preferredMosque.trim() && j.mosqueCommunity.trim() && (
         <p className="text-xs text-muted mt-1" data-testid="janazah-mosque-legacy">
           Früher eingetragen: {j.mosqueCommunity}{" "}
@@ -170,8 +170,7 @@ export function JanazahPrayerEditor() {
         {w.prayerWishes.includes("leader") && (
           <div className="mt-2 ml-8">
             <Label htmlFor={`${uid}-leader`}>Wer soll das Gebet leiten, falls möglich?</Label>
-            <Input id={`${uid}-leader`} value={w.prayerLeader} maxLength={200} onChange={(e) => save({ prayerLeader: e.target.value })} data-testid="janazah-prayer-leader" />
-            <SecretHint value={w.prayerLeader} />
+            <GuardedInput id={`${uid}-leader`} value={w.prayerLeader} maxLength={200} onSave={(v) => save({ prayerLeader: v })} testId="janazah-prayer-leader" />
           </div>
         )}
         <p className="mt-2 rounded-lg bg-warning/5 border border-warning/30 px-3 py-2 text-sm" role="note" data-testid="janazah-prayer-place-note">

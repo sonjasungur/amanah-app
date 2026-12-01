@@ -12,7 +12,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { RelatedKnowledge } from "@/components/islamic-knowledge/related-knowledge";
 import { AssetsReference, CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
-import { profileAssetHints } from "@/lib/vorsorge/estate";
+import { donationSummary, profileAssetHints } from "@/lib/vorsorge/estate";
 
 /** D-13: the profile answers stay the person's own; differences to the asset overview are only pointed out. */
 function ProfileAssetHints() {
@@ -98,7 +98,10 @@ function InheritanceHints() {
 }
 
 function ConversationPoints() {
-  const points = inheritanceConversationPoints(useAmanahStore((s) => s.inheritanceProfile));
+  const profile = useAmanahStore((s) => s.inheritanceProfile);
+  const sadaqaJariya = useAmanahStore((s) => s.sadaqaJariya);
+  const donations = useAmanahStore((s) => s.donations);
+  const points = inheritanceConversationPoints(profile, { hasSadaqaWishes: donationSummary({ sadaqaJariya, donations }).length > 0 });
   return (
     <Card className="mt-6" data-testid="inheritance-conversation-points">
       <CardTitle className="text-base">Fragen für dein Gespräch</CardTitle>

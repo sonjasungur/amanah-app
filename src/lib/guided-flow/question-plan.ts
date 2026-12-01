@@ -167,7 +167,9 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     id: "gf-janazah-burial",
     moduleId: "janazah",
     fieldPath: "janazahWishes.islamicBurialDesired",
-    questionText: "Ist dir eine islamische Bestattung wichtig — ja oder nein?",
+    // Fable N10: same as the form – a confirmation, not a yes/no choice.
+    questionText: "Möchtest du festhalten, dass du eine Bestattung nach islamischen Regeln wünschst? Antworte mit „ja“ oder überspringe die Frage.",
+    confirmationOnly: true,
     helpText: "Zur Orientierung für Angehörige. Detailfragen mit Imam/Gelehrten besprechen.",
     sensitivity: "medium",
     expectedAnswerType: "boolean",

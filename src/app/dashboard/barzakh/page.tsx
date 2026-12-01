@@ -1,7 +1,7 @@
 "use client";
 
 import { ModulePage } from "@/components/modules/module-page";
-import { CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
+import { CentralLegacyTexts, DonationsReference, NotifyReference, ObligationsReference, SingleLegacyText } from "@/components/vorsorge/estate-summary";
 import { barzakhFields } from "@/lib/modules/fields";
 
 /** AP22 D-14/D-16: debts, Amanah and Sadaqa Jariya are read from their central places, not asked again. */
@@ -17,7 +17,9 @@ export default function BarzakhPage() {
         <div className="mb-6 space-y-4" data-testid="barzakh-central-references">
           <ObligationsReference title="Schulden und Amanah, die deine Familie klären soll" />
           <DonationsReference />
+          <NotifyReference />
           <CentralLegacyTexts sections={["barzakhPlan"]} testId="barzakh-central-legacy" />
+          <SingleLegacyText section="barzakhPlan" field="peopleToContact" label="Barzakh: Kontaktpersonen" movedTo={{ label: "Janazah-Wünsche, Benachrichtigung", href: "/dashboard/janazah?schritt=1" }} testId="barzakh-contacts-legacy" />
         </div>
       }
     />

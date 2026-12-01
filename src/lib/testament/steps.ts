@@ -68,7 +68,8 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "missingRelative", part: "islamicModel", field: "missingRelative", question: "Gilt ein naher Angehöriger als verschollen, oder ist sein Aufenthalt seit langer Zeit unbekannt?", type: "choice", options: YES_NO_UNSURE },
   { id: "otherSpecialCircumstances", part: "islamicModel", field: "otherSpecialCircumstances", question: "Gibt es sonst besondere Umstände, die das Erbe betreffen könnten?", help: "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist. Du musst nichts erklären – ein „Ja“ genügt, damit der Fall fachlich geklärt wird.", type: "choice", options: YES_NO_UNSURE },
   { id: "wishes", part: "personalWishes", field: "wishes", question: "Was ist dir für deinen Nachlass persönlich wichtig?", help: "Zum Beispiel bestimmte Gegenstände für bestimmte Personen.", type: "textarea" },
-  { id: "charity", part: "personalWishes", field: "charitableWishes", question: "Möchtest du etwas für wohltätige Zwecke bestimmen?", type: "textarea" },
+  // Fable N9 / D-16: Sadaqa Jariya wishes are entered centrally and shown in this step; here only additional notes for the talk.
+  { id: "charity", part: "personalWishes", field: "charitableWishes", question: "Möchtest du für das Gespräch zusätzlich etwas zu wohltätigen Zwecken festhalten?", help: "Deine Sadaqa-Jariya-Wünsche stehen an einem Ort und werden hier angezeigt. Hier nur, was der Anwalt oder Notar zusätzlich wissen sollte.", type: "textarea" },
   { id: "bequests", part: "personalWishes", field: "bequests", question: "Möchtest du bestimmten Personen oder Einrichtungen etwas zukommen lassen?", help: "Nur als Wunsch für das Gespräch. Damit wird nichts vermacht. Ob und wie es sich umsetzen lässt, klären Anwalt oder Notar.", type: "bequests" },
   { id: "executorWish", part: "personalWishes", field: "executorWish", question: "Wünschst du dir jemanden, der die Abwicklung deines Nachlasses übernimmt (Testamentsvollstreckung)?", help: "Nur als Frage für das Gespräch. Eingesetzt wird damit niemand.", type: "choice", options: YES_NO_UNSURE },
   { id: "executorPerson", part: "personalWishes", field: "executorPerson", question: "Wen wünschst du dir dafür?", type: "text" },
@@ -108,6 +109,21 @@ export function stepIndexAfter(prep: TestamentPreparation, fromId: string, offse
   // The step itself is no longer shown: continue with the first shown step after it.
   const nextShown = relevant.findIndex((s) => order.indexOf(s.id) > from);
   return nextShown >= 0 ? nextShown : relevant.length;
+}
+
+const SCHOOLS = ["hanafi", "maliki", "shafii", "hanbali"];
+
+/**
+ * Fable N8: the legal school is asked once. A school from the Janazah wishes is used here, unless the
+ * preparation already holds a different school: then nothing is chosen silently, the contradiction is shown.
+ */
+export function schoolState(prep: TestamentPreparation, janazahSchool: string): { known?: string; conflict?: string } {
+  const own = prep.islamicModel.preferredSchool;
+  const fromJanazah = SCHOOLS.includes(janazahSchool) ? janazahSchool : "";
+  if (fromJanazah && SCHOOLS.includes(own) && own !== fromJanazah) {
+    return { conflict: "Widerspruch: In den Janazah-Wünschen und in der Vorbereitung ist eine andere Rechtsschule angegeben. Bitte prüfe beide Angaben." };
+  }
+  return fromJanazah ? { known: fromJanazah } : {};
 }
 
 /** Facts from other areas that decide whether a step is asked (Fable N8: legal school asked once). */

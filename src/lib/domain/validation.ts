@@ -199,10 +199,11 @@ export const INHERITANCE_POINTS_NOTICE =
   "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
 
 /** Neutral questions for the conversation. Facts only: never reads the free text, never gives a verdict. */
-export function inheritanceConversationPoints(profile: InheritanceProfile): string[] {
+export function inheritanceConversationPoints(profile: InheritanceProfile, central: { hasSadaqaWishes?: boolean } = {}): string[] {
   const points: string[] = [];
   if (profile.desiredWasiyyah.trim()) points.push("Du hast Notizen zur Waṣiyya festgehalten: Wie lassen sie sich religiös und rechtlich einordnen?");
-  if (profile.desiredSadaqaJariya.trim()) points.push("Du hast Notizen zur Sadaqa Jariya festgehalten: Was davon lässt sich aus dem Nachlass umsetzen?");
+  // Fable N10: Sadaqa Jariya is entered centrally; the old profile note still counts.
+  if (central.hasSadaqaWishes || profile.desiredSadaqaJariya.trim()) points.push("Du hast Notizen zur Sadaqa Jariya festgehalten: Was davon lässt sich aus dem Nachlass umsetzen?");
   if (profile.stepchildren) points.push("Du hast Stiefkinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
   if (profile.fosterChildren) points.push("Du hast Pflegekinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
   if (profile.nonMuslimRelatives) points.push("Du hast nicht-muslimische Angehörige angegeben: Was gilt für sie?");

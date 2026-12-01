@@ -6,6 +6,7 @@ import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { ASSET_GROUPS, assetCountsByKind, assetKindLabel, debtTitle, donationSummary, legacyDebtTexts, legacyDonationTexts, openObligations, receivables } from "@/lib/vorsorge/estate";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
+import { janazahNotifyRows } from "@/lib/vorsorge/janazah-wishes";
 
 type LegacySection = "janazahWishes" | "barzakhPlan" | "inheritanceProfile";
 
@@ -119,6 +120,50 @@ export function CentralLegacyTexts({ sections, testId = "central-legacy" }: { se
         const current = useAmanahStore.getState()[section];
         store.updateField(section, { ...current, [key]: "" } as never);
       }}
+    />
+  );
+}
+
+/** Fable N9 / D-08: who should be informed, read from the Janazah wishes (one place), with a link. */
+export function NotifyReference({ testId = "notify-reference" }: { testId?: string }) {
+  const store = useAmanahStore();
+  const rows = janazahNotifyRows({ janazahWishes: store.janazahWishes, familyMembers: store.familyMembers }).filter((r): r is [string, string] => r[1] !== null);
+  return (
+    <section className="rounded-xl border border-border p-4" data-testid={testId}>
+      <h3 className="font-semibold text-sm">Wer informiert werden soll</h3>
+      {rows.length ? (
+        <dl className="mt-2 text-sm space-y-1">
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt className="inline font-medium">{label}: </dt>
+              <dd className="inline">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-1 text-sm text-muted">Noch niemand ausgewählt.</p>
+      )}
+      <p className="mt-2 text-sm">
+        Eingetragen wird an einem Ort:{" "}
+        <Link href="/dashboard/janazah?schritt=1" className="underline text-primary">
+          Janazah-Wünsche, Benachrichtigung
+        </Link>
+        .
+      </p>
+    </section>
+  );
+}
+
+/** Fable N9: an old free text of one field, shown as "Früher eingetragen" with the place it belongs to now. */
+export function SingleLegacyText({ section, field, label, movedTo, testId }: { section: "barzakhPlan" | "sadaqaJariya"; field: string; label: string; movedTo: { label: string; href: string }; testId: string }) {
+  const store = useAmanahStore();
+  const value = String((store[section] as unknown as Record<string, unknown>)[field] ?? "").trim();
+  if (!value) return null;
+  return (
+    <LegacyEntries
+      items={[{ id: `${section}.${field}`, label, value, movedTo }]}
+      testId={testId}
+      onDelete={() => store.updateField(section, { ...useAmanahStore.getState()[section], [field]: "" } as never)}
     />
   );
 }

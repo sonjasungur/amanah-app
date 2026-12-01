@@ -497,6 +497,8 @@ export interface SadaqaJariyaPlan {
   monthlyAmount: string;
   oneTimeAmount: string;
   personToVerify: string;
+  /** Fable N9 / D-07: the person from "Familie & Kontakte"; personToVerify keeps the name as text. */
+  personToVerifyId?: string;
   gemeinsam1Link: string;
 }
 

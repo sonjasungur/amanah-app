@@ -255,6 +255,7 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
             fields={section.fields}
             values={flatValues}
             onChange={handleChange}
+            guardSecrets
           />
           {section.editor === "personal" && <StepEditor editor="personal" />}
         </Card>

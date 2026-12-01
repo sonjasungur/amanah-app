@@ -100,3 +100,20 @@ test("EA-18.3: without preview no letter templates are offered", async ({ page }
   const rules = await page.request.get("/api/vorsorge/regeln");
   expect(await rules.json()).toEqual({ preview: false });
 });
+
+test("Fable N2/M3/N9: secrets are not saved; estate print switch; central people and verifier", async ({ page }) => {
+  await seed(page);
+  await page.goto("/dashboard/ghusl-kafan");
+  await page.waitForLoadState("networkidle");
+  await expect(async () => {
+    await page.getByTestId("ghusl-notes").fill("PIN 123456");
+    await expect(page.getByTestId("guarded-text-error").first()).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  expect((await stored(page)).ghuslKafan?.wishes?.ghuslNotes ?? "").not.toContain("123456");
+  await page.goto("/dashboard/janazah?schritt=5");
+  await expect(page.getByTestId("janazah-estate-print-input")).not.toBeChecked();
+  await page.goto("/dashboard/barzakh");
+  await expect(page.getByTestId("notify-reference")).toBeVisible();
+  await page.goto("/dashboard/sadaqa-jariya");
+  await expect(page.getByTestId("sadaqa-verifier")).toBeVisible();
+});

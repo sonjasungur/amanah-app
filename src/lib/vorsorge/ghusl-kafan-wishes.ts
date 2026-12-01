@@ -117,6 +117,19 @@ const LEGACY_GHUSL: readonly { key: keyof GhuslKafanWishes; label: string }[] = 
   { key: "spouseNote", label: "Ehepartner-Hinweis" },
 ];
 
+/**
+ * Fable N11: deleting a shown old text clears every former place that holds the same text (the list
+ * shows it once), so it does not reappear from the second place.
+ */
+export function clearLegacyGhuslText(data: Pick<AmanahOrdnerData, "janazahWishes" | "ghuslKafan">, value: string): Pick<AmanahOrdnerData, "janazahWishes" | "ghuslKafan"> {
+  const same = (v: unknown) => text(v).trim().toLowerCase() === value.trim().toLowerCase();
+  const janazahWishes = { ...data.janazahWishes };
+  const ghuslKafan = { ...data.ghuslKafan };
+  for (const { key } of LEGACY_JANAZAH) if (same(janazahWishes[key])) (janazahWishes as Record<string, unknown>)[key] = "";
+  for (const { key } of LEGACY_GHUSL) if (same(ghuslKafan[key])) (ghuslKafan as Record<string, unknown>)[key] = "";
+  return { janazahWishes, ghuslKafan };
+}
+
 /** Old free texts on Ghusl and Kafan that still hold something, from both former places (D-20, D-21). */
 export function legacyGhuslKafanEntries(data: Pick<AmanahOrdnerData, "janazahWishes" | "ghuslKafan">): LegacyEntry[] {
   const fromJanazah = LEGACY_JANAZAH.flatMap(({ key, label }) => {

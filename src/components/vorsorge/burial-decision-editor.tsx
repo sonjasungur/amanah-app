@@ -9,7 +9,7 @@ import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 import {
   ALTERNATIVE_KIND_LABELS,
   BURIAL_KIND_LABELS,
-  CRITERIA_LABELS,
+  CRITERIA_OFFERED,
   FAMILY_GRAVE_LABELS,
   MUSLIM_GRAVEYARD_LABELS,
   NOT_CARRIED_OUT,
@@ -25,8 +25,8 @@ import {
 } from "@/lib/vorsorge/burial-decision";
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
 import { LegacyEntries } from "@/components/vorsorge/legacy-entries";
-import { SecretHint } from "@/components/vorsorge/secret-hint";
-import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { GuardedInput, GuardedTextarea } from "@/components/vorsorge/guarded-text";
+import { Label, Select } from "@/components/ui/input";
 import { ResearchHelp } from "@/components/vorsorge/research-help";
 
 function CountrySelect({ value, other, onChange, testId }: { value?: string; other?: string; onChange: (country: string, other: string) => void; testId: string }) {
@@ -45,7 +45,7 @@ function CountrySelect({ value, other, onChange, testId }: { value?: string; oth
       {value === "other" && (
         <div>
           <Label htmlFor={`${id}-other`}>Welches Land?</Label>
-          <Input id={`${id}-other`} value={other ?? ""} maxLength={100} onChange={(e) => onChange("other", e.target.value)} data-testid={`${testId}-other`} />
+          <GuardedInput id={`${id}-other`} value={other ?? ""} maxLength={100} onSave={(v) => onChange("other", v)} testId={`${testId}-other`} />
         </div>
       )}
     </div>
@@ -230,13 +230,13 @@ export function BurialDecisionEditor() {
         </div>
       )}
 
-      <CheckboxChoice legend="Was ist dir bei der Entscheidung wichtig?" options={CRITERIA_LABELS} value={d.criteria} onChange={(criteria) => save({ criteria })} testId="burial-criteria" />
+      <CheckboxChoice legend="Was ist dir bei der Entscheidung wichtig?" options={CRITERIA_OFFERED} value={d.criteria.filter((c) => c !== "muslim_graveyard") as (keyof typeof CRITERIA_OFFERED)[]} onChange={(criteria) => save({ criteria: [...criteria, ...d.criteria.filter((c) => c === "muslim_graveyard")] })} testId="burial-criteria" />
 
       <RadioChoice legend="Muslimisches Grabfeld" help={<ResearchHelp helpKey="janazah.muslimGraveyard" label="Muslimisches Grabfeld" />} options={MUSLIM_GRAVEYARD_LABELS} value={d.muslimGraveyard} onChange={(muslimGraveyard) => save({ muslimGraveyard })} testId="burial-graveyard" />
 
       <div>
         <Label htmlFor={`${uid}-cemetery`}>Gewünschter Friedhof (optional)</Label>
-        <Input id={`${uid}-cemetery`} value={j.preferredCemetery} onChange={(e) => setJanazah({ preferredCemetery: e.target.value })} placeholder={cemeteryHint ? `z. B. Friedhof in ${cemeteryHint}` : undefined} data-testid="burial-cemetery" />
+        <GuardedInput id={`${uid}-cemetery`} value={j.preferredCemetery} onSave={(v) => setJanazah({ preferredCemetery: v })} placeholder={cemeteryHint ? `z. B. Friedhof in ${cemeteryHint}` : undefined} testId="burial-cemetery" />
       </div>
 
       <div>
@@ -244,18 +244,17 @@ export function BurialDecisionEditor() {
         {(d.familyGraveStatus === "exists" || j.familyGrave.trim()) && (
           <div className="mt-2 ml-8">
             <Label htmlFor={`${uid}-grave`}>Wo ist das Familiengrab?</Label>
-            <Input id={`${uid}-grave`} value={j.familyGrave} onChange={(e) => setJanazah({ familyGrave: e.target.value })} data-testid="burial-family-grave-place" />
+            <GuardedInput id={`${uid}-grave`} value={j.familyGrave} onSave={(v) => setJanazah({ familyGrave: v })} testId="burial-family-grave-place" />
           </div>
         )}
       </div>
 
       <div>
         <Label htmlFor={`${uid}-notes`}>Zusätzliche Hinweise</Label>
-        <Textarea id={`${uid}-notes`} value={d.notes} maxLength={NOTES_MAX} onChange={(e) => save({ notes: e.target.value })} data-testid="burial-notes" />
+        <GuardedTextarea id={`${uid}-notes`} value={d.notes} maxLength={NOTES_MAX} onSave={(v) => save({ notes: v })} testId="burial-notes" />
         <p className="text-xs text-muted mt-1">
           {d.notes.length} von {NOTES_MAX} Zeichen
         </p>
-        <SecretHint value={d.notes} />
       </div>
 
       <div className="space-y-3" data-testid="burial-checklists">

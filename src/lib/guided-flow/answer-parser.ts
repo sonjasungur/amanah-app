@@ -64,6 +64,10 @@ function ruleBasedParse(
 
   if (expectedAnswerType === "boolean") {
     const b = parseBoolean(trimmed);
+    if (b === false && question.confirmationOnly) {
+      clarifications.push("Dann bleibt diese Angabe offen. Du kannst sie später im Formular bestätigen.");
+      return { updates, clarifications };
+    }
     if (b !== null) {
       updates.push({
         fieldPath,

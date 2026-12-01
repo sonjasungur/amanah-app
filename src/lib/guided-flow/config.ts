@@ -39,7 +39,7 @@ export const ALLOWED_FIELD_PATHS = new Set([
   "janazahWishes.islamicBurialDesired",
   "janazahWishes.culturalExclusions",
   "janazahWishes.trustedContact",
-  "burialPreference.familyNote",
+  // Fable N10: burialPreference.familyNote is an old field (shown as "früher eingetragen"); no new writes.
   DEBTS_APPEND_PATH,
   "barzakhPlan.messageToFamily",
   "familyMessage.familyLetter",
