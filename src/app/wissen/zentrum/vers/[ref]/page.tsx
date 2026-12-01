@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { quranAttribution } from "@/components/knowledge/zentrum/article-view";
-import { ENTRY_ARTICLE, FULL_ARTICLES, HADITH_COLLECTION_LABELS, SOURCE_LEVEL_LABELS, getFullArticle, type FullArticle, type Paragraph, type QuranSource } from "@/modules/islamic-knowledge/full-articles";
+import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
+import { HADITH_COLLECTION_LABELS, SOURCE_LEVEL_LABELS, getFullArticle, type FullArticle, type Paragraph, type QuranSource } from "@/modules/islamic-knowledge/full-articles";
 import { getRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { MixedText, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -38,10 +39,11 @@ function explaining(a: FullArticle, quranRef: string, tafsirRef: string): { kind
 }
 
 /** Every article quoting this verse; the one with the full Arabic text and an Ibn Kaṯīr summary first. */
-function articlesWithVerse(surah: number, ayah: number): { article: FullArticle; verse: QuranSource }[] {
+function articlesWithVerse(surah: number, ayah: number, preview: boolean): { article: FullArticle; verse: QuranSource }[] {
   const ref = `Q${surah}:${ayah}`;
-  // The entry page quotes verses too; its verse links must lead somewhere.
-  const found = [...FULL_ARTICLES, ...(ENTRY_ARTICLE ? [ENTRY_ARTICLE] : [])].flatMap((a) => {
+  // The entry page quotes verses too; its verse links must lead somewhere. Outside the preview only released articles.
+  const entry = visibleEntryArticle(preview);
+  const found = [...visibleCentreArticles(preview), ...(entry ? [entry] : [])].flatMap((a) => {
     const verse = a.sources.quran.find((q) => q.ref === ref);
     return verse ? [{ article: a, verse }] : [];
   });
@@ -55,14 +57,15 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 export default async function VerseSamplePage({ params }: { params: Promise<{ ref: string }> }) {
-  if (!isKnowledgePreviewEnabled()) notFound();
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
   const { ref } = await params;
   const m = /^(\d{1,3})-(\d{1,3})$/.exec(ref);
   if (!m) notFound();
   const surah = Number(m[1]);
   const ayah = Number(m[2]);
   const sample = SAMPLES[ref];
-  const quoting = articlesWithVerse(surah, ayah);
+  const quoting = articlesWithVerse(surah, ayah, preview);
   const sampleArticle = sample ? getFullArticle(sample.article) : undefined;
   const main = sampleArticle ? quoting.find((x) => x.article.id === sampleArticle.id) : quoting[0];
   if (!main) notFound();

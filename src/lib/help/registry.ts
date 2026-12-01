@@ -4,6 +4,9 @@ import { HELP_TOPICS } from "@/lib/content/help-topics";
 import { getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import janazahResearch from "./content/hilfetexte-janazah.json";
 import krankheitResearch from "./content/hilfetexte-krankheit.json";
+import sourceCheck from "./content/korrekturen-quellenpruefung-20261201.json";
+import { isActiveWithhold } from "@/modules/islamic-knowledge/full-articles/withheld";
+import { isEditoriallyReleased, isReleased } from "@/modules/islamic-knowledge/full-articles/release";
 import { HELP_FIELD_IDS, HELP_FIELD_INFO, type HelpArea, type HelpFieldId } from "./field-ids";
 import type { FieldHelpEntry, FieldHelpId, FieldHelpReview, FieldHelpSource, FieldHelpView, LegacyFieldHelpId } from "./types";
 import { ALL_FIELD_HELP_IDS, FIELD_HELP_IDS } from "./types";
@@ -230,15 +233,81 @@ function loadResearch(): Record<HelpFieldId, FieldHelpEntry> {
   return out;
 }
 
-const RESEARCH_ENTRIES = loadResearch();
+// ---------------------------------------------------------------------------------------------------------------
+// Opus source check (owner decision 01.12.2026, KORREKTURLISTE.md): corrections and withheld parts
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Version of the help texts after the source check; a release names exactly this version. */
+export const HELP_TEXT_VERSION = "qp-20261201";
+
+type TextPart = "begriff" | "vorgabe" | "auffassungen" | "spielraum" | "entscheidung" | "fachauskunft" | "hinweis";
+interface Overlay {
+  replace?: Record<string, { old: string; new: string; opusIds: string[] }>;
+  withheld?: { teil: string; until: string | null; opusIds: string[] }[];
+  withheldParts?: { teil: string; text: string; until: string | null; opusIds: string[] }[];
+  quellenAdd?: { text: string; href?: string }[];
+  quellenWithheld?: { text: string; until?: string | null }[];
+  status?: Record<string, string>;
+}
+const OVERLAY = sourceCheck as unknown as { felder: Record<string, Overlay>; alt: Record<string, Overlay> };
+
+/**
+ * Applies the corrections of the source check and removes what it withheld. The research files stay verbatim; this
+ * overlay (lib/help/content/korrekturen-quellenpruefung-20261201.json) records every change with its Opus ids.
+ * A correction applies only while the stored text still equals `old`. Withheld parts stay withheld unless the owner
+ * question they wait for is resolved (RESOLVED_OWNER_QUESTIONS in full-articles/withheld.ts).
+ */
+export function applySourceCheck(entry: FieldHelpEntry, overlay: Overlay | undefined): FieldHelpEntry {
+  if (!overlay) return { ...entry, version: HELP_TEXT_VERSION };
+  const e: FieldHelpEntry = { ...entry, quellen: [...entry.quellen], zurueckgestellt: [] };
+  const parts = e as unknown as Record<TextPart, string | undefined>;
+  for (const [teil, r] of Object.entries(overlay.replace ?? {})) {
+    if (parts[teil as TextPart] === r.old) parts[teil as TextPart] = r.new;
+  }
+  for (const w of overlay.withheldParts ?? []) {
+    const text = parts[w.teil as TextPart];
+    if (text && isActiveWithhold(w.until)) {
+      parts[w.teil as TextPart] = text.split(w.text).join("").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").trim() || undefined;
+      e.zurueckgestellt!.push({ teil: w.teil, until: w.until ?? null, partial: true });
+    }
+  }
+  for (const w of overlay.withheld ?? []) {
+    if (!isActiveWithhold(w.until)) continue;
+    if (w.teil === "begriff") e.begriff = "";
+    else parts[w.teil as TextPart] = undefined;
+    e.zurueckgestellt!.push({ teil: w.teil, until: w.until ?? null, partial: false });
+  }
+  const dropped = new Set((overlay.quellenWithheld ?? []).filter((q) => isActiveWithhold(q.until)).map((q) => q.text));
+  e.quellen = [...e.quellen.filter((q) => !dropped.has(q.text)), ...(overlay.quellenAdd ?? []).map((q) => ({ text: q.text, ...(q.href ? { href: q.href } : {}) }))];
+  e.version = HELP_TEXT_VERSION;
+  return e;
+}
+
+const RESEARCH_ENTRIES = Object.fromEntries(
+  Object.entries(loadResearch()).map(([id, entry]) => [id, applySourceCheck(entry, OVERLAY.felder[id])]),
+) as Record<HelpFieldId, FieldHelpEntry>;
+const LEGACY = Object.fromEntries(
+  Object.entries(LEGACY_ENTRIES).map(([id, entry]) => [id, applySourceCheck(entry, OVERLAY.alt[id])]),
+) as Record<LegacyFieldHelpId, FieldHelpEntry>;
+
+/** The entry's article, if the reader can open it: with the preview or once the article is editorially released. */
+export function availableArticlesFor(entry: FieldHelpEntry, preview: boolean): ReadonlySet<string> {
+  const article = entry.artikelSlug ? getCentreArticle(entry.artikelSlug) : undefined;
+  return new Set(article && (preview || isEditoriallyReleased(article)) ? [article.id] : []);
+}
+
+/** True when the owner released this help text in this version after both checks (release list). */
+export function isHelpReleased(entry: FieldHelpEntry): boolean {
+  return isReleased("hilfetext", entry.id, entry.version ?? "");
+}
 
 export function getFieldHelp(id: FieldHelpId): FieldHelpEntry {
-  return (LEGACY_ENTRIES as Record<string, FieldHelpEntry>)[id] ?? RESEARCH_ENTRIES[id as HelpFieldId];
+  return (LEGACY as Record<string, FieldHelpEntry>)[id] ?? RESEARCH_ENTRIES[id as HelpFieldId];
 }
 
 /** The three older entries (Welle 2 Teil A). */
 export function allFieldHelp(): FieldHelpEntry[] {
-  return FIELD_HELP_IDS.map((id) => LEGACY_ENTRIES[id]);
+  return FIELD_HELP_IDS.map((id) => LEGACY[id]);
 }
 
 /** The 32 researched entries, in the order of HELP_FIELD_IDS. */
@@ -257,7 +326,8 @@ export function allFieldHelpEntries(): FieldHelpEntry[] {
  * The article link only when the article is reachable.
  */
 export function toFieldHelpView(entry: FieldHelpEntry, options: { preview: boolean; availableArticles: ReadonlySet<string> }): FieldHelpView {
-  const full = entry.pruefstatus === "geprueft" || options.preview;
+  // Owner decision 01.12.2026: a specialist review, the editorial release after the source checks, or the preview.
+  const full = entry.pruefstatus === "geprueft" || isHelpReleased(entry) || options.preview;
   const artikelHref = entry.artikelSlug && options.availableArticles.has(entry.artikelSlug) ? `/wissen/zentrum/artikel/${entry.artikelSlug}` : undefined;
   const show = (part: "begriff" | "entscheidung") => full || entry.unkritisch.includes(part);
   return {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { searchCentre } from "@/modules/islamic-knowledge/full-articles/centre";
+import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
 import { RUBRICS } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { MixedText } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -17,10 +18,13 @@ export const metadata = { title: "Suche im Wissenszentrum (Vorschau) — Wasiyya
 const EXAMPLES = ["Ghusl", "Drittel", "Schulden", "4:11", "Buḫārī", "Pflichtteil", "Trauer"];
 
 export default async function CentreSearchPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
-  if (!isKnowledgePreviewEnabled()) notFound();
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
   const raw = (await searchParams).q;
   const query = (typeof raw === "string" ? raw : "").trim().slice(0, 120);
-  const hits = query ? searchCentre(query) : [];
+  // Only what the reader may open: in the preview every article, otherwise the released ones (and the entry page).
+  const searchable = [...visibleCentreArticles(preview), ...(visibleEntryArticle(preview) ? [visibleEntryArticle(preview)!] : [])];
+  const hits = query ? searchCentre(query, searchable) : [];
   return (
     <div className="wz min-h-screen" data-testid="centre-search">
       <PreviewNote />

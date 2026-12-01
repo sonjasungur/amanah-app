@@ -66,6 +66,10 @@ export interface FieldHelpEntry {
   pruefstatus: FieldHelpReview;
   /** Where the text comes from (file), so it can be traced and replaced. */
   herkunft: string;
+  /** Version after the source check; an editorial release names exactly this version. */
+  version?: string;
+  /** Parts the source check withheld (never delivered); `until` names the owner question they wait for. */
+  zurueckgestellt?: { teil: string; until: string | null; partial: boolean }[];
 }
 
 /** What the browser gets. Without review and outside the preview, only the parts in `unkritisch` are sent. */

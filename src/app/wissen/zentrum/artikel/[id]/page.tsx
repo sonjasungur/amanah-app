@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { getCentreArticle, getRubric, relatedFatwaAnswers } from "@/modules/islamic-knowledge/full-articles/rubrics";
+import { getRubric, relatedFatwaAnswers } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { centreReviewState, relatedTopics } from "@/modules/islamic-knowledge/full-articles/centre";
+import { isCentreOpen, visibleCentreArticle, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
 import { ArrowLeft } from "lucide-react";
 import { ArticleBody, OpenQuestions, SourceList, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -13,13 +14,16 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
 
 export default async function CentreArticlePage({ params }: { params: Promise<{ id: string }> }) {
-  if (!isKnowledgePreviewEnabled()) notFound();
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
   const { id } = await params;
-  const article = getCentreArticle(id);
+  // Owner decision 01.12.2026: outside the preview only an editorially released article, in its public form.
+  const article = visibleCentreArticle(id, preview);
   if (!article) notFound();
   const rubric = article.rubric ? getRubric(article.rubric) : undefined;
-  const fatwas = relatedFatwaAnswers(article.id);
-  const related = relatedTopics(article);
+  const visible = new Set(visibleCentreArticles(preview).map((a) => a.id));
+  const fatwas = relatedFatwaAnswers(article.id).filter((f) => visible.has(f.articleId));
+  const related = relatedTopics(article).filter((r) => visible.has(r.id));
   // EA-05.6/C5: contested statements are marked as unreviewed until the article is reviewed as a whole.
   const reviewed = centreReviewState(article).stage === "geprueft";
   return (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, Feather, Landmark, Scale, ScrollText, Users } from "lucide-react";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { ENTRY_ARTICLE } from "@/modules/islamic-knowledge/full-articles";
+import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
 import { RUBRICS, articlesInRubric, getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { ArticleBody, MixedText, OpenQuestions, SourceList } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -56,8 +56,10 @@ function SectionTitle({ id, eyebrow, title, text }: { id: string; eyebrow: strin
 }
 
 export default function KnowledgeCentrePage() {
-  if (!isKnowledgePreviewEnabled()) notFound();
-  const entry = ENTRY_ARTICLE;
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
+  const entry = visibleEntryArticle(preview);
+  const visibleIds = new Set(visibleCentreArticles(preview).map((a) => a.id));
   // The existing short answer of the entry article: its first paragraph opens the page, the rest stays in the full answer.
   const answer = entry?.sections.find((s) => s.key === "einleitung")?.paragraphs[0]?.text ?? "";
   // Phones show the first two sentences at once and the rest on request, so the first topic stays in view.
@@ -142,7 +144,7 @@ export default function KnowledgeCentrePage() {
                   <span className="min-w-0">
                     <span className="block font-semibold text-[1.0625rem] text-[var(--wz-green)]">{r.title}</span>
                     <span className="block mt-1 text-[0.9375rem] leading-snug text-[var(--wz-muted)]">{r.description}</span>
-                    <span className="block mt-2 text-sm font-semibold text-[var(--wz-gold-text)]">{articlesInRubric(r.nr).length} Beiträge</span>
+                    <span className="block mt-2 text-sm font-semibold text-[var(--wz-gold-text)]">{articlesInRubric(r.nr).filter((a) => visibleIds.has(a.id)).length} Beiträge</span>
                   </span>
                 </Link>
               );
@@ -184,7 +186,7 @@ export default function KnowledgeCentrePage() {
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {t.articleIds.slice(0, 2).map((id) => {
-                        const a = getCentreArticle(id);
+                        const a = visibleIds.has(id) ? getCentreArticle(id) : undefined;
                         return a ? (
                           <Link key={id} href={`/wissen/zentrum/artikel/${id}`} className="wz-text-link">
                             {a.readerQuestion ?? a.title}

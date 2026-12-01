@@ -3,15 +3,15 @@ import { getFieldHelp } from "@/lib/help/registry";
 import { isFieldHelpId } from "@/lib/help/types";
 import { getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { successorForLegacy } from "@/modules/islamic-knowledge/legacy-overview";
+import { isEditoriallyReleased } from "@/modules/islamic-knowledge/full-articles/release";
 
 /**
  * AP22 EA-05.8: the knowledge-centre article that fits a form field or a topic, for links from the planning forms.
  * Server only (reads the drafts); client code uses /api/help/link/[id] or the component
  * components/help/knowledge-link.tsx.
  *
- * A link is given only where the reader can open the article. Centre articles open only with the preview switch
- * (staging behind its password, local development); none has a publishing path yet (isFullArticlePublishable is
- * always false), so without the preview there is no link at all. A publishing step must extend the check here.
+ * A link is given only where the reader can open the article: with the preview switch (staging behind its password,
+ * local development) or for an article the owner released after the source checks (full-articles/release.ts).
  */
 
 /** Dashboard modules (lib/modules/config.ts ids) and the article that explains the topic. */
@@ -53,6 +53,7 @@ export function knowledgeLinkFor(fieldOrTopicId: string, options: { preview?: bo
   const articleId = knowledgeArticleIdFor(fieldOrTopicId);
   const article = articleId ? getCentreArticle(articleId) : undefined;
   if (!article) return null;
-  if (!(options.preview ?? isKnowledgePreviewEnabled())) return null;
+  // Owner decision 01.12.2026: outside the preview only an editorially released article (it opens there too).
+  if (!(options.preview ?? isKnowledgePreviewEnabled()) && !isEditoriallyReleased(article)) return null;
   return { href: `/wissen/zentrum/artikel/${article.id}`, title: article.readerQuestion ?? article.title, articleId: article.id };
 }

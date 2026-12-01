@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { FULL_ARTICLES } from "@/modules/islamic-knowledge/full-articles";
+import { isCentreOpen, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
 import { RUBRICS, articlesInRubric, getCentreArticle, getRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { ArticleLink, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -12,13 +12,16 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
 
 export default async function RubricPage({ params }: { params: Promise<{ nr: string }> }) {
-  if (!isKnowledgePreviewEnabled()) notFound();
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
   const { nr } = await params;
   const rubric = getRubric(Number(nr));
   if (!rubric) notFound();
-  const articles = articlesInRubric(rubric.nr);
+  const visible = visibleCentreArticles(preview);
+  const visibleIds = new Set(visible.map((a) => a.id));
+  const articles = articlesInRubric(rubric.nr).filter((a) => visibleIds.has(a.id));
   // Rubric 6: the questions of every FAQ, grouped by topic, each linking to its answer and sources.
-  const faq = rubric.nr === 6 ? FULL_ARTICLES.flatMap((a) => (a.faq ?? []).map((f) => ({ ...f, articleId: a.id }))) : [];
+  const faq = rubric.nr === 6 ? visible.flatMap((a) => (a.faq ?? []).map((f) => ({ ...f, articleId: a.id }))) : [];
   const topics = [...new Set(faq.map((f) => f.topic))];
   return (
     <div className="wz min-h-screen" data-testid="knowledge-rubric">

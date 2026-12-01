@@ -134,7 +134,8 @@ export function QuranCard({ q }: { q: QuranSource }) {
  */
 function grading(h: HadithSource): string {
   if (h.collection === "bukhari" || h.collection === "muslim") return `überliefert in ${HADITH_COLLECTION_LABELS[h.collection]} (ṣaḥīḥ)`;
-  const grades = (h.grading ?? []).map((g) => `${g.by}: ${g.grade}`).join(" · ");
+  // K-Q1 (H2): scholar, and where known the work and place of the grading.
+  const grades = (h.grading ?? []).map((g) => `${g.by}${g.work ? ` (${g.work}${g.locator ? `, ${g.locator}` : ""})` : ""}: ${g.grade}`).join(" · ");
   return grades ? `${grades} (Angaben laut Hadith-Spiegel, nicht gegen eine Druckausgabe geprüft)` : "keine Echtheitsbewertung erfasst";
 }
 
@@ -169,7 +170,9 @@ export function HadithCard({ h }: { h: HadithSource }) {
         <p>{withoutMarker(h.summary)}</p>
       </div>
       <p className="text-sm text-[var(--wz-muted)] border-t border-[var(--wz-line)] pt-3" data-testid="hadith-meta">
-        {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number} · Erzähler: {h.narrator} · Einstufung: {grading(h)} ·{" "}
+        {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number}
+        {h.numbering ? ` (${h.numbering})` : ""}
+        {h.locator ? ` · ${h.locator}` : ""} · Erzähler: {h.narrator} · Einstufung: {grading(h)} ·{" "}
         <a href={h.sunnahComUrl} className="wz-text-link" rel="noreferrer">
           sunnah.com
         </a>
@@ -203,6 +206,10 @@ export function FatwaCard({ f }: { f: FatwaSource }) {
   return (
     <div className="wz-card rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 !border-l-[var(--wz-gold)]" data-testid="fatwa-card">
       <BlockLabel>{f.type === "fatwa" ? "Fatwa" : "Gelehrtenaussage"}: {f.author}</BlockLabel>
+      {/* K-Q3 (owner 01.12.2026): a view is only ever reported as explicitly attributed, never as consensus. */}
+      <p className="text-sm font-semibold text-[var(--wz-ink)]" data-testid="fatwa-attribution">
+        {f.attribution ?? `Auffassung von ${f.author}`}
+      </p>
       <p>
         <span className="font-semibold">Ursprüngliche Frage: </span>
         {f.question}
