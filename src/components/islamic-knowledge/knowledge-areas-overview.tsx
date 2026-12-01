@@ -31,7 +31,7 @@ export function KnowledgeAreasOverview({ areaIds }: { areaIds?: KnowledgeAreaId[
               </ul>
             ) : (
               <p className="text-sm text-muted">
-                {total} Themen in Vorbereitung. Artikel erscheinen erst nach Quellen- und Gelehrtenprüfung
+                {total} Themen in Vorbereitung. Artikel erscheinen erst nach redaktioneller Quellenprüfung
                 {area.legalReviewRequired ? " sowie juristischer Fachprüfung" : ""}.
               </p>
             )}

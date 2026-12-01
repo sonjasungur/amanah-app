@@ -1,6 +1,7 @@
-import { createHash } from "node:crypto";
-import releaseList from "@/lib/release/islamische-inhalte.json";
 import type { FullArticle } from "./index";
+import { FACHGEBIETE, RELEASE_ENTRIES, activeEntry, contentHash, isReleased, type Fachgebiet, type ReleaseEntry } from "@/lib/release/release-list";
+
+export { RELEASE_ENTRIES, contentHash, isReleased, type ReleaseEntry, type ReleaseKind } from "@/lib/release/release-list";
 
 /**
  * Owner decision 01.12.2026, hardened after the independent check (PRUEFUNG-FABLE-QUELLEN-1.md, H2).
@@ -20,24 +21,6 @@ import type { FullArticle } from "./index";
  * "rechenbeispiele", every statement on CALCULATION_BLOCKLIST (Opus/Fable, any paragraph kind) and every text that
  * works out shares in money (pattern), whatever its kind.
  */
-export type ReleaseKind = "artikel" | "hilfetext" | "seite";
-export interface ReleaseEntry {
-  id: string;
-  art: ReleaseKind;
-  version: string | number;
-  /** Content hash of what is delivered; a release for other content is void. */
-  hash?: string | null;
-  /** Released statements of an article with their own content hash. */
-  teile?: Record<string, string> | null;
-  pruefung: "ausstehend" | "redaktionell_quellengeprueft";
-  opusBericht: string | null;
-  fableBericht: string | null;
-  datum: string | null;
-  aktiv: boolean;
-}
-
-export const RELEASE_ENTRIES: readonly ReleaseEntry[] = (releaseList as unknown as { inhalte: ReleaseEntry[] }).inhalte;
-
 export const BLOCKED_SUBTOPICS: ReadonlySet<string> = new Set(["rechenbeispiele"]);
 /**
  * Coordination decision 01.12.2026 (source check v3, M8): the general comparison Islam/BGB is legal content for the
@@ -73,10 +56,6 @@ export function isCalculationStatement(articleId: string, text: string): boolean
   return CALCULATION_BLOCKLIST.some((b) => b.articleId === articleId && text.startsWith(b.start)) || CALCULATION_PATTERN.test(text);
 }
 
-export function contentHash(value: unknown): string {
-  return createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 32);
-}
-
 /** Every deliverable statement of an article (already without withheld statements), with its id. */
 export function statementsOf(a: FullArticle): { id: string; value: unknown }[] {
   const out: { id: string; value: unknown }[] = [];
@@ -93,36 +72,25 @@ export function articleContentHash(a: FullArticle): string {
   return contentHash({ id: a.id, version: a.version, title: a.title, statements: statementsOf(a) });
 }
 
-function activeEntry(art: ReleaseKind, id: string, version: string | number, entries: readonly ReleaseEntry[]): ReleaseEntry | undefined {
-  const r = entries.find((x) => x.art === art && x.id === id);
-  const ok =
-    r &&
-    r.aktiv === true &&
-    r.pruefung === "redaktionell_quellengeprueft" &&
-    String(r.version) === String(version) &&
-    r.opusBericht?.trim() &&
-    r.fableBericht?.trim() &&
-    r.datum?.trim();
-  return ok ? r : undefined;
-}
-
-/** True only for an active entry for exactly this version and content, after both checks, with both reports named. */
-export function isReleased(art: ReleaseKind, id: string, version: string | number, hash: string, entries: readonly ReleaseEntry[] = RELEASE_ENTRIES): boolean {
-  const r = activeEntry(art, id, version, entries);
-  return Boolean(r && r.hash === hash);
-}
-
-export function isEditoriallyReleased(a: FullArticle, entries: readonly ReleaseEntry[] = RELEASE_ENTRIES): boolean {
+export function isEditoriallyReleased(
+  a: FullArticle,
+  entries: readonly ReleaseEntry[] = RELEASE_ENTRIES,
+  areas: Readonly<Record<Fachgebiet, boolean>> = FACHGEBIETE,
+): boolean {
   if (BLOCKED_ARTICLES.has(a.id) || a.subtopicIds.some((s) => BLOCKED_SUBTOPICS.has(s))) return false;
-  return isReleased("artikel", a.id, a.version, articleContentHash(a), entries);
+  return isReleased("artikel", a.id, a.version, articleContentHash(a), entries, areas);
 }
 
 /**
  * The public form of a released article: only statements the release names with an unchanged hash, never a
  * calculation, never the editors' open questions. Without a valid release: nothing.
  */
-export function publicArticle(a: FullArticle, entries: readonly ReleaseEntry[] = RELEASE_ENTRIES): FullArticle {
-  const r = isEditoriallyReleased(a, entries) ? activeEntry("artikel", a.id, a.version, entries) : undefined;
+export function publicArticle(
+  a: FullArticle,
+  entries: readonly ReleaseEntry[] = RELEASE_ENTRIES,
+  areas: Readonly<Record<Fachgebiet, boolean>> = FACHGEBIETE,
+): FullArticle {
+  const r = isEditoriallyReleased(a, entries, areas) ? activeEntry("artikel", a.id, a.version, entries) : undefined;
   const teile = r?.teile ?? {};
   const byId = new Map(statementsOf(a).map((s) => [s.id, s.value]));
   const released = (id: string) => byId.has(id) && teile[id] === contentHash(byId.get(id));

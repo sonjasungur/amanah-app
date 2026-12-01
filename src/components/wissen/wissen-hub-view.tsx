@@ -119,7 +119,7 @@ export function WissenHubView({ topics, publishedArticles, plannedTopics, areasO
         <div className="max-w-6xl mx-auto px-4 py-10 md:py-14">
           <PageHeader
             title="Islamisches Wissen"
-            description="Erbe, Tod, Janazah und Vorsorge — dauerhaft kostenlos, ohne Konto und ohne Werbung. Veröffentlicht wird nur, was Quellen- und Gelehrtenprüfung durchlaufen hat."
+            description="Erbe, Tod, Janazah und Vorsorge — dauerhaft kostenlos, ohne Konto und ohne Werbung. Veröffentlicht wird nur, was die redaktionelle Quellenprüfung durchlaufen hat."
           />
           <div className="relative max-w-2xl" role="search">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={22} aria-hidden />
@@ -200,7 +200,7 @@ export function WissenHubView({ topics, publishedArticles, plannedTopics, areasO
                 {filtered.length + islamicResults.length === 0 && (
                   <p className="text-center text-muted py-8 text-body" data-testid="knowledge-search-empty">
                     {preparedTopics.length > 0
-                      ? "Dazu gibt es noch keinen veröffentlichten Artikel. Wir veröffentlichen erst nach fachlicher Prüfung."
+                      ? "Dazu gibt es noch keinen veröffentlichten Artikel. Wir veröffentlichen erst nach redaktioneller Quellenprüfung."
                       : "Kein Thema gefunden — Suche anpassen."}
                   </p>
                 )}

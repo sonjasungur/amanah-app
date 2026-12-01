@@ -485,32 +485,33 @@ describe("Opus source check (owner decision 01.12.2026): corrections, withheld s
   });
 
   it("release logic (Fable H2): active + checked + same version + same content hash + both reports; per statement", () => {
+    const ALL = { religion: true, medizin: true, recht: true };
     const a = FULL_ARTICLES.find((x) => x.id === "p25-c-ghusl-kafan")!;
     const statements = statementsOf(a);
     const teile = Object.fromEntries(statements.slice(0, 3).map((x) => [x.id, contentHash(x.value)]));
     const entry = { id: a.id, art: "artikel" as const, version: a.version, hash: articleContentHash(a), teile, pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o.md", fableBericht: "f.md", datum: "2026-12-02", aktiv: true };
-    expect(isEditoriallyReleased(a, [entry])).toBe(true);
-    expect(isEditoriallyReleased(a, [{ ...entry, aktiv: false }])).toBe(false);
-    expect(isEditoriallyReleased(a, [{ ...entry, version: a.version - 1 }])).toBe(false);
-    expect(isEditoriallyReleased(a, [{ ...entry, fableBericht: null }])).toBe(false);
-    expect(isEditoriallyReleased(a, [{ ...entry, pruefung: "ausstehend" }])).toBe(false);
+    expect(isEditoriallyReleased(a, [entry], ALL)).toBe(true);
+    expect(isEditoriallyReleased(a, [{ ...entry, aktiv: false }], ALL)).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, version: a.version - 1 }], ALL)).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, fableBericht: null }], ALL)).toBe(false);
+    expect(isEditoriallyReleased(a, [{ ...entry, pruefung: "ausstehend" }], ALL)).toBe(false);
     // Bound to the content: the same version with changed text is no longer released.
     const changed = { ...a, summary: a.summary + " (geändert)" };
-    expect(isEditoriallyReleased(changed, [entry])).toBe(false);
+    expect(isEditoriallyReleased(changed, [entry], ALL)).toBe(false);
     // Only the statements the release names are delivered; default is nothing.
-    const pub = publicArticle(a, [entry]);
+    const pub = publicArticle(a, [entry], ALL);
     const delivered = statementsOf(pub).map((x) => x.id);
     for (const id of delivered) expect(Object.keys(teile), id).toContain(id.startsWith("p:") ? id : id);
     expect(publicArticle(a, [{ ...entry, teile: {} }]).sections).toEqual([]);
     expect(publicArticle(a, []).sections).toEqual([]);
     // Inheritance calculation never public, whatever the kind and even when listed.
     const calc = FULL_ARTICLES.find((x) => x.subtopicIds.includes("rechenbeispiele"))!;
-    expect(isEditoriallyReleased(calc, [{ ...entry, id: calc.id, version: calc.version, hash: articleContentHash(calc) }])).toBe(false);
+    expect(isEditoriallyReleased(calc, [{ ...entry, id: calc.id, version: calc.version, hash: articleContentHash(calc) }], ALL)).toBe(false);
     expect(isCalculationStatement("p27-a-gesetzliche-erbfolge", "Islamische Anteile: Ehefrau 1/8 = 30.000 Euro (4:12)")).toBe(true);
     expect(isCalculationStatement("x", "Erbe: 3/24 + 16/24 + 4/24")).toBe(true);
     const erbfolge = FULL_ARTICLES.find((x) => x.id === "p27-a-gesetzliche-erbfolge")!;
     const allTeile = Object.fromEntries(statementsOf(erbfolge).map((x) => [x.id, contentHash(x.value)]));
-    const pubAll = publicArticle(erbfolge, [{ ...entry, id: erbfolge.id, version: erbfolge.version, hash: articleContentHash(erbfolge), teile: allTeile }]);
+    const pubAll = publicArticle(erbfolge, [{ ...entry, id: erbfolge.id, version: erbfolge.version, hash: articleContentHash(erbfolge), teile: allTeile }], ALL);
     for (const p of pubAll.sections.flatMap((s) => s.paragraphs)) expect(isCalculationStatement(erbfolge.id, p.text), p.text.slice(0, 60)).toBe(false);
     // Outside the preview nothing is visible while nothing is released.
     expect(visibleCentreArticles(false)).toEqual([]);
@@ -567,6 +568,43 @@ describe("Opus source check: older stock withheld, release check in validate-rel
     // A released copy of a withheld catalog entry is still not delivered.
     const released = { ...KNOWLEDGE_CATALOG.find((x) => x.id === "ik-kultur-traueressen")!, status: "PUBLISHED" as const };
     expect(getPublishedArticles([released]).length).toBe(0);
+  });
+
+  it("8-H2: a text with medical or legal parts is released only when every subject area is released", async () => {
+    const { isReleased: rel, FACHGEBIETE } = await import("@/lib/release/release-list");
+    expect(FACHGEBIETE).toEqual({ religion: false, medizin: false, recht: false });
+    const e = { id: "medicalWishes.ventilation", art: "hilfetext" as const, version: "v", hash: "h", fachgebiete: ["religion", "medizin", "recht"] as ("religion" | "medizin" | "recht")[], pruefung: "redaktionell_quellengeprueft" as const, opusBericht: "o", fableBericht: "f", datum: "2026-12-02", aktiv: true };
+    expect(rel("hilfetext", e.id, "v", "h", [e], { religion: true, medizin: false, recht: false })).toBe(false);
+    expect(rel("hilfetext", e.id, "v", "h", [e], { religion: true, medizin: true, recht: false })).toBe(false);
+    expect(rel("hilfetext", e.id, "v", "h", [e], { religion: true, medizin: true, recht: true })).toBe(true);
+    // The release list marks the subject areas of every help text from its own areas.
+    const list = (await import("@/lib/release/islamische-inhalte.json")).default as unknown as { inhalte: { id: string; art: string; fachgebiete: string[] }[] };
+    const krankheit = list.inhalte.filter((r) => r.art === "hilfetext" && (r.fachgebiete.includes("medizin") || r.fachgebiete.includes("recht")) && r.id.startsWith("medicalWishes"));
+    expect(krankheit.length).toBeGreaterThanOrEqual(12);
+    for (const id of HELP_FIELD_IDS) {
+      const r = list.inhalte.find((x) => x.id === id)!;
+      const areas = getFieldHelp(id).bereiche.map((b) => ({ islamisch: "religion", medizinisch: "medizin", rechtlich: "recht" })[b]);
+      expect([...r.fachgebiete].sort(), id).toEqual([...areas].sort());
+    }
+    const src = readFileSync("scripts/validate-release.mjs", "utf8");
+    expect(src).toContain('const AREA_ENTRY = { religion: "religion-redaktionell", medizin: "medizin", recht: "recht" }');
+  });
+
+  it("1-M2: the old \"?\" help in the client bundle explains no religious term", async () => {
+    const { HELP_TOPICS } = await import("@/lib/content/help-topics");
+    for (const id of ["ghusl", "kafan", "janazah-gebet", "wasiyya", "sadaqa-jariya"] as const) {
+      expect(HELP_TOPICS[id].meaning, id).toMatch(/^Hier geht es um/);
+      expect(HELP_TOPICS[id].meaning, id).toContain("nach der redaktionellen Quellenprüfung");
+    }
+    expect(JSON.stringify(HELP_TOPICS)).not.toMatch(/Buḫārī|rituelle|Leichentuch, in das|bezeichnet das islamische/);
+  });
+
+  it("4-M1: /akuter-todesfall shows only neutral first steps until its detail steps are released", async () => {
+    previewOff();
+    const { default: Page } = await import("@/app/akuter-todesfall/page");
+    const text = render(Page()).container.textContent ?? "";
+    for (const t of ["Arzt rufen", "Engste Angehörige informieren", "Bestatter oder Moschee kontaktieren"]) expect(text).toContain(t);
+    for (const t of ["Ghusl und Kafan ansprechen", "Janazah-Gebet vorbereiten", "Friedhofsgenehmigung", "Bestattungsgenehmigung"]) expect(text).not.toContain(t);
   });
 
   it("validate-release refuses an active Islamic release without the owner's entry religion-redaktionell", () => {

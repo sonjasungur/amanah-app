@@ -117,8 +117,24 @@ if (mode === "public-release") {
 // Agents prepare src/lib/release/islamische-inhalte.json with aktiv=false; any active entry needs both reports and
 // the owner's documented entry "religion-redaktionell" in docs/release/freigaben.json. Checked in every mode.
 {
-  const { inhalte } = JSON.parse(read("src/lib/release/islamische-inhalte.json"));
+  const { inhalte, fachgebiete = {} } = JSON.parse(read("src/lib/release/islamische-inhalte.json"));
   const active = inhalte.filter((r) => r.aktiv === true);
+  // Fable 8-H2: subject-area release. Each area switched on in the list needs the owner's documented entry, and each
+  // active entry needs every area it touches switched on (medicine and law are never covered by the religious release).
+  const AREA_ENTRY = { religion: "religion-redaktionell", medizin: "medizin", recht: "recht" };
+  const { freigaben: allFreigaben } = JSON.parse(read("docs/release/freigaben.json"));
+  const documented = (id) => {
+    const f = allFreigaben.find((x) => x.id === id);
+    return f?.status === "freigegeben" && f.pruefer?.trim() && f.datum?.trim() && f.dokument?.trim();
+  };
+  for (const [area, on] of Object.entries(fachgebiete)) {
+    if (on === true && !documented(AREA_ENTRY[area])) fail(`Fachgebiet ${area} in islamische-inhalte.json freigegeben, aber Eintrag ${AREA_ENTRY[area]} in docs/release/freigaben.json fehlt`);
+  }
+  for (const r of active) {
+    for (const area of r.fachgebiete?.length ? r.fachgebiete : ["religion"]) {
+      if (fachgebiete[area] !== true) fail(`${r.art} ${r.id}: Fachgebiet ${area} nicht freigegeben`);
+    }
+  }
   for (const r of active) {
     if (r.pruefung !== "redaktionell_quellengeprueft" || !r.opusBericht?.trim() || !r.fableBericht?.trim() || !r.datum?.trim() || !r.hash?.trim()) {
       fail(`Islamische Inhaltsfreigabe unvollständig: ${r.art} ${r.id} (Prüfung, Opus-/Fable-Bericht, Datum, Inhalts-Hash)`);

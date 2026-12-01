@@ -38,7 +38,8 @@ const HERKUNFT = "lib/knowledge/ghusl-kafan.ts (gk-ghusl), lib/knowledge/sources
 const LEGACY_ENTRIES: Record<LegacyFieldHelpId, FieldHelpEntry> = {
   "ghusl-waschung": {
     id: "ghusl-waschung",
-    begriff: HELP_TOPICS.ghusl.meaning,
+    // Source check 01.12.2026 (hilfe-alt:ghusl-waschung:begriff); server only since the "?" help left the client bundle.
+    begriff: "Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).",
     vorgabe: `${GHUSL_GUIDANCE} ${fiqhSource.translationDe ?? ""}`.trim(),
     auffassungen: fiqhSource.note,
     entscheidung: HELP_TOPICS.ghusl.enter,

@@ -1,10 +1,19 @@
 {
-  "_hinweis": "Redaktionelle Quellenfreigabe islamischer Inhalte nach Owner-Entscheidung vom 01.12.2026 (ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md). Agenten bereiten Einträge vor; nur der Owner setzt pruefung=redaktionell_quellengeprueft nach bestandener Opus- und Fable-Prüfung, trägt fableBericht und datum ein und setzt aktiv=true. Eine Freigabe gilt nur für genau diese Version. Erbrechner/Erbvergleich (19a–19e), Unterthema rechenbeispiele und Absätze der Art beispiel bleiben unabhängig davon gesperrt. Liegt in src/, weil docs/ nicht Teil des Server-Images ist. Fable H2 (01.12.2026): Eine Freigabe ist an den Inhalts-Hash gebunden (hash = articleContentHash bzw. helpContentHash) und je Aussage an teile {Aussagen-id: Hash}; nur dort genannte Aussagen werden ausgeliefert.",
+  "_hinweis": "Redaktionelle Quellenfreigabe islamischer Inhalte nach Owner-Entscheidung vom 01.12.2026 (ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md). Agenten bereiten Einträge vor; nur der Owner setzt pruefung=redaktionell_quellengeprueft nach bestandener Opus- und Fable-Prüfung, trägt fableBericht und datum ein und setzt aktiv=true. Eine Freigabe gilt nur für genau diese Version. Erbrechner/Erbvergleich (19a–19e), Unterthema rechenbeispiele und Absätze der Art beispiel bleiben unabhängig davon gesperrt. Liegt in src/, weil docs/ nicht Teil des Server-Images ist. Fable H2 (01.12.2026): Eine Freigabe ist an den Inhalts-Hash gebunden (hash = articleContentHash bzw. helpContentHash) und je Aussage an teile {Aussagen-id: Hash}; nur dort genannte Aussagen werden ausgeliefert. 8-H2 (Fable 01.12.2026): fachgebiete je Eintrag; ausgeliefert wird nur, wenn jedes genannte Fachgebiet oben unter fachgebiete freigegeben ist (Owner; Gegenstück in docs/release/freigaben.json: religion-redaktionell, medizin, recht).",
+  "fachgebiete": {
+    "religion": false,
+    "medizin": false,
+    "recht": false
+  },
   "inhalte": [
     {
       "id": "p25-a-erbverse",
       "art": "artikel",
       "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -17,6 +26,10 @@
       "id": "p25-a-grundlagen",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -29,6 +42,10 @@
       "id": "p25-a-missverstaendnisse-rechtsschulen",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -41,6 +58,10 @@
       "id": "p25-a-schulden",
       "art": "artikel",
       "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -53,6 +74,10 @@
       "id": "p25-b-begleitung-sterbender",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -65,6 +90,9 @@
       "id": "p25-b-geduld-trauer-beileid",
       "art": "artikel",
       "version": 4,
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -77,6 +105,10 @@
       "id": "p25-b-krankheit-tod",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -89,6 +121,10 @@
       "id": "p25-b-nach-dem-tod",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -101,6 +137,10 @@
       "id": "p25-c-angehoerige",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -113,6 +153,10 @@
       "id": "p25-c-beisetzung-friedhof",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -125,6 +169,10 @@
       "id": "p25-c-ghusl-kafan",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -137,6 +185,9 @@
       "id": "p25-c-salat-al-janaza",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -149,6 +200,10 @@
       "id": "p25-c-vorbereitung",
       "art": "artikel",
       "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -161,6 +216,10 @@
       "id": "p26-c-faq",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -173,6 +232,10 @@
       "id": "p26-e-bestattungsrecht",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -185,6 +248,10 @@
       "id": "p25-d-persoenliche-wuensche",
       "art": "artikel",
       "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -197,6 +264,10 @@
       "id": "p25-d-schulden-amana",
       "art": "artikel",
       "version": 3,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -209,6 +280,10 @@
       "id": "p25-d-testament-wasiyya",
       "art": "artikel",
       "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -221,6 +296,10 @@
       "id": "p25-d-verantwortung-kinder",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -233,6 +312,10 @@
       "id": "p25-e-anwalt-notar",
       "art": "artikel",
       "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -245,6 +328,10 @@
       "id": "p25-e-bestattung-deutschland",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -257,6 +344,10 @@
       "id": "p25-e-erbrecht-vergleich",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -269,6 +360,9 @@
       "id": "p25-f-barzakh",
       "art": "artikel",
       "version": 4,
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -281,6 +375,9 @@
       "id": "p25-f-bittgebete-verstorbene",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -293,6 +390,10 @@
       "id": "p25-f-rechenschaft",
       "art": "artikel",
       "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -305,6 +406,10 @@
       "id": "p25-f-sadaqa-jariya-wissen",
       "art": "artikel",
       "version": 3,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -317,6 +422,9 @@
       "id": "p27-b-quran-tod",
       "art": "artikel",
       "version": 7,
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -329,6 +437,10 @@
       "id": "p27-c-bestattungswuensche",
       "art": "artikel",
       "version": 8,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -341,6 +453,10 @@
       "id": "p27-a-vorsorge-dokumente",
       "art": "artikel",
       "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -353,6 +469,10 @@
       "id": "p27-a-gesetzliche-erbfolge",
       "art": "artikel",
       "version": 7,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -365,6 +485,10 @@
       "id": "p25-e-testament-form-international",
       "art": "artikel",
       "version": 7,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -377,6 +501,10 @@
       "id": "p25-a-wasiyya",
       "art": "artikel",
       "version": 8,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -389,6 +517,10 @@
       "id": "p27-f-fatwas",
       "art": "artikel",
       "version": 7,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -401,6 +533,10 @@
       "id": "p27-einstieg",
       "art": "artikel",
       "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "teile": null,
       "pruefung": "ausstehend",
@@ -413,6 +549,9 @@
       "id": "ghusl-waschung",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -424,6 +563,9 @@
       "id": "ghusl-anwesende",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -435,6 +577,9 @@
       "id": "ghusl-wuerde",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -446,6 +591,9 @@
       "id": "janazah.islamicBurialDesired",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -457,6 +605,10 @@
       "id": "janazah.noUnnecessaryDelay",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -468,6 +620,9 @@
       "id": "janazah.ghusl",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -479,6 +634,9 @@
       "id": "janazah.preferredGhuslPersons",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -490,6 +648,9 @@
       "id": "janazah.genderSpecificWishes",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -501,6 +662,9 @@
       "id": "ghuslKafan.whoMayBePresent",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -512,6 +676,9 @@
       "id": "ghuslKafan.dignityBoundaries",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -523,6 +690,9 @@
       "id": "ghuslKafan.familyFarewell",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -534,6 +704,9 @@
       "id": "janazah.kafan",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -545,6 +718,9 @@
       "id": "janazah.janazahPrayer",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -556,6 +732,9 @@
       "id": "janazah.preferredMosque",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -567,6 +746,9 @@
       "id": "janazah.peopleToNotify",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -578,6 +760,9 @@
       "id": "neu.rechtsschule",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -589,6 +774,9 @@
       "id": "neu.frauenTeilnahme",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -600,6 +788,9 @@
       "id": "neu.duaWunsch",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -611,6 +802,11 @@
       "id": "medicalWishes.medicalWishes",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -622,6 +818,11 @@
       "id": "medicalWishes.lifeSustainingGeneral",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -633,6 +834,11 @@
       "id": "medicalWishes.ventilation",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -644,6 +850,11 @@
       "id": "medicalWishes.artificialNutrition",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -655,6 +866,11 @@
       "id": "medicalWishes.resuscitation",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -666,6 +882,11 @@
       "id": "medicalWishes.painAndSedation",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -677,6 +898,11 @@
       "id": "medicalWishes.organDonation",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -688,6 +914,10 @@
       "id": "medicalWishes.religiousWishes",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -699,6 +929,9 @@
       "id": "medicalWishes.imamSeelsorge",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -710,6 +943,10 @@
       "id": "medicalWishes.dignityBoundaries",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -721,6 +958,9 @@
       "id": "medicalWishes.whoSpeaksToDoctors",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -732,6 +972,9 @@
       "id": "medicalWishes.documentLocation",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -743,6 +986,10 @@
       "id": "emergencyCard.hasPatientenverfuegung",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -754,6 +1001,9 @@
       "id": "medicalWishes.placeOfDeath",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin"
+      ],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -765,6 +1015,7 @@
       "id": "medicalWishes.openQuestionsDoctor",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -776,6 +1027,7 @@
       "id": "medicalWishes.openQuestionsLawyer",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
@@ -787,9 +1039,25 @@
       "id": "medicalWishes.openQuestionsImam",
       "art": "hilfetext",
       "version": "qp-20261201",
+      "fachgebiete": [],
       "hash": null,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "akuter-todesfall-schritte",
+      "art": "seite",
+      "version": 1,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": null,
       "fableBericht": null,
       "datum": null,
       "aktiv": false

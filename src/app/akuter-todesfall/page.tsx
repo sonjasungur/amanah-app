@@ -3,21 +3,40 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { TopicFunctionLinks, TopicHero } from "@/components/marketing/topic-page";
 import { publicPageMetadata } from "@/lib/seo/public-pages";
+import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
+import { contentHash, isReleased } from "@/lib/release/release-list";
 
 export const metadata = publicPageMetadata("/akuter-todesfall");
 
-const steps = [
-  { num: 1, title: "Arzt / Totenschein", desc: "Hausarzt oder Notarzt kontaktieren. Totenschein ausstellen lassen." },
-  { num: 2, title: "Engste Angehörige informieren", desc: "Familie, Ehepartner, enge Verwandte sofort benachrichtigen." },
-  { num: 3, title: "Islamischen Bestatter oder Moschee kontaktieren", desc: "24/7 erreichbare islamische Bestatter oder die örtliche Moschee anrufen." },
-  { num: 4, title: "Ghusl und Kafan ansprechen", desc: "Bestatter oder Moschee fragen, wer das übernimmt und was zu tun ist." },
-  { num: 5, title: "Janazah-Gebet vorbereiten", desc: "Moschee kontaktieren für Salāt al-Janāzah. Zeit und Ort abstimmen." },
-  { num: 6, title: "Zeitpunkt der Bestattung klären", desc: "Mit Bestatter, Moschee und Friedhof abstimmen. Wünsche des Verstorbenen beachten." },
-  { num: 7, title: "Standesamt / Friedhof / Dokumente", desc: "Sterbeurkunde, Friedhofsgenehmigung, Bestattungsgenehmigung." },
-  { num: 8, title: "Schulden / Amanah / Familienwünsche prüfen", desc: "Offene Schulden, anvertraute Güter und dokumentierte Wünsche klären." },
+/**
+ * Fable check 01.12.2026 (4-M1): publicly only neutral first orientation. Steps with religious or legal detail need the
+ * editorial release (or the preview on staging); until then they are not delivered. Step 7 follows the research
+ * BESTATTUNG-UEBERFUEHRUNG-DOKUMENTE.md (no universal document list, EA-13.2).
+ */
+export const dynamic = "force-dynamic";
+
+const PUBLIC_STEPS = [
+  { title: "Arzt rufen", desc: "Hausarzt oder ärztlichen Bereitschaftsdienst (116 117) anrufen, im Notfall 112. Die Ärztin oder der Arzt stellt die Todesbescheinigung aus." },
+  { title: "Engste Angehörige informieren", desc: "Familie, Ehepartner und enge Verwandte benachrichtigen." },
+  { title: "Bestatter oder Moschee kontaktieren", desc: "Einen Bestatter, der islamische Bestattungen begleitet, oder die örtliche Moschee anrufen. Sie besprechen mit euch die nächsten Schritte." },
 ];
 
+const DETAIL_STEPS = [
+  { title: "Ghusl und Kafan ansprechen", desc: "Bestatter oder Moschee fragen, wer das übernimmt und was zu tun ist." },
+  { title: "Janazah-Gebet vorbereiten", desc: "Moschee kontaktieren für Salāt al-Janāzah. Zeit und Ort abstimmen." },
+  { title: "Zeitpunkt der Bestattung klären", desc: "Mit Bestatter, Moschee und Friedhof abstimmen. Wünsche des Verstorbenen beachten." },
+  {
+    title: "Standesamt und Unterlagen",
+    desc: "Die Sterbeurkunde stellt das Standesamt aus. Welche weiteren Unterlagen nötig sind, hängt vom Bundesland und vom Fall ab (zum Beispiel bei einer Überführung); das klärt der Bestatter mit euch.",
+  },
+  { title: "Schulden / Amanah / Familienwünsche prüfen", desc: "Offene Schulden, anvertraute Güter und dokumentierte Wünsche klären." },
+];
+
+/** The detail steps, bound to their wording: a release for other content is void. */
+const DETAILS_RELEASED = isReleased("seite", "akuter-todesfall-schritte", 1, contentHash(DETAIL_STEPS));
+
 export default function AkuterTodesfallPage() {
+  const steps = [...PUBLIC_STEPS, ...(isKnowledgePreviewEnabled() || DETAILS_RELEASED ? DETAIL_STEPS : [])].map((st, i) => ({ ...st, num: i + 1 }));
   return (
     <div>
       <TopicHero
@@ -38,6 +57,10 @@ export default function AkuterTodesfallPage() {
             </li>
           ))}
         </ol>
+        <p className="mt-4 text-sm text-muted" data-testid="akut-weitere-schritte">
+          Waschung, Leichentuch, Gebet, Unterlagen und Fristen besprechen Bestatter und Moschee mit euch; das hängt vom Bundesland und vom
+          Einzelfall ab.
+        </p>
 
         <TopicFunctionLinks
           title="Vorsorgen, damit die Familie später nichts suchen muss"
