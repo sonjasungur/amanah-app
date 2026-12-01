@@ -6,7 +6,13 @@ import { NextRequest } from "next/server";
 import {
   anchorMacOf,
   anchorOf,
+  backupTimeFromAnchor,
   checkAnchor,
+  checkFreshness,
+  confirmFreshness,
+  purgeDamagedCopies,
+  RESET_REQUIRED_HASH,
+  replayDeletions,
   openLedger,
   readLedgerConfig,
   recordDeletion,
@@ -158,6 +164,10 @@ describe("3. freshness / rollback protection", () => {
     const a = anchorOf(verifyLedger(c));
     expect(code(() => checkAnchor(c, { ...a, mac: null }))).toBe("anchor_unsigned");
     expect(code(() => checkAnchor(c, { ...a, seq: a.seq - 1, mac: anchorMacOf(c, a) }))).toBe("ledger_tampered");
+    // the signed time cannot be moved either
+    const mac = anchorMacOf(c, a, new Date("2026-12-01T10:00:00Z"));
+    const [kid, , sig] = mac.split(".");
+    expect(code(() => checkAnchor(c, { ...a, mac: `${kid}.${Date.parse("2026-12-01T12:00:00Z")}.${sig}` }))).toBe("ledger_tampered");
     expect(code(() => checkAnchor(c, { ...a, mac: anchorMacOf(c, a) }))).toBe("ok");
     expect(code(() => checkAnchor(c, null))).toBe("ok");
   });
@@ -189,6 +199,137 @@ describe("fail closed at start: missing, damaged, incomplete, stale ledger → s
     ["intact", () => undefined, "started"],
   ])("%s", async (_label, prepare, expected) => {
     expect(await startWith(prepare)).toBe(expected);
+  });
+});
+
+describe("NP-H2: the four cases of the follow-up review, fail closed", () => {
+  const HOUR = 3600_000;
+  it("1. server snapshot / restore of all volumes with an equally old database: a start after a long standstill needs the external comparison", () => {
+    const c = cfg();
+    const t0 = new Date("2026-12-01T03:00:00Z");
+    openLedger(c, null, t0);
+    recordDeletion(c, { kind: "account_deleted", userId: "user-1" }, t0);
+    snapshot("snap"); // everything as it was at 03:00 (snapshot)
+    recordDeletion(c, { kind: "account_deleted", userId: "user-2" }, new Date("2026-12-01T05:00:00Z"));
+    copyFileSync(headFile(), join(base, "external-head.json")); // the owner's copy, pulled at 05:00
+    restore("snap", ["l", "h", "m"]); // snapshot rolls back ledger, head AND watermark
+    const entries = verifyLedger(c); // formally valid
+    const later = new Date(Date.now() + 12 * HOUR); // restart half a day after the snapshot state
+    expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("freshness_unconfirmed");
+    // the external copy is newer: confirmation refused, the start stays refused
+    expect(code(() => confirmFreshness(c, join(base, "external-head.json"), later))).toBe("ledger_stale");
+    expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("freshness_unconfirmed");
+  });
+
+  it("1b. after a standstill the start goes ahead once an external copy that is not newer has been compared", () => {
+    const c = cfg();
+    const t0 = new Date("2026-12-01T03:00:00Z");
+    openLedger(c, null, t0);
+    recordDeletion(c, { kind: "account_deleted", userId: "user-1" }, t0);
+    copyFileSync(headFile(), join(base, "external-head.json"));
+    const entries = verifyLedger(c);
+    const later = new Date(Date.now() + 24 * HOUR);
+    expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("freshness_unconfirmed");
+    confirmFreshness(c, join(base, "external-head.json"), later);
+    expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("ok");
+  });
+
+  it("2. ledger and head deleted (database without anchor): the start never silently creates a new ledger", async () => {
+    const c = cfg({ AMANAH_DELETION_LEDGER_WATERMARK: "" });
+    openLedger(c);
+    recordDeletion(c, { kind: "account_deleted", userId: "user-1" });
+    unlinkSync(ledgerFile());
+    unlinkSync(headFile());
+    for (const [k, v] of Object.entries(env({ AMANAH_DELETION_LEDGER_WATERMARK: "" }))) vi.stubEnv(k, v as string);
+    const { enforceDeletionLedger } = await import("@/lib/server/deletion-gate");
+    await expect(enforceDeletionLedger()).rejects.toThrow("ledger_missing");
+  });
+
+  it("3. a backup older than the ledger covers: checked with the signed anchor time (Postgres path, see integration test)", () => {
+    const src = readFileSync("src/lib/server/deletion-gate.ts", "utf8");
+    expect(src).toContain('throw new LedgerError("backup_not_covered")');
+    expect(src).toContain('throw new LedgerError("anchor_missing")');
+  });
+
+  it("4. replay with a wrong backup time: the signed anchor decides, a time that does not fit is refused", () => {
+    const c = cfg();
+    threeDeletions(c);
+    const a = anchorOf(verifyLedger(c));
+    const at = new Date("2026-12-01T03:14:00Z");
+    const anchor = { ...a, mac: anchorMacOf(c, a, at) };
+    expect(backupTimeFromAnchor(anchor).toISOString()).toBe(at.toISOString());
+    expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-12-01T03:15:02Z")))).toBe("ok");
+    expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-12-05T03:15:00Z")))).toBe("backup_time_mismatch"); // renamed file
+    expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-11-01T03:15:00Z")))).toBe("backup_time_mismatch");
+    expect(code(() => backupTimeFromAnchor(null))).toBe("anchor_missing");
+  });
+
+  it("damaged copies from repairs are removed after the ledger retention", () => {
+    const c = cfg();
+    threeDeletions(c);
+    const old = Date.now() - 40 * 86400_000;
+    writeFileSync(join(base, "ledger", `deletions.jsonl.damaged-${old}`), "x");
+    writeFileSync(join(base, "ledger", `deletions.jsonl.damaged-${Date.now()}`), "x");
+    expect(purgeDamagedCopies(c)).toBe(1);
+  });
+});
+
+describe("NP-M3: password changes and sessions after a restore", () => {
+  function fakeDb(users: string[]) {
+    const calls: Array<[string, unknown[]]> = [];
+    return {
+      calls,
+      db: {
+        rows: async () => users.map((id) => ({ id })),
+        exec: async (sql: string, params: unknown[]) => {
+          calls.push([sql, params]);
+          return 1;
+        },
+      },
+    };
+  }
+
+  it("a password change newer than the restored database makes the old password unusable and ends its sessions", async () => {
+    const c = cfg();
+    openLedger(c, null, new Date("2026-12-01T01:00:00Z"));
+    recordDeletion(c, { kind: "credentials_changed", userId: "user-1" }, new Date("2026-12-01T05:00:00Z"));
+    const entries = verifyLedger(c);
+    const restored = { ...anchorOf(entries), seq: 1, mac: "" };
+    restored.mac = anchorMacOf(c, restored, new Date("2026-12-01T03:00:00Z")); // backup from 03:00
+    const { db, calls } = fakeDb(["user-1"]);
+    const r = await replayDeletions(db, c, entries, restored);
+    expect(r.credentials).toBe(1);
+    expect(calls.find(([sql]) => sql.startsWith("UPDATE users SET password_hash"))?.[1]).toEqual(["user-1", RESET_REQUIRED_HASH]);
+    expect(calls.some(([sql]) => sql === "DELETE FROM sessions WHERE user_id = $1")).toBe(true);
+  });
+
+  it("normal operation (anchor newer than the change): nothing is touched", async () => {
+    const c = cfg();
+    openLedger(c);
+    recordDeletion(c, { kind: "credentials_changed", userId: "user-1" });
+    const entries = verifyLedger(c);
+    const current = { ...anchorOf(entries), mac: anchorMacOf(c, anchorOf(entries), new Date(Date.now() + 1000)) };
+    const { db, calls } = fakeDb(["user-1"]);
+    const r = await replayDeletions(db, c, entries, current);
+    expect(r.credentials).toBe(0);
+    expect(r.sessions).toBe(0);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("a database behind the ledger heartbeat (restore): every session and unused link is removed", async () => {
+    const c = cfg();
+    threeDeletions(c);
+    const entries = verifyLedger(c);
+    const old = { ...anchorOf(entries), mac: anchorMacOf(c, anchorOf(entries), new Date(Date.now() - 24 * 3600_000)) };
+    const { db, calls } = fakeDb([]);
+    const r = await replayDeletions(db, c, entries, old);
+    expect(r.sessions).toBe(2);
+    expect(calls.map(([sql]) => sql)).toEqual(["DELETE FROM sessions", "DELETE FROM auth_tokens WHERE used_at IS NULL"]);
+  });
+
+  it("the ledger-wrapped repository records password changes", () => {
+    const src = readFileSync("src/lib/server/deletion-gate.ts", "utf8");
+    expect(src).toContain('wrapped.updatePassword = (userId, newPassword) => guarded([{ kind: "credentials_changed", userId }]');
   });
 });
 

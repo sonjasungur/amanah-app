@@ -59,7 +59,8 @@ function proof(dir: string, backup: string, dateEpoch: number): string {
 
 function retention(dir: string, env: Record<string, string> = {}, args: string[] = []) {
   return spawnSync("bash", [RETENTION, dir, ...args], {
-    env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), ...env } as unknown as NodeJS.ProcessEnv,
+    // exact-boundary tests run without reserve; the default reserve has its own test
+    env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), RETENTION_RESERVE_HOURS: "0", ...env } as unknown as NodeJS.ProcessEnv,
     encoding: "utf8",
   });
 }
@@ -207,6 +208,30 @@ describe("T-3 deploy/production/backup-retention.sh", () => {
     expect(readdirSync(dir)).toHaveLength(2);
   });
 
+  it("default reserve of one run interval: with 30 days nothing is ever older than 30 days (Fable NP-M1)", () => {
+    const at29 = nameFor(29 * D);
+    const below29 = nameFor(29 * D - 1);
+    const dir = backupDir([fresh, at29, below29]);
+    const env = { RETENTION_PROOFS: proof(dir, fresh, NOW - 60) } as Record<string, string>;
+    const r = spawnSync("bash", [RETENTION, dir], {
+      env: { PATH: process.env.PATH ?? "", TZ: "UTC", RETENTION_NOW: String(NOW), ...env } as unknown as NodeJS.ProcessEnv,
+      encoding: "utf8",
+    });
+    expect(r.status, r.stderr).toBe(0);
+    expect(readdirSync(dir).sort()).toEqual([fresh, below29].sort());
+    expect(retention(dir, { ...env, RETENTION_RESERVE_HOURS: "48" }).status).toBe(2);
+  });
+
+  it("an unknown time zone name is an error, not silently UTC (Fable N5)", () => {
+    const dir = backupDir([fresh, nameFor(40 * D)]);
+    for (const tz of ["Europe/Berlinn", "Mars/Olympus", "../etc/passwd"]) {
+      const r = retention(dir, { RETENTION_PROOFS: proof(dir, fresh, NOW - 60), RETENTION_TZ: tz });
+      expect(r.status, tz).toBe(2);
+      expect(r.stderr).toContain("no known time zone");
+    }
+    expect(readdirSync(dir)).toHaveLength(2);
+  });
+
   it("never removes the restore-proven backup, even with DAYS=1 (Fable M1)", () => {
     const proven = nameFor(D + 5 * 60); // yesterday's backup, restore-proven
     const today = nameFor(5 * 60); // tonight's backup, not yet proven
@@ -342,7 +367,9 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
     const { run, calls } = sandbox();
     const r = run();
     expect(r.status, r.stderr).toBe(0);
-    const seq = calls().map((c) => c.split(" ").slice(0, 3).join(" "));
+    // the check that the application is stopped runs first (docker ps), then the restore itself
+    expect(calls()[0]).toMatch(/^docker ps/);
+    const seq = calls().filter((c) => !c.startsWith("docker ps")).map((c) => c.split(" ").slice(0, 3).join(" "));
     const idx = (s: string) => seq.findIndex((c) => c.startsWith(s));
     expect(idx("node scripts/deletion-ledger.mjs lock")).toBe(0);
     expect(idx("node scripts/deletion-ledger.mjs verify")).toBeLessThan(idx("docker exec amanah-postgres"));
@@ -357,6 +384,14 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
     const { run, calls } = sandbox({ replayFails: true });
     expect(run().status).not.toBe(0);
     expect(calls().some((c) => c.includes("deletion-ledger.mjs unlock"))).toBe(false);
+  });
+
+  it("refuses while the application container is running (default name amanah-app, NP-H3)", () => {
+    const box = sandbox({ psName: "amanah-app" });
+    const r = box.run();
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("application container is running");
+    expect(box.calls().some((c) => c.includes("deletion-ledger.mjs lock"))).toBe(false);
   });
 
   it("refuses without the deletion ledger, before touching the database", () => {
@@ -450,6 +485,24 @@ describe("T-3 retention is monitored (Fable H2): deploy/production/check-retenti
     const r = base([fresh, nameFor(30 * D), "altbestand-klartext-20261103.tar.gz.age"], "date=x\nexit=0\n");
     expect(r.status).toBe(1);
     expect(r.stdout).toContain(`FAIL  1 Sicherung(en) 30 Tage oder aelter (aelteste: ${nameFor(30 * D)})`);
+  });
+
+  it("FAIL when the backup folder is missing (Fable NP-N1)", () => {
+    const b = scratch("t3-base-");
+    const r = spawnSync("bash", [CHECK], { env: { PATH: process.env.PATH ?? "", BASE: b } as unknown as NodeJS.ProcessEnv, encoding: "utf8" });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("FAIL  Backup-Ordner fehlt");
+  });
+
+  it("FAIL for own files with an invalid time stamp (they would never be deleted)", () => {
+    const r = base([fresh, "amanah_amanah_20261399_031500.sql.gz.age"], "date=x\nexit=0\n");
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("ungueltigem Zeitstempel");
+  });
+
+  it("prod-check.sh raises the alarm for deletion-ledger ALARM lines of the app", () => {
+    const prod = readFileSync(join(REPO, "deploy/production/prod-check.sh"), "utf8");
+    expect(prod).toContain("\\[deletion-ledger\\] ALARM");
   });
 
   it("is called by the cron check prod-check.sh and by check-backup-cron.sh", () => {
