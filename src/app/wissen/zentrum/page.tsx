@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, ChevronDown, Feather, Landmark, Scale, ScrollText
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
 import { RUBRICS, articlesInRubric, getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
-import { ArticleBody, MixedText, OpenQuestions, SourceList } from "@/components/knowledge/zentrum/article-view";
+import { ArticleBody, MixedText, SourceList } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
 import { CentreSearchForm } from "@/components/knowledge/zentrum/centre-ui";
 
@@ -217,7 +217,6 @@ export default function KnowledgeCentrePage() {
               <div className="mt-6 space-y-10 rounded-xl bg-white p-4 sm:p-6">
                 <ArticleBody article={entry} />
                 <SourceList article={entry} />
-                <OpenQuestions article={entry} />
               </div>
             </details>
           </section>

@@ -97,14 +97,27 @@ export function withoutWithheld(a: FullArticle): FullArticle {
     withoutRegulation: deliverText(t.withoutRegulation, wf[`topic.${i}.withoutRegulation`]) ?? t.withoutRegulation,
     nextStep: deliverText(t.nextStep, wf[`topic.${i}.nextStep`]) ?? t.nextStep,
   }));
+  // Source check v3: withheld source cards are never delivered, and no delivered text points to them.
+  const withheldRefs = new Set(
+    Object.values(a.sources).flatMap((list) => (list ?? []).filter((s) => isWithheld(s as WithheldMark)).map((s) => s.ref)),
+  );
+  const dropRefs = (refs?: string[]) => refs?.filter((r) => !withheldRefs.has(r));
+  for (const s of sections) for (const p of s.paragraphs) {
+    if (p.refs) p.refs = dropRefs(p.refs);
+    if (p.seeAlso) p.seeAlso = dropRefs(p.seeAlso);
+  }
+  for (const f of faq ?? []) f.refs = dropRefs(f.refs) ?? [];
   const cited = new Set([
     ...sections.flatMap((s) => s.paragraphs.flatMap((p) => [...(p.refs ?? []), ...(p.seeAlso ?? [])])),
     ...(faq ?? []).flatMap((f) => f.refs),
   ]);
+  const visibleSources = Object.fromEntries(
+    Object.entries(a.sources).map(([k, list]) => [k, (list ?? []).filter((s) => !withheldRefs.has(s.ref)).map((s) => stripMarks(s as WithheldMark & typeof s))]),
+  ) as FullArticle["sources"];
   const sources = {
-    ...a.sources,
-    hadith: a.sources.hadith.filter((h) => COLLECTIONS_WITHOUT_GRADING_NEED.has(h.collection) || cited.has(h.ref)),
-    ...(a.sources.fatwa ? { fatwa: a.sources.fatwa.filter((f) => cited.has(f.ref)) } : {}),
+    ...visibleSources,
+    hadith: visibleSources.hadith.filter((h) => COLLECTIONS_WITHOUT_GRADING_NEED.has(h.collection) || cited.has(h.ref)),
+    ...(visibleSources.fatwa ? { fatwa: visibleSources.fatwa.filter((f) => cited.has(f.ref)) } : {}),
   };
   return {
     ...a,
@@ -117,6 +130,8 @@ export function withoutWithheld(a: FullArticle): FullArticle {
     ...(faq ? { faq } : {}),
     ...(topics ? { topics } : {}),
     withheldFields: {},
+    // Source check v3 (319 open questions: ENTFERNEN): editorial questions are never delivered, not even in the preview.
+    openQuestions: [],
   };
 }
 

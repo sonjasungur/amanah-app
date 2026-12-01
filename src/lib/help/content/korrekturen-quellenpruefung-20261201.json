@@ -11,6 +11,14 @@
       "quellen": "Wieder belegte Handbuch- und IIFA-Quellen werden durch Entfernen aus quellenWithheld wieder angezeigt (Originaleintrag mit Shamela-/iifa-aifi-Link). Nicht im Original enthaltene Fundstellen stehen in quellenAdd. Originaleinträge mit ungültigem href (zwei URLs, „OpenITI …“) sind until null zurückgehalten und mit gleichem bzw. präziserem Text und einem Shamela-Link in quellenAdd neu eingetragen. Gestrichene Hadith-Quellen und nicht mehr zitierte Quellen: until null.",
       "statusV2": "B = BELEGT, K = KORRIGIEREN, Z = ZURÜCKSTELLEN (nur Opus-ids des Nachtrags)",
       "keineKQ1KQ3": "Nach dem Nachtrag hängt kein until mehr an K-Q1 oder K-Q3."
+    },
+    "nachtragV3": {
+      "stand": "2026-12-01",
+      "grundlage": "KORREKTURLISTE-NACHTRAG-FABLE1.md und KORREKTURLISTE-NACHTRAG-KQ4.md (Abschnitte hilfetexte-janazah.json, hilfetexte-krankheit.json) sowie aussagen.csv (Spalten urteil_v3, korrektur_v3, begruendung_v3); v3 ersetzt v1/v2 und den KQ1–KQ3-Nachtrag, wo abweichend. Vorläufige Koordinationsentscheidungen: Aussagen des Ständigen Komitees entfernt; Hadithe außerhalb Buḫārī/Muslim entfernt; IslamQA/islamweb nie als Beleg.",
+      "regeln": "v3 KORRIGIEREN: Wortlaut nach korrektur_v3 über replace (old = Originaltext der Recherche-JSON), Zurückstellung aufgehoben, Quelle mit Original-/offiziellem Link in quellenAdd. v3 ENTFERNEN: withheld bzw. withheldParts mit until null; Status „zurueckgestellt“ mit until null bedeutet ab v3 „entfernt, nicht veröffentlichen“. v3 BELEGT: nicht zurückgestellt. Quellenkorrekturen, die ein Feld der Recherche-JSON ändern (Zusammenfassung, „Sinngemäß“ → wörtlich), werden als Zurückhaltung des Originaleintrags (until null) plus Neueintrag in quellenAdd abgebildet. Qurʾān-Zitate nur wörtlich aus germanVerbatim (p26-/p27-articles.json).",
+      "statusV3": "B = BELEGT, K = KORRIGIEREN, E = ENTFERNEN (alle hilfe:- und hilfe-alt:-Zeilen mit v3-Urteil B/K/E, je Feld)",
+      "keineKQ": "Nach v3 hängt kein until mehr an einer K-Q-Frage (K-Q4 entschieden); alles, was v3 nicht zulässt, ist until null.",
+      "offen": "medicalWishes.lifeSustainingGeneral #1/#2 (Q5:32, Q4:29 ohne germanVerbatim); Muslim 963 Suffix/Link in janazah.janazahPrayer."
     }
   },
   "felder": {
@@ -18,7 +26,7 @@
       "replace": {
         "vorgabe": {
           "old": "Für einen verstorbenen Muslim sind Waschung, Einhüllen, Totengebet und Beisetzung Aufgabe der Gemeinschaft. Erfüllen es einige, ist die Pflicht für alle erfüllt.",
-          "new": "Ibn Kaṯīr schreibt zu Sure 9, Vers 84: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern verboten hat, ist eben dies gegenüber den Gläubigen eine der größten guten Taten; es wurde vorgeschrieben und bringt großen Lohn (Tafsīr Ibn Kaṯīr zu 9:84). Der Prophet ﷺ ordnete die Waschung seiner verstorbenen Tochter an (Buḫārī 1253).",
+          "new": "Ibn Kaṯīr schreibt zu Sure 9, Vers 84: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn. Der Prophet ﷺ ordnete die Waschung seiner verstorbenen Tochter an (Buḫārī 1253).",
           "opusIds": [
             "hilfe:janazah.islamicBurialDesired:islamischeVorgabe"
           ]
@@ -48,6 +56,14 @@
         {
           "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
           "href": "https://shamela.ws/book/21739/248"
+        },
+        {
+          "text": "Q 9:84 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Und bete niemals über jemandem von ihnen, der gestorben ist, und stehe nicht an seinem Grab! Sie verleugneten ja Allah und Seinen Gesandten, und sie starben als Frevler.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/9/84"
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben) – Zusammenfassung der Redaktion: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn.",
+          "href": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir"
         }
       ],
       "quellenWithheld": [
@@ -58,16 +74,32 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
           "until": null
+        },
+        {
+          "text": "Q 9:84",
+          "until": null
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.islamicBurialDesired:islamischeVorgabe": "umgesetzt",
         "hilfe:janazah.islamicBurialDesired:auffassungen": "umgesetzt",
-        "hilfe:janazah.islamicBurialDesired:spielraum": "umgesetzt"
+        "hilfe:janazah.islamicBurialDesired:spielraum": "umgesetzt",
+        "hilfe:janazah.islamicBurialDesired:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 ersetzt, Bidāya 1/239 wieder angezeigt, 1/244–245 und 1/256 ergänzt. al-Muġnī 2/90 und 2/388 belegten nur die ersetzte Pflichteinordnung und werden nicht mehr zitiert (quellenWithheld, until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 ersetzt, Bidāya 1/239 wieder angezeigt, 1/244–245 und 1/256 ergänzt. al-Muġnī 2/90 und 2/388 belegten nur die ersetzte Pflichteinordnung und werden nicht mehr zitiert (quellenWithheld, until null). Nachtrag v3: Vorgabe nach korrektur_v3 („untersagt“, „Taten der Annäherung an Allah“, „eingeführt (šuriʿa)“ statt „vorgeschrieben“; M6). Quellen: Q 9:84 als wörtliche Übersetzung Bubenheim/Elyas (QuranEnc 1.1.5, Wortlaut aus germanVerbatim p26/p27) und IK9:84 mit korrigierter Zusammenfassung neu eingetragen; die Originaleinträge (Feld „Sinngemäß“ bzw. Zusammenfassung „vorgeschrieben“) sind until null zurückgehalten, weil das Overlay keine Felder umbenennen kann.",
       "statusV2": {
         "hilfe:janazah.islamicBurialDesired:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.islamicBurialDesired:begriff": "B",
+        "hilfe:janazah.islamicBurialDesired:islamischeVorgabe": "K",
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "K",
+        "hilfe:janazah.islamicBurialDesired:spielraum": "K",
+        "hilfe:janazah.islamicBurialDesired:quellen": "K"
       }
     },
     "janazah.noUnnecessaryDelay": {
@@ -127,6 +159,15 @@
       "statusV2": {
         "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "K",
         "hilfe:janazah.noUnnecessaryDelay:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.noUnnecessaryDelay:begriff": "K",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#1": "B",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "K",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3": "K",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "K",
+        "hilfe:janazah.noUnnecessaryDelay:spielraum": "K",
+        "hilfe:janazah.noUnnecessaryDelay:quellen": "B"
       }
     },
     "janazah.ghusl": {
@@ -193,6 +234,16 @@
         "hilfe:janazah.ghusl:islamischeVorgabe#3": "K",
         "hilfe:janazah.ghusl:auffassungen": "K",
         "hilfe:janazah.ghusl:fachauskunft": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.ghusl:begriff": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#1": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "K",
+        "hilfe:janazah.ghusl:auffassungen": "K",
+        "hilfe:janazah.ghusl:spielraum": "K",
+        "hilfe:janazah.ghusl:fachauskunft": "K",
+        "hilfe:janazah.ghusl:quellen": "B"
       }
     },
     "janazah.preferredGhuslPersons": {
@@ -241,8 +292,15 @@
         "hilfe:janazah.preferredGhuslPersons:fachauskunft": "umgesetzt",
         "hilfe:janazah.preferredGhuslPersons:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2, Spielraum und Fachauskunft belegt (Wortlaut unverändert). Abū Dāwūd 3141 gestrichen (nur ḥasan, H5; until null). Handbuch-Quellen wieder angezeigt, al-Muġnī 2/340 ergänzt, al-Muġnī 2/391–392 mit einem gültigen Link neu eingetragen.",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2, Spielraum und Fachauskunft belegt (Wortlaut unverändert). Abū Dāwūd 3141 gestrichen (nur ḥasan, H5; until null). Handbuch-Quellen wieder angezeigt, al-Muġnī 2/340 ergänzt, al-Muġnī 2/391–392 mit einem gültigen Link neu eingetragen. Nachtrag v3: AD3141 laut v3 gestrichen (bereits until null).",
       "statusV2": {
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "K",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "K",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "B",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "B",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "K"
+      },
+      "statusV3": {
         "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "K",
         "hilfe:janazah.preferredGhuslPersons:auffassungen": "K",
         "hilfe:janazah.preferredGhuslPersons:spielraum": "B",
@@ -292,6 +350,13 @@
         "hilfe:janazah.genderSpecificWishes:spielraum": "K",
         "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "K",
         "hilfe:janazah.genderSpecificWishes:quellen": "B"
+      },
+      "statusV3": {
+        "hilfe:janazah.genderSpecificWishes:begriff": "B",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "K",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "K",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "K",
+        "hilfe:janazah.genderSpecificWishes:quellen": "B"
       }
     },
     "ghuslKafan.whoMayBePresent": {
@@ -325,6 +390,12 @@
       "statusV2": {
         "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "K",
         "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "B",
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "B"
+      },
+      "statusV3": {
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "B",
+        "hilfe:ghuslKafan.whoMayBePresent:spielraum": "K",
         "hilfe:ghuslKafan.whoMayBePresent:quellen": "B"
       }
     },
@@ -367,10 +438,16 @@
         "hilfe:ghuslKafan.dignityBoundaries:spielraum": "umgesetzt",
         "hilfe:ghuslKafan.dignityBoundaries:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2 („…“ = unveränderter Satzanfang des Originals). Aḥmad nicht genannt, bis eine Fundstelle nachgeliefert wird. Abū Dāwūd 3141 gestrichen (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2 („…“ = unveränderter Satzanfang des Originals). Aḥmad nicht genannt, bis eine Fundstelle nachgeliefert wird. Abū Dāwūd 3141 gestrichen (until null). Nachtrag v3: AD3141 laut v3 gestrichen (bereits until null).",
       "statusV2": {
         "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "K",
         "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "K"
+      },
+      "statusV3": {
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:spielraum": "K",
         "hilfe:ghuslKafan.dignityBoundaries:quellen": "K"
       }
     },
@@ -418,17 +495,23 @@
         "hilfe:ghuslKafan.familyFarewell:spielraum": "umgesetzt",
         "hilfe:ghuslKafan.familyFarewell:quellen": "umgesetzt"
       },
-      "note": "MG-sehen wird laut Korrektur ersetzt (quellenWithheld, until null = entfällt), B1244/B1241/B1294 ergänzt."
+      "note": "MG-sehen wird laut Korrektur ersetzt (quellenWithheld, until null = entfällt), B1244/B1241/B1294 ergänzt.",
+      "statusV3": {
+        "hilfe:ghuslKafan.familyFarewell:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.familyFarewell:spielraum": "K",
+        "hilfe:ghuslKafan.familyFarewell:quellen": "K"
+      }
     },
     "janazah.kafan": {
       "replace": {
         "vorgabe": {
           "old": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. Das Tuch soll würdig sein („gut“), nicht prunkvoll. Weiß ist empfohlen.",
-          "new": "Nach Ibn Qudāma (al-Muġnī 2/388) ist das Einhüllen Pflicht; die Kosten werden aus dem Nachlass vor Schulden, Vermächtnis und Erbe genommen. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943). Ein weißes Leichentuch ist nach Ibn Qudāma (al-Muġnī 2/346) empfohlen.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/388) ist das Einhüllen Pflicht; die Kosten werden aus dem Nachlass vor Schulden, Vermächtnis und Erbe genommen. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein Gewand (ḥulla) wurde nicht verwendet. „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943). Ein weißes Leichentuch ist nach Ibn Qudāma (al-Muġnī 2/346) empfohlen.",
           "opusIds": [
             "hilfe:janazah.kafan:islamischeVorgabe#3",
             "hilfe:janazah.kafan:islamischeVorgabe#1",
-            "hilfe:janazah.kafan:islamischeVorgabe#4"
+            "hilfe:janazah.kafan:islamischeVorgabe#4",
+            "hilfe:janazah.kafan:islamischeVorgabe#2"
           ]
         },
         "spielraum": {
@@ -489,13 +572,26 @@
         "hilfe:janazah.kafan:islamischeVorgabe#4": "umgesetzt",
         "hilfe:janazah.kafan:auffassungen": "umgesetzt",
         "hilfe:janazah.kafan:spielraum": "umgesetzt",
-        "hilfe:janazah.kafan:fachauskunft": "umgesetzt"
+        "hilfe:janazah.kafan:fachauskunft": "umgesetzt",
+        "hilfe:janazah.kafan:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.kafan:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #1, #4 und Auffassungen nach korrektur_v2. Abū Dāwūd 3878 und 3157 gestrichen (until null). al-Muġnī 2/348, 2/349, 2/351 belegten nur die ersetzten Teile (Spielraum, Frauen-Tücher ohne Ibn-Rušd-Zuordnung) und werden nicht mehr zitiert (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #1, #4 und Auffassungen nach korrektur_v2. Abū Dāwūd 3878 und 3157 gestrichen (until null). al-Muġnī 2/348, 2/349, 2/351 belegten nur die ersetzten Teile (Spielraum, Frauen-Tücher ohne Ibn-Rušd-Zuordnung) und werden nicht mehr zitiert (until null). Nachtrag v3: Vorgabe #2: „kostbares Gewand“ → „Gewand (ḥulla)“ (N10/Q2); „jemenitisch“ steht nicht im Text. Quellen: AD3878 und AD3157 waren bereits gestrichen; „weiß“ ist über Buḫārī 1264 (Originalquelle, angezeigt) belegt.",
       "statusV2": {
         "hilfe:janazah.kafan:islamischeVorgabe#1": "K",
         "hilfe:janazah.kafan:islamischeVorgabe#4": "K",
         "hilfe:janazah.kafan:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.kafan:begriff": "B",
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#2": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#3": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "K",
+        "hilfe:janazah.kafan:auffassungen": "K",
+        "hilfe:janazah.kafan:spielraum": "K",
+        "hilfe:janazah.kafan:fachauskunft": "K",
+        "hilfe:janazah.kafan:quellen": "K"
       }
     },
     "janazah.janazahPrayer": {
@@ -509,7 +605,7 @@
         },
         "vorgabe": {
           "old": "Das Totengebet ist vorgeschrieben (Gemeinschaftspflicht); sein Kern ist das aufrichtige Bittgebet. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
-          "new": "Das Totengebet für Gläubige ist nach Ibn Kaṯīr (zu 9:84) vorgeschrieben und eine der größten guten Taten. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
+          "new": "Nach Ibn Kaṯīr (zu 9:84) ist das Gebet über Gläubige eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
           "opusIds": [
             "hilfe:janazah.janazahPrayer:islamischeVorgabe#1"
           ]
@@ -528,6 +624,13 @@
         {
           "text": "Ṣaḥīḥ al-Buḫārī 1245 (Zählung sunnah.com/Fatḥ al-Bārī)",
           "href": "https://sunnah.com/bukhari:1245"
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben) – Zusammenfassung der Redaktion: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn.",
+          "href": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir"
+        },
+        {
+          "text": "Ṣaḥīḥ Muslim 963 (ʿAbd al-Bāqī 963)"
         }
       ],
       "quellenWithheld": [
@@ -538,16 +641,37 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 362 (Shamela-Buch 8463; Text über OpenITI)",
           "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+          "until": null
+        },
+        {
+          "text": "Ṣaḥīḥ Muslim 963b (ʿAbd al-Bāqī 963.02; hadith-api lfd. Nr. 2233)",
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.janazahPrayer:begriff": "umgesetzt",
         "hilfe:janazah.janazahPrayer:islamischeVorgabe#1": "umgesetzt",
-        "hilfe:janazah.janazahPrayer:auffassungen#1": "umgesetzt"
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "umgesetzt",
+        "hilfe:janazah.janazahPrayer:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 nach korrektur_v2; der Schlusspunkt der Korrektur entfällt, weil der unveränderte Ibn-Taymiyya-Teil („; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.“) folgt. al-Muġnī 2/362 wird nicht mehr zitiert (Fātiḥa jetzt nur nach Bidāya 1/249), AD3199 belegte nur den gestrichenen „Kern ist Bittgebet“-Teil (beide until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 nach korrektur_v2; der Schlusspunkt der Korrektur entfällt, weil der unveränderte Ibn-Taymiyya-Teil („; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.“) folgt. al-Muġnī 2/362 wird nicht mehr zitiert (Fātiḥa jetzt nur nach Bidāya 1/249), AD3199 belegte nur den gestrichenen „Kern ist Bittgebet“-Teil (beide until null). Nachtrag v3: Vorgabe #1 nach korrektur_v3 (M6). AD3201 gestrichen (H4, until null); AD3199 bereits gestrichen. IK9:84 mit korrigierter Zusammenfassung („eingeführt (šuriʿa)“) neu eingetragen. Muslim „963b“ als „Ṣaḥīḥ Muslim 963 (ʿAbd al-Bāqī 963)“ ohne Link eingetragen; Suffix (vermutlich 963a) ist laut v3 auf sunnah.com von Hand zu bestätigen, danach Link ergänzen.",
       "statusV2": {
         "hilfe:janazah.janazahPrayer:auffassungen#1": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.janazahPrayer:begriff": "K",
+        "hilfe:janazah.janazahPrayer:islamischeVorgabe#1": "K",
+        "hilfe:janazah.janazahPrayer:islamischeVorgabe#2": "B",
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "K",
+        "hilfe:janazah.janazahPrayer:auffassungen#2": "B",
+        "hilfe:janazah.janazahPrayer:quellen": "K"
       }
     },
     "janazah.preferredMosque": {
@@ -569,9 +693,14 @@
         "hilfe:janazah.preferredMosque:auffassungen": "umgesetzt",
         "hilfe:janazah.preferredMosque:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Auffassungen laut korrektur_v2 inhaltlich unverändert; Fundstellen al-Muġnī 2/368–369 und Bidāya 1/256–257 wieder in den Quellen. AD3191 gestrichen (H4/H5, until null). B1329 laut erster Korrektur gestrichen (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen laut korrektur_v2 inhaltlich unverändert; Fundstellen al-Muġnī 2/368–369 und Bidāya 1/256–257 wieder in den Quellen. AD3191 gestrichen (H4/H5, until null). B1329 laut erster Korrektur gestrichen (until null). Nachtrag v3: AD3191 und B1329 laut v3 gestrichen (bereits until null).",
       "statusV2": {
         "hilfe:janazah.preferredMosque:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.preferredMosque:islamischeVorgabe": "B",
+        "hilfe:janazah.preferredMosque:auffassungen": "K",
+        "hilfe:janazah.preferredMosque:quellen": "K"
       }
     },
     "janazah.peopleToNotify": {
@@ -615,11 +744,19 @@
       ],
       "status": {
         "hilfe:janazah.peopleToNotify:islamischeVorgabe#2": "umgesetzt",
-        "hilfe:janazah.peopleToNotify:auffassungen": "umgesetzt"
+        "hilfe:janazah.peopleToNotify:auffassungen": "umgesetzt",
+        "hilfe:janazah.peopleToNotify:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 (Ḥuḏaifa gestrichen). TI986 gestrichen (until null). al-Muġnī 2/426 belegte nur den ersetzten Satz „Viele Betende nützen …“ (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 (Ḥuḏaifa gestrichen). TI986 gestrichen (until null). al-Muġnī 2/426 belegte nur den ersetzten Satz „Viele Betende nützen …“ (until null). Nachtrag v3: TI986 laut v3 gestrichen (bereits until null).",
       "statusV2": {
         "hilfe:janazah.peopleToNotify:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.peopleToNotify:begriff": "B",
+        "hilfe:janazah.peopleToNotify:islamischeVorgabe#1": "B",
+        "hilfe:janazah.peopleToNotify:islamischeVorgabe#2": "K",
+        "hilfe:janazah.peopleToNotify:auffassungen": "K",
+        "hilfe:janazah.peopleToNotify:quellen": "K"
       }
     },
     "neu.rechtsschule": {
@@ -647,6 +784,10 @@
       },
       "note": "Nachtrag K-Q1/K-Q3: Vorgabe nach korrektur_v2, Bidāya 1/239 ergänzt; Quellen belegt und wieder angezeigt.",
       "statusV2": {
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "K",
+        "hilfe:neu.rechtsschule:quellen": "B"
+      },
+      "statusV3": {
         "hilfe:neu.rechtsschule:islamischeVorgabe": "K",
         "hilfe:neu.rechtsschule:quellen": "B"
       }
@@ -683,6 +824,10 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
           "href": "https://shamela.ws/book/8463/872"
+        },
+        {
+          "text": "al-Fatāwā al-Kubrā (Ibn Taymiyya), Bd. 5, S. 364 – Zusammenfassung der Redaktion: Nach dem Kompilator der Iḫtiyārāt neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen; kommt eine Frau auf ihrem Weg an einem Grab vorbei, grüßt und bittet für den Toten, sei das gut.",
+          "href": "https://shamela.ws/book/9690/2271"
         }
       ],
       "quellenWithheld": [
@@ -701,18 +846,32 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
           "until": null
+        },
+        {
+          "text": "al-Fatāwā al-Kubrā (Ibn Taymiyya), Bd. 5, S. 364",
+          "until": null
         }
       ],
       "status": {
         "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1": "umgesetzt",
         "hilfe:neu.frauenTeilnahme:auffassungen#2": "umgesetzt",
         "hilfe:neu.frauenTeilnahme:auffassungen#1": "umgesetzt",
-        "hilfe:neu.frauenTeilnahme:auffassungen#3": "zurueckgestellt"
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "zurueckgestellt",
+        "hilfe:neu.frauenTeilnahme:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 belegt (Wortlaut unverändert), Ibn-Qudāma-Quellen wieder angezeigt (2/424–425 mit einem gültigen Link neu eingetragen). #3 („Die strengsten Hadithe hierzu sind teils schwach.“) bleibt zurückgestellt und ist laut korrektur_v2 zu streichen; TI1056, AD3236, AD3123 entfallen (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 belegt (Wortlaut unverändert), Ibn-Qudāma-Quellen wieder angezeigt (2/424–425 mit einem gültigen Link neu eingetragen). #3 („Die strengsten Hadithe hierzu sind teils schwach.“) bleibt zurückgestellt und ist laut korrektur_v2 zu streichen; TI1056, AD3236, AD3123 entfallen (until null). Nachtrag v3: #3 („Die strengsten Hadithe hierzu sind teils schwach.“) laut v3 ENTFERNEN (K4: pauschale Einstufung ohne Fundstelle) – withheldParts, until null. TI1056, AD3236, AD3123 gestrichen (bereits until null). IT-frauen-grab mit an al-Fatāwā al-Kubrā 5/364 angepasster Zusammenfassung (Tendenz zum Verbot, wie Auffassungen #2) neu eingetragen, Original until null.",
       "statusV2": {
         "hilfe:neu.frauenTeilnahme:auffassungen#1": "B",
         "hilfe:neu.frauenTeilnahme:auffassungen#3": "Z"
+      },
+      "statusV3": {
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1": "K",
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#2": "B",
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#3": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#2": "K",
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "E",
+        "hilfe:neu.frauenTeilnahme:quellen": "K"
       }
     },
     "neu.duaWunsch": {
@@ -743,7 +902,16 @@
           ]
         }
       ],
-      "quellenAdd": [],
+      "quellenAdd": [
+        {
+          "text": "Q 59:10 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Und diejenigen, die nach ihnen gekommen sind, sagen: Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind, und lasse in unseren Herzen keinen Groll sein gegen diejenigen, die glauben. Unser Herr, Du bist ja Gnädig und Barmherzig.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/59/10"
+        },
+        {
+          "text": "Q 47:19 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Wisse also, daß es keinen Gott außer Allah gibt. Und bitte um Vergebung für deine Sünde und für die gläubigen Männer und die gläubigen Frauen. Allah kennt euren Wandel und euren Aufenthalt.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/47/19"
+        }
+      ],
       "quellenWithheld": [
         {
           "text": "Sunan Abī Dāwūd 3221 (Zählung sunnah.com)",
@@ -756,16 +924,32 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 364 (Shamela-Buch 8463; Text über OpenITI)",
           "until": null
+        },
+        {
+          "text": "Q 59:10",
+          "until": null
+        },
+        {
+          "text": "Q 47:19",
+          "until": null
         }
       ],
       "status": {
         "hilfe:neu.duaWunsch:islamischeVorgabe#1": "umgesetzt",
         "hilfe:neu.duaWunsch:islamischeVorgabe#2": "zurueckgestellt",
-        "hilfe:neu.duaWunsch:auffassungen": "umgesetzt"
+        "hilfe:neu.duaWunsch:auffassungen": "umgesetzt",
+        "hilfe:neu.duaWunsch:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 (Abū Dāwūd 3221) bleibt zurückgestellt, bis eine ṣaḥīḥ-Einstufung mit Fundstelle nachgelesen und die abweichende ḥasan-Einstufung bewertet ist (until null). AD3201 und al-Muġnī 2/364 belegten nur die ersetzte Auffassungen-Fassung (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 (Abū Dāwūd 3221) bleibt zurückgestellt, bis eine ṣaḥīḥ-Einstufung mit Fundstelle nachgelesen und die abweichende ḥasan-Einstufung bewertet ist (until null). AD3201 und al-Muġnī 2/364 belegten nur die ersetzte Auffassungen-Fassung (until null). Nachtrag v3: Vorgabe #2 (Abū Dāwūd 3221) laut v3 ENTFERNEN (K4/H1–H5) – withheldParts, until null. AD3221 und AD3201 gestrichen (bereits until null). Q 59:10 und Q 47:19 als wörtliche Übersetzung Bubenheim/Elyas (QuranEnc 1.1.5, Wortlaut aus germanVerbatim) neu eingetragen, Originaleinträge („Sinngemäß“) until null.",
       "statusV2": {
         "hilfe:neu.duaWunsch:islamischeVorgabe#2": "Z"
+      },
+      "statusV3": {
+        "hilfe:neu.duaWunsch:islamischeVorgabe#1": "K",
+        "hilfe:neu.duaWunsch:islamischeVorgabe#2": "E",
+        "hilfe:neu.duaWunsch:islamischeVorgabe#3": "B",
+        "hilfe:neu.duaWunsch:auffassungen": "K",
+        "hilfe:neu.duaWunsch:quellen": "K"
       }
     },
     "medicalWishes.medicalWishes": {
@@ -802,6 +986,13 @@
       },
       "note": "Q2:185 wird nach Streichung von Satz #3 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: Fiqh-Akademie-Teil der Auffassungen nach korrektur_v2 (vier Stufen), IIFA 67 wieder angezeigt.",
       "statusV2": {
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.medicalWishes:auffassungen#1": "B",
         "hilfe:medicalWishes.medicalWishes:auffassungen#2": "K"
       }
     },
@@ -847,9 +1038,17 @@
         "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "umgesetzt",
         "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "umgesetzt"
       },
-      "note": "Korrekturen #1 (5:32) und #2 (4:29) verlangen wörtliche Bubenheim-Zitate; Q5:32 und Q4:29 haben in p26-/p27-articles.json kein germanVerbatim → nicht umgesetzt, Status offen, ganzer Teil „vorgabe“ zurückgehalten. #3 (2:286) gestrichen, Q2:286 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #4 belegt (Wortlaut unverändert), bleibt aber wegen der weiter zurückgehaltenen ganzen „vorgabe“ (#1/#2 offen, until null) unsichtbar. Auffassungen 2)/3) nach korrektur_v2; IIFA 67/17 wieder angezeigt.",
+      "note": "Korrekturen #1 (5:32) und #2 (4:29) verlangen wörtliche Bubenheim-Zitate; Q5:32 und Q4:29 haben in p26-/p27-articles.json kein germanVerbatim → nicht umgesetzt, Status offen, ganzer Teil „vorgabe“ zurückgehalten. #3 (2:286) gestrichen, Q2:286 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #4 belegt (Wortlaut unverändert), bleibt aber wegen der weiter zurückgehaltenen ganzen „vorgabe“ (#1/#2 offen, until null) unsichtbar. Auffassungen 2)/3) nach korrektur_v2; IIFA 67/17 wieder angezeigt. Nachtrag v3: v3 bestätigt #1/#2 als KORRIGIEREN; Q5:32 und Q4:29 haben weiterhin kein germanVerbatim in p26-/p27-articles.json, daher nicht umgesetzt (Status offen, ganzer Teil „vorgabe“ until null).",
       "statusV2": {
         "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#2": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#1": "B",
         "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "K"
       }
     },
@@ -891,12 +1090,19 @@
       "status": {
         "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1": "umgesetzt",
         "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "umgesetzt",
-        "hilfe:medicalWishes.ventilation:auffassungen": "umgesetzt"
+        "hilfe:medicalWishes.ventilation:auffassungen": "umgesetzt",
+        "hilfe:medicalWishes.ventilation:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt, Auffassungen nach korrektur_v2 (Weltliga-Angabe gestrichen, Quelle until null). AD3855 durch Buḫārī 5678 ersetzt und nicht mehr zitiert (until null).",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt, Auffassungen nach korrektur_v2 (Weltliga-Angabe gestrichen, Quelle until null). AD3855 durch Buḫārī 5678 ersetzt und nicht mehr zitiert (until null). Nachtrag v3: AD3855 laut v3 gestrichen (bereits until null).",
       "statusV2": {
         "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "B",
         "hilfe:medicalWishes.ventilation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.ventilation:auffassungen": "K",
+        "hilfe:medicalWishes.ventilation:quellen": "K"
       }
     },
     "medicalWishes.artificialNutrition": {
@@ -935,10 +1141,14 @@
         "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "umgesetzt",
         "hilfe:medicalWishes.artificialNutrition:auffassungen": "zurueckgestellt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Fundstelle in der Vorgabe ergänzt (al-Muġnī 2/335, Faṣl 1493); Quelle „al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)“ (ohne gültigen Link) durch Band/Seite mit Shamela-Link ersetzt. Auffassungen bleibt zurückgestellt (until null); die neutrale Ersatzfassung aus korrektur_v2 ist nicht übernommen.",
+      "note": "Nachtrag K-Q1/K-Q3: Fundstelle in der Vorgabe ergänzt (al-Muġnī 2/335, Faṣl 1493); Quelle „al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)“ (ohne gültigen Link) durch Band/Seite mit Shamela-Link ersetzt. Auffassungen bleibt zurückgestellt (until null); die neutrale Ersatzfassung aus korrektur_v2 ist nicht übernommen. Nachtrag v3: Auffassungen laut v3 ENTFERNEN (K4: keine zugeordnete Gelehrtenmeinung mit Fundstelle) – ganzer Teil bleibt until null zurückgehalten; die in v3 mit „ggf.“ genannte neutrale Ersatzfassung ist nicht übernommen (Owner-Entscheidung).",
       "statusV2": {
         "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "K",
         "hilfe:medicalWishes.artificialNutrition:auffassungen": "Z"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.artificialNutrition:auffassungen": "E"
       }
     },
     "medicalWishes.resuscitation": {
@@ -961,6 +1171,11 @@
       },
       "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen nach korrektur_v2 (Teil 1, Ständiges Komitee nur Sekundärquelle, gestrichen).",
       "statusV2": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#1": "B",
         "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "B",
         "hilfe:medicalWishes.resuscitation:auffassungen": "K"
       }
@@ -995,6 +1210,10 @@
       "note": "B1 und Q2:185 werden nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #1 belegt, „vorgabe“ damit wieder sichtbar; IIFA 67 wieder angezeigt.",
       "statusV2": {
         "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "B"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#2": "K"
       }
     },
     "medicalWishes.organDonation": {
@@ -1038,12 +1257,18 @@
       ],
       "status": {
         "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "umgesetzt",
-        "hilfe:medicalWishes.organDonation:auffassungen": "umgesetzt"
+        "hilfe:medicalWishes.organDonation:auffassungen": "umgesetzt",
+        "hilfe:medicalWishes.organDonation:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe – Beschluss-26-Satz nach korrektur_v2; der Satz mit Abū Dāwūd 3207 wird laut korrektur_v2 nicht ausgeliefert, bis die Einstufung mit Fundstelle nachgelesen ist (withheldParts, until null; Quelle until null). Auffassungen nach korrektur_v2, Weltliga-Quelle gestrichen (until null). IIFA 17/26 wieder angezeigt.",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe – Beschluss-26-Satz nach korrektur_v2; der Satz mit Abū Dāwūd 3207 wird laut korrektur_v2 nicht ausgeliefert, bis die Einstufung mit Fundstelle nachgelesen ist (withheldParts, until null; Quelle until null). Auffassungen nach korrektur_v2, Weltliga-Quelle gestrichen (until null). IIFA 17/26 wieder angezeigt. Nachtrag v3: AD3207 laut v3 gestrichen (bereits until null).",
       "statusV2": {
         "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "K",
         "hilfe:medicalWishes.organDonation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.organDonation:auffassungen": "K",
+        "hilfe:medicalWishes.organDonation:quellen": "K"
       }
     },
     "medicalWishes.religiousWishes": {
@@ -1079,6 +1304,10 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
           "href": "https://shamela.ws/book/8463/783"
+        },
+        {
+          "text": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/297",
+          "href": "https://shamela.ws/book/7289/12366"
         }
       ],
       "quellenWithheld": [
@@ -1093,43 +1322,68 @@
         {
           "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
           "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 2875 (Ḥasan nach al-Albānī laut hadith-api)",
+          "until": null
+        },
+        {
+          "text": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/297 (laut Bericht)",
+          "until": null
         }
       ],
       "status": {
         "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "zurueckgestellt",
         "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "umgesetzt",
         "hilfe:medicalWishes.religiousWishes:auffassungen#1": "umgesetzt",
-        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "umgesetzt"
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#3": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:quellen": "umgesetzt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #4 und Auffassungen #2 nach korrektur_v2 (Satz zu AD3121 und Ibn-Taymiyya-Angabe ohne Fundstelle gestrichen; AD3121 until null). Vorgabe #2 (AD3116) bleibt zurückgestellt (until null); das Vorsprechen bleibt durch Muslim 916a belegt. al-Muġnī-Quelle ohne Band/Seite durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt.",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #4 und Auffassungen #2 nach korrektur_v2 (Satz zu AD3121 und Ibn-Taymiyya-Angabe ohne Fundstelle gestrichen; AD3121 until null). Vorgabe #2 (AD3116) bleibt zurückgestellt (until null); das Vorsprechen bleibt durch Muslim 916a belegt. al-Muġnī-Quelle ohne Band/Seite durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt. Nachtrag v3: #2 (Abū Dāwūd 3116) laut v3 ENTFERNEN (K4/H1–H5) – withheldParts, until null. Quellen: AD3116, AD3121 (bereits until null) und AD2875 gestrichen. #3: Quellenangabe „(laut Bericht)“ gestrichen – Maǧmūʿ al-Fatāwā 24/297 ohne Zusatz mit Shamela-Link neu eingetragen, Original until null.",
       "statusV2": {
         "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "Z",
         "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "K",
         "hilfe:medicalWishes.religiousWishes:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "E",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#1": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "K",
+        "hilfe:medicalWishes.religiousWishes:quellen": "K"
       }
     },
     "medicalWishes.dignityBoundaries": {
       "replace": {},
-      "withheld": [
+      "withheld": [],
+      "withheldParts": [
         {
           "teil": "auffassungen",
+          "text": "Zur Behandlung durch das andere Geschlecht im Notfall und bei fehlender Alternative gibt es Erleichterungen; Einzelheiten wurden hier nicht erhoben.",
           "until": null,
           "opusIds": [
             "hilfe:medicalWishes.dignityBoundaries:auffassungen"
           ]
         }
       ],
-      "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [],
       "status": {
         "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "umgesetzt",
         "hilfe:medicalWishes.dignityBoundaries:auffassungen": "zurueckgestellt"
       },
-      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen bleibt zurückgestellt (until null), die Ersatzfassung aus korrektur_v2 ist nicht übernommen.",
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen bleibt zurückgestellt (until null), die Ersatzfassung aus korrektur_v2 ist nicht übernommen. Nachtrag v3: Auffassungen laut v3 ENTFERNEN (K4: keine zugeordnete Quelle): nur der Satz zu den Erleichterungen ist zurückgehalten (withheldParts, until null); „Bitte mit deinem Imam klären.“ bleibt.",
       "statusV2": {
         "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "B",
         "hilfe:medicalWishes.dignityBoundaries:auffassungen": "Z"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.dignityBoundaries:auffassungen": "E"
       }
     },
     "medicalWishes.whoSpeaksToDoctors": {
@@ -1154,6 +1408,9 @@
       "note": "Nachtrag K-Q1/K-Q3: Vorgabe belegt (Wortlaut unverändert). al-Muġnī-Quelle ohne Band/Seite und ohne gültigen Link durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt.",
       "statusV2": {
         "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "B"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "B"
       }
     },
     "medicalWishes.documentLocation": {
@@ -1173,7 +1430,10 @@
       "status": {
         "hilfe:medicalWishes.documentLocation:islamischeGrundlagen": "umgesetzt"
       },
-      "note": ""
+      "note": "",
+      "statusV3": {
+        "hilfe:medicalWishes.documentLocation:islamischeGrundlagen": "K"
+      }
     },
     "medicalWishes.placeOfDeath": {
       "replace": {
@@ -1202,7 +1462,37 @@
       "status": {
         "hilfe:medicalWishes.placeOfDeath:islamischeGrundlagen": "umgesetzt"
       },
-      "note": "B5674 laut Korrektur falscher Beleg für das Haus ʿĀʾišas, durch B4451 ersetzt (quellenWithheld, until null)."
+      "note": "B5674 laut Korrektur falscher Beleg für das Haus ʿĀʾišas, durch B4451 ersetzt (quellenWithheld, until null).",
+      "statusV3": {
+        "hilfe:medicalWishes.placeOfDeath:islamischeGrundlagen": "K"
+      }
+    },
+    "medicalWishes.imamSeelsorge": {
+      "replace": {
+        "vorgabe": {
+          "old": "Den Kranken zu besuchen gehört zu den Rechten der Muslime untereinander (Buḫārī 1240, Muslim 2162b – im p26-Artikel belegt).",
+          "new": "Den Kranken zu besuchen gehört zu den Rechten der Muslime untereinander (Buḫārī 1240, Muslim 2162b).",
+          "opusIds": [
+            "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ Muslim 2162b",
+          "href": "https://sunnah.com/muslim:2162b"
+        }
+      ],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen": "umgesetzt"
+      },
+      "note": "Nachtrag v3: Zusatz „– im p26-Artikel belegt“ gestrichen, Muslim 2162b in den Quellen ergänzt (M7).",
+      "statusV3": {
+        "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen": "K"
+      }
     }
   },
   "alt": {
@@ -1251,7 +1541,13 @@
         "hilfe-alt:ghusl-waschung:auffassungen": "zurueckgestellt",
         "hilfe-alt:ghusl-waschung:quellen": "zurueckgestellt"
       },
-      "note": "begriff = HELP_TOPICS.ghusl.meaning (help-topics.ts:30); Änderung gilt auch dort (siehe \"help-topics:ghusl\"). vorgabe = GHUSL_GUIDANCE + fiqhSource.translationDe: „Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Der Verstorbene wird gewaschen (Ghusl), in Leichentücher (Kafan) gehüllt und das Janazah-Gebet wird verrichtet.“ (berechnet in registry.ts:30/39). auffassungen = fiqhSource.note. Quelle „Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen“ ohne konkrete Stelle zurückgehalten; Liste nennt alternativ Ablösung durch janazah.ghusl oder Ersatz durch B1253, B1255, B1263, B1264 – Owner-Entscheidung; hier nur B1253 ergänzt (von der begriff-Korrektur genannt)."
+      "note": "begriff = HELP_TOPICS.ghusl.meaning (help-topics.ts:30); Änderung gilt auch dort (siehe \"help-topics:ghusl\"). vorgabe = GHUSL_GUIDANCE + fiqhSource.translationDe: „Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Der Verstorbene wird gewaschen (Ghusl), in Leichentücher (Kafan) gehüllt und das Janazah-Gebet wird verrichtet.“ (berechnet in registry.ts:30/39). auffassungen = fiqhSource.note. Quelle „Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen“ ohne konkrete Stelle zurückgehalten; Liste nennt alternativ Ablösung durch janazah.ghusl oder Ersatz durch B1253, B1255, B1263, B1264 – Owner-Entscheidung; hier nur B1253 ergänzt (von der begriff-Korrektur genannt).",
+      "statusV3": {
+        "hilfe-alt:ghusl-waschung:begriff": "K",
+        "hilfe-alt:ghusl-waschung:vorgabe": "E",
+        "hilfe-alt:ghusl-waschung:auffassungen": "E",
+        "hilfe-alt:ghusl-waschung:quellen": "E"
+      }
     },
     "ghusl-anwesende": {
       "replace": {},
@@ -1283,7 +1579,11 @@
         "hilfe-alt:ghusl-anwesende:vorgabe": "zurueckgestellt",
         "hilfe-alt:ghusl-anwesende:auffassungen": "zurueckgestellt"
       },
-      "note": "vorgabe = gk-ghusl content („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Wer anwesend sein darf, sollte vorher dokumentiert werden.“), auffassungen = fiqhSource.note. Gleiche Quelle wie ghusl-waschung (Status dort: hilfe-alt:ghusl-waschung:quellen)."
+      "note": "vorgabe = gk-ghusl content („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Wer anwesend sein darf, sollte vorher dokumentiert werden.“), auffassungen = fiqhSource.note. Gleiche Quelle wie ghusl-waschung (Status dort: hilfe-alt:ghusl-waschung:quellen).",
+      "statusV3": {
+        "hilfe-alt:ghusl-anwesende:vorgabe": "E",
+        "hilfe-alt:ghusl-anwesende:auffassungen": "E"
+      }
     },
     "ghusl-wuerde": {
       "replace": {},
@@ -1307,7 +1607,10 @@
       "status": {
         "hilfe-alt:ghusl-wuerde:vorgabe": "zurueckgestellt"
       },
-      "note": "vorgabe = GHUSL_GUIDANCE („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral.“). Gleiche Quelle wie ghusl-waschung (Status dort)."
+      "note": "vorgabe = GHUSL_GUIDANCE („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral.“). Gleiche Quelle wie ghusl-waschung (Status dort).",
+      "statusV3": {
+        "hilfe-alt:ghusl-wuerde:vorgabe": "E"
+      }
     },
     "help-topics:ghusl": {
       "replace": {

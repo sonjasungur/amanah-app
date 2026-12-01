@@ -125,7 +125,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Ibn Kaṯīr nennt diese drei Verse die Verse der Farāʾiḍ-Wissenschaft. Den Bericht über Jābirs Krankheit ordnet er eher 4:176 zu, weil Jābir damals nur Schwestern hatte. Für 4:11 hält er einen Bericht nach Aḥmad und den Sunan-Sammlungen für passender: Der Onkel der beiden Töchter des Saʿd ibn ar-Rabīʿ hatte ihr Vermögen an sich genommen; nach der Offenbarung ließ der Prophet ﷺ ihm sagen, er solle den Töchtern zwei Drittel und ihrer Mutter ein Achtel geben, der Rest gehöre ihm. Dieser Bericht steht nicht bei al-Bukhārī oder Muslim und wird nur als Inhalt des Tafsir wiedergegeben.",
+       "text": "Ibn Kaṯīr nennt diese drei Verse die Verse der Farāʾiḍ-Wissenschaft. Den Bericht über Jābirs Krankheit ordnet er eher 4:176 zu, weil Jābir damals nur Schwestern hatte. Für 4:11 nennt er einen weiteren Bericht als Offenbarungsanlass, der nicht in Ṣaḥīḥ al-Buḫārī oder Ṣaḥīḥ Muslim steht; er wird hier nicht wiedergegeben.",
        "refs": [
         "T4:11"
        ]
@@ -261,7 +261,8 @@
        ],
        "withheld": true,
        "withheldUntil": null,
-       "withheldReason": "p26:p25-a-erbverse:auffassungen:3"
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-a-erbverse:auffassungen:3; GESPERRT_19A-E (v3)",
+       "blocked19": true
       }
      ]
     },
@@ -274,7 +275,8 @@
        "text": "Die folgenden drei Beispiele sind Lernbeispiele ohne jede Rechtswirkung. Sie gelten nicht als Fatwa und ersetzen keine Berechnung durch eine fachkundige Person. Sie gehen jeweils davon aus, dass Schulden und ein etwaiges Vermächtnis bereits abgezogen sind, dass alle Genannten Muslime sind und dass es keine weiteren Angehörigen gibt. Jeder Rechenschritt nennt die Stelle, aus der er folgt. Ob die Beispiele so verwendet werden dürfen, ist als offene Frage an Gelehrte vermerkt.",
        "withheld": true,
        "withheldUntil": null,
-       "withheldReason": "p26:p25-a-erbverse:praxis:1"
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-a-erbverse:praxis:1; GESPERRT_19A-E (v3)",
+       "blocked19": true
       },
       {
        "kind": "fiqh",
@@ -287,7 +289,8 @@
        ],
        "withheld": true,
        "withheldUntil": null,
-       "withheldReason": "p26:p25-a-erbverse:praxis:2"
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-a-erbverse:praxis:2; GESPERRT_19A-E (v3)",
+       "blocked19": true
       },
       {
        "kind": "fiqh",
@@ -299,7 +302,8 @@
        ],
        "withheld": true,
        "withheldUntil": null,
-       "withheldReason": "p26:p25-a-erbverse:praxis:3"
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-a-erbverse:praxis:3; GESPERRT_19A-E (v3)",
+       "blocked19": true
       },
       {
        "kind": "fiqh",
@@ -311,7 +315,8 @@
        ],
        "withheld": true,
        "withheldUntil": null,
-       "withheldReason": "p26:p25-a-erbverse:praxis:4"
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-a-erbverse:praxis:4; GESPERRT_19A-E (v3)",
+       "blocked19": true
       },
       {
        "kind": "praxis",
@@ -335,7 +340,7 @@
      "paragraphs": [
       {
        "kind": "recht",
-       "text": "Die Lernbeispiele oben haben keine Wirkung im deutschen Recht. Ohne Testament gilt in Deutschland die gesetzliche Erbfolge: Kinder erben zu gleichen Teilen (§ 1924 BGB), und der Ehegatte erbt neben Kindern ein Viertel, wobei der Güterstand den Anteil verändern kann (§ 1931 BGB). Eine Verteilung nach den Erbversen setzt deshalb in der Regel ein wirksames Testament voraus. Allgemeine Information, keine Rechtsberatung; vor Veröffentlichung durch Rechtsanwalt oder Notar zu prüfen.",
+       "text": "Die Anteile der Erbverse haben keine Wirkung im deutschen Recht. Ohne Testament gilt in Deutschland die gesetzliche Erbfolge: Kinder erben zu gleichen Teilen (§ 1924 BGB), und der Ehegatte erbt neben Kindern ein Viertel, wobei der Güterstand den Anteil verändern kann (§ 1931 BGB). Eine Verteilung nach den Erbversen setzt deshalb in der Regel ein wirksames Testament voraus. Allgemeine Information, keine Rechtsberatung; vor Veröffentlichung durch Rechtsanwalt oder Notar zu prüfen.",
        "refs": [
         "L1924",
         "L1931"
@@ -404,7 +409,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura4-aya11.html",
       "locator": "Zu Sure 4, Vers 11; Dār Ṭayba Bd. 2, S. 223 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr nennt 4:11, 4:12 und 4:176 die Verse der Farāʾiḍ-Wissenschaft. Zum Offenbarungsanlass führt er zwei Berichte von Jābir an: den bei al-Bukhārī (Jābir fragt bewusstlos-krank, was er mit seinem Vermögen tun soll), den er eher 4:176 zuordnet, weil Jābir damals nur Schwestern hatte, und einen nach Aḥmad (sowie Abū Dāwūd, at-Tirmiḏī, Ibn Māja) über die Witwe des Saʿd ibn ar-Rabīʿ: Der Onkel hatte den beiden Töchtern das Vermögen genommen; nach der Offenbarung sprach der Prophet ﷺ den Töchtern zwei Drittel, der Mutter ein Achtel und dem Onkel den Rest zu. Den doppelten Anteil des Sohnes begründet er mit der Unterhalts- und Erwerbslast des Mannes. Er weist die Ansicht zurück, „mehr als zwei“ sei ein überflüssiges Wort, und leitet zwei Drittel für zwei Töchter aus dem Anteil zweier Schwestern in 4:176 („erst recht“), aus dem genannten Bericht und aus der Hälfte für eine einzelne Tochter ab. Für die Eltern unterscheidet er drei Fälle: (1) mit Kindern je ein Sechstel; ist nur eine Tochter da, erhält sie die Hälfte, die Eltern je ein Sechstel, und der Vater nimmt das restliche Sechstel als Restberechtigter; (2) Eltern allein: Mutter ein Drittel, Vater den Rest (zwei Drittel); mit Ehepartner drei Meinungen zum Anteil der Mutter, wobei er „ein Drittel des Rests“ (Mehrheit, vier Imame) für richtig hält; (3) mit Geschwistern: diese erben neben dem Vater nichts, senken aber den Anteil der Mutter auf ein Sechstel; nach der Mehrheit schon zwei Geschwister. Schuld kommt nach Konsens vor dem Vermächtnis.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr nennt 4:11, 4:12 und 4:176 die Verse der Farāʾiḍ-Wissenschaft. Zum Offenbarungsanlass führt er einen Bericht von Ǧābir bei al-Buḫārī an (Ǧābir fragt in Krankheit, was er mit seinem Vermögen tun soll), den er eher 4:176 zuordnet, weil Ǧābir damals nur Schwestern hatte; einen weiteren Bericht außerhalb Buḫārī/Muslim gibt er ebenfalls wieder (hier nicht wiedergegeben). Den doppelten Anteil des Sohnes begründet er mit der Unterhalts- und Erwerbslast des Mannes. Er weist die Ansicht zurück, „mehr als zwei“ sei ein überflüssiges Wort, und leitet zwei Drittel für zwei Töchter aus dem Anteil zweier Schwestern in 4:176 („erst recht“) und aus der Hälfte für eine einzelne Tochter ab. Für die Eltern unterscheidet er drei Fälle: (1) mit Kindern je ein Sechstel; ist nur eine Tochter da, erhält sie die Hälfte, die Eltern je ein Sechstel, und der Vater nimmt das restliche Sechstel als Restberechtigter; (2) Eltern allein: Mutter ein Drittel, Vater den Rest (zwei Drittel); mit Ehepartner drei Meinungen zum Anteil der Mutter, wobei er „ein Drittel des Rests“ (Mehrheit, vier Imame) für richtig hält; (3) mit Geschwistern: diese erben neben dem Vater nichts, senken aber den Anteil der Mutter auf ein Sechstel; nach der Mehrheit schon zwei Geschwister. Schuld kommt nach Konsens vor dem Vermächtnis.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischen Tafsir-Abschnitt zu 4:11 vollständig gelesen; Zusammenfassung ist eigene deutsche Wiedergabe und deckt nur das dort Gelesene ab. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -723,7 +728,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -855,7 +860,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Zur Reihenfolge schreibt Ibn Kaṯīr bei 4:11, die Gelehrten früherer und späterer Zeit seien sich einig, dass die Schuld vor dem Vermächtnis beglichen wird, obwohl das Vermächtnis im Vers zuerst genannt ist. Das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Bei 4:12 wiederholt er: zuerst die Schuld, dann das Vermächtnis, dann das Erbe; das sei unter den Gelehrten unstrittig. Einen Bericht von ʿAlī, wonach der Prophet ﷺ die Schuld vor dem Vermächtnis beglichen habe, führt er nach Aḥmad, at-Tirmiḏī und Ibn Māja an und erwähnt, dass einer der Überlieferer umstritten ist. Dieser Bericht wird hier nur als Inhalt des Tafsir genannt.",
+       "text": "Zur Reihenfolge schreibt Ibn Kaṯīr bei 4:11, die Gelehrten früherer und späterer Zeit seien sich einig, dass die Schuld vor dem Vermächtnis beglichen wird, obwohl das Vermächtnis im Vers zuerst genannt ist. Das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Bei 4:12 wiederholt er: zuerst die Schuld, dann das Vermächtnis, dann das Erbe; das sei unter den Gelehrten unstrittig.",
        "refs": [
         "T4:11",
         "T4:12"
@@ -871,7 +876,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Zu 4:8 stellt Ibn Kaṯīr dar, dass die Gelehrten darüber uneins waren, ob es Pflicht oder Empfehlung sei, Anwesenden ohne Erbteil etwas zu geben, und ob der Vers aufgehoben ist. Er führt nach al-Bukhārī an, dass Ibn ʿAbbās ihn für gültig hielt, nennt aber auch Berichte, die ihn als aufgehoben ansehen, und schreibt diese Auffassung der Mehrheit der Rechtsgelehrten und den vier Imamen zu. Seine eigene Deutung ist versöhnlich: Wenn Arme aus der Verwandtschaft, Waisen und Bedürftige zusehen, wie ein großes Vermögen verteilt wird, sollen sie aus Güte etwas erhalten, damit ihr Herz nicht verletzt wird.",
+       "text": "Zu 4:8 stellt Ibn Kaṯīr dar, dass die Gelehrten darüber uneins waren, ob es Pflicht oder Empfehlung sei, Anwesenden ohne Erbteil etwas zu geben, und ob der Vers aufgehoben ist. Er führt nach al-Bukhārī an, dass Ibn ʿAbbās ihn für gültig hielt, nennt aber auch Berichte, die ihn als aufgehoben ansehen, und schreibt diese Auffassung der Mehrheit der Rechtsgelehrten und den vier Imamen zu. Er selbst erklärt: Wenn Arme aus der Verwandtschaft, Waisen und Bedürftige zusehen, wie ein großes Vermögen verteilt wird, sollen sie aus Güte etwas erhalten, damit ihr Herz nicht verletzt wird.",
        "refs": [
         "T4:8"
        ]
@@ -1170,7 +1175,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura4-aya11.html",
       "locator": "Zu Sure 4, Vers 11; Dār Ṭayba Bd. 2, S. 223 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr bezeichnet 4:11, 4:12 und 4:176 als die Verse der Farāʾiḍ-Wissenschaft, die aus ihnen und den erklärenden Hadithen abgeleitet wird; die ausführliche Darstellung der Streitfragen verweist er auf ein Werk über Rechtsbestimmungen. Er führt Berichte über die Bedeutung des Erlernens der Farāʾiḍ an und kennzeichnet deren Überlieferungsketten selbst als schwach oder fraglich; nach Sufyān ibn ʿUyayna heißt dieses Wissen „die Hälfte des Wissens“, weil alle Menschen davon betroffen sind. Zu „nach einem Vermächtnis … oder einer Schuld“ schreibt er, die Gelehrten früher und später seien sich einig, dass die Schuld vor dem Vermächtnis kommt; das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Einen Bericht von ʿAlī hierzu führt er nach Aḥmad, at-Tirmiḏī und Ibn Māja an und erwähnt, dass dessen Überlieferer al-Ḥāriṯ al-Aʿwar umstritten ist. Zu „ihr wisst nicht, wer euch an Nutzen näher steht“ erklärt er, Allah habe Eltern und Kindern im Grundsatz beiden Anteile gegeben, weil Nutzen von beiden Seiten zu erwarten ist.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr bezeichnet 4:11, 4:12 und 4:176 als die Verse der Farāʾiḍ-Wissenschaft, die aus ihnen und den erklärenden Hadithen abgeleitet wird; die ausführliche Darstellung der Streitfragen verweist er auf ein Werk über Rechtsbestimmungen. Er führt Berichte über die Bedeutung des Erlernens der Farāʾiḍ an und kennzeichnet deren Überlieferungsketten selbst als schwach oder fraglich; nach Sufyān ibn ʿUyayna heißt dieses Wissen „die Hälfte des Wissens“, weil alle Menschen davon betroffen sind. Zu „nach einem Vermächtnis … oder einer Schuld“ schreibt er, die Gelehrten früher und später seien sich einig, dass die Schuld vor dem Vermächtnis kommt; das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Zu „ihr wisst nicht, wer euch an Nutzen näher steht“ erklärt er, Allah habe Eltern und Kindern im Grundsatz beiden Anteile gegeben, weil Nutzen von beiden Seiten zu erwarten ist.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischen Tafsir-Abschnitt zu 4:11 vollständig gelesen; Zusammenfassung ist eigene deutsche Wiedergabe und deckt nur das dort Gelesene ab. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -1529,7 +1534,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -2359,7 +2364,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Zu 4:11 schreibt Ibn Kaṯīr, die Gelehrten früherer und späterer Zeit seien sich einig, dass die Schuld vor dem Vermächtnis beglichen wird, obwohl der Vers das Vermächtnis zuerst nennt. Das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Er führt einen Bericht von ʿAlī an, wonach der Prophet ﷺ die Schuld vor dem Vermächtnis beglich, nennt dafür Aḥmad, at-Tirmiḏī und Ibn Māja und erwähnt die Kritik an einem der Überlieferer. Bei 4:12 wiederholt er die Reihenfolge – Schuld, Vermächtnis, Erbe – als unter den Gelehrten unstrittig.",
+       "text": "Zu 4:11 schreibt Ibn Kaṯīr, die Gelehrten früherer und späterer Zeit seien sich einig, dass die Schuld vor dem Vermächtnis beglichen wird, obwohl der Vers das Vermächtnis zuerst nennt. Das ergebe sich bei genauer Betrachtung aus dem Sinn des Verses. Bei 4:12 wiederholt er die Reihenfolge – Schuld, Vermächtnis, Erbe – als unter den Gelehrten unstrittig.",
        "refs": [
         "T4:11",
         "T4:12"
@@ -2608,7 +2613,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura4-aya11.html",
       "locator": "Zu Sure 4, Vers 11; Dār Ṭayba Bd. 2, S. 223 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Zu „nach (Abzug) eines Vermächtnisses … oder einer Schuld“: Die Gelehrten früher und später sind sich einig, dass die Schuld vor dem Vermächtnis beglichen wird; das ergibt sich bei genauer Betrachtung aus dem Sinn des Verses. Ibn Kaṯīr führt dazu einen Bericht von ʿAlī nach Aḥmad, at-Tirmiḏī und Ibn Māja an (der Prophet ﷺ habe die Schuld vor dem Vermächtnis beglichen) und nennt die Kritik an dessen Überlieferer al-Ḥāriṯ al-Aʿwar, fügt aber hinzu, dieser sei in den Farāʾiḍ und im Rechnen kundig gewesen.",
+      "summary": "Zusammenfassung (Entwurf): Zu „nach (Abzug) eines Vermächtnisses … oder einer Schuld“: Die Gelehrten früher und später sind sich einig, dass die Schuld vor dem Vermächtnis beglichen wird; das ergibt sich bei genauer Betrachtung aus dem Sinn des Verses.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischen Tafsir-Abschnitt zu 4:11 vollständig gelesen; Zusammenfassung ist eigene deutsche Wiedergabe und deckt nur das dort Gelesene ab. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -2656,7 +2661,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya282.html",
       "locator": "Zu Sure 2, Vers 282; Dār Ṭayba Bd. 1, S. 721 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Der längste Vers des Qurʾān. „Dann schreibt es auf“ ist eine Anleitung Allahs für Geschäfte auf Frist, damit Betrag und Termin gesichert und die Zeugenaussage verlässlich sind, wie das Versende sagt („gerechter vor Allah … eher geeignet, dass ihr nicht zweifelt“). Manche sehen darin eine Anleitung (irshād), keine Pflicht; einige frühe Gelehrte hielten die Pflicht für durch 2:283 aufgehoben. Der Schuldner diktiert und soll nichts verschweigen; für Unfähige diktiert der Sachwalter. Zeugen sollen sich nicht weigern. Kleine wie große Beträge sollen aufgeschrieben werden. Bei sofortigem Handel ist das Aufschreiben nicht nötig; das Bezeugen beim Kauf versteht die Mehrheit als Empfehlung. Ibn Kaṯīr führt außerdem den Bericht über den Israeliten an, der tausend Dinar lieh und sie über das Meer zurückschickte (nach Aḥmad und bei al-Bukhārī in mehreren Stellen ohne vollständige Kette).",
+      "summary": "Zusammenfassung (Entwurf): Der längste Vers des Qurʾān. „Dann schreibt es auf“ ist eine Anleitung Allahs für Geschäfte auf Frist, damit Betrag und Termin gesichert und die Zeugenaussage verlässlich sind, wie das Versende sagt („gerechter vor Allah … eher geeignet, dass ihr nicht zweifelt“). Manche sehen darin eine Anleitung (irshād), keine Pflicht; einige frühe Gelehrte hielten die Pflicht für durch 2:283 aufgehoben. Der Schuldner diktiert und soll nichts verschweigen; für Unfähige diktiert der Sachwalter. Zeugen sollen sich nicht weigern. Kleine wie große Beträge sollen aufgeschrieben werden. Bei sofortigem Handel ist das Aufschreiben nicht nötig; das Bezeugen beim Kauf versteht die Mehrheit als Empfehlung.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischen Tafsir-Abschnitt zu 2:282 vollständig gelesen; Zusammenfassung ist eigene deutsche Wiedergabe und deckt nur das dort Gelesene ab. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -2925,7 +2930,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -4463,7 +4468,7 @@
       "numberingNote": "",
       "narrator": "ʿĀʾiša (über Ḏakwān)",
       "arabicExcerpt": "حَدَّثَنِي مُحَمَّدُ بْنُ عُبَيْدٍ، حَدَّثَنَا عِيسَى بْنُ يُونُسَ، عَنْ عُمَرَ بْنِ سَعِيدٍ، قَالَ أَخْبَرَنِي ابْنُ أَبِي مُلَيْكَةَ، أَنَّ أَبَا عَمْرٍو، ذَكْوَانَ مَوْلَى عَائِشَةَ أَخْبَرَهُ أَنَّ عَائِشَةَ كَانَتْ تَقُولُ إِنَّ مِنْ نِعَمِ اللَّهِ عَلَىَّ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وس",
-      "summary": "Zusammenfassung (Entwurf): ʿĀʾiša berichtet, dass der Prophet ﷺ in ihrem Haus an ihrer Brust gelehnt starb. Kurz vorher wollte er einen Zahnreinigungszweig (siwāk), den sie ihm weich kaute. Er tauchte die Hände in ein Gefäß mit Wasser, wischte sich damit über das Gesicht und sagte: „Lā ilāha illā llāh, der Tod hat wahrlich seine Qualen.“ Dann hob er die Hand und sagte: „Zum höchsten Gefährten“, bis er verschied und seine Hand sank.",
+      "summary": "Zusammenfassung (Entwurf): ʿĀʾiša berichtet, dass der Prophet ﷺ in ihrem Haus an ihrer Brust gelehnt starb. Kurz vorher wollte er einen Zahnreinigungszweig (siwāk), den sie ihm weich machte. Er tauchte die Hände in ein Gefäß mit Wasser, wischte sich damit über das Gesicht und sagte: „Lā ilāha illā llāh, der Tod hat wahrlich seine Qualen.“ Dann hob er die Hand und sagte: „Zum höchsten Gefährten“, bis er verschied und seine Hand sank.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-bukhari/4449.json",
       "mirrorEngUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-bukhari/4449.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:4449",
@@ -4489,7 +4494,7 @@
       "numberingNote": "",
       "narrator": "ʿAbdullāh b. ʿUmar",
       "arabicExcerpt": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنْ نَافِعٍ، عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ ـ رضى الله عنهما ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ مَا حَقُّ امْرِئٍ مُسْلِمٍ لَهُ شَىْءٌ، يُوصِي فِيهِ يَبِيتُ لَيْلَتَيْنِ، إِلاَّ وَوَصِيَّتُهُ مَكْتُوبَةٌ عِنْدَهُ ‏\"‏‏.",
-      "summary": "Zusammenfassung (Entwurf): Es steht einem Muslim, der etwas hat, worüber er ein Vermächtnis machen sollte, nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt.",
+      "summary": "Zusammenfassung (Entwurf): Es steht einem Muslim, der etwas hat, worüber er ein Vermächtnis machen kann (lahū šaiʾun yūṣī fīhi), nicht zu, zwei Nächte zu verbringen, ohne dass sein Vermächtnis schriftlich bei ihm liegt.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-bukhari/2738.json",
       "mirrorEngUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-bukhari/2738.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:2738",
@@ -4613,7 +4618,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -4717,7 +4722,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Zu 2:153 schreibt Ibn Kaṯīr, der Mensch sei entweder in einer Wohltat, für die er dankt, oder in einem Unglück, in dem er geduldig ist. Geduld und Gebet seien die besten Hilfen, um Unglück zu tragen. Er unterscheidet die Geduld beim Unterlassen des Verbotenen von der Geduld beim Tun des Gehorsams. Besonders hilfreich für Trauernde ist ein Wort von Saʿīd b. Ǧubair, das er zitiert: Geduld ist das Bekenntnis des Dieners vor Allah zu dem, was ihn getroffen hat, und das Hoffen auf Lohn bei Ihm; manchmal ist ein Mensch innerlich verzweifelt und zeigt nach außen nur Fassung.",
+       "text": "Zu 2:153 schreibt Ibn Kaṯīr, der Mensch sei entweder in einer Wohltat, für die er dankt, oder in einem Unglück, in dem er geduldig ist. Geduld und Gebet seien die besten Hilfen, um Unglück zu tragen. Er unterscheidet die Geduld beim Unterlassen des Verbotenen von der Geduld beim Tun des Gehorsams. Er zitiert ein Wort von Saʿīd b. Ǧubair: Geduld ist das Bekenntnis des Dieners vor Allah zu dem, was ihn getroffen hat, und das Hoffen auf Lohn bei Ihm; manchmal ist ein Mensch innerlich verzweifelt und zeigt nach außen nur Fassung.",
        "refs": [
         "T2:153"
        ]
@@ -5142,7 +5147,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya157.html",
       "locator": "Zu Sure 2, Vers 157; Dār Ṭayba Bd. 1, S. 467 (Abschnitt zu 2:155–157) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr erklärt „Segnungen“ als Lob Allahs für sie und „Erbarmen“; nach Saʿīd b. Ǧubair bedeute es Sicherheit vor Strafe. Er zitiert ʿUmar b. al-Ḫaṭṭāb, der Segnungen und Erbarmen mit zwei Lastsäcken und die Rechtleitung mit einer Zugabe verglich. Zum Lohn des istirǧāʿ führt er Hadithe an: einen ausführlichen Bericht Umm Salamas bei Aḥmad, denselben Inhalt nach Ṣaḥīḥ Muslim, ferner Berichte bei Aḥmad, Ibn Māǧa und at-Tirmiḏī (u. a. über das „Haus des Lobes“ für Eltern, die ein Kind verlieren). Nur der Muslim-Bericht wird hier, nach eigener Prüfung am Spiegel (Muslim 918a), verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr erklärt „Segnungen“ als Lob Allahs für sie und „Erbarmen“; nach Saʿīd b. Ǧubair bedeute es Sicherheit vor Strafe. Er zitiert ʿUmar b. al-Ḫaṭṭāb, der Segnungen und Erbarmen mit zwei Lastsäcken und die Rechtleitung mit einer Zugabe verglich. Zum Lohn des istirǧāʿ führt er Hadithe an: einen ausführlichen Bericht Umm Salamas bei Aḥmad, denselben Inhalt nach Ṣaḥīḥ Muslim, ferner Berichte bei Aḥmad, Ibn Māǧa und at-Tirmiḏī. Nur der Muslim-Bericht wird hier, nach eigener Prüfung am Spiegel (Muslim 918a), verwendet.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Abschnitt zu 2:157 auf quran.ksu.edu.sa (Abruf 2026-11-18, lokal t/2_157.html) vollständig gelesen; Zusammenfassung damit abgeglichen. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -5461,7 +5466,7 @@
       "numberingNote": "",
       "narrator": "ʿĀʾiša (über ʿUrwa)",
       "arabicExcerpt": "حَدَّثَنَا يَحْيَى بْنُ بُكَيْرٍ، حَدَّثَنَا اللَّيْثُ، عَنْ عُقَيْلٍ، عَنِ ابْنِ شِهَابٍ، عَنْ عُرْوَةَ، عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَنَّهَا كَانَتْ إِذَا مَاتَ الْمَيِّتُ مِنْ أَهْلِهَا فَاجْتَمَعَ لِذَلِكَ النِّسَاءُ، ثُمَّ تَفَرَّقْنَ، إِلاَّ أَهْلَهَا وَخَاصَّتَهَا، أَ",
-      "summary": "Zusammenfassung (Entwurf): Wenn in ʿĀʾišas Familie jemand gestorben war und die Frauen sich versammelt und wieder zerstreut hatten bis auf ihre Familie und Vertrauten, ließ sie einen Topf talbīna (Gerstenbrei) kochen, über ṯarīd gießen und sagte: Esst davon, denn ich hörte den Propheten ﷺ sagen, talbīna stärke das Herz des Kranken und nehme etwas von der Traurigkeit.",
+      "summary": "Zusammenfassung (Entwurf): Wenn in ʿĀʾišas Familie jemand gestorben war und die Frauen sich versammelt und wieder zerstreut hatten bis auf ihre Familie und Vertrauten, ließ sie einen Topf talbīna (Gerstenbrei) kochen, über ṯarīd gießen und sagte: Esst davon, denn ich hörte den Propheten ﷺ sagen, talbīna bringe dem Herzen des Kranken Ruhe (muǧimma) und nehme etwas von der Traurigkeit.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-bukhari/5417.json",
       "mirrorEngUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-bukhari/5417.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:5417",
@@ -5569,7 +5574,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -5690,7 +5695,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Den Ausdruck „trügerischer Genuss“ erklärt Ibn Kaṯīr als Herabsetzung des Diesseits: Es sei gering, vergänglich und schwinde dahin. Er stützt das mit weiteren Qurʾān-Stellen und zitiert den frühen Gelehrten Qatāda mit dem Rat, man solle aus diesem vergänglichen Genuss Gehorsam gegenüber Allah machen, soweit man es vermag. Ibn Kaṯīr führt zu diesem Vers außerdem Berichte aus anderen Sammlungen an, etwa bei Ibn Abī Ḥātim und Aḥmad, darunter eine Beileidsrede an die Familie des Propheten nach dessen Tod. Diese Berichte werden hier nur als von ihm angeführt genannt und nicht als eigener Beleg verwendet.",
+       "text": "Den Ausdruck „trügerischer Genuss“ erklärt Ibn Kaṯīr als Herabsetzung des Diesseits: Es sei gering, vergänglich und schwinde dahin. Er stützt das mit weiteren Qurʾān-Stellen und zitiert den frühen Gelehrten Qatāda mit dem Rat, man solle aus diesem vergänglichen Genuss Gehorsam gegenüber Allah machen, soweit man es vermag.",
        "refs": [
         "T3:185"
        ]
@@ -6003,7 +6008,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura3-aya185.html",
       "locator": "Zu Sure 3, Vers 185; Dār Ṭayba Bd. 2, S. 177 (Abschnitt zu 3:185–186) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr versteht den Vers als allgemeine Aussage über die ganze Schöpfung: Menschen, Dschinn und auch die Engel einschließlich der Träger des Thrones sterben; allein Allah ist der Lebendige, der nicht stirbt, und bleibt als der Letzte, wie Er der Erste war (Verweis auf 55:26–27). Er nennt den Vers ausdrücklich einen Trost (taʿziya) für alle Menschen, weil niemand auf der Erde bleibt. Ist die bestimmte Zeit abgelaufen, richtet Allah die Auferstehung ein und vergilt alle Taten, große und kleine, ohne jemandem das Gewicht eines Stäubchens Unrecht zu tun. „Trügerischer Genuss“ deutet er als Herabsetzung des Diesseits, das gering, vergänglich und schwindend sei (Verweise u. a. auf 87:16–17, 13:26, 16:96, 28:60). Von Qatāda zitiert er den Rat, aus diesem Genuss Gehorsam gegenüber Allah zu machen, soweit man kann. Ibn Kaṯīr führt außerdem Berichte bei Ibn Abī Ḥātim, Ibn Mardawaih und Aḥmad an (u. a. eine Beileidsrede an die Prophetenfamilie, die er al-Ḫaḍir zuschreiben lässt); diese werden hier nicht als Beleg übernommen.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr versteht den Vers als allgemeine Aussage über die ganze Schöpfung: Menschen, Dschinn und auch die Engel einschließlich der Träger des Thrones sterben; allein Allah ist der Lebendige, der nicht stirbt, und bleibt als der Letzte, wie Er der Erste war (Verweis auf 55:26–27). Er nennt den Vers ausdrücklich einen Trost (taʿziya) für alle Menschen, weil niemand auf der Erde bleibt. Ist die bestimmte Zeit abgelaufen, richtet Allah die Auferstehung ein und vergilt alle Taten, große und kleine, ohne jemandem das Gewicht eines Stäubchens Unrecht zu tun. „Trügerischer Genuss“ deutet er als Herabsetzung des Diesseits, das gering, vergänglich und schwindend sei (Verweise u. a. auf 87:16–17, 13:26, 16:96, 28:60). Von Qatāda zitiert er den Rat, aus diesem Genuss Gehorsam gegenüber Allah zu machen, soweit man kann. Ibn Kaṯīr führt außerdem Berichte bei Ibn Abī Ḥātim, Ibn Mardawaih und Aḥmad an; diese werden hier nicht als Beleg übernommen.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Abschnitt zu 3:185 auf quran.ksu.edu.sa (Abruf 2026-11-18, lokal t/3_185.html) vollständig gelesen; Zusammenfassung damit abgeglichen. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen) | Deutsche Ausgabe (ILM Verlag) Bd. 2, S. 358–361 laut Abgleich der Betreiberin mit Buchfotos (Vorgabe P2.7, 20.11.2026)",
@@ -6384,7 +6389,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -6428,7 +6433,7 @@
      "paragraphs": [
       {
        "kind": "erklaerung",
-       "text": "In den ersten Stunden nach dem Tod geht es nach den hier ausgewerteten Quellen um wenige Dinge: dem Verstorbenen mit Würde begegnen, für ihn bitten, auf die eigenen Worte achten, die Bestattung ohne unnötige Verzögerung vorbereiten und die Verpflichtungen des Verstorbenen, vor allem seine Schulden, nicht aus dem Blick verlieren. Abschied nehmen und weinen sind dabei erlaubt.",
+       "text": "In den ersten Stunden nach dem Tod geht es nach den hier ausgewerteten Quellen um wenige Dinge: dem Verstorbenen mit Würde begegnen, für ihn bitten, auf die eigenen Worte achten, mit der Bestattung eilen (Buḫārī 1315) und die Verpflichtungen des Verstorbenen, vor allem seine Schulden, nicht aus dem Blick verlieren. Abschied nehmen und weinen sind dabei erlaubt.",
        "refs": [
         "M920a",
         "B1315",
@@ -6540,7 +6545,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Zur Bestattung überliefert Abū Huraira die Anweisung, mit dem Verstorbenen zu eilen: War er rechtschaffen, bringt man ihn zu etwas Gutem; war er es nicht, legt man eine Last von den eigenen Schultern (Buḫārī 1315). Wie ernst offene Schulden genommen wurden, zeigt Buḫārī 2289: Der Prophet ﷺ fragte vor dem Totengebet, ob der Verstorbene Schulden habe und ob er etwas hinterlassen habe. Bei einem Verstorbenen mit Schulden und ohne Nachlass betete er erst, als Abū Qatāda die Schuld übernahm.",
+       "text": "Zur Bestattung überliefert Abū Huraira die Anweisung, mit dem Verstorbenen zu eilen: War er rechtschaffen, bringt man ihn zu etwas Gutem; war er es nicht, legt man ein Übel von den eigenen Nacken ab (Buḫārī 1315). Wie ernst offene Schulden genommen wurden, zeigt Buḫārī 2289: Der Prophet ﷺ fragte vor dem Totengebet, ob der Verstorbene Schulden habe und ob er etwas hinterlassen habe. Bei einem Verstorbenen mit Schulden und ohne Nachlass betete er erst, als Abū Qatāda die Schuld übernahm.",
        "refs": [
         "B1315",
         "B2289"
@@ -6794,7 +6799,7 @@
       "numberingNote": "Spiegel: arabicnumber 920.01 (fortlaufende hadithnumber 2130, Buch 11, Nr. 8); als sunnah.com-Nummer 920a gelesen. Suffix im Browser auf sunnah.com bestätigen.",
       "narrator": "Umm Salama",
       "arabicExcerpt": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا مُعَاوِيَةُ بْنُ عَمْرٍو، حَدَّثَنَا أَبُو إِسْحَاقَ الْفَزَارِيُّ، عَنْ خَالِدٍ الْحَذَّاءِ، عَنْ أَبِي قِلاَبَةَ، عَنْ قَبِيصَةَ بْنِ ذُؤَيْبٍ، عَنْ أُمِّ سَلَمَةَ، قَالَتْ دَخَلَ رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى أَبِي سَلَمَةَ وَقَدْ شَقَّ بَصَر",
-      "summary": "Zusammenfassung (Entwurf): Der Prophet ﷺ trat bei Abū Salama ein, dessen Blick starr geöffnet war, und schloss ihm die Augen. Er sagte: Wenn die Seele genommen wird, folgt ihr der Blick. Als Leute aus seiner Familie laut aufschrien, sagte er: Bittet für euch selbst nur um Gutes, denn die Engel sagen „Āmīn“ zu dem, was ihr sagt. Dann bat er für Abū Salama um Vergebung, um Erhöhung seines Ranges unter den Rechtgeleiteten, um einen Nachfolger für seine Hinterbliebenen, um Vergebung für alle, um ein weites und erleuchtetes Grab.",
+      "summary": "Zusammenfassung (Entwurf): Der Prophet ﷺ trat bei Abū Salama ein, dessen Blick starr geöffnet war, und schloss ihm die Augen. Er sagte: Wenn die Seele genommen wird, folgt ihr der Blick. Als Leute aus seiner Familie laut aufschrien, sagte er: Bittet für euch selbst nur um Gutes, denn die Engel sagen „Āmīn“ zu dem, was ihr sagt. Dann bat er für Abū Salama um Vergebung, um Erhöhung seines Ranges unter den Rechtgeleiteten, um einen Nachfolger für seine Hinterbliebenen, um Vergebung für uns und ihn, um ein weites und erleuchtetes Grab.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-muslim/2130.json",
       "mirrorEngUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-muslim/2130.json",
       "sunnahComUrl": "https://sunnah.com/muslim:920a",
@@ -6990,7 +6995,7 @@
       "numberingNote": "",
       "narrator": "ʿĀʾiša (über ʿUrwa)",
       "arabicExcerpt": "حَدَّثَنَا يَحْيَى بْنُ بُكَيْرٍ، حَدَّثَنَا اللَّيْثُ، عَنْ عُقَيْلٍ، عَنِ ابْنِ شِهَابٍ، عَنْ عُرْوَةَ، عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَنَّهَا كَانَتْ إِذَا مَاتَ الْمَيِّتُ مِنْ أَهْلِهَا فَاجْتَمَعَ لِذَلِكَ النِّسَاءُ، ثُمَّ تَفَرَّقْنَ، إِلاَّ أَهْلَهَا وَخَاصَّتَهَا، أَ",
-      "summary": "Zusammenfassung (Entwurf): Wenn in ʿĀʾišas Familie jemand gestorben war und die Frauen sich versammelt und wieder zerstreut hatten bis auf ihre Familie und Vertrauten, ließ sie einen Topf talbīna (Gerstenbrei) kochen, über ṯarīd gießen und sagte: Esst davon, denn ich hörte den Propheten ﷺ sagen, talbīna stärke das Herz des Kranken und nehme etwas von der Traurigkeit.",
+      "summary": "Zusammenfassung (Entwurf): Wenn in ʿĀʾišas Familie jemand gestorben war und die Frauen sich versammelt und wieder zerstreut hatten bis auf ihre Familie und Vertrauten, ließ sie einen Topf talbīna (Gerstenbrei) kochen, über ṯarīd gießen und sagte: Esst davon, denn ich hörte den Propheten ﷺ sagen, talbīna bringe dem Herzen des Kranken Ruhe (muǧimma) und nehme etwas von der Traurigkeit.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-bukhari/5417.json",
       "mirrorEngUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-bukhari/5417.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:5417",
@@ -7140,7 +7145,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -7304,7 +7309,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Schließlich können Angehörige weiter Gutes für den Verstorbenen tun. Saʿd ibn ʿUbāda fragte, ob es seiner verstorbenen Mutter nütze, wenn er für sie spende; der Prophet bejahte, und Saʿd spendete seinen Garten (Buḫārī 2756). Ein anderer Mann fragte dasselbe für seine plötzlich verstorbene Mutter und erhielt dieselbe Antwort (Buḫārī 1388). Und der Prophet sagte: Wenn der Mensch stirbt, endet sein Wirken, außer in dreierlei: einer fortdauernden Spende, einem Wissen, von dem man Nutzen hat, oder einem rechtschaffenen Kind, das für ihn bittet (Muslim 1631).",
+       "text": "Schließlich können Angehörige weiter Gutes für den Verstorbenen tun. Saʿd ibn ʿUbāda fragte, ob es seiner verstorbenen Mutter nütze, wenn er für sie spende; der Prophet bejahte, und Saʿd spendete seinen Garten (Buḫārī 2756). Ein Mann fragte dasselbe für seine plötzlich verstorbene Mutter und erhielt dieselbe Antwort (Buḫārī 1388). Und der Prophet sagte: Wenn der Mensch stirbt, endet sein Wirken, außer in dreierlei: einer fortdauernden Spende, einem Wissen, von dem man Nutzen hat, oder einem rechtschaffenen Kind, das für ihn bittet (Muslim 1631).",
        "refs": [
         "B2756",
         "B1388",
@@ -7704,7 +7709,7 @@
       "numberingNote": "Spiegel: arabicnumber 920.01, laufende Nr. 2130, Buch 11, Hadith 8. Buchstabe „a“ aus .01 abgeleitet (.01 = a, .02 = b …); auf sunnah.com zu bestätigen.",
       "narrator": "Umm Salama",
       "arabicExcerpt": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا مُعَاوِيَةُ بْنُ عَمْرٍو، حَدَّثَنَا أَبُو إِسْحَاقَ الْفَزَارِيُّ، عَنْ خَالِدٍ الْحَذَّاءِ، عَنْ أَبِي قِلاَبَةَ، عَنْ قَبِيصَةَ بْنِ ذُؤَيْبٍ، عَنْ أُمِّ سَلَمَةَ، قَالَتْ دَخَلَ رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى أَبِي سَلَمَةَ وَقَدْ شَقَّ بَصَر",
-      "summary": "Zusammenfassung (Entwurf): Der Prophet kam zu Abū Salama, als dessen Blick starr geworden war, und schloss ihm die Augen. Er sagte: Wenn die Seele genommen wird, folgt ihr der Blick. Als Angehörige laut klagten, sagte er: Erbittet für euch nur Gutes, denn die Engel sprechen „Āmīn“ zu dem, was ihr sagt. Dann bat er um Vergebung für Abū Salama, um Erhöhung seines Rangs unter den Rechtgeleiteten, um einen guten Nachfolger für seine Hinterbliebenen, um Vergebung für sich und ihn und um ein weites, erleuchtetes Grab.",
+      "summary": "Zusammenfassung (Entwurf): Der Prophet kam zu Abū Salama, als dessen Blick starr geworden war, und schloss ihm die Augen. Er sagte: Wenn die Seele genommen wird, folgt ihr der Blick. Als Angehörige laut klagten, sagte er: Erbittet für euch nur Gutes, denn die Engel sprechen „Āmīn“ zu dem, was ihr sagt. Dann bat er um Vergebung für Abū Salama, um Erhöhung seines Rangs unter den Rechtgeleiteten, um einen guten Nachfolger für seine Hinterbliebenen, um Vergebung für uns und ihn und um ein weites, erleuchtetes Grab.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/2130.json",
       "sunnahComUrl": "https://sunnah.com/muslim:920a",
       "status": {
@@ -7912,7 +7917,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -8002,7 +8007,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Zu Sure 20, Vers 55 schreibt Ibn Kaṯīr, der Anfang des Menschen liege in der Erde, weil Adam aus Erde erschaffen wurde; nach dem Tod kehre der Mensch in sie zurück und zerfalle, und aus ihr werde er ein weiteres Mal hervorgebracht. Er verweist auf Sure 17, Vers 52 und Sure 7, Vers 25. Zudem erwähnt er eine Überlieferung „aus den Sunan“, nach der der Prophet bei einer Beerdigung drei Handvoll Erde ins Grab warf und dabei die drei Teile dieses Verses sprach. Diese Überlieferung stammt nicht aus Buḫārī oder Muslim und wird hier nur als von Ibn Kaṯīr angeführt erwähnt.",
+       "text": "Zu Sure 20, Vers 55 schreibt Ibn Kaṯīr, der Anfang des Menschen liege in der Erde, weil Adam aus Erde erschaffen wurde; nach dem Tod kehre der Mensch in sie zurück und zerfalle, und aus ihr werde er ein weiteres Mal hervorgebracht. Er verweist auf Sure 17, Vers 52 und Sure 7, Vers 25.",
        "refs": [
         "T20:55"
        ]
@@ -8305,7 +8310,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura20-aya55.html",
       "locator": "Zu Sure 20, Vers 55; Dār Ṭayba Bd. 5, S. 298 (Abschnitt zu 20:53–56) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu Vers 55 auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Der Anfang des Menschen liegt in der Erde, denn Adam wurde aus Erde erschaffen; nach dem Tod kehrt der Mensch in sie zurück und zerfällt, und aus ihr wird er ein weiteres Mal hervorgebracht. Ibn Kaṯīr verweist auf 17:52 und 7:25. Er erwähnt eine Überlieferung „aus den Sunan“, wonach der Prophet bei einer Beerdigung drei Handvoll Erde ins Grab warf und dabei die drei Teile dieses Verses sprach; diese Überlieferung stammt nicht aus Buḫārī/Muslim und wird hier nicht als Beleg verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Der Anfang des Menschen liegt in der Erde, denn Adam wurde aus Erde erschaffen; nach dem Tod kehrt der Mensch in sie zurück und zerfällt, und aus ihr wird er ein weiteres Mal hervorgebracht. Ibn Kaṯīr verweist auf 17:52 und 7:25. Eine weitere Überlieferung außerhalb Buḫārī/Muslim, die er „aus den Sunan“ anführt, wird hier nicht wiedergegeben.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Text der Seite sura20-aya55 (Abruf 2026-11-18 bzw. Cache vom selben Tag) vollständig gelesen; Zusammenfassung und Verwendung im Artikel damit abgeglichen. Kein Zitat. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -8785,7 +8790,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -8911,10 +8916,11 @@
       },
       {
        "kind": "hadith",
-       "text": "Zum Leichentuch berichtet ʿĀʾiša, dass der Prophet selbst in drei weiße Tücher aus Saḥūl-Stoff gehüllt wurde, ohne Hemd und ohne Turban (Buḫārī 1273). Muslim 941a ergänzt, dass es Baumwolltücher aus dem Jemen waren und dass ein kostbares Gewand, das man für ihn gekauft hatte, nicht verwendet wurde. ʿAbdallāh ibn Abī Bakr wollte es für sein eigenes Leichentuch aufheben, verkaufte es dann aber und spendete den Erlös, weil Allah es für Seinen Propheten nicht gewollt habe.",
+       "text": "Zum Leichentuch berichtet ʿĀʾiša, dass der Prophet selbst in drei weiße Tücher aus Saḥūl-Stoff gehüllt wurde, ohne Hemd und ohne Turban (Buḫārī 1273). Nach Buḫārī 1264 waren es jemenitische Baumwolltücher; Muslim 941a ergänzt, dass ein Gewand (ḥulla), von dem die Leute meinten, es sei für ihn gekauft worden, nicht verwendet wurde. ʿAbdallāh ibn Abī Bakr wollte es für sein eigenes Leichentuch aufheben, verkaufte es dann aber und spendete den Erlös, weil Allah es für Seinen Propheten nicht gewollt habe.",
        "refs": [
         "B1273",
-        "M941a"
+        "M941a",
+        "B1264"
        ]
       },
       {
@@ -9263,7 +9269,7 @@
       "numberingNote": "Spiegel: arabicnumber 941.01, laufende Nr. 2179, Buch 11, Hadith 57. Buchstabe „a“ aus .01 abgeleitet (.01 = a, .02 = b …); auf sunnah.com zu bestätigen.",
       "narrator": "ʿĀʾiša",
       "arabicExcerpt": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَأَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَأَبُو كُرَيْبٍ - وَاللَّفْظُ لِيَحْيَى - قَالَ يَحْيَى أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، - عَنْ هِشَامِ بْنِ عُرْوَةَ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ كُفِّنَ رَسُولُ اللَّهِ صلى الله عليه وسلم فِ",
-      "summary": "Zusammenfassung (Entwurf): Der Prophet wurde in drei weiße Baumwolltücher aus Saḥūl (Jemen) gehüllt, ohne Hemd und Turban. Ein kostbares Gewand (Ḥulla) war für ihn gekauft worden, wurde aber nicht verwendet; ʿAbdallāh ibn Abī Bakr wollte es für sein eigenes Leichentuch aufheben, verkaufte es dann aber und spendete den Erlös, weil Allah es für Seinen Propheten nicht gewollt habe.",
+      "summary": "Zusammenfassung (Entwurf): Der Prophet wurde in drei weiße Baumwolltücher aus Saḥūl gehüllt, ohne Hemd und Turban. Über ein Gewand (ḥulla) waren die Leute im Irrtum, es sei für ihn gekauft worden, um ihn darin zu hüllen; es wurde nicht verwendet. ʿAbdallāh ibn Abī Bakr wollte es für sein eigenes Leichentuch behalten, sagte dann: Hätte Allah es für Seinen Propheten gewollt, wäre er darin gehüllt worden – und verkaufte es und spendete den Erlös.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/2179.json",
       "sunnahComUrl": "https://sunnah.com/muslim:941a",
       "status": {
@@ -9340,6 +9346,23 @@
        "checkedAt": "2026-11-18",
        "by": "Claude (redaktionell)"
       }
+     },
+     {
+      "ref": "B1264",
+      "collection": "bukhari",
+      "number": "1264",
+      "numberingNote": "",
+      "narrator": "ʿĀʾiša",
+      "arabicExcerpt": "حَدَّثَنَا مُحَمَّدُ بْنُ مُقَاتِلٍ، أَخْبَرَنَا عَبْدُ اللَّهِ، أَخْبَرَنَا هِشَامُ بْنُ عُرْوَةَ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كُفِّنَ فِي ثَلاَثَةِ أَثْوَابٍ يَمَانِيَةٍ بِيضٍ سَحُولِيَّةٍ مِنْ كُرْسُفٍ، لَيْسَ فِيهِنَّ قَمِيصٌ وَلاَ عِمَ",
+      "summary": "Zusammenfassung (Entwurf): ʿĀʾiša berichtet, dass der Gesandte Allahs ﷺ in drei weiße jemenitische Baumwolltücher (aus Saḥūl) gehüllt wurde, ohne Hemd und ohne Turban.",
+      "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/1264.json",
+      "sunnahComUrl": "https://sunnah.com/bukhari:1264",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Spiegel fawazahmed0/hadith-api (Cache ara-bukhari.json/eng-bukhari.json): Nummer und Erzähler geprüft, arabischer Volltext und englischer Text vollständig gelesen; arabischer Auszug (erste 300 Zeichen) unverändert übernommen; Zusammenfassung in eigenen Worten damit abgeglichen. Kein Abgleich im Browser mit sunnah.com. | Gegenprüfung 2026-11-18: Nummer und arabischer Auszug im Spiegel bestätigt",
+       "checkedAt": "2026-11-18",
+       "by": "Claude (automatisch)"
+      }
      }
     ],
     "law": []
@@ -9400,7 +9423,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -9516,7 +9539,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Zum Inhalt des Gebets berichtet Ṭalḥa ibn ʿAbdallāh ibn ʿAuf, dass er hinter Ibn ʿAbbās das Totengebet verrichtete; dieser rezitierte die Fātiḥa und sagte, die Leute sollten wissen, dass dies Sunna sei (Buḫārī 1335). ʿAuf ibn Mālik merkte sich ein Bittgebet, das der Prophet über einem Verstorbenen sprach: Er bat um Vergebung und Erbarmen für ihn, um Wohlergehen und Verzeihung, um eine ehrenvolle Aufnahme und einen weiten Eingang, darum, ihn mit Wasser, Schnee und Hagel zu waschen und von Verfehlungen zu reinigen wie ein weißes Gewand vom Schmutz, ihm eine bessere Wohnstätte, Familie und Ehepartner zu geben, ihn ins Paradies einzulassen und vor der Strafe des Grabes oder des Feuers zu bewahren. ʿAuf sagte danach, er habe sich gewünscht, selbst dieser Verstorbene zu sein (Muslim 963b).",
+       "text": "Zum Inhalt des Gebets berichtet Ṭalḥa ibn ʿAbdallāh ibn ʿAuf, dass er hinter Ibn ʿAbbās das Totengebet verrichtete; dieser rezitierte die Fātiḥa und sagte, die Leute sollten wissen, dass dies Sunna sei (Buḫārī 1335). ʿAuf ibn Mālik merkte sich ein Bittgebet, das der Prophet über einem Verstorbenen sprach: Er bat um Vergebung und Erbarmen für ihn, um Wohlergehen und Verzeihung, um eine ehrenvolle Aufnahme und einen weiten Eingang, darum, ihn mit Wasser, Schnee und Hagel zu waschen und von Verfehlungen zu reinigen wie ein weißes Gewand vom Schmutz, ihm eine bessere Wohnstätte, Familie und Ehepartner zu geben, ihn ins Paradies einzulassen und vor der Strafe des Grabes oder des Feuers zu bewahren. ʿAuf sagte danach, er habe sich gewünscht, selbst dieser Verstorbene zu sein (Muslim 963).",
        "refs": [
         "B1335",
         "M963b"
@@ -9686,7 +9709,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura9-aya84.html",
       "locator": "Zu Sure 9, Vers 84; Dār Ṭayba Bd. 4, S. 192 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu Vers 84 auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Allah befiehlt Seinem Gesandten, sich von den Heuchlern loszusagen: nicht über einem von ihnen zu beten, wenn er stirbt, und nicht an seinem Grab zu stehen, um für ihn um Vergebung zu bitten, weil sie Allah und Seinen Gesandten verleugneten und so starben. Nach Ibn Kaṯīr gilt das für jeden, dessen Heuchelei bekannt ist, auch wenn der Anlass ʿAbdallāh ibn Ubayy war; dazu führt er u. a. Berichte aus al-Buḫārī (über Ibn ʿUmar und ʿUmar) an. Danach habe der Prophet nicht mehr für Heuchler gebetet. Ibn Kaṯīr folgert: Weil Allah das Gebet für die Heuchler untersagte, ist dieses Gebet für die Gläubigen eine der größten Taten der Annäherung an Allah mit großem Lohn, und verweist auf den Hadith von den Qīrāṭ. Zum Stehen am Grab eines Gläubigen nach der Beerdigung führt er einen Bericht an, den nach seinen Worten nur Abū Dāwūd überliefert (Bitte um Vergebung und Standhaftigkeit für den Verstorbenen); dieser wird hier nicht als Beleg verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Allah befiehlt Seinem Gesandten, sich von den Heuchlern loszusagen: nicht über einem von ihnen zu beten, wenn er stirbt, und nicht an seinem Grab zu stehen, um für ihn um Vergebung zu bitten, weil sie Allah und Seinen Gesandten verleugneten und so starben. Nach Ibn Kaṯīr gilt das für jeden, dessen Heuchelei bekannt ist, auch wenn der Anlass ʿAbdallāh ibn Ubayy war; dazu führt er u. a. Berichte aus al-Buḫārī (über Ibn ʿUmar und ʿUmar) an. Danach habe der Prophet nicht mehr für Heuchler gebetet. Ibn Kaṯīr folgert: Weil Allah das Gebet für die Heuchler untersagte, ist dieses Gebet für die Gläubigen eine der größten Taten der Annäherung an Allah mit großem Lohn, und verweist auf den Hadith von den Qīrāṭ. Einen weiteren Bericht dazu, den nach seinen Worten nur Abū Dāwūd überliefert, gibt er ebenfalls wieder; er wird hier nicht wiedergegeben.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Text der Seite sura9-aya84 (Abruf 2026-11-18 bzw. Cache vom selben Tag) vollständig gelesen; Zusammenfassung und Verwendung im Artikel damit abgeglichen. Kein Zitat. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -9816,7 +9839,7 @@
      {
       "ref": "M963b",
       "collection": "muslim",
-      "number": "963b",
+      "number": "963",
       "numberingNote": "Spiegel: arabicnumber 963.02, laufende Nr. 2233, Buch 11, Hadith 109. Buchstabe „b“ aus .02 abgeleitet (.01 = a, .02 = b …); auf sunnah.com zu bestätigen. Im Spiegel fehlt ein Eintrag 963.01 (laufende Nr. 2232 ohne arabicnumber); Zuordnung zu 963b daher besonders prüfen.",
       "narrator": "ʿAuf ibn Mālik (über Ǧubair ibn Nufair)",
       "arabicExcerpt": "وَحَدَّثَنِي هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي مُعَاوِيَةُ بْنُ صَالِحٍ، عَنْ حَبِيبِ بْنِ عُبَيْدٍ، عَنْ جُبَيْرِ بْنِ نُفَيْرٍ، سَمِعَهُ يَقُولُ سَمِعْتُ عَوْفَ بْنَ مَالِكٍ، يَقُولُ صَلَّى رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى جَنَازَةٍ فَحَفِظْتُ مِنْ دُ",
@@ -10061,7 +10084,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -10194,7 +10217,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Zur Frage der Zeit überliefert Abū Huraira ein deutliches Wort des Propheten: Man solle sich mit dem Verstorbenen beeilen. War er rechtschaffen, bringe man ihn zu etwas Gutem; war er es nicht, lege man eine Last von den eigenen Schultern ab (Buḫārī 1315). Muslim überliefert dieselbe Aussage in fast gleichem Wortlaut (Muslim 944a).",
+       "text": "Zur Frage der Zeit überliefert Abū Huraira ein deutliches Wort des Propheten: Man solle sich mit dem Verstorbenen beeilen. War er rechtschaffen, bringe man ihn zu etwas Gutem; war er es nicht, lege man ein Übel von den eigenen Nacken ab (Buḫārī 1315). Muslim überliefert dieselbe Aussage in fast gleichem Wortlaut (Muslim 944a).",
        "refs": [
         "B1315",
         "M944a"
@@ -10382,7 +10405,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura3-aya185.html",
       "locator": "Zu Sure 3, Vers 185; Dār Ṭayba Bd. 2, S. 177 (Abschnitt zu 3:185–186) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu Vers 185 auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Allah teilt allgemein mit, dass jede Seele den Tod kosten wird; Er allein ist der Lebendige, der nicht stirbt, während Menschen, Ǧinn und Engel sterben. Ibn Kaṯīr nennt den Vers einen Trost (taʿziya) für alle Menschen, denn niemand bleibt auf der Erde. Wenn die festgesetzte Zeit abgelaufen ist, lässt Allah die Auferstehung eintreten und vergilt jede Tat, ob groß oder klein, ohne jemandem Unrecht zu tun; deshalb heißt es, der volle Lohn werde erst am Tag der Auferstehung gegeben. Wer vom Feuer ferngehalten und ins Paradies eingelassen wird, hat den vollen Erfolg erreicht; das diesseitige Leben wird als vergänglich und gering beschrieben. Ibn Kaṯīr führt einen Bericht über eine Beileidsbekundung an die Familie des Propheten nach dessen Tod an (über Ibn Abī Ḥātim) sowie weitere Überlieferungen aus anderen Sammlungen; sie werden hier nicht als Beleg verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Allah teilt allgemein mit, dass jede Seele den Tod kosten wird; Er allein ist der Lebendige, der nicht stirbt, während Menschen, Ǧinn und Engel sterben. Ibn Kaṯīr nennt den Vers einen Trost (taʿziya) für alle Menschen, denn niemand bleibt auf der Erde. Wenn die festgesetzte Zeit abgelaufen ist, lässt Allah die Auferstehung eintreten und vergilt jede Tat, ob groß oder klein, ohne jemandem Unrecht zu tun; deshalb heißt es, der volle Lohn werde erst am Tag der Auferstehung gegeben. Wer vom Feuer ferngehalten und ins Paradies eingelassen wird, hat den vollen Erfolg erreicht; das diesseitige Leben wird als vergänglich und gering beschrieben. Ibn Kaṯīr führt weitere Überlieferungen aus anderen Sammlungen an; sie werden hier nicht wiedergegeben.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Text der Seite sura3-aya185 (Abruf 2026-11-18 bzw. Cache vom selben Tag) vollständig gelesen; Zusammenfassung und Verwendung im Artikel damit abgeglichen. Kein Zitat. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen) | Deutsche Ausgabe (ILM Verlag) Bd. 2, S. 358–361 laut Abgleich der Betreiberin mit Buchfotos (Vorgabe P2.7, 20.11.2026)",
@@ -10478,7 +10501,7 @@
       "numberingNote": "Spiegel: Buch 23, Hadith 72.",
       "narrator": "Abū Huraira",
       "arabicExcerpt": "حَدَّثَنَا عَلِيُّ بْنُ عَبْدِ اللَّهِ، حَدَّثَنَا سُفْيَانُ، قَالَ حَفِظْنَاهُ مِنَ الزُّهْرِيِّ عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ أَسْرِعُوا بِالْجِنَازَةِ، فَإِنْ تَكُ صَالِحَةً فَخَيْرٌ تُقَدِّمُونَهَا ‏{‏إِلَيْهِ",
-      "summary": "Zusammenfassung (Entwurf): Der Prophet sagte: Beeilt euch mit dem Verstorbenen. War er rechtschaffen, ist es etwas Gutes, zu dem ihr ihn bringt; war er es nicht, ist es eine Last, die ihr von euren Schultern ablegt.",
+      "summary": "Zusammenfassung (Entwurf): Der Prophet sagte: Beeilt euch mit dem Verstorbenen. War er rechtschaffen, ist es etwas Gutes, zu dem ihr ihn bringt; war er es nicht, ist es etwas Schlechtes (šarr), das ihr von euren Nacken ablegt.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/1315.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:1315",
       "status": {
@@ -10629,7 +10652,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -10764,7 +10787,7 @@
      "paragraphs": [
       {
        "kind": "kontext",
-       "text": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Anas berichtet, dass der Prophet einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet (Buḫārī 1283). ʿĀʾiša fragte den Propheten, was sie beim Besuch der Gräber sagen solle, und er lehrte sie Grußworte für die Verstorbenen (Muslim 974b). Zur Teilnahme von Frauen am Totengebet selbst liegt in den hier geprüften Stellen keine eigene Aussage vor. Wie diese Berichte zu gewichten sind, ist eine Frage an Gelehrte.",
+       "text": "Umm ʿAṭiyya berichtet: Uns Frauen wurde untersagt, Trauerzügen zu folgen, aber es wurde uns nicht streng auferlegt (Buḫārī 1278; Muslim 938a). Anas berichtet, dass der Prophet ﷺ einer Frau, die an einem Grab weinte, Gottesfurcht und Geduld riet (Buḫārī 1283). ʿĀʾiša fragte den Propheten ﷺ, wie sie zu den Verstorbenen von al-Baqīʿ sprechen solle, und er lehrte sie Grußworte für sie (Muslim 974b). Als Saʿd ibn Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre in die Moschee bringen und beteten über ihn (Muslim 973b). Wie diese Berichte zu gewichten sind, ist eine Frage an Gelehrte.",
        "refs": [
         "B1278",
         "M938a",
@@ -11123,7 +11146,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura20-aya55.html",
       "locator": "Zu Sure 20, Vers 55; Dār Ṭayba Bd. 5, S. 298 (Abschnitt zu 20:53–56) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu Vers 55 auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Der Anfang des Menschen liegt in der Erde, denn Adam wurde aus Erde erschaffen; nach dem Tod kehrt der Mensch in sie zurück und zerfällt, und aus ihr wird er ein weiteres Mal hervorgebracht. Ibn Kaṯīr verweist auf 17:52 und 7:25. Er erwähnt eine Überlieferung „aus den Sunan“, wonach der Prophet bei einer Beerdigung drei Handvoll Erde ins Grab warf und dabei die drei Teile dieses Verses sprach; diese Überlieferung stammt nicht aus Buḫārī/Muslim und wird hier nicht als Beleg verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Der Anfang des Menschen liegt in der Erde, denn Adam wurde aus Erde erschaffen; nach dem Tod kehrt der Mensch in sie zurück und zerfällt, und aus ihr wird er ein weiteres Mal hervorgebracht. Ibn Kaṯīr verweist auf 17:52 und 7:25. Eine weitere Überlieferung außerhalb Buḫārī/Muslim, die er „aus den Sunan“ anführt, wird hier nicht wiedergegeben.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischen Text der Seite sura20-aya55 (Abruf 2026-11-18 bzw. Cache vom selben Tag) vollständig gelesen; Zusammenfassung und Verwendung im Artikel damit abgeglichen. Kein Zitat. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -11716,7 +11739,7 @@
     ],
     "law": []
    },
-   "differingOpinions": "Zu mehreren Fragen liegen Berichte vor, deren Tragweite die hier ausgewerteten Quellen nicht abschließend klären: Frauen und Trauerzug (Buḫārī 1278 „nicht streng“), Gebet in Abwesenheit (Buḫārī 1245) und Umbettung (Buḫārī 1351, 1352). Zu Obduktion, Sarg, Feuerbestattung, Überführung, Waschung durch Ehepartner und Trauerzeit von Männern enthalten die zugelassenen Quellen keine ausdrücklichen Aussagen; diese Fragen bleiben offen.",
+   "differingOpinions": "Zu mehreren Fragen liegen Berichte vor, deren Tragweite die hier ausgewerteten Quellen nicht abschließend klären: Frauen und Trauerzug (Buḫārī 1278 „nicht streng“), Gebet in Abwesenheit (Buḫārī 1245) und Umbettung (Buḫārī 1351, 1352). Zu Obduktion, Sarg, Feuerbestattung und Trauerzeit von Männern enthalten die hier ausgewerteten Stellen der zugelassenen Quellen keine ausdrücklichen Aussagen; diese Fragen bleiben offen. Zur Waschung durch den Ehepartner (nach Ibn Qudāma, al-Muġnī 2/390, und Ibn Rušd, Bidāyat al-muǧtahid 1/241) und zur Überführung (nach Ibn Qudāma, al-Muġnī 2/380) sind Auffassungen von Gelehrten mit Zuordnung an anderer Stelle dargestellt (Hilfetext zur Waschung; Artikel „Was sagen Gelehrte zu Vorsorge, Erbe und Bestattung in Deutschland?“).",
    "openQuestions": [
     {
      "question": "Welche Gründe rechtfertigen eine Verzögerung der Bestattung (Behörden, Obduktion, Anreise, Überführung)?",
@@ -11839,8 +11862,11 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
-   "reviews": []
+   "version": 4,
+   "reviews": [],
+   "withheldFields": {
+    "differingOpinions": {}
+   }
   },
   {
    "id": "p26-e-bestattungsrecht",
@@ -12366,7 +12392,7 @@
       "numberingNote": "sunnah.com-Zählung 941a = Feld arabicnumber 941.01 im Spiegel; Spiegel-Laufnummer 2179 (Buch 11, Hadith 57).",
       "narrator": "ʿĀʾiša",
       "arabicExcerpt": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَأَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَأَبُو كُرَيْبٍ - وَاللَّفْظُ لِيَحْيَى - قَالَ يَحْيَى أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، - عَنْ هِشَامِ بْنِ عُرْوَةَ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ كُفِّنَ رَسُولُ اللَّهِ صلى الله عليه وسلم فِ",
-      "summary": "Zusammenfassung (Entwurf): ʿĀʾiša berichtet, dass der Gesandte Allahs ﷺ in drei weiße Baumwolltücher aus Saḥūl gehüllt wurde, ohne Hemd und ohne Turban. Ein Prachtgewand (ḥulla), das man für ihn gekauft hatte, wurde nicht verwendet; ʿAbdullāh ibn Abī Bakr wollte es zunächst für sein eigenes Leichentuch behalten, verkaufte es dann aber und spendete den Erlös, denn hätte Allah es für Seinen Propheten gewollt, wäre er darin eingehüllt worden.",
+      "summary": "Zusammenfassung (Entwurf): ʿĀʾiša berichtet, dass der Gesandte Allahs ﷺ in drei weiße Baumwolltücher aus Saḥūl gehüllt wurde, ohne Hemd und ohne Turban. Ein Gewand (ḥulla), von dem die Leute irrtümlich meinten, es sei für ihn gekauft worden, wurde nicht verwendet; ʿAbdullāh ibn Abī Bakr wollte es zunächst für sein eigenes Leichentuch behalten, verkaufte es dann aber und spendete den Erlös, denn hätte Allah es für Seinen Propheten gewollt, wäre er darin eingehüllt worden.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/2179.json",
       "sunnahComUrl": "https://sunnah.com/muslim:941a",
       "status": {
@@ -12662,7 +12688,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -12785,7 +12811,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Auch für Wünsche, die nicht mehr ausgesprochen werden konnten, gibt es Berichte: Ein Mann, dessen Mutter plötzlich starb und die wohl gespendet hätte, durfte für sie spenden. Saʿd ibn ʿUbāda erfüllte auf Anweisung des Propheten das offene Gelübde seiner Mutter. Zugleich überliefert Ǧābir, dass der Prophet verbot, Gräber zu verputzen, auf ihnen zu sitzen und über ihnen zu bauen.",
+       "text": "Auch für Wünsche, die nicht mehr ausgesprochen werden konnten, gibt es Berichte: Ein Mann, dessen Mutter plötzlich starb und die wohl gespendet hätte, durfte für sie spenden. Saʿd ibn ʿUbāda fragte nach dem offenen Gelübde seiner verstorbenen Mutter; der Prophet ﷺ wies ihn an, es für sie zu erfüllen. Zugleich überliefert Ǧābir, dass der Prophet verbot, Gräber zu verputzen, auf ihnen zu sitzen und über ihnen zu bauen.",
        "refs": [
         "B2760",
         "B2761",
@@ -13339,7 +13365,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -14217,7 +14243,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Daraus folgert Ibn Kaṯīr: Ein Vermächtnis an erbende Verwandte ist nach Konsens nicht mehr Pflicht. Er führt dazu den Hadith „Allah hat jedem Berechtigten sein Recht gegeben, also kein Vermächtnis an einen Erben“ an und sagt selbst, dass er aus den Sunan und anderen Sammlungen stammt; in Bukhari und Muslim steht er nicht, und er wird hier nur als von Ibn Kaṯīr angeführt wiedergegeben. Für nicht erbende Verwandte sei es empfohlen, ihnen aus dem Drittel etwas zu vermachen. „Gut“ im Vers bedeutet nach vielen Frühgelehrten Vermögen; ob schon ein kleines Vermögen gemeint ist, war umstritten. „In rechtlicher Weise“ heißt: maßvoll, ohne die Erben zu schädigen.",
+       "text": "Daraus folgert Ibn Kaṯīr: Ein Vermächtnis an erbende Verwandte ist nach Konsens nicht mehr Pflicht, sondern sogar untersagt. Für nicht erbende Verwandte sei es empfohlen, ihnen aus dem Drittel etwas zu vermachen. „Gut“ im Vers bedeutet nach vielen Frühgelehrten Vermögen; ob schon ein kleines Vermögen gemeint ist, war umstritten. „In rechtlicher Weise“ heißt: maßvoll, ohne die Erben zu schädigen.",
        "refs": [
         "T2:180"
        ]
@@ -14570,7 +14596,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya180.html",
       "locator": "Zu Sure 2, Vers 180; Dār Ṭayba Bd. 1, S. 492 (Abschnitt zu 2:180–181) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu diesem Vers auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Der Vers enthielt den Befehl zum Vermächtnis an Eltern und nächste Verwandte. Nach der richtigeren von zwei Ansichten war es vor der Offenbarung der Erbverse Pflicht; mit den Erbversen wurde es aufgehoben, und die festen Anteile wurden eine Pflicht von Allah, die die Berechtigten ohne Vermächtnis erhalten. Ibn Kaṯīr führt dazu den Hadith „Allah hat jedem Berechtigten sein Recht gegeben, also kein Vermächtnis an einen Erben“ an, ausdrücklich „in den Sunan und anderen“ (nicht Bukhari/Muslim). Er nennt viele Frühgelehrte, die von Aufhebung sprechen, und zitiert Ibn ʿAbbās auf mehreren Wegen, u. a. dass die Erbverse den Anteil der Eltern festlegten und das Vermächtnis an Verwandte im Drittel bestehen ließen. Er erwähnt kritisch, dass ar-Rāzī von Abū Muslim al-Iṣfahānī die Ansicht berichtet, der Vers sei nicht aufgehoben, sondern durch die Erbverse erklärt. Nach Ibn ʿAbbās, al-Ḥasan, Masrūq, Ṭāwūs, aḍ-Ḍaḥḥāk, Muslim b. Yasār, al-ʿAlāʾ b. Ziyād, ferner Saʿīd b. Ǧubair, ar-Rabīʿ, Qatāda und Muqātil ist der Vers nur für die Erben aufgehoben und gilt für nicht erbende Verwandte fort; nach Ibn Kaṯīr ist das im späteren Fachsinn keine Aufhebung, sondern eine Einschränkung. Wer die ursprüngliche Pflicht annimmt, müsse von Aufhebung ausgehen; das Vermächtnis an erbende Verwandte sei nach Konsens nicht mehr Pflicht und wegen des genannten Hadith sogar untersagt. Für nicht erbende Verwandte bleibe es empfohlen, aus dem Drittel etwas zu vermachen, gestützt auf den Vers und auf den Hadith Ibn ʿUmars aus den beiden Ṣaḥīḥ über das schriftlich bereitliegende Testament, den Ibn ʿUmar danach jede Nacht befolgte. „Gut“ (ḫair) bedeutet nach vielen Frühgelehrten Vermögen; manche hielten jedes Vermögen für gemeint, andere nur ein größeres, wobei die genannten Beträge auseinandergehen (Berichte von ʿAlī, Ibn ʿAbbās, Ṭāwūs, Qatāda). „In rechtlicher Weise“ (bil-maʿrūf) heißt nach Ibn Kaṯīr: maßvoll, ohne die Erben zu schädigen (al-Ḥasan: in anerkannter, nicht verwerflicher Weise), wie im Bericht über Saʿd und in Ibn ʿAbbās’ Empfehlung des Viertels.",
+      "summary": "Zusammenfassung (Entwurf): Der Vers enthielt den Befehl zum Vermächtnis an Eltern und nächste Verwandte. Nach der richtigeren von zwei Ansichten war es vor der Offenbarung der Erbverse Pflicht; mit den Erbversen wurde es aufgehoben, und die festen Anteile wurden eine Pflicht von Allah, die die Berechtigten ohne Vermächtnis erhalten. Er führt dazu einen Hadith aus den Sunan an (nicht bei Buḫārī/Muslim; hier nicht wiedergegeben). Er nennt viele Frühgelehrte, die von Aufhebung sprechen, und zitiert Ibn ʿAbbās auf mehreren Wegen, u. a. dass die Erbverse den Anteil der Eltern festlegten und das Vermächtnis an Verwandte im Drittel bestehen ließen. Er erwähnt kritisch, dass ar-Rāzī von Abū Muslim al-Iṣfahānī die Ansicht berichtet, der Vers sei nicht aufgehoben, sondern durch die Erbverse erklärt. Nach Ibn ʿAbbās, al-Ḥasan, Masrūq, Ṭāwūs, aḍ-Ḍaḥḥāk, Muslim b. Yasār, al-ʿAlāʾ b. Ziyād, ferner Saʿīd b. Ǧubair, ar-Rabīʿ, Qatāda und Muqātil ist der Vers nur für die Erben aufgehoben und gilt für nicht erbende Verwandte fort; nach Ibn Kaṯīr ist das im späteren Fachsinn keine Aufhebung, sondern eine Einschränkung. Wer die ursprüngliche Pflicht annimmt, müsse von Aufhebung ausgehen; das Vermächtnis an erbende Verwandte sei nach Konsens nicht mehr Pflicht und nach Ibn Kaṯīr darüber hinaus untersagt (بل منهي عنه). Für nicht erbende Verwandte bleibe es empfohlen, aus dem Drittel etwas zu vermachen, gestützt auf den Vers und auf den Hadith Ibn ʿUmars aus den beiden Ṣaḥīḥ über das schriftlich bereitliegende Testament, den Ibn ʿUmar danach jede Nacht befolgte. „Gut“ (ḫair) bedeutet nach vielen Frühgelehrten Vermögen; manche hielten jedes Vermögen für gemeint, andere nur ein größeres, wobei die genannten Beträge auseinandergehen (Berichte von ʿAlī, Ibn ʿAbbās, Ṭāwūs, Qatāda). „In rechtlicher Weise“ (bil-maʿrūf) heißt nach Ibn Kaṯīr: maßvoll, ohne die Erben zu schädigen (al-Ḥasan: in anerkannter, nicht verwerflicher Weise), wie im Bericht über Saʿd und in Ibn ʿAbbās’ Empfehlung des Viertels.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischer Text des Abschnitts zu 2:180 vollständig gelesen, Zusammenfassung und Einordnung im Artikel damit abgeglichen. Kein Zitat, eigene Zusammenfassung. Was Ibn Kaṯīr aus anderen Sammlungen anführt, ist als solches gekennzeichnet und nicht als eigener Beleg verwendet. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -14642,7 +14668,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura4-aya11.html",
       "locator": "Zu Sure 4, Vers 11; Dār Ṭayba Bd. 2, S. 223 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu diesem Vers auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Die Verse 4:11, 4:12 und 4:176 sind nach Ibn Kaṯīr die Grundlage der Erbteilung; Einzelfragen verweist er in sein Werk über die Rechtsurteile. Er führt die Offenbarungsanlässe an (Ǧābir; die Töchter Saʿd b. ar-Rabīʿs) und zitiert al-Buḫārī zu diesem Vers mit Ibn ʿAbbās: Früher gehörte das Vermögen den Kindern und das Vermächtnis den Eltern; Allah hob davon auf, was Er wollte, und legte die Anteile fest. Er erklärt die Anteile der Kinder und Eltern samt den Meinungsverschiedenheiten in Sonderfällen. Zu „nach einem Vermächtnis oder einer Schuld“: Die Gelehrten sind sich einig, dass die Schuld vor dem Vermächtnis kommt; einen Bericht von ʿAlī dazu aus Aḥmad, at-Tirmiḏī und Ibn Māǧa führt er mit Hinweis auf die Schwäche eines Überlieferers an. „Eure Väter und Söhne – ihr wisst nicht, wer euch an Nutzen näher steht“ erklärt er so, dass Allah beiden Seiten feste Anteile gab, anders als in der Zeit, als das Vermögen den Kindern und das Vermächtnis den Eltern galt.",
+      "summary": "Zusammenfassung (Entwurf): Die Verse 4:11, 4:12 und 4:176 sind nach Ibn Kaṯīr die Grundlage der Erbteilung; Einzelfragen verweist er in sein Werk über die Rechtsurteile. Er führt die Offenbarungsanlässe an (u. a. ein Bericht von Ǧābir bei al-Buḫārī) und zitiert al-Buḫārī zu diesem Vers mit Ibn ʿAbbās: Früher gehörte das Vermögen den Kindern und das Vermächtnis den Eltern; Allah hob davon auf, was Er wollte, und legte die Anteile fest. Er erklärt die Anteile der Kinder und Eltern samt den Meinungsverschiedenheiten in Sonderfällen. Zu „nach einem Vermächtnis oder einer Schuld“: Die Gelehrten sind sich einig, dass die Schuld vor dem Vermächtnis kommt. „Eure Väter und Söhne – ihr wisst nicht, wer euch an Nutzen näher steht“ erklärt er so, dass Allah beiden Seiten feste Anteile gab, anders als in der Zeit, als das Vermögen den Kindern und das Vermächtnis den Eltern galt.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischer Text des Abschnitts zu 4:11 vollständig gelesen, Zusammenfassung und Einordnung im Artikel damit abgeglichen. Kein Zitat, eigene Zusammenfassung. Was Ibn Kaṯīr aus anderen Sammlungen anführt, ist als solches gekennzeichnet und nicht als eigener Beleg verwendet. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -14666,7 +14692,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura4-aya12.html",
       "locator": "Zu Sure 4, Vers 12; Dār Ṭayba Bd. 2, S. 229 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu diesem Vers auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr wiederholt zu 4:12, dass die Schuld vor dem Vermächtnis, dann das Vermächtnis und dann die Erbteilung kommt, nach Konsens. Nach Erläuterung der Anteile der Ehegatten, der kalāla und der Halbgeschwister mütterlicherseits erklärt er „ohne Schädigung“: Das Vermächtnis soll gerecht sein, ohne einen Erben zu benachteiligen, ihm etwas zu nehmen oder über seinen Anteil hinaus zuzuschieben; wer das betreibt, handelt gegen Allahs Verteilung. Den Satz „Schädigung im Vermächtnis gehört zu den großen Sünden“ hält er als Prophetenwort für unsicher, als Wort von Ibn ʿAbbās für richtig. Er referiert, ob das Schuldanerkenntnis zugunsten eines Erben gültig ist (ungültig nach Abū Ḥanīfa, Mālik, Aḥmad und dem alten Wort aš-Šāfiʿīs, unter Anführung von „kein Vermächtnis an einen Erben“; gültig nach dem neuen Wort aš-Šāfiʿīs und al-Buḫārī u. a.); ein Anerkenntnis als bloßer Kunstgriff zur Begünstigung sei einhellig verboten.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr wiederholt zu 4:12, dass die Schuld vor dem Vermächtnis, dann das Vermächtnis und dann die Erbteilung kommt, nach Konsens. Nach Erläuterung der Anteile der Ehegatten, der kalāla und der Halbgeschwister mütterlicherseits erklärt er „ohne Schädigung“: Das Vermächtnis soll gerecht sein, ohne einen Erben zu benachteiligen, ihm etwas zu nehmen oder über seinen Anteil hinaus zuzuschieben; wer das betreibt, handelt gegen Allahs Verteilung. Den Satz „Schädigung im Vermächtnis gehört zu den großen Sünden“ hält er als Prophetenwort für unsicher, als Wort von Ibn ʿAbbās für richtig. Er referiert, ob das Schuldanerkenntnis zugunsten eines Erben gültig ist (ungültig nach Abū Ḥanīfa, Mālik, Aḥmad und dem alten Wort aš-Šāfiʿīs; gültig nach dem neuen Wort aš-Šāfiʿīs und al-Buḫārī u. a.); ein Anerkenntnis als bloßer Kunstgriff zur Begünstigung sei einhellig verboten.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischer Text des Abschnitts zu 4:12 vollständig gelesen, Zusammenfassung und Einordnung im Artikel damit abgeglichen. Kein Zitat, eigene Zusammenfassung. Was Ibn Kaṯīr aus anderen Sammlungen anführt, ist als solches gekennzeichnet und nicht als eigener Beleg verwendet. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -15114,7 +15140,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -15218,7 +15244,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Zu 66:6 sammelt Ibn Kaṯīr die Deutungen der frühen Gelehrten. ʿAlī versteht den Vers als Auftrag, die Angehörigen zu erziehen und zu lehren. Nach Ibn ʿAbbās bedeutet er, selbst im Gehorsam gegenüber Allah zu handeln und die Familie zum Gedenken an Allah anzuhalten; Muǧāhid spricht davon, der Familie die Gottesfurcht ans Herz zu legen. Qatāda beschreibt eine tätige Begleitung: zum Guten anhalten, vom Schlechten abhalten, mit Allahs Gebot beistehen und dabei helfen. Aḍ-Ḍaḥḥāk und Muqātil fassen es so zusammen, dass es Pflicht des Muslims sei, seine Angehörigen zu lehren, was Allah geboten und verboten hat. Ibn Kaṯīr führt in diesem Zusammenhang einen Hadith aus den Sammlungen von Aḥmad, Abū Dāwūd und at-Tirmiḏī über das Anhalten der Kinder zum Gebet an (von Ibn Kaṯīr angeführt; hier nicht als eigener Beleg verwendet) und berichtet, dass die Rechtsgelehrten Ähnliches für das Fasten sagten, damit das Kind sich an den Gottesdienst gewöhnt.",
+       "text": "Zu 66:6 sammelt Ibn Kaṯīr die Deutungen der frühen Gelehrten. ʿAlī versteht den Vers als Auftrag, die Angehörigen zu erziehen und zu lehren. Nach Ibn ʿAbbās bedeutet er, selbst im Gehorsam gegenüber Allah zu handeln und die Familie zum Gedenken an Allah anzuhalten; Muǧāhid spricht davon, der Familie die Gottesfurcht ans Herz zu legen. Qatāda beschreibt eine tätige Begleitung: zum Guten anhalten, vom Schlechten abhalten, mit Allahs Gebot beistehen und dabei helfen. Aḍ-Ḍaḥḥāk und Muqātil fassen es so zusammen, dass es Pflicht des Muslims sei, seine Angehörigen zu lehren, was Allah geboten und verboten hat. Ibn Kaṯīr berichtet, dass die Rechtsgelehrten Ähnliches für das Fasten sagten, damit das Kind sich an den Gottesdienst gewöhnt.",
        "refs": [
         "T66:6"
        ]
@@ -15326,7 +15352,7 @@
       },
       {
        "kind": "kontext",
-       "text": "Der Bericht über Ǧābirs Vater ist ein frühes Beispiel für ausgesprochene Vorsorge: Er benennt seine Schulden, bestimmt eine Person für ihre Begleichung und vertraut ihr die Fürsorge für die Geschwister an. Der Hadith über das Bereinigen von Unrecht gehört ebenfalls hierher: Mit al-Buḫārī 2449 liegt ein überprüfter Beleg dafür vor, Unrecht zu Lebzeiten auszuräumen.",
+       "text": "Im Bericht über Ǧābirs Vater benennt dieser seine Schulden, bestimmt eine Person für ihre Begleichung und vertraut ihr die Fürsorge für die Schwestern an. Mit al-Buḫārī 2449 liegt ein überprüfter Beleg dafür vor, Unrecht zu Lebzeiten auszuräumen.",
        "refs": [
         "B1351",
         "B2449"
@@ -15472,7 +15498,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura66-aya6.html",
       "locator": "Zu Sure 66, Vers 6; Dār Ṭayba Bd. 8, S. 166 (Abschnitt zu 66:6–8) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig (gesamter Abschnitt zu diesem Vers auf der Seite)",
-      "summary": "Zusammenfassung (Entwurf): ʿAlī versteht „bewahrt euch selbst und eure Angehörigen vor einem Feuer“ als: erzieht sie und lehrt sie. Nach Ibn ʿAbbās (über ʿAlī b. Abī Ṭalḥa) heißt es: handelt im Gehorsam gegenüber Allah, meidet den Ungehorsam und haltet eure Angehörigen zum Gedenken an. Muǧāhid: fürchtet Allah und empfehlt euren Angehörigen die Gottesfurcht. Qatāda: man hält sie zum Gehorsam an, hält sie vom Ungehorsam ab, steht ihnen mit Allahs Gebot bei und hilft ihnen dabei. Aḍ-Ḍaḥḥāk und Muqātil: Es ist Pflicht (ḥaqq) des Muslims, seine Angehörigen zu lehren, was Allah ihnen auferlegt und verboten hat. Ibn Kaṯīr führt danach einen Hadith aus Aḥmad, Abū Dāwūd und at-Tirmiḏī über das Anhalten der Kinder zum Gebet ab sieben Jahren an und berichtet, die Rechtsgelehrten hätten dies auf das Fasten übertragen, damit das Kind an den Gottesdienst gewöhnt wird. Der Rest des Abschnitts erklärt Brennstoff und Wächter des Feuers (u. a. ein von Ibn Kaṯīr selbst als „mursal ġarīb“ bezeichneter Bericht).",
+      "summary": "Zusammenfassung (Entwurf): ʿAlī versteht „bewahrt euch selbst und eure Angehörigen vor einem Feuer“ als: erzieht sie und lehrt sie. Nach Ibn ʿAbbās (über ʿAlī b. Abī Ṭalḥa) heißt es: handelt im Gehorsam gegenüber Allah, meidet den Ungehorsam und haltet eure Angehörigen zum Gedenken an. Muǧāhid: fürchtet Allah und empfehlt euren Angehörigen die Gottesfurcht. Qatāda: man hält sie zum Gehorsam an, hält sie vom Ungehorsam ab, steht ihnen mit Allahs Gebot bei und hilft ihnen dabei. Aḍ-Ḍaḥḥāk und Muqātil: Es ist Pflicht (ḥaqq) des Muslims, seine Angehörigen zu lehren, was Allah ihnen auferlegt und verboten hat. Der Rest des Abschnitts erklärt Brennstoff und Wächter des Feuers (u. a. ein von Ibn Kaṯīr selbst als „mursal ġarīb“ bezeichneter Bericht).",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite am 2026-11-18 abgerufen; arabischer Text des Abschnitts zu 66:6 vollständig gelesen, Zusammenfassung und Einordnung im Artikel damit abgeglichen. Kein Zitat, eigene Zusammenfassung. Was Ibn Kaṯīr aus anderen Sammlungen anführt, ist als solches gekennzeichnet und nicht als eigener Beleg verwendet. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -15617,7 +15643,7 @@
       "numberingNote": "Spiegel zählt Muslim fortlaufend (laufende Nr. 2312); die sunnah.com-Nummer 996 entspricht dort arabicnumber 996. Zuordnung Buchstabe→Unternummer (a=.01, b=.02 …) abgeleitet, auf sunnah.com von Hand bestätigen. Die englische Übersetzung im Spiegel nennt „ʿAbdallāh b. ʿUmar“; der arabische Text hat ʿAbdallāh b. ʿAmr. Maßgeblich ist hier der arabische Text.",
       "narrator": "ʿAbdallāh ibn ʿAmr (berichtet von Ḫaiṯama)",
       "arabicExcerpt": "حَدَّثَنَا سَعِيدُ بْنُ مُحَمَّدٍ الْجَرْمِيُّ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ عَبْدِ الْمَلِكِ بْنِ أَبْجَرَ الْكِنَانِيُّ، عَنْ أَبِيهِ، عَنْ طَلْحَةَ بْنِ مُصَرِّفٍ، عَنْ خَيْثَمَةَ، قَالَ كُنَّا جُلُوسًا مَعَ عَبْدِ اللَّهِ بْنِ عَمْرٍو إِذْ جَاءَهُ قَهْرَمَانٌ لَهُ فَدَخَلَ فَقَالَ أَعْطَيْ",
-      "summary": "Zusammenfassung (Entwurf, eigene Worte): ʿAbdallāh ibn ʿAmr fragte seinen Verwalter, ob er den Bediensteten ihren Unterhalt gegeben habe; als dieser verneinte, schickte er ihn los und zitierte den Propheten: Es genügt einem Menschen als Sünde, dass er denen, für deren Unterhalt er zuständig ist, ihren Unterhalt vorenthält.",
+      "summary": "Zusammenfassung (Entwurf, eigene Worte): ʿAbdallāh ibn ʿAmr fragte seinen Verwalter, ob er den Unfreien (raqīq) ihren Unterhalt gegeben habe; als dieser verneinte, schickte er ihn los und zitierte den Propheten: Es genügt einem Menschen als Sünde, dass er denen, für deren Unterhalt er zuständig ist, ihren Unterhalt vorenthält.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/2312.json",
       "mirrorReference": "Spiegel arabicnumber 996, Buch 12, Hadith 49",
       "sunnahComUrl": "https://sunnah.com/muslim:996",
@@ -15689,7 +15715,7 @@
       "numberingNote": "",
       "narrator": "ʿĀʾiša",
       "arabicExcerpt": "حَدَّثَنَا عُبَيْدُ بْنُ إِسْمَاعِيلَ، حَدَّثَنَا أَبُو أُسَامَةَ، عَنْ هِشَامٍ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ ـ رضى الله عنها – ‏{‏وَمَنْ كَانَ غَنِيًّا فَلْيَسْتَعْفِفْ وَمَنْ كَانَ فَقِيرًا فَلْيَأْكُلْ بِالْمَعْرُوفِ‏}‏‏.‏ قَالَتْ أُنْزِلَتْ فِي وَالِي الْيَتِيمِ أَنْ يُصِيبَ مِنْ مَالِهِ إِذَا ك",
-      "summary": "Zusammenfassung (Entwurf, eigene Worte): Zu 4:6 („Wer reich ist, soll sich enthalten; wer arm ist, soll in rechtlicher Weise davon zehren“): Der Vers wurde über den Vormund eines Waisenkindes offenbart; ist er bedürftig, darf er in angemessener Weise und im Verhältnis zum Vermögen davon nehmen.",
+      "summary": "Zusammenfassung (Entwurf, eigene Worte): Zu 4:6 („Wer reich ist, der soll sich enthalten; und wer arm ist, der soll in rechtlicher Weise (davon) zehren.“): Der Vers wurde über den Vormund eines Waisenkindes offenbart; ist er bedürftig, darf er in angemessener Weise und im Verhältnis zum Vermögen davon nehmen.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/2765.json",
       "mirrorReference": "Spiegel hadithnumber 2765, Buch 55, Hadith 28",
       "sunnahComUrl": "https://sunnah.com/bukhari:2765",
@@ -15855,7 +15881,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -16570,9 +16596,10 @@
       },
       {
        "kind": "kontext",
-       "text": "Der Bericht über die Tücher des Propheten zeigt, warum vielen Muslimen die Bestattung im Leichentuch wichtig ist. Er beschreibt, wie der Prophet eingehüllt wurde; ob und wie er auf die Frage nach Sarg oder Tuch in heutigen Friedhöfen zu übertragen ist, ist eine Frage der Rechtsgelehrten. Mehrere Landesgesetze lassen inzwischen eine Tuchbestattung zu, teils ausdrücklich aus religiösen Gründen.",
+       "text": "Der Bericht über die Tücher des Propheten ﷺ (Buḫārī 1264, 1273) beschreibt, wie er eingehüllt wurde; ob und wie er auf die Frage nach Sarg oder Tuch in heutigen Friedhöfen zu übertragen ist, ist eine Frage der Rechtsgelehrten. Mehrere Landesgesetze lassen inzwischen eine Tuchbestattung zu, teils ausdrücklich aus religiösen Gründen.",
        "refs": [
-        "B1264"
+        "B1264",
+        "B1273"
        ]
       }
      ]
@@ -16849,6 +16876,23 @@
        "checkedAt": "2026-11-18",
        "by": "Claude (automatisch)"
       }
+     },
+     {
+      "ref": "B1273",
+      "collection": "bukhari",
+      "number": "1273",
+      "numberingNote": "Spiegel: Buch 23, Hadith 34.",
+      "narrator": "ʿĀʾiša",
+      "arabicExcerpt": "حَدَّثَنَا إِسْمَاعِيلُ، قَالَ حَدَّثَنِي مَالِكٌ، عَنْ هِشَامِ بْنِ عُرْوَةَ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كُفِّنَ فِي ثَلاَثَةِ أَثْوَابٍ بِيضٍ سَحُولِيَّةٍ، لَيْسَ فِيهَا قَمِيصٌ وَلاَ عِمَامَةٌ‏.‏",
+      "summary": "Zusammenfassung (Entwurf): Der Gesandte Allahs wurde in drei weiße Tücher aus Saḥūl-Stoff gehüllt; ein Hemd oder ein Turban war nicht darunter.",
+      "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/1273.json",
+      "sunnahComUrl": "https://sunnah.com/bukhari:1273",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Arabischer und englischer Volltext im Spiegel fawazahmed0/hadith-api (ara-bukhari/eng-bukhari, Eintrag 1273) vollständig gelesen; Nummer passt; arabischer Auszug (erste 300 Zeichen) unverändert übernommen; Zusammenfassung damit abgeglichen. sunnah.com nicht geöffnet. | Gegenprüfung 2026-11-18: Nummer und arabischer Auszug im Spiegel bestätigt",
+       "checkedAt": "2026-11-18",
+       "by": "Claude (redaktionell)"
+      }
      }
     ],
     "law": [
@@ -16989,7 +17033,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -17105,7 +17149,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Ausführlich behandelt Ibn Kaṯīr das Verhältnis von 2:180 zu den Erbversen. Nach der stärkeren Meinung sei das Vermächtnis an Eltern und Verwandte zunächst Pflicht gewesen und durch die Erbverse aufgehoben worden. Er führt dazu den Satz an: „Allah hat jedem, dem ein Recht zusteht, sein Recht gegeben; also kein Vermächtnis an einen Erben.“ Diesen Hadith nennt er ausdrücklich aus den Sunan-Werken über ʿAmr b. Ḫāriǧa; er stammt nicht aus Ṣaḥīḥ al-Buḫārī oder Ṣaḥīḥ Muslim und wird hier nur als bei Ibn Kaṯīr angeführt wiedergegeben. Zugleich hält Ibn Kaṯīr fest, dass ein Vermächtnis an Verwandte, die nicht erben, aus dem Drittel empfohlen bleibt, und stützt sich dafür auf den Hadith über das bereitliegende Testament und den Hadith Saʿds.",
+       "text": "Ausführlich behandelt Ibn Kaṯīr das Verhältnis von 2:180 zu den Erbversen. Nach der stärkeren Meinung sei das Vermächtnis an Eltern und Verwandte zunächst Pflicht gewesen und durch die Erbverse aufgehoben worden. Für erbende Angehörige sei das Vermächtnis nach Konsens nicht mehr Pflicht, sondern sogar untersagt (Ibn Kaṯīr zu 2:180: منسوخ بالإجماع، بل منهي عنه). Zugleich hält Ibn Kaṯīr fest, dass ein Vermächtnis an Verwandte, die nicht erben, aus dem Drittel empfohlen bleibt, und stützt sich dafür auf den Hadith über das bereitliegende Testament und den Hadith Saʿds.",
        "refs": [
         "T2:180"
        ]
@@ -17163,7 +17207,7 @@
       },
       {
        "kind": "kontext",
-       "text": "Beim Verhältnis von 2:180 zu 4:11–12 kommt es auf genaue Formulierung an. Dass Erben durch die Erbverse ihren Anteil bekommen, steht im Qurʾān. Dass an Erben grundsätzlich kein zusätzliches Vermächtnis geht, stützt Ibn Kaṯīr auf einen Hadith aus den Sunan, nicht auf Buḫārī oder Muslim; die Ṣaḥīḥ-Werke enthalten in den hier geprüften Stellen dafür das Wort Ibn ʿAbbās’ über die Aufhebung (al-Buḫārī 2747). Der Satz „kein Vermächtnis an einen Erben“ wird hier deshalb nicht als Wort aus Buḫārī oder Muslim angeführt.",
+       "text": "Beim Verhältnis von 2:180 zu 4:11–12 kommt es auf genaue Formulierung an. Dass Erben durch die Erbverse ihren Anteil bekommen, steht im Qurʾān. Nach Ibn Kaṯīr (zu 2:180) ist das Vermächtnis an erbende Angehörige nach Konsens aufgehoben und sogar untersagt. In Ṣaḥīḥ al-Buḫārī steht dazu das Wort Ibn ʿAbbās’ über die Aufhebung (al-Buḫārī 2747).",
        "refs": [
         "T2:180",
         "B2747"
@@ -17174,7 +17218,11 @@
        "text": "Bemerkenswert ist die Begründung im Hadith Saʿds: Die Grenze des Drittels dient ausdrücklich der Versorgung der Familie. Das deutsche Recht verfolgt mit dem Pflichtteil einen vergleichbaren Gedanken – nahe Angehörige sollen nicht ganz leer ausgehen –, setzt ihn aber mit anderen Mitteln und Quoten um. Ähnlichkeit im Ziel bedeutet nicht Gleichheit im Ergebnis.",
        "refs": [
         "B2742"
-       ]
+       ],
+       "withheld": true,
+       "withheldUntil": null,
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-e-erbrecht-vergleich:kontext:3; GESPERRT_19A-E (v3)",
+       "blocked19": true
       }
      ]
     },
@@ -17269,7 +17317,11 @@
       {
        "kind": "praxis",
        "text": "Ohne Testament wird in Deutschland nach dem BGB vererbt. Das kann dazu führen, dass Söhne und Töchter gleich viel erhalten, dass der Ehepartner einen anderen Anteil bekommt als nach den Erbversen und dass nichtmuslimische Angehörige gesetzliche Erben sind. Wenn du eine Verteilung nach islamischen Grundsätzen wünschst, musst du deshalb selbst tätig werden.",
-       "refs": []
+       "refs": [],
+       "withheld": true,
+       "withheldUntil": null,
+       "withheldReason": "Nachtrag K-Q1/K-Q3: p26:p25-e-erbrecht-vergleich:praxis:1; GESPERRT_19A-E (v3)",
+       "blocked19": true
       },
       {
        "kind": "praxis",
@@ -17468,7 +17520,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya180.html",
       "locator": "Zu Sure 2, Vers 180; Dār Ṭayba Bd. 1, S. 492 (Abschnitt zu 2:180–181) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr erklärt, der Vers habe das Vermächtnis an Eltern und Verwandte angeordnet; nach der stärkeren Meinung sei es vor der Herabsendung der Erbverse Pflicht gewesen und durch sie aufgehoben worden. Er führt den Hadith „Allah hat jedem, dem ein Recht zusteht, sein Recht gegeben; also kein Vermächtnis an einen Erben“ aus den Sunan an (über ʿAmr b. Ḫāriǧa) und zählt viele Frühgelehrte auf, die den Vers für aufgehoben halten. Er nennt auch abweichende Auffassungen: Abū Muslim al-Iṣfahānī habe die Aufhebung verneint; andere (u. a. Ibn ʿAbbās nach einer Überlieferung, al-Ḥasan, Ṭāwūs) hielten den Vers für aufgehoben, soweit es Erben betrifft, und für weiter gültig gegenüber Verwandten, die nicht erben. Ibn Kaṯīr folgert, dass ein Vermächtnis an nichterbende Verwandte aus dem Drittel empfohlen bleibt, und führt dazu den Hadith der Ṣaḥīḥ-Werke über das bereitliegende Testament und den Hadith Saʿds über das Drittel an. „Bil-maʿrūf“ deutet er als ein Vermächtnis, das die Erben nicht schädigt.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr erklärt, der Vers habe das Vermächtnis an Eltern und Verwandte angeordnet; nach der stärkeren Meinung sei es vor der Herabsendung der Erbverse Pflicht gewesen und durch sie aufgehoben worden. Er führt dazu einen Hadith aus den Sunan an (nicht bei Buḫārī/Muslim; hier nicht wiedergegeben) und zählt viele Frühgelehrte auf, die den Vers für aufgehoben halten. Er nennt auch abweichende Auffassungen: Abū Muslim al-Iṣfahānī habe die Aufhebung verneint; andere (u. a. Ibn ʿAbbās nach einer Überlieferung, al-Ḥasan, Ṭāwūs) hielten den Vers für aufgehoben, soweit es Erben betrifft, und für weiter gültig gegenüber Verwandten, die nicht erben. Ibn Kaṯīr folgert, dass ein Vermächtnis an nichterbende Verwandte aus dem Drittel empfohlen bleibt, und führt dazu den Hadith der Ṣaḥīḥ-Werke über das bereitliegende Testament und den Hadith Saʿds über das Drittel an. „Bil-maʿrūf“ deutet er als ein Vermächtnis, das die Erben nicht schädigt.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Arabischer Abschnitt zu 2:180 (Element div_katheer, Rohtext raw/t/t_2_180.txt, Abruf 2026-11-18) vollständig gelesen; Zusammenfassung damit abgeglichen. Band/Seite nicht geprüft. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -17585,7 +17637,7 @@
       "numberingNote": "",
       "narrator": "ʿAbdullāh ibn ʿAbbās",
       "arabicExcerpt": "حَدَّثَنَا مُحَمَّدُ بْنُ يُوسُفَ، عَنْ وَرْقَاءَ، عَنِ ابْنِ أَبِي نَجِيحٍ، عَنْ عَطَاءٍ، عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ قَالَ كَانَ الْمَالُ لِلْوَلَدِ، وَكَانَتِ الْوَصِيَّةُ لِلْوَالِدَيْنِ، فَنَسَخَ اللَّهُ مِنْ ذَلِكَ مَا أَحَبَّ، فَجَعَلَ لِلذَّكَرِ مِثْلَ حَظِّ الأُنْثَيَيْنِ، وَجَعَ",
-      "summary": "Zusammenfassung (Entwurf): Ibn ʿAbbās berichtet: Früher ging das Vermögen an die Kinder, und für die Eltern gab es das Vermächtnis. Dann hob Allah davon auf, was Er wollte, und setzte fest: dem Sohn den Anteil zweier Töchter, jedem Elternteil ein Sechstel, der Ehefrau ein Achtel oder ein Viertel und dem Ehemann die Hälfte oder ein Viertel.",
+      "summary": "Zusammenfassung (Entwurf): Ibn ʿAbbās berichtet: Früher ging das Vermögen an die Kinder, und für die Eltern gab es das Vermächtnis. Dann hob Allah davon auf, was Er wollte, und setzte fest: dem Männlichen den Anteil zweier Weiblicher, jedem Elternteil ein Sechstel, der Ehefrau ein Achtel oder ein Viertel und dem Ehemann die Hälfte oder ein Viertel.",
       "mirrorUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/2747.json",
       "sunnahComUrl": "https://sunnah.com/bukhari:2747",
       "status": {
@@ -17886,7 +17938,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": [],
    "withheldFields": {}
   },
@@ -18758,7 +18810,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Bei 14:27 beginnt Ibn Kaṯīr mit dem Hadith des al-Barāʾ b. ʿĀzib aus al-Bukhārī: Der Muslim bezeugt bei der Befragung im Grab das Glaubensbekenntnis, und genau das sei mit dem Vers gemeint; auch Muslim überliefere ihn. Danach führt er eine große Zahl weiterer Überlieferungen an, darunter eine sehr ausführliche bei Imām Aḥmad über den Weg der Seele nach dem Tod und Berichte bei al-Bazzār, Abū Yaʿlā und Abū Dāwūd. Einen dieser langen Berichte bewertet er selbst als sehr fremd und einen Überlieferer als schwach. Diese Schilderungen werden hier nicht wiedergegeben. Festzuhalten ist, was Ibn Kaṯīr von Ṭāwūs und Qatāda überliefert: Im Diesseits festigt Allah die Gläubigen mit dem Bekenntnis und mit guten Taten, im Jenseits bei der Befragung im Grab.",
+       "text": "Bei 14:27 beginnt Ibn Kaṯīr mit dem Hadith des al-Barāʾ b. ʿĀzib aus al-Bukhārī: Der Muslim bezeugt bei der Befragung im Grab das Glaubensbekenntnis, und genau das sei mit dem Vers gemeint; auch Muslim überliefere ihn. Danach führt er weitere Überlieferungen aus anderen Sammlungen an, die hier nicht wiedergegeben werden. Festzuhalten ist, was Ibn Kaṯīr von Ṭāwūs und Qatāda überliefert: Im Diesseits festigt Allah die Gläubigen mit dem Bekenntnis und mit guten Taten, im Jenseits bei der Befragung im Grab.",
        "refs": [
         "T14:27"
        ]
@@ -18772,7 +18824,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Zu 2:154 schreibt Ibn Kaṯīr, dass die Märtyrer in ihrem Barzakh lebendig sind und versorgt werden, und belegt das mit einem Hadith aus Ṣaḥīḥ Muslim über ihre Seelen. Er führt zusätzlich einen Hadith bei Imām Aḥmad über die Seele des Gläubigen an und folgert, dass ein solches Weiterleben auch den Gläubigen allgemein gelte, die Märtyrer aber zu ihrer Ehre besonders genannt würden. Diese Folgerung stützt sich auf den Bericht bei Aḥmad und wird hier nur als Auffassung Ibn Kaṯīrs wiedergegeben.",
+       "text": "Zu 2:154 schreibt Ibn Kaṯīr, dass die Märtyrer in ihrem Barzakh lebendig sind und versorgt werden, und belegt das mit einem Hadith aus Ṣaḥīḥ Muslim über ihre Seelen. Er vertritt außerdem die Auffassung, dass ein solches Weiterleben auch die Gläubigen allgemein betreffe und die Märtyrer nur zu ihrer Ehre besonders genannt würden; er stützt sich dafür auf einen Bericht außerhalb von al-Buḫārī und Muslim, der hier nicht wiedergegeben wird.",
        "refs": [
         "T2:154"
        ]
@@ -18889,7 +18941,7 @@
      "paragraphs": [
       {
        "kind": "tafsir",
-       "text": "Schon bei der Bedeutung des Wortes Barzakh gibt Ibn Kaṯīr mehrere Erklärungen wieder: die Schranke zwischen Diesseits und Jenseits (Muǧāhid), ein Zustand weder bei den Lebenden noch bei den Vergoltenen (Muḥammad b. Kaʿb) und die Gräber (Abū Ṣaḫr). Die einen beschreiben eher eine Zeit, der andere eher einen Ort. Ibn Kaṯīr stellt sie nebeneinander, ohne eine davon zu verwerfen.",
+       "text": "Schon bei der Bedeutung des Wortes Barzakh gibt Ibn Kaṯīr mehrere Erklärungen wieder: die Schranke zwischen Diesseits und Jenseits (Muǧāhid), ein Zustand weder bei den Lebenden noch bei den Vergoltenen (Muḥammad b. Kaʿb) und die Gräber (Abū Ṣaḫr). Ibn Kaṯīr stellt sie nebeneinander, ohne eine davon zu verwerfen.",
        "refs": [
         "T23:99"
        ]
@@ -18907,7 +18959,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Bei 2:154 vertritt Ibn Kaṯīr die Auffassung, dass das Weiterleben im Barzakh nicht nur die Märtyrer betrifft, sondern alle Gläubigen, und dass die Märtyrer nur zu ihrer Ehre besonders genannt werden. Er stützt sich dafür auf einen Bericht bei Imām Aḥmad, der nicht in Bukhari oder Muslim steht.",
+       "text": "Bei 2:154 vertritt Ibn Kaṯīr die Auffassung, dass das Weiterleben im Barzakh nicht nur die Märtyrer betrifft, sondern alle Gläubigen, und dass die Märtyrer nur zu ihrer Ehre besonders genannt werden. Er stützt sich dafür auf einen Bericht außerhalb von al-Buḫārī und Muslim, der hier nicht wiedergegeben wird.",
        "refs": [
         "T2:154"
        ]
@@ -18934,7 +18986,7 @@
       },
       {
        "kind": "praxis",
-       "text": "Bleib bei dem, was überliefert ist, und gib Schilderungen, deren Herkunft du nicht kennst, nicht weiter. Bitte für den Verstorbenen.",
+       "text": "Bitte für den Verstorbenen.",
        "refs": []
       },
       {
@@ -19144,7 +19196,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya154.html",
       "locator": "Zu Sure 2, Vers 154; Dār Ṭayba Bd. 1, S. 466 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Allah teilt mit, dass die Märtyrer in ihrem Barzakh lebendig sind und versorgt werden. Ibn Kaṯīr belegt das mit einem Hadith aus Ṣaḥīḥ Muslim über die Seelen der Märtyrer. Er führt außerdem einen Hadith bei Imām Aḥmad über die Seele des Gläubigen an und folgert daraus, dass dies auch für die Gläubigen allgemein gelte; die Märtyrer würden im Qurʾān zu ihrer Ehre besonders genannt. Der Bericht bei Aḥmad wird hier nicht als eigener Beleg verwendet.",
+      "summary": "Zusammenfassung (Entwurf): Allah teilt mit, dass die Märtyrer in ihrem Barzakh lebendig sind und versorgt werden. Ibn Kaṯīr belegt das mit einem Hadith aus Ṣaḥīḥ Muslim über die Seelen der Märtyrer. Einen weiteren Bericht bei Imām Aḥmad führt er ebenfalls an; er wird hier nicht wiedergegeben.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite quran.ksu.edu.sa sura2-aya154 am 2026-11-18 geladen; arabischen Abschnitt zum Vers vollständig gelesen; Zusammenfassung damit abgeglichen. Band/Seite nicht online angegeben. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -19359,7 +19411,7 @@
       "numberingNote": "Spiegel: hadithnumber 2130, arabicnumber 920.01 (= 920a); Suffix auf sunnah.com prüfen.",
       "narrator": "Umm Salama (über Qabīṣa b. Ḏuʾaib)",
       "arabicExcerpt": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا مُعَاوِيَةُ بْنُ عَمْرٍو، حَدَّثَنَا أَبُو إِسْحَاقَ الْفَزَارِيُّ، عَنْ خَالِدٍ الْحَذَّاءِ، عَنْ أَبِي قِلاَبَةَ، عَنْ قَبِيصَةَ بْنِ ذُؤَيْبٍ، عَنْ أُمِّ سَلَمَةَ، قَالَتْ دَخَلَ رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى أَبِي سَلَمَةَ وَقَدْ شَقَّ بَصَر",
-      "summary": "Zusammenfassung (Entwurf): Der Prophet ﷺ kam zu Abū Salama, als dieser gestorben war, schloss ihm die Augen und sagte, wenn die Seele genommen wird, folgt ihr der Blick. Als Angehörige laut klagten, sagte er, sie sollten nur Gutes für sich erbitten, denn die Engel sagen „Amen“ zu dem, was sie sagen. Dann bat er für Abū Salama um Vergebung, um Erhöhung seines Ranges unter den Rechtgeleiteten, um einen Nachfolger für die Hinterbliebenen, um Vergebung für alle, um ein weites Grab und um Licht darin.",
+      "summary": "Zusammenfassung (Entwurf): Der Prophet ﷺ kam zu Abū Salama, als dieser gestorben war, schloss ihm die Augen und sagte, wenn die Seele genommen wird, folgt ihr der Blick. Als Angehörige laut klagten, sagte er, sie sollten nur Gutes für sich erbitten, denn die Engel sagen „Amen“ zu dem, was sie sagen. Dann bat er für Abū Salama um Vergebung, um Erhöhung seines Ranges unter den Rechtgeleiteten, um einen Nachfolger für die Hinterbliebenen, um Vergebung für uns und ihn, um ein weites Grab und um Licht darin.",
       "mirrorUrl": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-muslim/2130.json",
       "sunnahComUrl": "https://sunnah.com/muslim:920a",
       "status": {
@@ -19393,7 +19445,7 @@
     ],
     "law": []
    },
-   "differingOpinions": "Ibn Kaṯīr gibt zum Wort Barzakh mehrere frühe Erklärungen wieder (Schranke zwischen Diesseits und Jenseits; Zustand weder bei den Lebenden noch bei den Vergoltenen; die Gräber). Zu 40:46 erörtert er, wie der mekkanische Vers mit den Berichten zu vereinbaren ist, nach denen der Prophet ﷺ später von der Prüfung im Grab erfuhr: Der Vers betreffe die Seelen, die körperliche Seite sei durch die Sunna belegt; oder der Vers betreffe die Ungläubigen. Zu 2:154 dehnt er das Weiterleben der Märtyrer auf die Gläubigen allgemein aus, gestützt auf einen Bericht bei Aḥmad. Weitere Positionen der Glaubenslehre sind nicht erfasst.",
+   "differingOpinions": "Ibn Kaṯīr gibt zum Wort Barzakh mehrere frühe Erklärungen wieder (Schranke zwischen Diesseits und Jenseits; Zustand weder bei den Lebenden noch bei den Vergoltenen; die Gräber). Zu 40:46 erörtert er, wie der mekkanische Vers mit den Berichten zu vereinbaren ist, nach denen der Prophet ﷺ später von der Prüfung im Grab erfuhr: Der Vers betreffe die Seelen, die körperliche Seite sei durch die Sunna belegt; oder der Vers betreffe die Ungläubigen. Zu 2:154 vertritt er, dass das Weiterleben der Märtyrer auch die Gläubigen allgemein betreffe (gestützt auf einen Bericht außerhalb von al-Buḫārī und Muslim). Weitere Positionen der Glaubenslehre sind nicht erfasst.",
    "openQuestions": [
     {
      "question": "Soll der Artikel über die Grundzüge hinaus weitere Einzelheiten des Barzakh aus Bukhari/Muslim aufnehmen (z. B. weitere Hadithe im Kapitel über die Grabesstrafe)? Bisher bewusst knapp.",
@@ -19441,8 +19493,11 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
-   "reviews": []
+   "version": 4,
+   "reviews": [],
+   "withheldFields": {
+    "differingOpinions": {}
+   }
   },
   {
    "id": "p25-f-bittgebete-verstorbene",
@@ -19598,7 +19653,7 @@
       },
       {
        "kind": "hadith",
-       "text": "Beim Totengebet: Nach Muslim 963b merkte sich ʿAuf b. Mālik das Bittgebet des Propheten ﷺ bei einem Totengebet und sagte danach, er habe sich gewünscht, selbst dieser Verstorbene zu sein. Die Form ist auf einen männlichen Verstorbenen bezogen: اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ – in eigener Entwurfsübersetzung, nicht autorisiert: O Allah, vergib ihm, erbarme Dich seiner, gewähre ihm Wohlergehen und verzeih ihm. Bereite ihm eine ehrenvolle Aufnahme und mache seinen Eingang weit. Wasche ihn mit Wasser, Schnee und Hagel und reinige ihn von den Verfehlungen, wie Du das weiße Gewand vom Schmutz gereinigt hast. Gib ihm eine bessere Wohnstätte als seine Wohnstätte, eine bessere Familie als seine Familie und einen besseren Ehepartner als seinen Ehepartner. Lass ihn ins Paradies eintreten und bewahre ihn vor der Strafe des Grabes – oder: vor der Strafe des Feuers.",
+       "text": "Beim Totengebet: Nach Muslim 963 merkte sich ʿAuf b. Mālik das Bittgebet des Propheten ﷺ bei einem Totengebet und sagte danach, er habe sich gewünscht, selbst dieser Verstorbene zu sein. Die Form ist auf einen männlichen Verstorbenen bezogen: اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ – in eigener Entwurfsübersetzung, nicht autorisiert: O Allah, vergib ihm, erbarme Dich seiner, gewähre ihm Wohlergehen und verzeih ihm. Bereite ihm eine ehrenvolle Aufnahme und mache seinen Eingang weit. Wasche ihn mit Wasser, Schnee und Hagel und reinige ihn von den Verfehlungen, wie Du das weiße Gewand vom Schmutz gereinigt hast. Gib ihm eine bessere Wohnstätte als seine Wohnstätte, eine bessere Familie als seine Familie und einen besseren Ehepartner als seinen Ehepartner. Lass ihn ins Paradies eintreten und bewahre ihn vor der Strafe des Grabes – oder: vor der Strafe des Feuers.",
        "refs": [
         "M963b"
        ]
@@ -19876,7 +19931,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura59-aya10.html",
       "locator": "Zu Sure 59, Vers 10; Dār Ṭayba Bd. 8, S. 72 – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr ordnet den Vers in die Verteilung des fayʾ ein: Nach den Auswanderern und den Helfern seien „die nach ihnen Gekommenen“ die dritte Gruppe, nämlich die, die ihnen im Guten folgen, ihre guten Spuren und schönen Eigenschaften aufnehmen und im Verborgenen und öffentlich für sie bitten. „Groll“ (ġill) erklärt er als Hass und Neid. Er führt eine Folgerung Imām Māliks zum Anteil am fayʾ an sowie Berichte über ʿĀʾiša („man hat euch befohlen, für die Gefährten um Vergebung zu bitten …“) bei Ibn Abī Ḥātim und al-Baġawī und Berichte über ʿUmar bei Abū Dāwūd (den er als unterbrochen bezeichnet) und Ibn Ǧarīr. Die Rechtsfragen zur Güterverteilung werden hier nicht übernommen.",
+      "summary": "Zusammenfassung (Entwurf): Ibn Kaṯīr ordnet den Vers in die Verteilung des fayʾ ein: Nach den Auswanderern und den Helfern seien „die nach ihnen Gekommenen“ die dritte Gruppe, nämlich die, die ihnen im Guten folgen, ihre guten Spuren und schönen Eigenschaften aufnehmen und im Verborgenen und öffentlich für sie bitten. „Groll“ (ġill) erklärt er als Hass und Neid. Er führt eine Folgerung Imām Māliks zum Anteil am fayʾ an sowie Berichte über ʿĀʾiša („man hat euch befohlen, für die Gefährten um Vergebung zu bitten …“; inhaltsgleich bei Muslim 3022) bei Ibn Abī Ḥātim und al-Baġawī und Berichte über ʿUmar bei Abū Dāwūd (den er als unterbrochen bezeichnet) und Ibn Ǧarīr. Die Rechtsfragen zur Güterverteilung werden hier nicht übernommen.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite quran.ksu.edu.sa sura59-aya10 am 2026-11-18 geladen; arabischen Abschnitt zum Vers vollständig gelesen; Zusammenfassung damit abgeglichen. Band/Seite nicht online angegeben. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -19924,7 +19979,7 @@
       "url": "https://quran.ksu.edu.sa/tafseer/katheer/sura17-aya24.html",
       "locator": "Zu Sure 17, Vers 24; Dār Ṭayba Bd. 5, S. 64 (Abschnitt zu 17:23–24) – nach dem Shamela-Digitalisat dieser Ausgabe, am Druckexemplar zu bestätigen",
       "readExtent": "vollständig",
-      "summary": "Zusammenfassung (Entwurf): „Senke für sie den Flügel der Demut“ heißt: sei ihnen gegenüber im Handeln demütig; „erbarme Dich ihrer“ heißt: in ihrem Alter und bei ihrem Tod. Ibn Kaṯīr führt von Ibn ʿAbbās an, dass danach 9:113 herabgesandt wurde (kein Bitten um Vergebung für Götzendiener, auch wenn es Verwandte sind). Dann führt er viele Hadithe zur Güte gegenüber den Eltern an, darunter einen bei Muslim („…dem die Eltern im Alter erreichen und der dadurch nicht ins Paradies kommt“), und einen Bericht bei Aḥmad, Abū Dāwūd und Ibn Māǧa, wonach nach dem Tod der Eltern bleibt, für sie zu beten und um Vergebung zu bitten, ihre Zusagen zu erfüllen, ihre Freunde zu ehren und die Verwandtschaft über sie zu pflegen. Diese Berichte aus anderen Sammlungen werden hier nur benannt.",
+      "summary": "Zusammenfassung (Entwurf): „Senke für sie den Flügel der Demut“ heißt: sei ihnen gegenüber im Handeln demütig; „erbarme Dich ihrer“ heißt: in ihrem Alter und bei ihrem Tod. Ibn Kaṯīr führt von Ibn ʿAbbās an, dass danach 9:113 herabgesandt wurde (kein Bitten um Vergebung für Götzendiener, auch wenn es Verwandte sind). Dann führt er viele Hadithe zur Güte gegenüber den Eltern an, darunter einen bei Muslim („…dem die Eltern im Alter erreichen und der dadurch nicht ins Paradies kommt“), und weitere Berichte aus anderen Sammlungen, die hier nicht wiedergegeben werden.",
       "status": {
        "level": "inhalt_geprueft",
        "method": "Seite quran.ksu.edu.sa sura17-aya24 am 2026-11-18 geladen; arabischen Abschnitt zum Vers vollständig gelesen; Zusammenfassung damit abgeglichen. Band/Seite nicht online angegeben. | Fundstelle Band/Seite am 2026-11-18 im Shamela-Digitalisat derselben Ausgabe ermittelt (Seitentitel und Versanfang abgeglichen)",
@@ -20006,7 +20061,7 @@
      {
       "ref": "M963b",
       "collection": "muslim",
-      "number": "963b",
+      "number": "963",
       "numberingNote": "Spiegel: hadithnumber 2233, arabicnumber 963.02 (= 963b). Der vorangehende Eintrag hadithnumber 2232 enthält denselben Text ohne arabicnumber; ob 963a auf sunnah.com anders lautet, ist im Browser zu prüfen.",
       "narrator": "ʿAuf b. Mālik (über Ǧubair b. Nufair)",
       "arabicExcerpt": "وَحَدَّثَنِي هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي مُعَاوِيَةُ بْنُ صَالِحٍ، عَنْ حَبِيبِ بْنِ عُبَيْدٍ، عَنْ جُبَيْرِ بْنِ نُفَيْرٍ، سَمِعَهُ يَقُولُ سَمِعْتُ عَوْفَ بْنَ مَالِكٍ، يَقُولُ صَلَّى رَسُولُ اللَّهِ صلى الله عليه وسلم عَلَى جَنَازَةٍ فَحَفِظْتُ مِنْ دُ",
@@ -20210,7 +20265,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -20259,7 +20314,7 @@
       },
       {
        "kind": "erklaerung",
-       "text": "Im Deutschen wird oft nur von der „Abrechnung“ gesprochen. Die Quellen zeigen aber mehrere Bilder nebeneinander: das Buch der Taten, das jeder Mensch erhält, die gerechten Waagen, die persönliche Begegnung mit Allah ohne Vermittler und die Unterscheidung zwischen einem bloßen Vorlegen der Taten und einer genauen Nachprüfung.",
+       "text": "Im Deutschen wird oft nur von der „Abrechnung“ gesprochen. Die Quellen zeigen aber mehrere Bilder nebeneinander: das Buch der Taten, das jeder Mensch erhält, die gerechten Waagen, die persönliche Begegnung mit Allah ohne Dolmetscher (tarǧumān) und die Unterscheidung zwischen einem bloßen Vorlegen der Taten und einer genauen Nachprüfung.",
        "refs": [
         "Q17:13",
         "Q21:47",
@@ -20349,7 +20404,7 @@
       },
       {
        "kind": "tafsir",
-       "text": "Die „leichte Abrechnung“ aus 84:8 erklärt Ibn Kaṯīr als Abrechnung ohne Erschwernis, bei der nicht jede Einzelheit der Taten nachgeprüft wird; wer so genau geprüft werde, gehe zugrunde. Er stützt das auf den Hadith ʿĀʾišas, den al-Bukhārī und Muslim bringen. Einen weiteren Bericht bei Imām Aḥmad, wonach der Prophet ﷺ um eine leichte Abrechnung bat, nennt er gesund nach Muslims Bedingung; er wird hier nur benannt.",
+       "text": "Die „leichte Abrechnung“ aus 84:8 erklärt Ibn Kaṯīr als Abrechnung ohne Erschwernis, bei der nicht jede Einzelheit der Taten nachgeprüft wird; wer so genau geprüft werde, gehe zugrunde. Er stützt das auf den Hadith ʿĀʾišas, den al-Bukhārī und Muslim bringen.",
        "refs": [
         "T84:8"
        ]
@@ -21055,7 +21110,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {

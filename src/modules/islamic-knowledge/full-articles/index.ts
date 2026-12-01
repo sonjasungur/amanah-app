@@ -179,6 +179,8 @@ export interface WithheldMark {
 
 export interface Paragraph extends WithheldMark {
   kind: ParagraphKind;
+  /** Source check v3: inheritance-calculation area 19a–19e, blocked by paragraph id, never delivered. */
+  blocked19?: boolean;
   text: string;
   /** Sources of this paragraph's own kind (a Qur'an paragraph cites Qur'an, and so on). */
   refs?: string[];
@@ -288,6 +290,10 @@ export const FULL_ARTICLE_DRAFTS = FULL_ARTICLES;
 
 export function getFullArticle(id: string): FullArticle | undefined {
   return FULL_ARTICLES.find((a) => a.id === id);
+}
+/** The stored article with withheld statements and open questions, for the editorial review pages only. */
+export function getStoredFullArticle(id: string): FullArticle | undefined {
+  return FULL_ARTICLES_STORED.find((a) => a.id === id) ?? (ENTRY_ARTICLE_STORED?.id === id ? ENTRY_ARTICLE_STORED : undefined);
 }
 export const getFullArticleDraft = getFullArticle;
 

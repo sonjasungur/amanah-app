@@ -72,8 +72,6 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
         // Fast Track Strang C: field help article links and the context links from the forms (both server only).
         "src/lib/help/registry.ts",
         "src/lib/knowledge/context-links.ts",
-        // Fable H2: the home page's Akhira section reads only the release check (no article text).
-        "src/components/marketing/akhira-section.tsx",
       ].sort(),
     );
     for (const f of importers) {

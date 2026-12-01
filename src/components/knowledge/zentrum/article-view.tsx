@@ -187,7 +187,8 @@ export function TafsirCard({ t }: { t: TafsirSource }) {
       <BlockLabel>Tafsīr Ibn Kaṯīr – Zusammenfassung der Redaktion, kein Zitat</BlockLabel>
       <p>{withoutMarker(t.summary)}</p>
       <p className="text-sm text-[var(--wz-muted)] border-t border-[var(--wz-line)] pt-3">
-        Fundstelle: {t.locator}
+        {/* Source check v3 (M13): a printed page marks where the commentary on the verse starts, not the quoted sentence. */}
+        Fundstelle: {t.locator.replace(/(Bd\.\s*\d+,\s*S\.\s*\d+)/, "Abschnitt ab $1")}
         {t.germanEdition && (
           <>
             {" "}· Deutsche Ausgabe: {t.germanEdition.title}, Band {t.germanEdition.volume}, S. {t.germanEdition.pages} ({t.germanEdition.check})
@@ -435,12 +436,13 @@ export function SourceList({ article }: { article: FullArticle }) {
   );
 }
 
+/** Editorial open questions: only on the internal review pages (source check v3: never delivered to readers). */
 export function OpenQuestions({ article }: { article: FullArticle }) {
   if (!article.openQuestions.length) return null;
   const FOR = { gelehrte: "Gelehrte", jurist: "Juristen", redaktion: "Redaktion" } as const;
   return (
     <details className="wz-card rounded-2xl p-4 sm:p-5 text-[0.975rem]" data-testid="open-questions">
-      <summary className="font-semibold cursor-pointer text-[var(--wz-green)]">Noch offen: {article.openQuestions.length} Punkte zur fachlichen Prüfung</summary>
+      <summary className="font-semibold cursor-pointer text-[var(--wz-green)]">Offene Punkte der Redaktion: {article.openQuestions.length}</summary>
       <ul className="mt-2 list-disc pl-5 space-y-1">
         {article.openQuestions.map((q, i) => (
           <li key={i}>

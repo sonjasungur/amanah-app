@@ -112,8 +112,11 @@
     "p25-d-verantwortung-kinder": {
       "rubric": 1,
       "readerQuestion": "Wie sorge ich für meine Familie und minderjährigen Kinder vor?",
-      "leadAnswer": "Jeder Mensch ist nach einem Hadith ein Hirte und für die ihm Anvertrauten verantwortlich, und der Qurʾān mahnt, an die schwachen Nachkommen zu denken (4:9). Für Eltern in Deutschland heißt das vor allem: einen Vormund benennen, Versorgung klären und mit der Familie sprechen.",
-      "nextStep": "Frag die Person, die du dir als Vormund wünschst, und halte die Benennung in einer Sorgerechtsverfügung fest."
+      "leadAnswer": "Jeder Mensch ist nach einem Hadith ein Hirte und für die ihm Anvertrauten verantwortlich, und der Qurʾān mahnt, an die schwachen Nachkommen zu denken (4:9). In Wasiyya kannst du einen Vormund benennen, die Versorgung festhalten und das Gespräch mit der Familie vorbereiten.",
+      "nextStep": "Frag die Person, die du dir als Vormund wünschst, und halte die Benennung in einer Sorgerechtsverfügung fest.",
+      "withheldFields": {
+        "leadAnswer": {}
+      }
     },
     "p25-e-anwalt-notar": {
       "rubric": 1,

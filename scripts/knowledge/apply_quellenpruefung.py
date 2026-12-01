@@ -181,7 +181,7 @@ def main():
     print(f"edits applied: {count}; versions raised: {len(touched)}")
 
 
-if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] == "--nachtrag"):
+if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] in ("--nachtrag", "--v3")):
     main()
 
 
@@ -286,3 +286,63 @@ def main_nachtrag(paths):
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--nachtrag":
     main_nachtrag(sys.argv[2:])
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Source check v3 (KORREKTURLISTE-NACHTRAG-FABLE1.md, -KQ4.md): delta edits incl. source cards and the 19a–19e block.
+# Usage: python3 scripts/knowledge/apply_quellenpruefung.py --v3 <edits.json>…
+# ---------------------------------------------------------------------------------------------------------------
+
+def apply_source(data, e):
+    art = article_in(data, e["file"], e["articleId"])
+    src = next((s for s in art["sources"].get(e["sourceKind"], []) if s.get("ref") == e["sourceRef"]), None)
+    if src is None:
+        raise SystemExit(f"{e['articleId']}: source {e['sourceRef']} not found")
+    for ch in [{"sourceField": e.get("sourceField"), "old": e.get("old"), "new": e.get("new")}] + list(e.get("sourceFieldsAlso") or []):
+        f = ch.get("sourceField")
+        if not f or ch.get("new") is None:
+            continue
+        if src.get(f) != ch.get("old"):
+            raise SystemExit(f"{e['articleId']} {e['sourceRef']}.{f}: old text differs")
+        src[f] = ch["new"]
+    if e.get("rewithhold"):
+        src["withheld"] = True
+        src["withheldUntil"] = None
+        src["withheldReason"] = "Quellenprüfung v3: " + "; ".join(e["opusIds"])
+
+
+def main_v3(paths):
+    data = load()
+    touched = {}
+    for path in paths:
+        for e in json.loads(Path(path).read_text(encoding="utf-8")):
+            if e.get("status") == "bereits":
+                continue
+            if e["field"] == "source":
+                apply_source(data, e)
+                touched[(e["file"], e["articleId"])] = True
+            else:
+                apply_nachtrag(data, e, touched)
+                art, target, key, marks = holders(data, e)
+                if e.get("blocked19"):
+                    marks[0]["blocked19"] = True
+                    marks[0]["withheld"] = True
+                    marks[0]["withheldUntil"] = None
+                    marks[0]["withheldReason"] = (marks[0].get("withheldReason", "") + "; GESPERRT_19A-E (v3)").lstrip("; ")
+                for k in e.get("withheldFieldsClear") or []:
+                    (art.get("withheldFields") or {}).pop(k, None)
+            for s in e.get("sourcesNew") or []:
+                pass  # handled in apply_nachtrag
+    for (file, aid) in touched:
+        art = article_in(data, file, aid)
+        if art.get("status") != "DRAFT" or art.get("reviews"):
+            raise SystemExit(f"{aid}: only unreviewed drafts may be corrected")
+        art["version"] += 1
+        move_foreign_refs(art)
+    for k, p in FILES.items():
+        p.write_text(json.dumps(data[k], ensure_ascii=False, indent=2 if k == "meta" else 1) + "\n", encoding="utf-8")
+    print(f"v3 applied; versions raised: {len(touched)}")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--v3":
+    main_v3(sys.argv[2:])

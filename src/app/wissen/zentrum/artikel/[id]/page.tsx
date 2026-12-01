@@ -5,7 +5,7 @@ import { getRubric, relatedFatwaAnswers } from "@/modules/islamic-knowledge/full
 import { centreReviewState, relatedTopics } from "@/modules/islamic-knowledge/full-articles/centre";
 import { isCentreOpen, visibleCentreArticle, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
 import { ArrowLeft } from "lucide-react";
-import { ArticleBody, OpenQuestions, SourceList, anchor } from "@/components/knowledge/zentrum/article-view";
+import { ArticleBody, SourceList, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
 import { CentreHero, CentreSearchForm, ReviewState } from "@/components/knowledge/zentrum/centre-ui";
 
@@ -101,7 +101,6 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
           <hr className="wz-hairline" />
           <SourceList article={article} />
           <ReviewState article={article} />
-          <OpenQuestions article={article} />
           <section className="wz-card rounded-2xl p-5 sm:p-6 space-y-3" aria-label="Suche im Wissenszentrum">
             <p className="font-semibold text-[var(--wz-green)]">Weitere Fragen? Durchsuche alle Beiträge und ihre Quellen.</p>
             <CentreSearchForm />

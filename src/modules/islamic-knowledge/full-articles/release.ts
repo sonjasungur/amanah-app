@@ -39,6 +39,11 @@ export interface ReleaseEntry {
 export const RELEASE_ENTRIES: readonly ReleaseEntry[] = (releaseList as unknown as { inhalte: ReleaseEntry[] }).inhalte;
 
 export const BLOCKED_SUBTOPICS: ReadonlySet<string> = new Set(["rechenbeispiele"]);
+/**
+ * Coordination decision 01.12.2026 (source check v3, M8): the general comparison Islam/BGB is legal content for the
+ * law firm's review; the whole article is never released until that review.
+ */
+export const BLOCKED_ARTICLES: ReadonlySet<string> = new Set(["p25-e-erbrecht-vergleich"]);
 
 /**
  * Statements with worked-out shares (Opus KORREKTURLISTE, reason 19a–19e; confirmed by Fable H2), by article and the
@@ -108,7 +113,7 @@ export function isReleased(art: ReleaseKind, id: string, version: string | numbe
 }
 
 export function isEditoriallyReleased(a: FullArticle, entries: readonly ReleaseEntry[] = RELEASE_ENTRIES): boolean {
-  if (a.subtopicIds.some((s) => BLOCKED_SUBTOPICS.has(s))) return false;
+  if (BLOCKED_ARTICLES.has(a.id) || a.subtopicIds.some((s) => BLOCKED_SUBTOPICS.has(s))) return false;
   return isReleased("artikel", a.id, a.version, articleContentHash(a), entries);
 }
 
@@ -132,7 +137,7 @@ export function publicArticle(a: FullArticle, entries: readonly ReleaseEntry[] =
     readerQuestion: field("readerQuestion") as string | undefined,
     openQuestions: [],
     sections: a.sections
-      .map((s, i) => ({ ...s, paragraphs: s.paragraphs.filter((p, j) => released(`p:${i}.${j}`) && !isCalculationStatement(a.id, p.text)) }))
+      .map((s, i) => ({ ...s, paragraphs: s.paragraphs.filter((p, j) => released(`p:${i}.${j}`) && !p.blocked19 && !isCalculationStatement(a.id, p.text)) }))
       .filter((s) => s.paragraphs.length > 0),
     faq: (a.faq ?? []).filter((f, i) => released(`faq:${i}`) && !isCalculationStatement(a.id, f.answer)),
     topics: (a.topics ?? []).filter((t, i) => released(`topic:${i}`) && !isCalculationStatement(a.id, `${t.withoutRegulation} ${t.nextStep}`)),

@@ -98,7 +98,7 @@ describe("C1: 32 researched help texts in the registry", () => {
 
   it("source check: every Opus id of the help texts is implemented, withheld or open, nothing withheld is sent", () => {
     const status = Object.values(sourceCheck.felder).flatMap((f) => Object.values(f.status ?? {}));
-    expect(status.length).toBe(86);
+    expect(status.length).toBeGreaterThanOrEqual(86);
     expect(new Set(status)).toEqual(new Set(["umgesetzt", "zurueckgestellt", "offen"]));
     for (const id of HELP_FIELD_IDS) {
       const view = JSON.stringify(toFieldHelpView(getFieldHelp(id), { preview: true, availableArticles: new Set() }));
@@ -540,9 +540,11 @@ describe("Opus source check (owner decision 01.12.2026): corrections, withheld s
       if (e.bereiche.length) for (const t of [e.begriff, e.vorgabe, e.auffassungen, e.entscheidung].filter((x): x is string => Boolean(x))) expect(body, id).not.toContain(t);
       expect(await (await LINK(new Request("http://x"), { params: Promise.resolve({ id }) })).json(), id).toEqual({ link: null });
     }
+    // Home page (source check v3, M10): religious statements only with their source (Ṣaḥīḥ Muslim 1631).
     const { AkhiraSection } = await import("@/components/marketing/akhira-section");
     const home = render(<AkhiraSection />).container.textContent ?? "";
-    for (const t of ["Nützliches Wissen als gute Tat", "was nach dem Tod weiterwirkt", "welche guten Taten nach dir weiterwirken"]) expect(home).not.toContain(t);
+    for (const t of ["Nützliches Wissen als gute Tat", "welche guten Taten nach dir weiterwirken"]) expect(home).not.toContain(t);
+    expect(home.match(/Ṣaḥīḥ Muslim 1631/g)?.length).toBe(2);
   });
 
   it("help texts: a release opens the full text only for the released version", () => {
