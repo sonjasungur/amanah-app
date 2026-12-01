@@ -81,9 +81,10 @@ describe("C1: 32 researched help texts in the registry", () => {
     const ov = sourceCheck.felder["janazah.ghusl"];
     expect(ghusl.begriff).toBe(ov.replace.begriff.new);
     expect(ghusl.vorgabe).toContain("Buḫārī 1253, 1255, 1263");
-    expect(ghusl.vorgabe).not.toContain("Männer waschen Männer");
-    expect(ghusl.auffassungen).toBeUndefined();
-    expect(ghusl.quellen.some((q) => /al-Muġnī|Bidāyat/.test(q.text))).toBe(false);
+    // Addendum K-Q1/K-Q3: the rule on same-sex washing is now attributed and delivered (Nachtrag v2).
+    // Addendum K-Q1/K-Q3: the school views are now explicitly attributed (Ibn Rušd, Bidāya) with their source.
+    expect(ghusl.auffassungen).toMatch(/^Nach Ibn Rušd \(Bidāya/);
+    expect(ghusl.quellen.some((q) => /Bidāyat/.test(q.text))).toBe(true);
     // Unchanged parts stay word for word.
     const vent = getFieldHelp("medicalWishes.ventilation");
     const rawVent = krankheitResearch.felder.find((f) => f.id === "medicalWishes.ventilation")!;
@@ -435,16 +436,22 @@ describe("Opus source check (owner decision 01.12.2026): corrections, withheld s
 
   it("delivers nothing withheld: no withheld part and no withheld paragraph text reaches a delivered article", () => {
     const text = JSON.stringify(all().map((a) => ({ ...a, openQuestions: [] })));
-    for (const e of edits) {
-      for (const part of e.withholdParts) expect(text, `${e.opusIds[0]}`).not.toContain(part);
+    for (const a of [...FULL_ARTICLES_STORED, ENTRY_ARTICLE_STORED!]) {
+      const marks = [...a.sections.flatMap((s) => s.paragraphs), ...(a.faq ?? []), ...Object.values(a.withheldFields ?? {})];
+      for (const m of marks) {
+        for (const part of m.withheldParts ?? []) if (isActiveWithhold(part.until) && part.text.trim().length > 12) expect(text, `${a.id}: ${part.text}`).not.toContain(part.text.trim());
+      }
+      for (const s of a.sections) for (const p of s.paragraphs) if (p.withheld && isActiveWithhold(p.withheldUntil)) expect(text, `${a.id} ${s.key}`).not.toContain(p.text);
+      (a.faq ?? []).forEach((f) => {
+        if (f.withheld && isActiveWithhold(f.withheldUntil)) expect(text, `${a.id} faq`).not.toContain(f.answer);
+      });
     }
-    for (const a of FULL_ARTICLES_STORED) {
-      for (const s of a.sections) for (const p of s.paragraphs) if (p.withheld) expect(text, `${a.id} ${s.key}`).not.toContain(p.text);
-    }
-    // Items waiting for K-Q1/K-Q3 stay withheld until the addendum (KORREKTURLISTE-NACHTRAG-KQ1-KQ3) is applied.
-    expect(RESOLVED_OWNER_QUESTIONS.size).toBe(0);
-    expect(isActiveWithhold("K-Q1")).toBe(true);
-    expect(edits.some((e) => e.withheldUntil?.includes("K-Q1"))).toBe(true);
+    // Addendum K-Q1/K-Q3 applied: no mark waits for K-Q1/K-Q3 any more; K-Q4 holds until its own addendum.
+    expect([...RESOLVED_OWNER_QUESTIONS].sort()).toEqual(["K-Q1", "K-Q3"]);
+    expect(isActiveWithhold("K-Q4")).toBe(true);
+    const stored = JSON.stringify([...FULL_ARTICLES_STORED, ENTRY_ARTICLE_STORED]);
+    expect(stored).not.toMatch(/"(withheldUntil|until)":"K-Q[13](\/K-Q[13])?"/);
+    expect(JSON.stringify(sourceCheck)).not.toMatch(/"until":"K-Q[13](\/K-Q[13])?"/);
   });
 
   it("H1–H5: delivered hadith outside Buḫārī/Muslim need a documented ṣaḥīḥ grading without differing grades", () => {

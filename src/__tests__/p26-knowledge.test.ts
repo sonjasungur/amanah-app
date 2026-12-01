@@ -33,7 +33,7 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
     for (const a of FULL_ARTICLES) {
       expect(a.status, a.id).toBe("DRAFT");
       // Fast Track 01.12.2026: articles corrected after the R3 list carry one version more.
-      expect([2, 3, 4, 5], a.id).toContain(a.version);
+      expect(a.version, a.id).toBeGreaterThanOrEqual(2);
       expect(a.reviews, a.id).toEqual([]);
       expect(fullArticleReviewsComplete(a), a.id).toBe(false);
       expect(isFullArticlePublishable(a), a.id).toBe(false);

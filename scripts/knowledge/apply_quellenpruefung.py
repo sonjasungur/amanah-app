@@ -181,5 +181,108 @@ def main():
     print(f"edits applied: {count}; versions raised: {len(touched)}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] == "--nachtrag"):
     main()
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Addendum K-Q1/K-Q3 (KORREKTURLISTE-NACHTRAG-KQ1-KQ3.md): lifts, keeps or re-marks earlier withholds.
+# Usage: python3 scripts/knowledge/apply_quellenpruefung.py --nachtrag <edits.json>
+# ---------------------------------------------------------------------------------------------------------------
+
+def holders(data, e):
+    art = article_in(data, e["file"], e["articleId"])
+    f = e["field"]
+    if f == "paragraph":
+        sec = art["sections"][e["sectionIndex"]] if e.get("sectionIndex") is not None else next(s for s in art["sections"] if s["key"] == e["sectionKey"])
+        p = sec["paragraphs"][e["paragraphIndex"]]
+        return art, p, "text", [p]
+    if f == "faq":
+        q = art["faq"][e["faqIndex"]]
+        sub = e.get("faqField")
+        if sub:
+            slot = art.setdefault("withheldFields", {}).setdefault(f"faq.{e['faqIndex']}.{sub}", {})
+            return art, q, sub, [q, slot]
+        return art, q, "question", [q]
+    if f == "topic":
+        t = art["topics"][e["topicIndex"]]
+        slot = art.setdefault("withheldFields", {}).setdefault(f"topic.{e['topicIndex']}.{e['topicField']}", {})
+        return art, t, e["topicField"], [slot]
+    slot = art.setdefault("withheldFields", {}).setdefault(f, {})
+    return art, art, f, [slot]
+
+
+def apply_nachtrag(data, e, touched):
+    art, target, key, marks = holders(data, e)
+    if target[key] != e["old"]:
+        raise SystemExit(f"{e['articleId']} {e['field']}: old text differs ({e['opusIds'][0]})")
+    if e.get("new") is not None:
+        target[key] = e["new"]
+    reason = "Nachtrag K-Q1/K-Q3: " + "; ".join(e["opusIds"])
+    for m in marks:
+        if e.get("unwithhold"):
+            for k in ("withheld", "withheldUntil", "withheldReason"):
+                m.pop(k, None)
+        drop = set(e.get("unwithholdParts") or [])
+        if drop and m.get("withheldParts"):
+            m["withheldParts"] = [p for p in m["withheldParts"] if p["text"] not in drop]
+        if e.get("v2") == "Z" or e.get("rewithhold"):
+            for p in m.get("withheldParts") or []:
+                if p.get("until") and "K-Q" in p["until"] and "K-Q4" not in p["until"]:
+                    p["until"] = e.get("withheldUntil")
+            if m.get("withheld"):
+                m["withheldUntil"] = e.get("withheldUntil")
+        if not m.get("withheldParts"):
+            m.pop("withheldParts", None)
+    if e.get("rewithhold"):
+        m = marks[-1] if e["field"] in ("faq",) and e.get("faqField") else marks[0]
+        m["withheld"] = True
+        m["withheldUntil"] = e.get("withheldUntil")
+        m["withheldReason"] = reason
+    for t in e.get("rewithholdParts") or []:
+        m = marks[-1] if e["field"] == "faq" and e.get("faqField") else marks[0]
+        m.setdefault("withheldParts", []).append({"text": t, "until": e.get("withheldUntil"), "reason": reason})
+    if e["field"] == "paragraph":
+        refs = [r for r in list(target.get("refs") or []) + [r for r in (e.get("refsAdd") or []) if r not in (target.get("refs") or [])] if r not in (e.get("refsRemove") or [])]
+        if refs or target.get("refs") is not None:
+            target["refs"] = refs
+    elif e["field"] == "faq":
+        target["refs"] = [r for r in list(target.get("refs") or []) + [r for r in (e.get("refsAdd") or []) if r not in (target.get("refs") or [])] if r not in (e.get("refsRemove") or [])]
+    for s in e.get("sourcesAdd") or []:
+        kind, src = any_source(data, s["fromArticle"], s["ref"])
+        lst = art["sources"].setdefault(kind, [])
+        if not any(x.get("ref") == s["ref"] for x in lst):
+            lst.append(json.loads(json.dumps(src)))
+    for s in e.get("sourcesNew") or []:
+        lst = art["sources"].setdefault(s["kind"], [])
+        if not any(x.get("ref") == s["source"]["ref"] for x in lst):
+            lst.append(s["source"])
+    for s in e.get("sourcesPending") or []:
+        pend = art.setdefault("sourcesPending", [])
+        if s not in pend:
+            pend.append(s)
+    for wf in list((art.get("withheldFields") or {}).keys()):
+        if not art["withheldFields"][wf]:
+            del art["withheldFields"][wf]
+    touched[(e["file"] if e["file"] != "meta" else "p26", e["articleId"])] = True
+
+
+def main_nachtrag(paths):
+    data = load()
+    touched = {}
+    for path in paths:
+        for e in json.loads(Path(path).read_text(encoding="utf-8")):
+            apply_nachtrag(data, e, touched)
+    for (file, aid) in touched:
+        art = article_in(data, file, aid)
+        if art.get("status") != "DRAFT" or art.get("reviews"):
+            raise SystemExit(f"{aid}: only unreviewed drafts may be corrected")
+        art["version"] += 1
+        move_foreign_refs(art)
+    for k, p in FILES.items():
+        p.write_text(json.dumps(data[k], ensure_ascii=False, indent=2 if k == "meta" else 1) + "\n", encoding="utf-8")
+    print(f"addendum applied; versions raised: {len(touched)}")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--nachtrag":
+    main_nachtrag(sys.argv[2:])

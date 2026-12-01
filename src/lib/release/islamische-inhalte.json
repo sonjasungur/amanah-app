@@ -24,7 +24,7 @@
     {
       "id": "p25-a-missverstaendnisse-rechtsschulen",
       "art": "artikel",
-      "version": 4,
+      "version": 5,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -174,7 +174,7 @@
     {
       "id": "p25-d-testament-wasiyya",
       "art": "artikel",
-      "version": 3,
+      "version": 4,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -214,7 +214,7 @@
     {
       "id": "p25-e-erbrecht-vergleich",
       "art": "artikel",
-      "version": 3,
+      "version": 4,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -264,7 +264,7 @@
     {
       "id": "p27-b-quran-tod",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -274,7 +274,7 @@
     {
       "id": "p27-c-bestattungswuensche",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -314,7 +314,7 @@
     {
       "id": "p25-a-wasiyya",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,
@@ -324,7 +324,7 @@
     {
       "id": "p27-f-fatwas",
       "art": "artikel",
-      "version": 5,
+      "version": 6,
       "pruefung": "ausstehend",
       "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
       "fableBericht": null,

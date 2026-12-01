@@ -3,7 +3,15 @@
     "stand": "2026-12-01",
     "grundlage": "aussagen.csv / KORREKTURLISTE.md (Opus-Quellenprüfung 01.12.2026)",
     "teilnamen": "Registry (vorgabe = islamischeVorgabe/islamischeGrundlagen, entscheidung = wasDuEntscheidest)",
-    "quellenWithheld_until_null": "Quelle entfällt laut Korrektur bzw. wird nach Streichung nicht mehr zitiert"
+    "quellenWithheld_until_null": "Quelle entfällt laut Korrektur bzw. wird nach Streichung nicht mehr zitiert",
+    "nachtrag": {
+      "stand": "2026-12-01",
+      "grundlage": "KORREKTURLISTE-NACHTRAG-KQ1-KQ3.md und aussagen.csv (Spalten urteil_v2, einstufung_*, korrektur_v2, begruendung_v2), Owner-Entscheidung ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md (Fortschreibung; K-Q4 entschieden)",
+      "regeln": "v2 BELEGT: Zurückstellung entfernt, Wortlaut unverändert. v2 KORRIGIEREN: Zurückstellung entfernt, Text nach korrektur_v2 über replace (old = Originaltext der Recherche-JSON). v2 ZURÜCKSTELLEN: bleibt, until null (Hadithe außerhalb Buḫārī/Muslim ohne ṣaḥīḥ-Fundstelle bzw. Aussagen ohne zugeordnete Quelle; keine hängt an IslamQA/Einzelfatwas/islamweb).",
+      "quellen": "Wieder belegte Handbuch- und IIFA-Quellen werden durch Entfernen aus quellenWithheld wieder angezeigt (Originaleintrag mit Shamela-/iifa-aifi-Link). Nicht im Original enthaltene Fundstellen stehen in quellenAdd. Originaleinträge mit ungültigem href (zwei URLs, „OpenITI …“) sind until null zurückgehalten und mit gleichem bzw. präziserem Text und einem Shamela-Link in quellenAdd neu eingetragen. Gestrichene Hadith-Quellen und nicht mehr zitierte Quellen: until null.",
+      "statusV2": "B = BELEGT, K = KORRIGIEREN, Z = ZURÜCKSTELLEN (nur Opus-ids des Nachtrags)",
+      "keineKQ1KQ3": "Nach dem Nachtrag hängt kein until mehr an K-Q1 oder K-Q3."
+    }
   },
   "felder": {
     "janazah.islamicBurialDesired": {
@@ -21,39 +29,46 @@
           "opusIds": [
             "hilfe:janazah.islamicBurialDesired:spielraum"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": null,
+        },
+        "auffassungen": {
+          "old": "Die Rechtsschulen unterscheiden sich in Einzelheiten (Zahl der Waschgänge, Tücher, Gebetsort), nicht darin, dass all das stattfindet.",
+          "new": "Dass der verstorbene Muslim (außer dem im Kampf Gefallenen) gewaschen wird, darüber sind sich die Gelehrten nach Ibn Rušd (Bidāyat al-muǧtahid 1/239) einig. Unterschiede bestehen in Einzelheiten, etwa der Zahl der Waschgänge und Tücher und dem Ort des Gebets (Ibn Rušd, Bidāya 1/244–245, 256).",
           "opusIds": [
             "hilfe:janazah.islamicBurialDesired:auffassungen"
           ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
-      "quellenAdd": [],
-      "quellenWithheld": [
+      "quellenAdd": [
         {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 239 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 244–245 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/236"
         },
         {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/248"
+        }
+      ],
+      "quellenWithheld": [
+        {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 90 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.islamicBurialDesired:islamischeVorgabe": "umgesetzt",
-        "hilfe:janazah.islamicBurialDesired:auffassungen": "zurueckgestellt",
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "umgesetzt",
         "hilfe:janazah.islamicBurialDesired:spielraum": "umgesetzt"
       },
-      "note": "Handbuch-Quellen (BD/MG) belegen nur die ersetzte Pflichteinordnung bzw. die zurückgestellten Auffassungen und werden bis K-Q3 zurückgehalten."
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 ersetzt, Bidāya 1/239 wieder angezeigt, 1/244–245 und 1/256 ergänzt. al-Muġnī 2/90 und 2/388 belegten nur die ersetzte Pflichteinordnung und werden nicht mehr zitiert (quellenWithheld, until null).",
+      "statusV2": {
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "K"
+      }
     },
     "janazah.noUnnecessaryDelay": {
       "replace": {
@@ -66,9 +81,10 @@
         },
         "vorgabe": {
           "old": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Die ausgewerteten Handbücher nennen das Beschleunigen der Vorbereitung eine Empfehlung, sobald der Tod sicher ist. Eile soll Gebet und würdiges Leichentuch nicht verdrängen (Muslim 943).",
-          "new": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Die ausgewerteten Handbücher nennen das Beschleunigen der Vorbereitung eine Empfehlung, sobald der Tod sicher ist. Der Prophet ﷺ tadelte, dass ein Gefährte nachts begraben wurde, ohne dass über ihn gebetet werden konnte, und sagte: „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943).",
+          "new": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Nach Ibn Qudāma (al-Muġnī 2/337) ist es empfohlen, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist; Aḥmad sagte: „Die Ehre des Verstorbenen ist, ihn zügig [zu bestatten].“ Der Prophet ﷺ tadelte, dass ein Gefährte nachts begraben wurde, ohne dass über ihn gebetet werden konnte, und sagte: „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943).",
           "opusIds": [
-            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3"
+            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3",
+            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2"
           ]
         },
         "spielraum": {
@@ -77,50 +93,41 @@
           "opusIds": [
             "hilfe:janazah.noUnnecessaryDelay:spielraum"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
+        },
+        "auffassungen": {
+          "old": "Ein kurzes Warten, bis sich die Gemeinde versammelt, ist nach Aḥmad zulässig, solange es dem Verstorbenen nicht schadet. In der mālikitischen Schule wird beim Ertrunkenen gewartet, bis der Tod sicher ist. Ob eine Überführung ins Ausland die Verzögerung rechtfertigt, bewerten Gelehrte unterschiedlich.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/337) ist es nach Aḥmad unbedenklich, so lange zu warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange für den Verstorbenen nichts zu befürchten ist und es den Leuten nicht schwerfällt. Nach Ibn Rušd (Bidāya 1/238–239) ist es in der mālikitischen Schule empfohlen, die Bestattung eines Ertrunkenen hinauszuschieben, bis sicher ist, dass er tot ist.",
           "opusIds": [
             "hilfe:janazah.noUnnecessaryDelay:auffassungen"
           ]
         }
-      ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Die ausgewerteten Handbücher nennen das Beschleunigen der Vorbereitung eine Empfehlung, sobald der Tod sicher ist.",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2"
-          ]
-        }
-      ],
-      "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 337 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 337 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
         {
           "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 238–239 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
+          "href": "https://shamela.ws/book/21739/230"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 238–239 (Shamela-Buch 21739; Text über OpenITI)",
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.noUnnecessaryDelay:begriff": "umgesetzt",
         "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3": "umgesetzt",
-        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "zurueckgestellt",
-        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "zurueckgestellt",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "umgesetzt",
         "hilfe:janazah.noUnnecessaryDelay:spielraum": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe-Satz #2 und Auffassungen nach korrektur_v2 (Satz zur Überführung ins Ausland gestrichen). al-Muġnī 2/337 wieder angezeigt; Bidāya 1/238–239 mit einem gültigen Link neu eingetragen (Original-href enthielt zwei URLs und wäre verworfen worden).",
+      "statusV2": {
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "K",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "K"
+      }
     },
     "janazah.ghusl": {
       "replace": {
@@ -133,9 +140,11 @@
         },
         "vorgabe": {
           "old": "Gewaschen wird mit Wasser und einem reinigenden Zusatz (Sidr), in ungerader Zahl, beginnend rechts und mit den Stellen der Gebetswaschung, zuletzt mit Kampfer; die Scham (Nabel bis Knie) bleibt bedeckt. Männer waschen Männer, Frauen waschen Frauen.",
-          "new": "Der Prophet ﷺ wies bei der Waschung seiner verstorbenen Tochter an: mit Wasser und Sidr, in ungerader Zahl – drei-, fünfmal oder öfter, wenn nötig –, rechts und mit den Stellen der Gebetswaschung beginnend, beim letzten Mal Kampfer (Buḫārī 1253, 1255, 1263). Die Scham (Nabel bis Knie) bleibt bedeckt. Männer waschen Männer, Frauen waschen Frauen.",
+          "new": "Der Prophet ﷺ wies bei der Waschung seiner verstorbenen Tochter an: mit Wasser und Sidr, in ungerader Zahl – drei-, fünfmal oder öfter, wenn nötig –, rechts und mit den Stellen der Gebetswaschung beginnend, beim letzten Mal Kampfer (Buḫārī 1253, 1255, 1263). Die Scham (zwischen Nabel und Knie) bleibt bedeckt – darüber besteht nach Ibn Qudāma (al-Muġnī 2/338) keine Meinungsverschiedenheit. Männer waschen Männer, Frauen waschen Frauen; darin sind sich die Gelehrten nach Ibn Rušd (Bidāyat al-muǧtahid 1/240) einig.",
           "opusIds": [
-            "hilfe:janazah.ghusl:islamischeVorgabe#1"
+            "hilfe:janazah.ghusl:islamischeVorgabe#1",
+            "hilfe:janazah.ghusl:islamischeVorgabe#2",
+            "hilfe:janazah.ghusl:islamischeVorgabe#3"
           ]
         },
         "spielraum": {
@@ -144,209 +153,146 @@
           "opusIds": [
             "hilfe:janazah.ghusl:spielraum"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
+        },
+        "auffassungen": {
+          "old": "Die Schulen unterscheiden sich u. a. in der Pflichtzahl der Waschgänge (Abū Ḥanīfa drei; aš-Šāfiʿī mindestens drei; Aḥmad höchstens sieben; Mālik ungerade Zahl empfohlen), ob eine Gebetswaschung dazugehört und ob im Hemd gewaschen wird.",
+          "new": "Nach Ibn Rušd (Bidāya 1/243–244) unterscheiden sich die Gelehrten u. a. in der Zahl der Waschgänge (Abū Ḥanīfa: drei verpflichtend; aš-Šāfiʿī: mindestens drei; Aḥmad: höchstens sieben; Mālik: ungerade Zahl empfohlen, ohne Grenze), darin, ob eine Gebetswaschung dazugehört (Abū Ḥanīfa nein, aš-Šāfiʿī ja, Mālik: gut, wenn sie erfolgt), und ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa).",
           "opusIds": [
             "hilfe:janazah.ghusl:auffassungen"
           ]
         },
-        {
-          "teil": "fachauskunft",
-          "until": "K-Q3",
+        "fachauskunft": {
+          "old": "Nach Obduktion, bei Infektionskrankheit oder schweren Verletzungen entscheiden Waschteam und Gelehrter, ob gewaschen, nur übergossen oder Tayammum vollzogen wird.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/402) wird ein Verstorbener gewaschen, wenn es möglich ist; droht der Körper dabei Schaden zu nehmen, wird Wasser nur übergossen, ohne ihn zu berühren; ist auch das nicht möglich, wird Tayammum vollzogen. Bei Obduktion, Infektionskrankheit oder schweren Verletzungen frag das Waschteam und einen Gelehrten.",
           "opusIds": [
             "hilfe:janazah.ghusl:fachauskunft"
           ]
         }
-      ],
-      "withheldParts": [
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
         {
-          "teil": "vorgabe",
-          "text": "Die Scham (Nabel bis Knie) bleibt bedeckt.",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:janazah.ghusl:islamischeVorgabe#2"
-          ]
-        },
-        {
-          "teil": "vorgabe",
-          "text": "Männer waschen Männer, Frauen waschen Frauen.",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:janazah.ghusl:islamischeVorgabe#3"
-          ]
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/232"
         }
       ],
-      "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 338 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 244 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 402 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        }
-      ],
+      "quellenWithheld": [],
       "status": {
         "hilfe:janazah.ghusl:begriff": "umgesetzt",
         "hilfe:janazah.ghusl:islamischeVorgabe#1": "umgesetzt",
-        "hilfe:janazah.ghusl:islamischeVorgabe#2": "zurueckgestellt",
-        "hilfe:janazah.ghusl:islamischeVorgabe#3": "zurueckgestellt",
-        "hilfe:janazah.ghusl:auffassungen": "zurueckgestellt",
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "umgesetzt",
+        "hilfe:janazah.ghusl:auffassungen": "umgesetzt",
         "hilfe:janazah.ghusl:spielraum": "umgesetzt",
-        "hilfe:janazah.ghusl:fachauskunft": "zurueckgestellt"
+        "hilfe:janazah.ghusl:fachauskunft": "umgesetzt"
       },
-      "note": "Satz #1 endet in der Korrektur mit Punkt; der zurückgestellte Teilsatz #2 steht deshalb als eigener Satz („Die Scham … bleibt bedeckt.“) statt nach Semikolon. Wortlaut sonst unverändert."
+      "note": "Satz #1 endet in der Korrektur mit Punkt; Satz #2 steht deshalb als eigener Satz mit großem Anfangsbuchstaben („Die Scham (zwischen Nabel und Knie) …“) statt nach Semikolon wie im „…“ der korrektur_v2. Nachtrag K-Q1/K-Q3: #2, #3, Auffassungen und Fachauskunft nach korrektur_v2; alle Handbuch-Quellen wieder angezeigt, Bidāya 1/240 ergänzt.",
+      "statusV2": {
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "K",
+        "hilfe:janazah.ghusl:auffassungen": "K",
+        "hilfe:janazah.ghusl:fachauskunft": "K"
+      }
     },
     "janazah.preferredGhuslPersons": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": "K-Q3",
+      "replace": {
+        "vorgabe": {
+          "old": "Grundsätzlich waschen Männer Männer und Frauen Frauen (Ibn Rušd: Einigkeit). Die Ehefrau darf ihren Ehemann waschen (Konsens nach Ibn Rušd und Ibn al-Munḏir). Die waschende Person soll vertrauenswürdig sein und über das Gesehene schweigen.",
+          "new": "Nach Ibn Rušd (Bidāya 1/240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass die Ehefrau ihren Ehemann waschen darf, ist nach Ibn Rušd (1/241) und nach Ibn al-Munḏir (zitiert bei Ibn Qudāma, al-Muġnī 2/390) Konsens. Nach Ibn Qudāma (al-Muġnī 2/339–340) soll die waschende Person vertrauenswürdig sein und über das Gesehene schweigen.",
           "opusIds": [
             "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe"
           ]
         },
-        {
-          "teil": "auffassungen",
-          "until": "K-Q1/K-Q3",
+        "auffassungen": {
+          "old": "Ob der Ehemann seine Ehefrau waschen darf: Mālik, aš-Šāfiʿī, die bekannte Lehre Aḥmads – ja; Abū Ḥanīfa – nein; bei al-Ḫiraqī nur, wenn sonst niemand da ist. Fehlt eine Person gleichen Geschlechts: die Mehrheit sieht Tayammum vor; bei nahen Verwandten (Maḥram) im Notfall teils Waschung über der Kleidung.",
+          "new": "Ob der Ehemann seine Ehefrau waschen darf: nach Ibn Qudāma (al-Muġnī 2/390) die bekannte Lehre Aḥmads sowie Mālik und aš-Šāfiʿī – ja; Abū Ḥanīfa (und eine zweite Überlieferung von Aḥmad) – nein; al-Ḫiraqī nennt es für den Fall der Not. Fehlt eine Person gleichen Geschlechts, wird nach Ibn Rušd (Bidāya 1/240) nach aš-Šāfiʿī, Abū Ḥanīfa und der Mehrheit Tayammum vollzogen; für nahe Verwandte (Maḥram) ist nach der bekanntesten Aussage Māliks die Waschung über der Kleidung möglich (Bidāya 1/241).",
           "opusIds": [
             "hilfe:janazah.preferredGhuslPersons:auffassungen"
           ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 391–392 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/839"
         },
         {
-          "teil": "spielraum",
-          "until": null,
-          "opusIds": [
-            "hilfe:janazah.preferredGhuslPersons:spielraum"
-          ]
-        },
-        {
-          "teil": "fachauskunft",
-          "until": null,
-          "opusIds": [
-            "hilfe:janazah.preferredGhuslPersons:fachauskunft"
-          ]
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/788"
         }
       ],
-      "withheldParts": [],
-      "quellenAdd": [],
       "quellenWithheld": [
         {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 241 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
           "text": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
-          "until": "K-Q1"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 391–392 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 339 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
-        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "zurueckgestellt",
-        "hilfe:janazah.preferredGhuslPersons:auffassungen": "zurueckgestellt",
-        "hilfe:janazah.preferredGhuslPersons:spielraum": "zurueckgestellt",
-        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "zurueckgestellt",
-        "hilfe:janazah.preferredGhuslPersons:quellen": "zurueckgestellt"
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "umgesetzt"
       },
-      "note": "Alle Quellen des Bausteins sind Handbücher (K-Q3) bzw. Abū Dāwūd (K-Q1). Begriff und „Was du entscheidest“ bleiben."
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2, Spielraum und Fachauskunft belegt (Wortlaut unverändert). Abū Dāwūd 3141 gestrichen (nur ḥasan, H5; until null). Handbuch-Quellen wieder angezeigt, al-Muġnī 2/340 ergänzt, al-Muġnī 2/391–392 mit einem gültigen Link neu eingetragen.",
+      "statusV2": {
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "K",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "K",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "B",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "B",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "K"
+      }
     },
     "janazah.genderSpecificWishes": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "begriff",
-          "until": null,
-          "opusIds": [
-            "hilfe:janazah.genderSpecificWishes:begriff"
-          ]
-        },
-        {
-          "teil": "vorgabe",
-          "until": "K-Q3",
+      "replace": {
+        "vorgabe": {
+          "old": "Männer waschen Männer, Frauen waschen Frauen; Ausnahmen: Ehegatten (siehe dort) und kleine Kinder.",
+          "new": "Dass Männer Männer und Frauen Frauen waschen, darüber sind sich die Gelehrten nach Ibn Rušd (Bidāya 1/240) einig. Ausnahmen: Ehegatten (siehe dort; beim Ehemann strittig) und kleine Kinder – dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens (zitiert bei Ibn Qudāma, al-Muġnī 2/392).",
           "opusIds": [
             "hilfe:janazah.genderSpecificWishes:islamischeVorgabe"
           ]
         },
-        {
-          "teil": "spielraum",
-          "until": null,
+        "spielraum": {
+          "old": "Keiner bei der Grundregel.",
+          "new": "Für die Grundregel berichtet Ibn Rušd Einigkeit; Ausnahmen siehe oben.",
           "opusIds": [
             "hilfe:janazah.genderSpecificWishes:spielraum"
           ]
         },
-        {
-          "teil": "entscheidung",
-          "until": null,
+        "entscheidung": {
+          "old": "Nichts – die Regel wird als Information angezeigt.",
+          "new": "Hier musst du nichts entscheiden. Wen du dir für die Waschung wünschst, gibst du bei „Wer soll die Waschung übernehmen?“ an.",
           "opusIds": [
             "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest"
           ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
       "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 392 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        }
-      ],
+      "quellenWithheld": [],
       "status": {
-        "hilfe:janazah.genderSpecificWishes:begriff": "zurueckgestellt",
-        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "zurueckgestellt",
-        "hilfe:janazah.genderSpecificWishes:spielraum": "zurueckgestellt",
-        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "zurueckgestellt",
-        "hilfe:janazah.genderSpecificWishes:quellen": "zurueckgestellt"
+        "hilfe:janazah.genderSpecificWishes:begriff": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:quellen": "umgesetzt"
       },
-      "note": "Begriff ist zurückgestellt; der Parser verlangt einen Begriff – der Baustein sollte bis zur Freigabe insgesamt nicht ausgeliefert werden (Auffassungen verweist nur auf „Wer soll die Waschung übernehmen?“)."
+      "note": "Nachtrag K-Q1/K-Q3: Begriff und Quellen belegt, Vorgabe, Spielraum und „Was du entscheidest“ nach korrektur_v2. Der Baustein ist damit wieder vollständig.",
+      "statusV2": {
+        "hilfe:janazah.genderSpecificWishes:begriff": "B",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "K",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "K",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "K",
+        "hilfe:janazah.genderSpecificWishes:quellen": "B"
+      }
     },
     "ghuslKafan.whoMayBePresent": {
       "replace": {
@@ -356,43 +302,31 @@
           "opusIds": [
             "hilfe:ghuslKafan.whoMayBePresent:spielraum"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": "K-Q3",
+        },
+        "vorgabe": {
+          "old": "Empfohlen ist ein geschlossener Raum und nur so viele Personen, wie zum Helfen nötig sind; man soll den Verstorbenen nur bei Bedarf ansehen. Wer dabei ist, schweigt über das Gesehene.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/339–340) ist ein geschlossener Raum empfohlen und es sollen nur Personen anwesend sein, die helfen; man soll den Verstorbenen nur bei Bedarf ansehen. Wer dabei ist, soll verbergen, was er sieht, und nicht davon erzählen.",
           "opusIds": [
             "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe"
           ]
-        },
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:ghuslKafan.whoMayBePresent:auffassungen"
-          ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
       "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 339 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        }
-      ],
+      "quellenWithheld": [],
       "status": {
-        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "zurueckgestellt",
-        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "zurueckgestellt",
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "umgesetzt",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "umgesetzt",
         "hilfe:ghuslKafan.whoMayBePresent:spielraum": "umgesetzt",
-        "hilfe:ghuslKafan.whoMayBePresent:quellen": "zurueckgestellt"
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe nach korrektur_v2; Auffassungen belegt, Wortlaut unverändert (der optionale Zusatz zu al-Ḫiraqī ist nicht übernommen).",
+      "statusV2": {
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "B",
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "B"
+      }
     },
     "ghuslKafan.dignityBoundaries": {
       "replace": {
@@ -402,51 +336,43 @@
           "opusIds": [
             "hilfe:ghuslKafan.dignityBoundaries:spielraum"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": "K-Q3",
+        },
+        "vorgabe": {
+          "old": "Der Bereich zwischen Nabel und Knie bleibt bei der Waschung bedeckt (nach Ibn Qudāma unstrittig). Der Waschende verbirgt, was er sieht, und erzählt nicht davon.",
+          "new": "Der Bereich zwischen Nabel und Knie bleibt bei der Waschung bedeckt (nach Ibn Qudāma, al-Muġnī 2/338, unstrittig). Der Waschende verbirgt nach Ibn Qudāma (al-Muġnī 2/340), was er sieht, und erzählt nicht davon.",
           "opusIds": [
             "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe"
           ]
         },
-        {
-          "teil": "auffassungen",
-          "until": "K-Q1/K-Q3",
+        "auffassungen": {
+          "old": "Ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa, Aḥmad), ist Schulunterschied.",
+          "new": "Nach Ibn Rušd (Bidāya 1/243) wird nach aš-Šāfiʿī im Hemd gewaschen, nach Mālik und Abū Ḥanīfa entkleidet bei bedeckter Scham.",
           "opusIds": [
             "hilfe:ghuslKafan.dignityBoundaries:auffassungen"
           ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
         {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 338 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
           "text": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         }
       ],
       "status": {
-        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "zurueckgestellt",
-        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "zurueckgestellt",
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "umgesetzt",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "umgesetzt",
         "hilfe:ghuslKafan.dignityBoundaries:spielraum": "umgesetzt",
-        "hilfe:ghuslKafan.dignityBoundaries:quellen": "zurueckgestellt"
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2 („…“ = unveränderter Satzanfang des Originals). Aḥmad nicht genannt, bis eine Fundstelle nachgeliefert wird. Abū Dāwūd 3141 gestrichen (until null).",
+      "statusV2": {
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "K"
+      }
     },
     "ghuslKafan.familyFarewell": {
       "replace": {
@@ -498,9 +424,11 @@
       "replace": {
         "vorgabe": {
           "old": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. Das Tuch soll würdig sein („gut“), nicht prunkvoll. Weiß ist empfohlen.",
-          "new": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943). Weiß ist empfohlen.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/388) ist das Einhüllen Pflicht; die Kosten werden aus dem Nachlass vor Schulden, Vermächtnis und Erbe genommen. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943). Ein weißes Leichentuch ist nach Ibn Qudāma (al-Muġnī 2/346) empfohlen.",
           "opusIds": [
-            "hilfe:janazah.kafan:islamischeVorgabe#3"
+            "hilfe:janazah.kafan:islamischeVorgabe#3",
+            "hilfe:janazah.kafan:islamischeVorgabe#1",
+            "hilfe:janazah.kafan:islamischeVorgabe#4"
           ]
         },
         "spielraum": {
@@ -516,35 +444,17 @@
           "opusIds": [
             "hilfe:janazah.kafan:fachauskunft"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q1/K-Q3",
+        },
+        "auffassungen": {
+          "old": "Mann: aš-Šāfiʿī und Aḥmad drei Tücher; Abū Ḥanīfa mindestens zwei, Sunna drei (Lendentuch, Obertuch, Hemd); Mālik keine feste Zahl, ein Tuch genügt. Frau: meist fünf Tücher (aš-Šāfiʿī, Aḥmad; Abū Ḥanīfa Sunna fünf, mindestens drei; Mālik keine feste Zahl). Der Hadith zu den fünf Tüchern (Abū Dāwūd 3157) gilt als schwach. Ibn Rušd: „Das alles ist weit.“",
+          "new": "Nach Ibn Rušd (Bidāya 1/245): Mann drei Tücher, Frau fünf (aš-Šāfiʿī, Aḥmad); Abū Ḥanīfa: Mann mindestens zwei, Sunna drei; Frau mindestens drei, Sunna fünf; Mālik: keine feste Zahl, ein Tuch genügt, ungerade Zahl empfohlen. Ibn Rušd: „Das alles ist weit.“",
           "opusIds": [
             "hilfe:janazah.kafan:auffassungen"
           ]
         }
-      ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt.",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:janazah.kafan:islamischeVorgabe#1"
-          ]
-        },
-        {
-          "teil": "vorgabe",
-          "text": "Weiß ist empfohlen.",
-          "until": "K-Q1",
-          "opusIds": [
-            "hilfe:janazah.kafan:islamischeVorgabe#4"
-          ]
-        }
-      ],
+      },
+      "withheld": [],
+      "withheldParts": [],
       "quellenAdd": [
         {
           "text": "Ṣaḥīḥ al-Buḫārī 1265 (Zählung sunnah.com/Fatḥ al-Bārī)",
@@ -553,55 +463,40 @@
       ],
       "quellenWithheld": [
         {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
           "text": "Sunan Abī Dāwūd 3878 (Zählung sunnah.com)",
-          "until": "K-Q1"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 346 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 351 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3157 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 349 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 348 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.kafan:islamischeVorgabe#3": "umgesetzt",
-        "hilfe:janazah.kafan:islamischeVorgabe#1": "zurueckgestellt",
-        "hilfe:janazah.kafan:islamischeVorgabe#4": "zurueckgestellt",
-        "hilfe:janazah.kafan:auffassungen": "zurueckgestellt",
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "umgesetzt",
+        "hilfe:janazah.kafan:auffassungen": "umgesetzt",
         "hilfe:janazah.kafan:spielraum": "umgesetzt",
         "hilfe:janazah.kafan:fachauskunft": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #1, #4 und Auffassungen nach korrektur_v2. Abū Dāwūd 3878 und 3157 gestrichen (until null). al-Muġnī 2/348, 2/349, 2/351 belegten nur die ersetzten Teile (Spielraum, Frauen-Tücher ohne Ibn-Rušd-Zuordnung) und werden nicht mehr zitiert (until null).",
+      "statusV2": {
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "K",
+        "hilfe:janazah.kafan:auffassungen": "K"
+      }
     },
     "janazah.janazahPrayer": {
       "replace": {
@@ -618,19 +513,17 @@
           "opusIds": [
             "hilfe:janazah.janazahPrayer:islamischeVorgabe#1"
           ]
-        }
-      },
-      "withheld": [],
-      "withheldParts": [
-        {
-          "teil": "auffassungen",
-          "text": "Fātiḥa: Pflicht bei aš-Šāfiʿī und Aḥmad, nicht rezitiert bei Mālik und Abū Ḥanīfa. Gebet in Abwesenheit: zulässig bei aš-Šāfiʿī und (bekannteste Überlieferung) Aḥmad, nicht bei Mālik und Abū Ḥanīfa",
-          "until": "K-Q3",
+        },
+        "auffassungen": {
+          "old": "Fātiḥa: Pflicht bei aš-Šāfiʿī und Aḥmad, nicht rezitiert bei Mālik und Abū Ḥanīfa. Gebet in Abwesenheit: zulässig bei aš-Šāfiʿī und (bekannteste Überlieferung) Aḥmad, nicht bei Mālik und Abū Ḥanīfa; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.",
+          "new": "Fātiḥa: nach Ibn Rušd (Bidāya 1/249) rezitieren sie nach aš-Šāfiʿī und Aḥmad, nicht nach Mālik und Abū Ḥanīfa. Gebet in Abwesenheit: nach Ibn Qudāma (al-Muġnī 2/382) zulässig nach aš-Šāfiʿī und Aḥmad; nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad); Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.",
           "opusIds": [
             "hilfe:janazah.janazahPrayer:auffassungen#1"
           ]
         }
-      ],
+      },
+      "withheld": [],
+      "withheldParts": [],
       "quellenAdd": [
         {
           "text": "Ṣaḥīḥ al-Buḫārī 1245 (Zählung sunnah.com/Fatḥ al-Bārī)",
@@ -640,61 +533,32 @@
       "quellenWithheld": [
         {
           "text": "Sunan Abī Dāwūd 3199 (Zählung sunnah.com)",
-          "until": "K-Q1"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 249 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 362 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 382 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.janazahPrayer:begriff": "umgesetzt",
         "hilfe:janazah.janazahPrayer:islamischeVorgabe#1": "umgesetzt",
-        "hilfe:janazah.janazahPrayer:auffassungen#1": "zurueckgestellt"
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "umgesetzt"
       },
-      "note": "Nach Zurückstellung von Auffassungen #1 bleibt „; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.“ ohne Bezug „Gebet in Abwesenheit“ stehen – Darstellung muss den Rest lesbar machen (z. B. Teil ganz ausblenden), keine eigene Umformulierung vorgenommen. AD3199 belegte nur den gestrichenen „Kern ist Bittgebet“-Teil."
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 nach korrektur_v2; der Schlusspunkt der Korrektur entfällt, weil der unveränderte Ibn-Taymiyya-Teil („; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.“) folgt. al-Muġnī 2/362 wird nicht mehr zitiert (Fātiḥa jetzt nur nach Bidāya 1/249), AD3199 belegte nur den gestrichenen „Kern ist Bittgebet“-Teil (beide until null).",
+      "statusV2": {
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "K"
+      }
     },
     "janazah.preferredMosque": {
       "replace": {},
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q1/K-Q3",
-          "opusIds": [
-            "hilfe:janazah.preferredMosque:auffassungen"
-          ]
-        }
-      ],
+      "withheld": [],
       "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
         {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 368 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 369 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 257 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
           "text": "Sunan Abī Dāwūd 3191 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Ṣaḥīḥ al-Buḫārī 1329 (Zählung sunnah.com/Fatḥ al-Bārī)",
@@ -702,10 +566,13 @@
         }
       ],
       "status": {
-        "hilfe:janazah.preferredMosque:auffassungen": "zurueckgestellt",
+        "hilfe:janazah.preferredMosque:auffassungen": "umgesetzt",
         "hilfe:janazah.preferredMosque:quellen": "umgesetzt"
       },
-      "note": "B1329 laut Korrektur gestrichen (quellenWithheld, until null = entfällt)."
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen laut korrektur_v2 inhaltlich unverändert; Fundstellen al-Muġnī 2/368–369 und Bidāya 1/256–257 wieder in den Quellen. AD3191 gestrichen (H4/H5, until null). B1329 laut erster Korrektur gestrichen (until null).",
+      "statusV2": {
+        "hilfe:janazah.preferredMosque:auffassungen": "K"
+      }
     },
     "janazah.peopleToNotify": {
       "replace": {
@@ -715,17 +582,16 @@
           "opusIds": [
             "hilfe:janazah.peopleToNotify:islamischeVorgabe#2"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q1/K-Q3",
+        },
+        "auffassungen": {
+          "old": "Verpönt ist nach Ibn Qudāma das öffentliche Ausrufen nach Art der vorislamischen Zeit; Freunde und Bekannte ohne Ausrufen zu informieren, ist nach vielen Gelehrten unbedenklich. Einige Gefährten (z. B. Ḥuḏaifa, Ibn Masʿūd) wollten nicht bekannt gegeben werden.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/425) ist das öffentliche Ausrufen (naʿy) verpönt; viele Gelehrte halten es für unbedenklich, Brüder, Bekannte und angesehene Leute ohne Ausrufen zu informieren. Einige Frühere wollten nicht bekannt gegeben werden, darunter nach Ibn Qudāma ʿAbdallāh ibn Masʿūd und seine Schüler ʿAlqama, ar-Rabīʿ b. Ḫuṯaim und ʿAmr b. Šuraḥbīl.",
           "opusIds": [
             "hilfe:janazah.peopleToNotify:auffassungen"
           ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
       "quellenAdd": [
         {
@@ -739,64 +605,51 @@
       ],
       "quellenWithheld": [
         {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 426 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Ǧāmiʿ at-Tirmiḏī 986 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         }
       ],
       "status": {
         "hilfe:janazah.peopleToNotify:islamischeVorgabe#2": "umgesetzt",
-        "hilfe:janazah.peopleToNotify:auffassungen": "zurueckgestellt"
+        "hilfe:janazah.peopleToNotify:auffassungen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 (Ḥuḏaifa gestrichen). TI986 gestrichen (until null). al-Muġnī 2/426 belegte nur den ersetzten Satz „Viele Betende nützen …“ (until null).",
+      "statusV2": {
+        "hilfe:janazah.peopleToNotify:auffassungen": "K"
+      }
     },
     "neu.rechtsschule": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": null,
+      "replace": {
+        "vorgabe": {
+          "old": "Waschung, Leichentuch und Gebet sind in allen Schulen vorgesehen.",
+          "new": "Dass der verstorbene Muslim (außer dem im Kampf Gefallenen) gewaschen wird, ist nach Ibn Rušd (Bidāya 1/239) unstrittig. Die Schulen unterscheiden sich in Einzelheiten (siehe die anderen Hinweise).",
           "opusIds": [
             "hilfe:neu.rechtsschule:islamischeVorgabe"
           ]
         }
-      ],
+      },
+      "withheld": [],
       "withheldParts": [],
-      "quellenAdd": [],
-      "quellenWithheld": [
+      "quellenAdd": [
         {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 241 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 382 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 239 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/231"
         }
       ],
+      "quellenWithheld": [],
       "status": {
-        "hilfe:neu.rechtsschule:islamischeVorgabe": "zurueckgestellt",
-        "hilfe:neu.rechtsschule:quellen": "zurueckgestellt"
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "umgesetzt",
+        "hilfe:neu.rechtsschule:quellen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe nach korrektur_v2, Bidāya 1/239 ergänzt; Quellen belegt und wieder angezeigt.",
+      "statusV2": {
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "K",
+        "hilfe:neu.rechtsschule:quellen": "B"
+      }
     },
     "neu.frauenTeilnahme": {
       "replace": {
@@ -819,55 +672,48 @@
       "withheldParts": [
         {
           "teil": "auffassungen",
-          "text": "Ḥanbalitisch (Ibn Qudāma): Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; Grabbesuch: zwei Überlieferungen (verpönt / nicht verpönt).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:neu.frauenTeilnahme:auffassungen#1"
-          ]
-        },
-        {
-          "teil": "auffassungen",
           "text": "Die strengsten Hadithe hierzu sind teils schwach.",
-          "until": "K-Q1",
+          "until": null,
           "opusIds": [
             "hilfe:neu.frauenTeilnahme:auffassungen#3"
           ]
         }
       ],
-      "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 356 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
+      "quellenAdd": [
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
-        },
+          "href": "https://shamela.ws/book/8463/872"
+        }
+      ],
+      "quellenWithheld": [
         {
           "text": "Ǧāmiʿ at-Tirmiḏī 1056 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3236 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3123 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
         }
       ],
       "status": {
         "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1": "umgesetzt",
         "hilfe:neu.frauenTeilnahme:auffassungen#2": "umgesetzt",
-        "hilfe:neu.frauenTeilnahme:auffassungen#1": "zurueckgestellt",
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "umgesetzt",
         "hilfe:neu.frauenTeilnahme:auffassungen#3": "zurueckgestellt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 belegt (Wortlaut unverändert), Ibn-Qudāma-Quellen wieder angezeigt (2/424–425 mit einem gültigen Link neu eingetragen). #3 („Die strengsten Hadithe hierzu sind teils schwach.“) bleibt zurückgestellt und ist laut korrektur_v2 zu streichen; TI1056, AD3236, AD3123 entfallen (until null).",
+      "statusV2": {
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "Z"
+      }
     },
     "neu.duaWunsch": {
       "replace": {
@@ -891,7 +737,7 @@
         {
           "teil": "vorgabe",
           "text": "Nach der Beisetzung sagte der Prophet: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit“ (Abū Dāwūd 3221).",
-          "until": "K-Q1",
+          "until": null,
           "opusIds": [
             "hilfe:neu.duaWunsch:islamischeVorgabe#2"
           ]
@@ -901,15 +747,15 @@
       "quellenWithheld": [
         {
           "text": "Sunan Abī Dāwūd 3221 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 364 (Shamela-Buch 8463; Text über OpenITI)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
@@ -917,7 +763,10 @@
         "hilfe:neu.duaWunsch:islamischeVorgabe#2": "zurueckgestellt",
         "hilfe:neu.duaWunsch:auffassungen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 (Abū Dāwūd 3221) bleibt zurückgestellt, bis eine ṣaḥīḥ-Einstufung mit Fundstelle nachgelesen und die abweichende ḥasan-Einstufung bewertet ist (until null). AD3201 und al-Muġnī 2/364 belegten nur die ersetzte Auffassungen-Fassung (until null).",
+      "statusV2": {
+        "hilfe:neu.duaWunsch:islamischeVorgabe#2": "Z"
+      }
     },
     "medicalWishes.medicalWishes": {
       "replace": {
@@ -928,25 +777,19 @@
             "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1",
             "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3"
           ]
-        }
-      },
-      "withheld": [],
-      "withheldParts": [
-        {
-          "teil": "auffassungen",
-          "text": "nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage erlaubt, empfohlen oder Pflicht, etwa wenn ohne sie der Verlust des Lebens droht",
-          "until": "K-Q3",
+        },
+        "auffassungen": {
+          "old": "Gelehrte bewerten Behandlung unterschiedlich: nach Ibn Taymiyya ist sie nach der Mehrheit der Imame keine Pflicht (Maǧmūʿ al-Fatāwā 24/269); nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage erlaubt, empfohlen oder Pflicht, etwa wenn ohne sie der Verlust des Lebens droht. Was für dich gilt, besprichst du mit deinem Imam.",
+          "new": "Gelehrte bewerten Behandlung unterschiedlich: nach Ibn Taymiyya ist sie nach der Mehrheit der Imame keine Pflicht (Maǧmūʿ al-Fatāwā 24/269); nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage Pflicht (etwa wenn ohne sie der Verlust des Lebens, eines Organs oder Ansteckung anderer droht), empfohlen, erlaubt oder verpönt. Was für dich gilt, besprichst du mit deinem Imam.",
           "opusIds": [
             "hilfe:medicalWishes.medicalWishes:auffassungen#2"
           ]
         }
-      ],
+      },
+      "withheld": [],
+      "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        },
         {
           "text": "Qurʾān 2:185, Bubenheim/Elyas (QuranEnc 1.1.5)",
           "until": null
@@ -955,9 +798,12 @@
       "status": {
         "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1": "umgesetzt",
         "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3": "umgesetzt",
-        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "zurueckgestellt"
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "umgesetzt"
       },
-      "note": "Q2:185 wird nach Streichung von Satz #3 nicht mehr zitiert (quellenWithheld, until null). Nach Zurückstellung des Fiqh-Akademie-Teils endet Auffassungen-Satz 1 mit „…keine Pflicht (Maǧmūʿ al-Fatāwā 24/269);“ – Einleitung „Gelehrte bewerten Behandlung unterschiedlich“ bleibt ohne Gegenposition; Darstellung prüfen."
+      "note": "Q2:185 wird nach Streichung von Satz #3 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: Fiqh-Akademie-Teil der Auffassungen nach korrektur_v2 (vier Stufen), IIFA 67 wieder angezeigt.",
+      "statusV2": {
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "K"
+      }
     },
     "medicalWishes.lifeSustainingGeneral": {
       "replace": {
@@ -966,6 +812,13 @@
           "new": "Das Leben hat hohen Wert: „wer es am Leben erhält, so ist es, als ob er alle Menschen am Leben erhält“ (5:32); sich selbst zu töten ist verboten (4:29). Die Fiqh-Akademie verlangt auch bei aussichtsloser Lage Pflege und Linderung der seelischen und körperlichen Schmerzen (Beschluss 67).",
           "opusIds": [
             "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3"
+          ]
+        },
+        "auffassungen": {
+          "old": "1) Behandlung ist keine Pflicht nach der Mehrheit (Ibn Taymiyya). 2) Behandlung kann Pflicht sein, wenn ohne sie der Lebensverlust droht (Fiqh-Akademie 67). 3) Auf aussichtslose lebensverlängernde Maßnahmen darf verzichtet werden, aktives Töten ist verboten (Fiqh-Akademie 17 für den Hirntod; weitere Stellungnahmen nicht verifiziert). Welche Auffassung du folgst, klärst du mit deinem Imam.",
+          "new": "1) Behandlung ist keine Pflicht nach der Mehrheit (Ibn Taymiyya). 2) Behandlung kann Pflicht sein, wenn ohne sie der Verlust des Lebens droht (Fiqh-Akademie 67). 3) Nach Feststellung des endgültigen Ausfalls aller Hirnfunktionen dürfen nach der Fiqh-Akademie die Geräte abgenommen werden (Beschluss 17); ob in anderen aussichtslosen Lagen Behandlung beendet werden darf, hat sie als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen). Welche Auffassung du folgst, klärst du mit deinem Imam.",
+          "opusIds": [
+            "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2"
           ]
         }
       },
@@ -979,34 +832,9 @@
           ]
         }
       ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Die Fiqh-Akademie verlangt auch bei aussichtsloser Lage Pflege und Linderung der seelischen und körperlichen Schmerzen (Beschluss 67).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4"
-          ]
-        },
-        {
-          "teil": "auffassungen",
-          "text": "2) Behandlung kann Pflicht sein, wenn ohne sie der Lebensverlust droht (Fiqh-Akademie 67). 3) Auf aussichtslose lebensverlängernde Maßnahmen darf verzichtet werden, aktives Töten ist verboten (Fiqh-Akademie 17 für den Hirntod; weitere Stellungnahmen nicht verifiziert).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2"
-          ]
-        }
-      ],
+      "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        },
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
-          "until": "K-Q3"
-        },
         {
           "text": "Qurʾān 2:286, Bubenheim/Elyas (QuranEnc 1.1.5)",
           "until": null
@@ -1016,10 +844,14 @@
         "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3": "umgesetzt",
         "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#1": "offen",
         "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#2": "offen",
-        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "zurueckgestellt",
-        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "zurueckgestellt"
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "umgesetzt",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "umgesetzt"
       },
-      "note": "Korrekturen #1 (5:32) und #2 (4:29) verlangen wörtliche Bubenheim-Zitate; Q5:32 und Q4:29 haben in p26-/p27-articles.json kein germanVerbatim → nicht umgesetzt, Status offen, ganzer Teil „vorgabe“ zurückgehalten. #3 (2:286) gestrichen, Q2:286 nicht mehr zitiert (quellenWithheld, until null)."
+      "note": "Korrekturen #1 (5:32) und #2 (4:29) verlangen wörtliche Bubenheim-Zitate; Q5:32 und Q4:29 haben in p26-/p27-articles.json kein germanVerbatim → nicht umgesetzt, Status offen, ganzer Teil „vorgabe“ zurückgehalten. #3 (2:286) gestrichen, Q2:286 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #4 belegt (Wortlaut unverändert), bleibt aber wegen der weiter zurückgehaltenen ganzen „vorgabe“ (#1/#2 offen, until null) unsichtbar. Auffassungen 2)/3) nach korrektur_v2; IIFA 67/17 wieder angezeigt.",
+      "statusV2": {
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "K"
+      }
     },
     "medicalWishes.ventilation": {
       "replace": {
@@ -1029,27 +861,17 @@
           "opusIds": [
             "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1"
           ]
-        }
-      },
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
+        },
+        "auffassungen": {
+          "old": "Bei festgestelltem Hirntod: Abnahme zulässig (Fiqh-Akademie 17; ebenso der Fiqh-Rat der Weltliga 1987, der den Tod aber erst nach Herzstillstand annimmt – nur Sekundärquelle). Ob eine Beatmung außerhalb des Hirntods beendet werden darf, lässt die Fiqh-Akademie (Beschluss 67) ausdrücklich offen. Bitte mit deinem Imam klären.",
+          "new": "Bei festgestelltem Hirntod dürfen die Geräte nach der Fiqh-Akademie abgenommen werden (Beschluss 17, 1986). Ob Behandlung in anderen aussichtslosen Lagen beendet werden darf und wer darüber entscheidet, hat die Akademie 1992 als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen). Bitte mit deinem Imam klären.",
           "opusIds": [
             "hilfe:medicalWishes.ventilation:auffassungen"
           ]
         }
-      ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Zur Abnahme von Beatmungsgeräten gibt es einen Beschluss der Fiqh-Akademie nur für den Hirntod (Beschluss 17, 1986): Dann dürfen die Geräte abgenommen werden.",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2"
-          ]
-        }
-      ],
+      },
+      "withheld": [],
+      "withheldParts": [],
       "quellenAdd": [
         {
           "text": "Ṣaḥīḥ al-Buḫārī 5678",
@@ -1059,38 +881,35 @@
       "quellenWithheld": [
         {
           "text": "Sunan Abī Dāwūd 3855 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
-          "until": "K-Q1"
-        },
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
-          "until": "K-Q3"
-        },
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
         "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1": "umgesetzt",
-        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "zurueckgestellt",
-        "hilfe:medicalWishes.ventilation:auffassungen": "zurueckgestellt"
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.ventilation:auffassungen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt, Auffassungen nach korrektur_v2 (Weltliga-Angabe gestrichen, Quelle until null). AD3855 durch Buḫārī 5678 ersetzt und nicht mehr zitiert (until null).",
+      "statusV2": {
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.ventilation:auffassungen": "K"
+      }
     },
     "medicalWishes.artificialNutrition": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": "K-Q3",
+      "replace": {
+        "vorgabe": {
+          "old": "Pflege und Linderung sind auch bei aussichtsloser Lage geschuldet (Fiqh-Akademie 67). Ibn Qudāma beschreibt, dass man dem Sterbenden Wasser in den Mund träufelt und die Lippen befeuchtet (al-Muġnī, Kitāb al-Ǧanāʾiz).",
+          "new": "Pflege und Linderung sind auch bei aussichtsloser Lage geschuldet (Fiqh-Akademie 67). Ibn Qudāma beschreibt, dass man dem Sterbenden Wasser in den Mund träufelt und die Lippen befeuchtet (al-Muġnī 2/335, Faṣl 1493).",
           "opusIds": [
             "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen"
           ]
-        },
+        }
+      },
+      "withheld": [
         {
           "teil": "auffassungen",
           "until": null,
@@ -1100,56 +919,51 @@
         }
       ],
       "withheldParts": [],
-      "quellenAdd": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
+        }
+      ],
       "quellenWithheld": [
         {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        },
-        {
           "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
-        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "zurueckgestellt",
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "umgesetzt",
         "hilfe:medicalWishes.artificialNutrition:auffassungen": "zurueckgestellt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Fundstelle in der Vorgabe ergänzt (al-Muġnī 2/335, Faṣl 1493); Quelle „al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)“ (ohne gültigen Link) durch Band/Seite mit Shamela-Link ersetzt. Auffassungen bleibt zurückgestellt (until null); die neutrale Ersatzfassung aus korrektur_v2 ist nicht übernommen.",
+      "statusV2": {
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.artificialNutrition:auffassungen": "Z"
+      }
     },
     "medicalWishes.resuscitation": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
+      "replace": {
+        "auffassungen": {
+          "old": "1) Verzicht auf Wiederbelebung bei unheilbarer Krankheit und sicherem Tod, nach Feststellung durch drei Fachärzte (Ständiges Komitee Saudi-Arabien, nur Sekundärquelle, nicht verifiziert). 2) Frage offen (Fiqh-Akademie 67). Bitte mit deinem Imam klären.",
+          "new": "Die Fiqh-Akademie hat die Frage als offen zur weiteren Beratung gestellt (Beschluss 67). Bitte mit deinem Imam klären.",
           "opusIds": [
             "hilfe:medicalWishes.resuscitation:auffassungen"
           ]
         }
-      ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Die Fiqh-Akademie nennt die Frage, ob bei schwerkranken Hochbetagten nach plötzlichem Herzstillstand wiederbelebt werden soll, ausdrücklich als offen (Beschluss 67, 1992).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2"
-          ]
-        }
-      ],
-      "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        }
-      ],
-      "status": {
-        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "zurueckgestellt",
-        "hilfe:medicalWishes.resuscitation:auffassungen": "zurueckgestellt"
       },
-      "note": ""
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen nach korrektur_v2 (Teil 1, Ständiges Komitee nur Sekundärquelle, gestrichen).",
+      "statusV2": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "K"
+      }
     },
     "medicalWishes.painAndSedation": {
       "replace": {
@@ -1162,22 +976,9 @@
         }
       },
       "withheld": [],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Die Fiqh-Akademie verlangt, die seelischen und körperlichen Schmerzen des Kranken zu lindern, auch wenn keine Heilung erwartet wird (Beschluss 67).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1"
-          ]
-        }
-      ],
+      "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        },
         {
           "text": "Ṣaḥīḥ al-Buḫārī 1",
           "until": null
@@ -1189,61 +990,77 @@
       ],
       "status": {
         "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#2": "umgesetzt",
-        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "zurueckgestellt"
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "umgesetzt"
       },
-      "note": "Nach Streichung von #2 bleibt nur der zurückgestellte Satz #1 – „vorgabe“ ist damit bis K-Q3 faktisch leer. B1 und Q2:185 werden nicht mehr zitiert (quellenWithheld, until null)."
+      "note": "B1 und Q2:185 werden nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #1 belegt, „vorgabe“ damit wieder sichtbar; IIFA 67 wieder angezeigt.",
+      "statusV2": {
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "B"
+      }
     },
     "medicalWishes.organDonation": {
-      "replace": {},
-      "withheld": [
-        {
-          "teil": "vorgabe",
-          "until": "K-Q1/K-Q3",
+      "replace": {
+        "vorgabe": {
+          "old": "Fiqh-Akademie Beschluss 17 (1986): Ein Mensch gilt als verstorben, wenn alle Gehirnfunktionen endgültig ausgefallen sind, Fachärzte dies für unumkehrbar erklären und der Zerfall des Gehirns begonnen hat; dann dürfen die Geräte abgenommen werden. Beschluss 26 (1988): Organentnahme nach dem Tod ist mit Erlaubnis des Verstorbenen oder der Erben zulässig, Organhandel verboten. Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+          "new": "Fiqh-Akademie Beschluss 17 (1986): Ein Mensch gilt als verstorben, wenn alle Gehirnfunktionen endgültig ausgefallen sind, Fachärzte dies für unumkehrbar erklären und der Zerfall des Gehirns begonnen hat; dann dürfen die Geräte abgenommen werden. Beschluss 26 (1988): Die Entnahme eines Organs von einem Verstorbenen ist zulässig, wenn es das Leben des Empfängers erhält oder eine Grundfunktion seines Körpers wiederherstellt, und wenn der Verstorbene vor seinem Tod oder seine Erben danach zugestimmt haben; Organe dürfen in keinem Fall verkauft werden. Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
           "opusIds": [
             "hilfe:medicalWishes.organDonation:islamischeGrundlagen"
           ]
         },
-        {
-          "teil": "auffassungen",
-          "until": "K-Q3",
+        "auffassungen": {
+          "old": "1) Hirntod ist Tod (Fiqh-Akademie 17). 2) Hirntod erlaubt das Abnehmen der Geräte, der Tod tritt aber erst mit dem Herzstillstand ein (Fiqh-Rat der Weltliga 1987, nur Sekundärquelle). Die Frage ist unter Gelehrten umstritten. Bitte mit deinem Imam klären.",
+          "new": "Die Fiqh-Akademie (Beschluss 17, 1986) sieht den endgültigen Ausfall aller Hirnfunktionen als Tod an. Andere Stellungnahmen wurden hier nicht verifiziert. Bitte mit deinem Imam klären.",
           "opusIds": [
             "hilfe:medicalWishes.organDonation:auffassungen"
           ]
         }
+      },
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "vorgabe",
+          "text": "Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.organDonation:islamischeGrundlagen"
+          ]
+        }
       ],
-      "withheldParts": [],
       "quellenAdd": [],
       "quellenWithheld": [
         {
-          "text": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
-          "until": "K-Q3"
-        },
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 26 (1/4), Dschidda 1988, Organverpflanzung",
-          "until": "K-Q3"
-        },
-        {
           "text": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
-          "until": "K-Q3"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3207 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
-          "until": "K-Q1"
+          "until": null
         }
       ],
       "status": {
-        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "zurueckgestellt",
-        "hilfe:medicalWishes.organDonation:auffassungen": "zurueckgestellt"
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "umgesetzt",
+        "hilfe:medicalWishes.organDonation:auffassungen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe – Beschluss-26-Satz nach korrektur_v2; der Satz mit Abū Dāwūd 3207 wird laut korrektur_v2 nicht ausgeliefert, bis die Einstufung mit Fundstelle nachgelesen ist (withheldParts, until null; Quelle until null). Auffassungen nach korrektur_v2, Weltliga-Quelle gestrichen (until null). IIFA 17/26 wieder angezeigt.",
+      "statusV2": {
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.organDonation:auffassungen": "K"
+      }
     },
     "medicalWishes.religiousWishes": {
       "replace": {
         "auffassungen": {
           "old": "Das Vorsprechen der Šahāda ist in den gefundenen Quellen einheitlich Sunna. Zur Qibla-Ausrichtung und zu Yā-Sīn ist die Beleglage unterschiedlich: Der Hadith „Rezitiert Yā-Sīn über euren Sterbenden“ (Abū Dāwūd 3121) gilt bei mehreren Hadithgelehrten als schwach; Aḥmad und Ibn Taymiyya empfehlen die Rezitation dennoch. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
-          "new": "Ibn Taymiyya nennt das Vorsprechen der Šahāda beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Zur Qibla-Ausrichtung und zu Yā-Sīn ist die Beleglage unterschiedlich: Der Hadith „Rezitiert Yā-Sīn über euren Sterbenden“ (Abū Dāwūd 3121) gilt bei mehreren Hadithgelehrten als schwach; Aḥmad und Ibn Taymiyya empfehlen die Rezitation dennoch. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
+          "new": "Ibn Taymiyya nennt das Vorsprechen der Šahāda beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Aḥmad empfahl nach Ibn Qudāma (al-Muġnī 2/335), beim Sterbenden Yā-Sīn zu lesen, und ordnete die Lesung der Fātiḥa an. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
           "opusIds": [
-            "hilfe:medicalWishes.religiousWishes:auffassungen#1"
+            "hilfe:medicalWishes.religiousWishes:auffassungen#1",
+            "hilfe:medicalWishes.religiousWishes:auffassungen#2"
+          ]
+        },
+        "vorgabe": {
+          "old": "„Sprecht euren Sterbenden ‚lā ilāha illā llāh‘ vor“ (Muslim 916a). „Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116). Ibn Taymiyya nennt das Vorsprechen beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Ibn Qudāma: sanft, ohne Wiederholung und ohne den Sterbenden zu ermüden; außerdem Ausrichtung zur Qibla (al-Muġnī).",
+          "new": "„Sprecht euren Sterbenden ‚lā ilāha illā llāh‘ vor“ (Muslim 916a). „Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116). Ibn Taymiyya nennt das Vorsprechen beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Ibn Qudāma (al-Muġnī 2/335, Faṣl 1493): sanft, ohne den Sterbenden mit Wiederholungen zu ermüden – es sei denn, er spricht danach noch etwas –, und Ausrichtung zur Qibla.",
+          "opusIds": [
+            "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4"
           ]
         }
       },
@@ -1252,50 +1069,44 @@
         {
           "teil": "vorgabe",
           "text": "„Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116).",
-          "until": "K-Q1",
+          "until": null,
           "opusIds": [
             "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2"
           ]
-        },
-        {
-          "teil": "vorgabe",
-          "text": "Ibn Qudāma: sanft, ohne Wiederholung und ohne den Sterbenden zu ermüden; außerdem Ausrichtung zur Qibla (al-Muġnī).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4"
-          ]
-        },
-        {
-          "teil": "auffassungen",
-          "text": "Zur Qibla-Ausrichtung und zu Yā-Sīn ist die Beleglage unterschiedlich: Der Hadith „Rezitiert Yā-Sīn über euren Sterbenden“ (Abū Dāwūd 3121) gilt bei mehreren Hadithgelehrten als schwach; Aḥmad und Ibn Taymiyya empfehlen die Rezitation dennoch.",
-          "until": "K-Q1",
-          "opusIds": [
-            "hilfe:medicalWishes.religiousWishes:auffassungen#2"
-          ]
         }
       ],
-      "quellenAdd": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
+        }
+      ],
       "quellenWithheld": [
         {
           "text": "Sunan Abī Dāwūd 3116 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Sunan Abī Dāwūd 3121 (Ḍaʿīf nach al-Albānī u. a. laut hadith-api)",
-          "until": "K-Q1"
+          "until": null
         },
         {
           "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
         "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "zurueckgestellt",
-        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "zurueckgestellt",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "umgesetzt",
         "hilfe:medicalWishes.religiousWishes:auffassungen#1": "umgesetzt",
-        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "zurueckgestellt"
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "umgesetzt"
       },
-      "note": "Auffassungen #2 zusätzlich Prüfauftrag laut Liste: Ibn-Taymiyya-Stelle zu Yā-Sīn ermitteln. Nach Zurückstellung von #2 verweist „Diese Bräuche …“ ohne Bezug."
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #4 und Auffassungen #2 nach korrektur_v2 (Satz zu AD3121 und Ibn-Taymiyya-Angabe ohne Fundstelle gestrichen; AD3121 until null). Vorgabe #2 (AD3116) bleibt zurückgestellt (until null); das Vorsprechen bleibt durch Muslim 916a belegt. al-Muġnī-Quelle ohne Band/Seite durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt.",
+      "statusV2": {
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "Z",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "K"
+      }
     },
     "medicalWishes.dignityBoundaries": {
       "replace": {},
@@ -1308,56 +1119,42 @@
           ]
         }
       ],
-      "withheldParts": [
-        {
-          "teil": "vorgabe",
-          "text": "Die Fiqh-Akademie hat die Behandlung durch das andere Geschlecht als eigenes Thema zur Beratung empfohlen (Beschluss 67, Empfehlungen).",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2"
-          ]
-        }
-      ],
+      "withheldParts": [],
       "quellenAdd": [],
-      "quellenWithheld": [
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
-        }
-      ],
+      "quellenWithheld": [],
       "status": {
-        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "zurueckgestellt",
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "umgesetzt",
         "hilfe:medicalWishes.dignityBoundaries:auffassungen": "zurueckgestellt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen bleibt zurückgestellt (until null), die Ersatzfassung aus korrektur_v2 ist nicht übernommen.",
+      "statusV2": {
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.dignityBoundaries:auffassungen": "Z"
+      }
     },
     "medicalWishes.whoSpeaksToDoctors": {
       "replace": {},
-      "withheld": [
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
         {
-          "teil": "vorgabe",
-          "until": "K-Q3",
-          "opusIds": [
-            "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen"
-          ]
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
         }
       ],
-      "withheldParts": [],
-      "quellenAdd": [],
       "quellenWithheld": [
         {
           "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
-          "until": "K-Q3"
-        },
-        {
-          "text": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
-          "until": "K-Q3"
+          "until": null
         }
       ],
       "status": {
-        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "zurueckgestellt"
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "umgesetzt"
       },
-      "note": ""
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe belegt (Wortlaut unverändert). al-Muġnī-Quelle ohne Band/Seite und ohne gültigen Link durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt.",
+      "statusV2": {
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "B"
+      }
     },
     "medicalWishes.documentLocation": {
       "replace": {

@@ -1581,18 +1581,12 @@
       },
       {
        "kind": "erklaerung",
-       "text": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig.",
+       "text": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung.",
        "refs": [
         "Q4:11",
         "Q4:12",
-        "T4:12"
-       ],
-       "withheldParts": [
-        {
-         "text": " Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig.",
-         "until": "K-Q3",
-         "reason": "p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#1; p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#2"
-        }
+        "T4:12",
+        "F-mughni-6-141"
        ]
       },
       {
@@ -2178,6 +2172,27 @@
        "by": "Claude (automatisch)"
       }
      }
+    ],
+    "fatwa": [
+     {
+      "work": "al-Muġnī",
+      "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+      "type": "gelehrter",
+      "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+      "ref": "F-mughni-6-141",
+      "locator": "Bd. 6, S. 141 (Kitāb al-Waṣāyā) – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج6 - ص141“), am Druckexemplar zu bestätigen",
+      "url": "https://shamela.ws/book/8463/2463",
+      "date": "",
+      "question": "Fallkonstellation (Masʾala 4595): Jemand vermacht einem seiner Erben etwas; was gilt, wenn die übrigen Erben zustimmen oder nicht?",
+      "arabicExcerpt": "وَإِنْ أَجَازَهَا، جَازَتْ، فِي قَوْلِ الْجُمْهُورِ مِنْ الْعُلَمَاءِ. وَقَالَ بَعْضُ أَصْحَابِنَا: الْوَصِيَّةُ بَاطِلَةٌ، وَإِنْ أَجَازَهَا سَائِرُ الْوَرَثَةِ، إلَّا أَنْ يُعْطُوهُ عَطِيَّةً مُبْتَدَأَةً.",
+      "summary": "Zusammenfassung (Entwurf): Ohne Zustimmung der übrigen Erben ist ein Vermächtnis an einen Erben nach Konsens (Ibn al-Munḏir, Ibn ʿAbd al-Barr) ungültig; Begründung u. a. Hadith des Abū Umāma und Vermeidung von Feindschaft und Neid unter Kindern. Mit Zustimmung wirksam nach der Mehrheit (vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī: an sich gültig). Gegenauffassung: einige Hanbaliten (nach Aḥmad in der Überlieferung Ḥanbals), al-Muzanī, die Ẓāhiriten und eine Meinung aš-Šāfiʿīs: ungültig auch mit Zustimmung, außer die Erben machen eine neue Schenkung. Ibn Qudāma erwähnt, der Hadith sei auch mit „es sei denn, die Erben stimmen zu“ überliefert (ohne Quellenangabe an dieser Stelle). Folge des Streits: Bei Gültigkeit ist die Zustimmung bloße Umsetzung (Worte wie „ich stimme zu“ genügen, verbindlich); bei Ungültigkeit ist sie neue Schenkung mit Erklärung, Annahme und Übergabe, Rücktritt vor Übergabe möglich.",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Shamela-Seite 8463/2463 am 2026-11-20 abgerufen; Seitentitel „ج6 - ص141“ gelesen; Abschnitt vollständig gelesen; arabicExcerpt per Skript als Teilstring geprüft; Zusammenfassung ist eigene Wiedergabe. | Gegenprüfung 2026-11-20: Originalseite abgerufen, arabischer Auszug im Seitentext gefunden",
+       "checkedAt": "2026-11-20",
+       "by": "Claude (automatisch)"
+      }
+     }
     ]
    },
    "differingOpinions": "Belegt (nach Tafsīr Ibn Kaṯīr zu 4:11, 4:12, 4:176, gestützt durch Bukhari 6734/6736): (1) Mutter neben Ehepartner und Vater – Mehrheit einschließlich der vier Imame: ein Drittel des Rests; Ibn ʿAbbās: ein Drittel des Ganzen; Mischform nach Ibn Sīrīn. (2) al-masʾala al-mushtaraka – Teilung (nach Ibn Kaṯīr Auffassung der Mehrheit, ǧumhūr): ʿUmar, ʿUṯmān, Mālik, asch-Schāfiʿī, Isḥāq; keine Teilung: ʿAlī, Ubayy, Abū Mūsā, Abū Yūsuf, Muḥammad ibn al-Ḥasan, Zufar, Aḥmad. (3) Schwester neben Tochter – Rest als Restberechtigte (Mehrheit) oder nichts (Ibn ʿAbbās, Ibn az-Zubayr). (4) Kalāla – ohne Kind und Vater (Mehrheit) oder nur ohne Kind. (5) Schuldanerkenntnis für einen Erben – ungültig nach Abū Ḥanīfa, Mālik, Aḥmad, alter Lehre asch-Schāfiʿīs; gültig nach neuer Lehre asch-Schāfiʿīs und al-Bukhārī. Alle Zuordnungen beruhen auf Ibn Kaṯīrs Darstellung. Nicht dargestellt mangels geprüfter Belege: Großvater und Geschwister, ʿAwl, Radd, entferntere Verwandte.",
@@ -2250,7 +2265,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 4,
+   "version": 5,
    "reviews": []
   },
   {
@@ -14349,8 +14364,11 @@
       },
       {
        "kind": "erklaerung",
-       "text": "Ob ein Vermächtnis an einen Erben gültig wird, wenn die übrigen Erben zustimmen, und was gilt, wenn jemand mehr als ein Drittel vermacht, ist in den hier geprüften Quellen nicht mit belegten Positionen der Rechtsschulen erfasst. Diese Fragen sind als offene Fragen an Gelehrte festgehalten.",
-       "refs": []
+       "text": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Für ein Vermächtnis an Nichterben über ein Drittel hinaus gilt nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 146) nach allen Gelehrten: Im Drittel ist es ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab.",
+       "refs": [
+        "F-mughni-6-141",
+        "F-mughni-6-146"
+       ]
       }
      ]
     },
@@ -14981,6 +14999,46 @@
        "by": "Claude (redaktionell)"
       }
      }
+    ],
+    "fatwa": [
+     {
+      "work": "al-Muġnī",
+      "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+      "type": "gelehrter",
+      "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+      "ref": "F-mughni-6-141",
+      "locator": "Bd. 6, S. 141 (Kitāb al-Waṣāyā) – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج6 - ص141“), am Druckexemplar zu bestätigen",
+      "url": "https://shamela.ws/book/8463/2463",
+      "date": "",
+      "question": "Fallkonstellation (Masʾala 4595): Jemand vermacht einem seiner Erben etwas; was gilt, wenn die übrigen Erben zustimmen oder nicht?",
+      "arabicExcerpt": "وَإِنْ أَجَازَهَا، جَازَتْ، فِي قَوْلِ الْجُمْهُورِ مِنْ الْعُلَمَاءِ. وَقَالَ بَعْضُ أَصْحَابِنَا: الْوَصِيَّةُ بَاطِلَةٌ، وَإِنْ أَجَازَهَا سَائِرُ الْوَرَثَةِ، إلَّا أَنْ يُعْطُوهُ عَطِيَّةً مُبْتَدَأَةً.",
+      "summary": "Zusammenfassung (Entwurf): Ohne Zustimmung der übrigen Erben ist ein Vermächtnis an einen Erben nach Konsens (Ibn al-Munḏir, Ibn ʿAbd al-Barr) ungültig; Begründung u. a. Hadith des Abū Umāma und Vermeidung von Feindschaft und Neid unter Kindern. Mit Zustimmung wirksam nach der Mehrheit (vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī: an sich gültig). Gegenauffassung: einige Hanbaliten (nach Aḥmad in der Überlieferung Ḥanbals), al-Muzanī, die Ẓāhiriten und eine Meinung aš-Šāfiʿīs: ungültig auch mit Zustimmung, außer die Erben machen eine neue Schenkung. Ibn Qudāma erwähnt, der Hadith sei auch mit „es sei denn, die Erben stimmen zu“ überliefert (ohne Quellenangabe an dieser Stelle). Folge des Streits: Bei Gültigkeit ist die Zustimmung bloße Umsetzung (Worte wie „ich stimme zu“ genügen, verbindlich); bei Ungültigkeit ist sie neue Schenkung mit Erklärung, Annahme und Übergabe, Rücktritt vor Übergabe möglich.",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Shamela-Seite 8463/2463 am 2026-11-20 abgerufen; Seitentitel „ج6 - ص141“ gelesen; Abschnitt vollständig gelesen; arabicExcerpt per Skript als Teilstring geprüft; Zusammenfassung ist eigene Wiedergabe. | Gegenprüfung 2026-11-20: Originalseite abgerufen, arabischer Auszug im Seitentext gefunden",
+       "checkedAt": "2026-11-20",
+       "by": "Claude (automatisch)"
+      }
+     },
+     {
+      "work": "al-Muġnī",
+      "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+      "type": "gelehrter",
+      "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+      "ref": "F-mughni-6-146",
+      "locator": "Bd. 6, S. 146 (Kitāb al-Waṣāyā) – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج6 - ص146“), am Druckexemplar zu bestätigen",
+      "url": "https://shamela.ws/book/8463/2468",
+      "date": "",
+      "question": "Fallkonstellation (Masʾala 4605): Jemand vermacht einem Nichterben mehr als ein Drittel; die Erben stimmen nach dem Tod zu oder nicht.",
+      "arabicExcerpt": "وَمَنْ أَوْصَى لِغَيْرِ وَارِثٍ بِأَكْثَرَ مِنْ الثُّلُثِ، فَأَجَازَ ذَلِكَ الْوَرَثَةُ بَعْدَ مَوْتِ الْمُوصِي، جَازَ، وَإِنْ لَمْ يُجِيزُوا، رُدَّ إلَى الثُّلُثِ",
+      "summary": "Zusammenfassung (Entwurf): Im Drittel ist das Vermächtnis an Nichterben ohne Zustimmung verbindlich; der Überschuss hängt von der Zustimmung ab (nach allen Gelehrten), gestützt auf die Saʿd-Hadithe und den Bericht über die sechs freigelassenen Sklaven. Ob die Zustimmung Umsetzung oder neue Schenkung ist, sei derselbe Streit wie beim Vermächtnis an einen Erben; die vorherrschende Lehre der Hanbaliten: Umsetzung. Am Seitenanfang (Fortsetzung des vorigen Abschnitts): Erben können ganz, teilweise oder gar nicht zustimmen, „denn das Recht steht ihm zu“.",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Shamela-Seite 8463/2468 am 2026-11-20 abgerufen; Seitentitel „ج6 - ص146“ gelesen; Abschnitt vollständig gelesen; arabicExcerpt per Skript als Teilstring geprüft; Zusammenfassung ist eigene Wiedergabe. | Gegenprüfung 2026-11-20: Originalseite abgerufen, arabischer Auszug im Seitentext gefunden",
+       "checkedAt": "2026-11-20",
+       "by": "Claude (automatisch)"
+      }
+     }
     ]
    },
    "differingOpinions": "Ibn Kaṯīr referiert zu 2:180: vollständige Aufhebung durch die Erbverse (Mehrheit) oder nur für Erben (Ibn ʿAbbās, al-Ḥasan, Masrūq, Ṭāwūs u. a.) oder keine Aufhebung (Abū Muslim al-Iṣfahānī über ar-Rāzī, von Ibn Kaṯīr abgelehnt); ursprünglich Pflicht oder Empfehlung; Mindestvermögen. Zu 4:12: Gültigkeit eines Schuldanerkenntnisses zugunsten eines Erben (Abū Ḥanīfa, Mālik, Aḥmad, alte Ansicht aš-Šāfiʿīs: ungültig; neue Ansicht aš-Šāfiʿīs, al-Buḫārī: gültig). Zu 5:106: Aufhebung, Bedeutung von „von euch“, Zeugnis von Nichtmuslimen auf Reisen (Aḥmad: zulässig; die anderen drei Imame: nicht; Abū Ḥanīfa: unter Nichtmuslimen). Nicht erfasst: Vermächtnis an Erben mit Zustimmung der übrigen; Vermächtnis über ein Drittel.",
@@ -15056,7 +15114,7 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
+   "version": 4,
    "reviews": []
   },
   {
@@ -17140,8 +17198,10 @@
       },
       {
        "kind": "fiqh",
-       "text": "Ob ein Vermächtnis an einen Erben gültig wird, wenn die übrigen Erben zustimmen, und wie religiös mit Ansprüchen umzugehen ist, die das deutsche Recht über den islamischen Anteil hinaus gewährt, ist in den hier gelesenen Quellen nicht behandelt. Diese Fragen sind als offene Fragen für Gelehrte festgehalten.",
-       "refs": []
+       "text": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Wie religiös mit Ansprüchen umzugehen ist, die das deutsche Recht über den islamischen Anteil hinaus gewährt, ist in den hier gelesenen Quellen nicht behandelt; diese Frage ist als offene Frage für Gelehrte festgehalten.",
+       "refs": [
+        "F-mughni-6-141"
+       ]
       }
      ]
     },
@@ -17732,9 +17792,30 @@
        "by": "Claude (automatisch)"
       }
      }
+    ],
+    "fatwa": [
+     {
+      "work": "al-Muġnī",
+      "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+      "type": "gelehrter",
+      "edition": "Maktabat al-Qāhira, 1. Aufl. 1388–1389 h / 1968–1969 (Shamela-Buch 8463)",
+      "ref": "F-mughni-6-141",
+      "locator": "Bd. 6, S. 141 (Kitāb al-Waṣāyā) – nach dem Shamela-Digitalisat dieser Ausgabe (Seitentitel „ج6 - ص141“), am Druckexemplar zu bestätigen",
+      "url": "https://shamela.ws/book/8463/2463",
+      "date": "",
+      "question": "Fallkonstellation (Masʾala 4595): Jemand vermacht einem seiner Erben etwas; was gilt, wenn die übrigen Erben zustimmen oder nicht?",
+      "arabicExcerpt": "وَإِنْ أَجَازَهَا، جَازَتْ، فِي قَوْلِ الْجُمْهُورِ مِنْ الْعُلَمَاءِ. وَقَالَ بَعْضُ أَصْحَابِنَا: الْوَصِيَّةُ بَاطِلَةٌ، وَإِنْ أَجَازَهَا سَائِرُ الْوَرَثَةِ، إلَّا أَنْ يُعْطُوهُ عَطِيَّةً مُبْتَدَأَةً.",
+      "summary": "Zusammenfassung (Entwurf): Ohne Zustimmung der übrigen Erben ist ein Vermächtnis an einen Erben nach Konsens (Ibn al-Munḏir, Ibn ʿAbd al-Barr) ungültig; Begründung u. a. Hadith des Abū Umāma und Vermeidung von Feindschaft und Neid unter Kindern. Mit Zustimmung wirksam nach der Mehrheit (vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī: an sich gültig). Gegenauffassung: einige Hanbaliten (nach Aḥmad in der Überlieferung Ḥanbals), al-Muzanī, die Ẓāhiriten und eine Meinung aš-Šāfiʿīs: ungültig auch mit Zustimmung, außer die Erben machen eine neue Schenkung. Ibn Qudāma erwähnt, der Hadith sei auch mit „es sei denn, die Erben stimmen zu“ überliefert (ohne Quellenangabe an dieser Stelle). Folge des Streits: Bei Gültigkeit ist die Zustimmung bloße Umsetzung (Worte wie „ich stimme zu“ genügen, verbindlich); bei Ungültigkeit ist sie neue Schenkung mit Erklärung, Annahme und Übergabe, Rücktritt vor Übergabe möglich.",
+      "status": {
+       "level": "inhalt_geprueft",
+       "method": "Shamela-Seite 8463/2463 am 2026-11-20 abgerufen; Seitentitel „ج6 - ص141“ gelesen; Abschnitt vollständig gelesen; arabicExcerpt per Skript als Teilstring geprüft; Zusammenfassung ist eigene Wiedergabe. | Gegenprüfung 2026-11-20: Originalseite abgerufen, arabischer Auszug im Seitentext gefunden",
+       "checkedAt": "2026-11-20",
+       "by": "Claude (automatisch)"
+      }
+     }
     ]
    },
-   "differingOpinions": "Belegt bei Ibn Kaṯīr (zu 2:180): Mehrheit – Pflicht zum Vermächtnis an Eltern und Verwandte durch die Erbverse aufgehoben; einige Frühgelehrte – nur für Erben aufgehoben, für nichterbende Verwandte fortgeltend; Abū Muslim al-Iṣfahānī – keine Aufhebung. Belegt bei Ibn Kaṯīr (zu 4:12): Schuldanerkenntnis zugunsten eines Erben nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre aš-Šāfiʿīs ungültig, nach der neuen Lehre aš-Šāfiʿīs gültig; als List zur Benachteiligung einhellig verboten. Weitere Unterschiede der Rechtsschulen (z. B. Zustimmung der Erben zu einem Vermächtnis an einen Erben) sind in diesem Entwurf nicht belegt erfasst.",
+   "differingOpinions": "Belegt bei Ibn Kaṯīr (zu 2:180): Mehrheit – Pflicht zum Vermächtnis an Eltern und Verwandte durch die Erbverse aufgehoben; einige Frühgelehrte – nur für Erben aufgehoben, für nichterbende Verwandte fortgeltend; Abū Muslim al-Iṣfahānī – keine Aufhebung. Belegt bei Ibn Kaṯīr (zu 4:12): Schuldanerkenntnis zugunsten eines Erben nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre aš-Šāfiʿīs ungültig, nach der neuen Lehre aš-Šāfiʿīs gültig; als List zur Benachteiligung einhellig verboten. Belegt bei Ibn Qudāma (al-Muġnī 6/141): Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam (Konsens nach Ibn al-Munḏir und Ibn ʿAbd al-Barr); mit Zustimmung nach der Mehrheit wirksam, nach einigen Ḥanbaliten, al-Muzanī, den Ẓāhiriten und einer Auffassung aš-Šāfiʿīs auch dann unwirksam, es sei denn, die Erben machen eine neue Schenkung. Weitere Unterschiede der Rechtsschulen sind in diesem Entwurf nicht belegt erfasst.",
    "openQuestions": [
     {
      "question": "Ist ein Vermächtnis an einen Erben gültig, wenn die übrigen Erben nach dem Tod zustimmen? Welche Positionen der Rechtsschulen sollen genannt werden (mit Quelle)?",
@@ -17805,8 +17886,9 @@
     }
    ],
    "status": "DRAFT",
-   "version": 3,
-   "reviews": []
+   "version": 4,
+   "reviews": [],
+   "withheldFields": {}
   },
   {
    "id": "p25-e-testament-form-international",

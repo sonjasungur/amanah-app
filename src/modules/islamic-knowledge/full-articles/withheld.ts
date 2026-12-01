@@ -5,11 +5,12 @@ import type { FullArticle, Paragraph, WithheldMark } from "./index";
  * delivered. Server only, like the articles.
  *
  * Owner questions a withhold may wait for. K-Q1 (hadith outside Buḫārī/Muslim) and K-Q3 (school handbooks and fatwa
- * bodies) were decided on 01.12.2026, but the statements marked with them stay withheld until the source check
- * re-examines them under the new rules (KORREKTURLISTE-NACHTRAG-KQ1-KQ3.md). Implementing that addendum is the one
- * change that brings them back: add the question here (and apply the addendum's corrections).
+ * bodies) were decided on 01.12.2026 and the source check's addendum (KORREKTURLISTE-NACHTRAG-KQ1-KQ3.md) is applied:
+ * what it confirmed is released explicitly, what it keeps withheld is re-marked (null or "K-Q4"), so no mark waits for
+ * K-Q1/K-Q3 any more (test). K-Q4 (single scholars' fatwas, al-Laǧna ad-Dāʾima; IslamQA/Islamweb never) was decided
+ * too, but its re-check (KORREKTURLISTE-NACHTRAG-KQ4.md) is pending: add "K-Q4" here only together with that addendum.
  */
-export const RESOLVED_OWNER_QUESTIONS: ReadonlySet<string> = new Set<string>([]);
+export const RESOLVED_OWNER_QUESTIONS: ReadonlySet<string> = new Set<string>(["K-Q1", "K-Q3"]);
 
 /** A withhold is active unless every owner question it waits for is resolved. Without a question it always is. */
 export function isActiveWithhold(until: string | null | undefined): boolean {
