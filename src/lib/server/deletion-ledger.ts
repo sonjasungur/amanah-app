@@ -63,7 +63,10 @@ export interface LedgerHead {
 export interface LedgerAnchor {
   epoch: number;
   seq: number;
-  /** "kid.atMillis.mac": signature over epoch, seq and the time the anchor was written. */
+  /**
+   * "kid.atMillis.generation.mac": signature over epoch, seq, the time the anchor was written and the value of the
+   * database sequence `deletion_ledger_generation` taken for this write (binds the anchor to this database state).
+   */
   mac?: string | null;
 }
 
@@ -92,7 +95,16 @@ export type LedgerErrorCode =
   | "anchor_missing"
   | "ledger_missing"
   | "freshness_unconfirmed"
-  | "backup_time_mismatch";
+  | "backup_time_mismatch"
+  | "anchor_transplanted"
+  | "clock_moved_back"
+  | "external_copy_local"
+  | "anchor_exists"
+  | "ledger_disabled"
+  | "reference_missing"
+  | "reference_invalid"
+  | "reference_unreachable"
+  | "clock_mismatch";
 
 /** The message is the code: it never contains pseudonyms, keys or paths. */
 export class LedgerError extends Error {
@@ -235,11 +247,14 @@ export function anchorMacOf(
   config: LedgerConfig,
   anchor: { epoch: number; seq: number },
   at: Date = new Date(),
-  kid: string = config.activeKid
+  kid: string = config.activeKid,
+  generation = 0
 ): string {
   const ms = at.getTime();
-  const mac = createHmac("sha256", derived(keyOf(config, kid), "mac")).update(JSON.stringify(["anchor", anchor.epoch, anchor.seq, ms])).digest("base64url");
-  return `${kid}.${ms}.${mac}`;
+  const mac = createHmac("sha256", derived(keyOf(config, kid), "mac"))
+    .update(JSON.stringify(["anchor", anchor.epoch, anchor.seq, ms, generation]))
+    .digest("base64url");
+  return `${kid}.${ms}.${generation}.${mac}`;
 }
 
 /** Time the anchor was written (signed): roughly the moment the database was last reconciled. */
@@ -248,14 +263,41 @@ export function anchorTime(anchor: LedgerAnchor): Date | null {
   return Number.isFinite(ms) && ms > 0 ? new Date(ms) : null;
 }
 
-/** An anchor read from the database must carry a valid signature; a missing anchor is fine (empty database). */
-export function checkAnchor(config: LedgerConfig, anchor: LedgerAnchor | null): void {
+/** Database generation the anchor was written with (signed). */
+export function anchorGeneration(anchor: LedgerAnchor): number {
+  const g = Number(anchor.mac?.split(".")[2]);
+  return Number.isInteger(g) && g >= 0 ? g : -1;
+}
+
+/**
+ * An anchor read from the database must carry a valid signature; a missing anchor is fine (empty database).
+ * `dbGeneration`: current value of the sequence `deletion_ledger_generation` in this database. A copied anchor row
+ * from a newer database carries a generation this (older) database never reached: refused (Fable NP2-H3).
+ */
+export function checkAnchor(config: LedgerConfig, anchor: LedgerAnchor | null, dbGeneration?: number): void {
   if (!anchor) return;
   if (!anchor.mac) throw new LedgerError("anchor_unsigned");
-  const [kid, ms] = anchor.mac.split(".");
+  const parts = anchor.mac.split(".");
+  if (parts.length !== 4) throw new LedgerError("ledger_tampered");
+  const [kid, ms, gen] = parts;
   const at = new Date(Number(ms));
-  if (!kid || !Number.isFinite(at.getTime())) throw new LedgerError("ledger_tampered");
-  if (!same(anchor.mac, anchorMacOf(config, anchor, at, kid))) throw new LedgerError("ledger_tampered");
+  const generation = Number(gen);
+  if (!kid || !Number.isFinite(at.getTime()) || !Number.isInteger(generation)) throw new LedgerError("ledger_tampered");
+  if (!same(anchor.mac, anchorMacOf(config, anchor, at, kid, generation))) throw new LedgerError("ledger_tampered");
+  if (dbGeneration !== undefined && generation > dbGeneration) throw new LedgerError("anchor_transplanted");
+}
+
+/** Tolerance for clock differences when the clock is compared with the last seen time. */
+export const CLOCK_TOLERANCE_MS = 2 * 60 * 1000;
+
+/**
+ * The clock must not be behind the last time the ledger or the database saw (Fable NP2-H2): setting the clock back
+ * would otherwise hide a long standstill or a rollback.
+ */
+export function checkClock(config: LedgerConfig, anchor: LedgerAnchor | null, now: Date = new Date()): void {
+  const head = readHead(config);
+  const seen = Math.max(head?.at ? new Date(head.at).getTime() : 0, anchor ? anchorTime(anchor)?.getTime() ?? 0 : 0);
+  if (seen - now.getTime() > CLOCK_TOLERANCE_MS) throw new LedgerError("clock_moved_back");
 }
 
 /** Rewrites head and watermark with the current time: the heartbeat checked at the next start. */
@@ -301,20 +343,37 @@ export function checkFreshness(config: LedgerConfig, entries: LedgerEntry[], max
 }
 
 /**
- * Compares the ledger with an external copy of its head (owner copy, pulled daily) and, if the ledger is not
- * behind it, writes the signed confirmation that lets the next start go ahead after a long standstill.
+ * Compares the ledger with an external copy of its head (owner copy kept OFF the server) and, if the ledger is not
+ * behind it, writes the signed confirmation that lets the next start go ahead after a standstill.
+ * Local files are refused (Fable NP2-H2): a path inside the ledger, head or watermark folder, or content identical to
+ * the current head or watermark proves nothing. Only right after a total loss, when the volumes were filled from that
+ * very copy, `sameAsRestoredCopy` allows identical content (documented recovery, 09 §12.5).
  */
-export function confirmFreshness(config: LedgerConfig, externalHeadPath: string, now: Date = new Date()): void {
+export function confirmFreshness(
+  config: LedgerConfig,
+  externalHeadPath: string,
+  now: Date = new Date(),
+  sameAsRestoredCopy = false
+): { externalSeq: number; externalEpoch: number; externalAt: string | null; ledgerSeq: number } {
+  const local = [config.dir, dirname(config.headPath), ...(config.watermarkPath ? [dirname(config.watermarkPath)] : [])].map((d) => resolve(d));
+  if (local.some((d) => resolve(externalHeadPath).startsWith(`${d}/`) || resolve(dirname(externalHeadPath)) === d)) {
+    throw new LedgerError("external_copy_local");
+  }
   const external = readSignedMark(config, externalHeadPath);
   if (!external) throw new LedgerError("head_missing");
+  const raw = readFileSync(externalHeadPath, "utf8").trim();
+  const localRaw = [config.headPath, config.watermarkPath].filter((p): p is string => Boolean(p) && existsSync(p!)).map((p) => readFileSync(p, "utf8").trim());
+  if (!sameAsRestoredCopy && localRaw.includes(raw)) throw new LedgerError("external_copy_local");
   const entries = verifyLedger(config);
   const last = entries.at(-1);
   if (!last) throw new LedgerError("ledger_missing");
   if (isAhead(external, last)) throw new LedgerError("ledger_stale");
   const atExternal = entries.find((e) => e.epoch === external.epoch && e.seq === external.seq);
   if (atExternal && !same(atExternal.mac, external.mac)) throw new LedgerError("ledger_tampered");
+  if (!atExternal && external.epoch === last.epoch) throw new LedgerError("ledger_tampered");
   const body = { epoch: last.epoch, seq: last.seq, at: now.toISOString(), kid: config.activeKid };
   writeDurably(confirmPath(config), `${JSON.stringify({ ...body, mac: confirmMacOf(config, body) })}\n`);
+  return { externalSeq: external.seq, externalEpoch: external.epoch, externalAt: external.at ?? null, ledgerSeq: last.seq };
 }
 
 function parseEntries(config: LedgerConfig): LedgerEntry[] {
@@ -414,7 +473,9 @@ export interface DeletionEvent {
 
 /** Written before the deletion, so that a crash in between cannot leave a deletion unrecorded. */
 export function recordDeletion(config: LedgerConfig, event: DeletionEvent, now: Date = new Date()): LedgerEntry {
-  const entries = openLedger(config, null, now);
+  // Never creates a ledger (Fable NP2-H1): missing files at runtime are a failure, not a fresh start.
+  const entries = verifyLedger(config);
+  if (entries.length === 0) throw new LedgerError("ledger_missing");
   return append(config, entries, {
     at: now.toISOString(),
     type: event.kind,
@@ -556,8 +617,9 @@ export function backupTimeFromAnchor(anchor: LedgerAnchor | null, givenTakenAt?:
   const at = anchorTime(anchor);
   if (!at) throw new LedgerError("anchor_unsigned");
   if (givenTakenAt) {
-    const diff = givenTakenAt.getTime() - at.getTime();
-    if (diff < -5 * 60 * 1000 || diff > 2 * 60 * 60 * 1000) throw new LedgerError("backup_time_mismatch");
+    // A backup cannot be older than the anchor it contains. A later given time is harmless: the coverage check uses
+    // the (earlier) anchor time anyway, which is the stricter choice (Fable NP2-N4).
+    if (givenTakenAt.getTime() - at.getTime() < -5 * 60 * 1000) throw new LedgerError("backup_time_mismatch");
   }
   return at;
 }
@@ -589,7 +651,14 @@ export interface ReplayResult {
   credentials?: number;
   /** All sessions and unused one-time links removed because the database is behind the ledger (restore). */
   sessions?: number;
+  /** Deletions applied for entries older than LATE_MS: data that reappeared (ALARM), not a deletion in progress. */
+  late?: number;
+  /** The database was recognised as restored (set back). */
+  restored?: boolean;
 }
+
+/** A deletion recorded within this time may still be in progress (record → delete); not counted as reappeared. */
+export const LATE_MS = 5 * 60 * 1000;
 
 const UTC = "::timestamptz AT TIME ZONE 'UTC'";
 /** Placeholder hash that never matches a password: the person sets a new one with the reset link. */
@@ -619,8 +688,11 @@ export async function replayDeletions(
   config: LedgerConfig,
   entries: LedgerEntry[],
   dbAnchor: LedgerAnchor | null = null,
-  /** true for an explicit restore (restore-with-deletions.sh): sessions and links go in any case. */
-  assumeRestore = false,
+  /**
+   * true: restore (explicit restore, or database generation behind the external reference); false: not a restore;
+   * undefined: no reference available (development) — fall back to the time-based detection.
+   */
+  assumeRestore: boolean | undefined = undefined,
 ): Promise<ReplayResult> {
   const cancelled = new Set(entries.filter((e) => e.type === "cancelled").map((e) => e.cancels));
   const ids = (await db.rows("SELECT id FROM users")).map((r) => r.id);
@@ -629,31 +701,46 @@ export async function replayDeletions(
     for (const id of ids) byPseudonym.set(`${kid}|${pseudonymFor(config, id, kid)}`, id);
   }
   const anchorAt = dbAnchor ? anchorTime(dbAnchor)?.getTime() ?? 0 : Number.POSITIVE_INFINITY;
-  const result: ReplayResult = { accounts: 0, folders: 0, versions: 0, consents: 0, credentials: 0, sessions: 0 };
+  // Passwords are only touched for a database that is really behind (restore), never because a single anchor step
+  // was late or failed (Fable NP2-M1).
+  const restored = assumeRestore ?? isDatabaseBehind(config, dbAnchor, entries);
+  const result: ReplayResult = { accounts: 0, folders: 0, versions: 0, consents: 0, credentials: 0, sessions: 0, late: 0 };
+  const lateBefore = Date.now() - LATE_MS;
   for (const entry of entries) {
     if (!entry.subject || cancelled.has(entry.seq)) continue;
     const userId = byPseudonym.get(`${entry.kid}|${entry.subject}`);
     if (!userId) continue;
+    const late = new Date(entry.at).getTime() < lateBefore;
+    let n = 0;
     if (entry.type === "account_deleted") {
-      result.accounts += await db.exec(`DELETE FROM users WHERE id = $1 AND created_at <= $2${UTC}`, [userId, entry.at]);
+      n = await db.exec(`DELETE FROM users WHERE id = $1 AND created_at <= $2${UTC}`, [userId, entry.at]);
+      result.accounts += n;
     } else if (entry.type === "folder_deleted") {
-      result.versions += await db.exec(`DELETE FROM amanah_data_versions WHERE user_id = $1 AND created_at <= $2${UTC}`, [userId, entry.at]);
-      result.folders += await db.exec(`DELETE FROM amanah_data WHERE user_id = $1 AND updated_at <= $2${UTC}`, [userId, entry.at]);
+      const v = await db.exec(`DELETE FROM amanah_data_versions WHERE user_id = $1 AND created_at <= $2${UTC}`, [userId, entry.at]);
+      const f = await db.exec(`DELETE FROM amanah_data WHERE user_id = $1 AND updated_at <= $2${UTC}`, [userId, entry.at]);
+      result.versions += v;
+      result.folders += f;
+      n = v + f;
     } else if (entry.type === "history_deleted") {
-      result.versions += await db.exec(`DELETE FROM amanah_data_versions WHERE user_id = $1 AND created_at <= $2${UTC}`, [userId, entry.upTo ?? entry.at]);
+      n = await db.exec(`DELETE FROM amanah_data_versions WHERE user_id = $1 AND created_at <= $2${UTC}`, [userId, entry.upTo ?? entry.at]);
+      result.versions += n;
     } else if (entry.type === "consent_withdrawn") {
-      result.consents += await db.exec(
+      n = await db.exec(
         `UPDATE consent_records SET revoked_at = $3${UTC} WHERE user_id = $1 AND purpose = $2 AND revoked_at IS NULL AND granted_at <= $3${UTC}`,
         [userId, entry.purpose, entry.at],
       );
-    } else if (entry.type === "credentials_changed" && new Date(entry.at).getTime() > anchorAt) {
+      result.consents += n;
+    }
+    if (late) result.late! += n;
+    if (entry.type === "credentials_changed" && restored && new Date(entry.at).getTime() > anchorAt) {
       // Only changes the restored database does not know yet; never in normal operation (anchor is newer).
       const changed = await db.exec(`UPDATE users SET password_hash = $2 WHERE id = $1 AND password_hash <> $2`, [userId, RESET_REQUIRED_HASH]);
       await db.exec(`DELETE FROM sessions WHERE user_id = $1`, [userId]);
       result.credentials! += changed;
     }
   }
-  if (assumeRestore || isDatabaseBehind(config, dbAnchor, entries)) {
+  result.restored = restored;
+  if (restored) {
     result.sessions = (await db.exec("DELETE FROM sessions", [])) + (await db.exec("DELETE FROM auth_tokens WHERE used_at IS NULL", []));
   }
   return result;
@@ -664,6 +751,13 @@ export function anchorOf(entries: LedgerEntry[]): LedgerAnchor {
   return { epoch: last.epoch, seq: last.seq };
 }
 
-/** Parameters: epoch, seq, signature (anchorMacOf, includes the time). */
+/**
+ * Parameters: epoch, seq, signature (anchorMacOf with the generation from GENERATION_SQL). Only ever forward
+ * (Fable NP2-H1): a smaller epoch/seq never overwrites a larger one.
+ */
 export const ANCHOR_SQL =
-  "INSERT INTO deletion_ledger_anchor (id, epoch, seq, mac, updated_at) VALUES (1, $1, $2, $3, now()) ON CONFLICT (id) DO UPDATE SET epoch = EXCLUDED.epoch, seq = EXCLUDED.seq, mac = EXCLUDED.mac, updated_at = now()";
+  "INSERT INTO deletion_ledger_anchor (id, epoch, seq, mac, updated_at) VALUES (1, $1, $2, $3, now()) ON CONFLICT (id) DO UPDATE SET epoch = EXCLUDED.epoch, seq = EXCLUDED.seq, mac = EXCLUDED.mac, updated_at = now() WHERE (EXCLUDED.epoch, EXCLUDED.seq) >= (deletion_ledger_anchor.epoch, deletion_ledger_anchor.seq)";
+/** Next database generation for an anchor write. */
+export const GENERATION_SQL = "SELECT nextval('deletion_ledger_generation')::bigint AS g";
+/** Current database generation (without advancing it). */
+export const CURRENT_GENERATION_SQL = "SELECT CASE WHEN is_called THEN last_value ELSE 0 END::bigint AS g FROM deletion_ledger_generation";

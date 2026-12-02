@@ -62,6 +62,12 @@ export function isPlaceholderValue(value) {
   return PLACEHOLDER_PATTERNS.some((pattern) => pattern.test(String(value).trim()));
 }
 
+/**
+ * Owner decision F9 (deletion ledger in production). false: missing ledger is a warning; true: an error. Flip only with
+ * the owner's decision; the runtime refuses a start without ledger on a database that already carries an anchor anyway.
+ */
+export const LEDGER_MANDATORY_IN_PRODUCTION = false;
+
 export function validateProductionEnv(env = process.env) {
   const errors = [];
   const warnings = [];
@@ -167,7 +173,11 @@ export function validateProductionEnv(env = process.env) {
     errors.push("AMANAH_PUBLIC_BASE_URL (or NEXT_PUBLIC_SITE_URL) is required for links in e-mails");
   }
   if (env.AMANAH_DELETION_LEDGER !== "required") {
-    warnings.push("Deletion ledger off: a restored backup brings deleted accounts back (owner decision F9)");
+    // Fable NP2-H1 / owner F9: becomes an error by setting LEDGER_MANDATORY_IN_PRODUCTION = true (one-line commit
+    // with the owner decision). Until then a warning.
+    (LEDGER_MANDATORY_IN_PRODUCTION ? errors : warnings).push(
+      "Deletion ledger off: a restored backup brings deleted accounts back (owner decision F9)"
+    );
   } else if (!env.AMANAH_DELETION_LEDGER_WATERMARK?.trim()) {
     warnings.push("Deletion ledger without AMANAH_DELETION_LEDGER_WATERMARK: no protection if ledger and head are restored together");
   }

@@ -17,7 +17,7 @@ import { join } from "path";
 import { randomBytes } from "crypto";
 import { gzipSync } from "zlib";
 import { afterAll, describe, expect, it } from "vitest";
-import { pseudonymFor, readLedgerConfig, recordDeletion, replayDeletions, verifyLedger } from "@/lib/server/deletion-ledger";
+import { initLedger, pseudonymFor, readLedgerConfig, recordDeletion, replayDeletions, verifyLedger } from "@/lib/server/deletion-ledger";
 
 // T-3 (Owner 01.12.2026): backups at most 30 days, no "keep the 7 newest" rule, exact limit from the
 // file name, deletion only with a current (< 26 h) and restore-proven backup, own files only.
@@ -441,6 +441,7 @@ describe("T-3 restore re-applies deletions (scripts/restore-with-deletions.sh)",
       AMANAH_BACKUP_MAX_RETENTION_DAYS: "30",
     } as unknown as NodeJS.ProcessEnv);
     expect(config.retentionDays).toBe(37); // 30 days of backups + 7 days margin
+    initLedger(config);
     recordDeletion(config, { kind: "account_deleted", userId: "user-unconfirmed" });
     const executed: Array<[string, unknown[]]> = [];
     const db = {

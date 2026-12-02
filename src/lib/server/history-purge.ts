@@ -2,6 +2,7 @@ import { purgeDeletionLedgerIfEnabled } from "./deletion-gate";
 import { getServerRepository } from "./repository";
 import { purgeExpiredLimits } from "./auth-rate-limit";
 import { failureCode } from "./purge-failure";
+import { isLedgerGateOpen } from "./ledger-readiness";
 import { runUnverifiedAccountPurge, UNVERIFIED_PURGE_INTERVAL_MS } from "./unverified-account-purge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -13,6 +14,7 @@ export { failureCode };
 
 /** Logs a count only, never content or account ids. A failed run tries again soon, not only tomorrow. */
 export async function runHistoryPurge(repo = getServerRepository()): Promise<number> {
+  if (!isLedgerGateOpen()) return 0; // restore lock: no job with personal data before the reconciliation
   try {
     const purged = await repo.purgeExpiredDataVersions();
     if (purged > 0) console.info(`[history] removed ${purged} expired versions`);
@@ -45,6 +47,7 @@ function runDeletionLedgerPurge(): void {
  */
 /** Login and registration counters are only needed for their window; a failed run waits for tomorrow. */
 async function runRateLimitPurge(): Promise<void> {
+  if (!isLedgerGateOpen()) return;
   try {
     const purged = await purgeExpiredLimits();
     if (purged > 0) console.info(`[rate-limit] removed ${purged} expired counters`);

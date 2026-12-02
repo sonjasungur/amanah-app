@@ -318,11 +318,11 @@ export class PostgresRepository implements ServerRepository {
     });
   }
 
-  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number; mac: string }): Promise<void> {
-    await prisma.deletionLedgerAnchor.upsert({
-      where: { id: 1 },
-      create: { id: 1, ...anchor },
-      update: { ...anchor, updatedAt: new Date() },
+  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number }, sign: (generation: number) => string): Promise<void> {
+    const { ANCHOR_SQL, GENERATION_SQL } = await import("../deletion-ledger");
+    await prisma.$transaction(async (tx) => {
+      const gen = Number((await tx.$queryRawUnsafe<{ g: bigint | number }[]>(GENERATION_SQL))[0].g);
+      await tx.$executeRawUnsafe(ANCHOR_SQL, anchor.epoch, anchor.seq, sign(gen));
     });
   }
 

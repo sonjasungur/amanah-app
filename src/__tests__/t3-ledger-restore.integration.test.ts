@@ -26,6 +26,11 @@ describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated P
     AMANAH_DELETION_LEDGER_WATERMARK: join(base, "mark", "watermark.json"),
     AMANAH_DELETION_LEDGER_KEYS: `t:${KEY}`,
     AMANAH_BACKUP_MAX_RETENTION_DAYS: "30",
+    // external reference (file adapter, tests only): restore detection by database generation, not by time
+    AMANAH_DELETION_LEDGER_REFERENCE: "file",
+    AMANAH_DELETION_LEDGER_REFERENCE_FILE: join(base, "external", "reference.json"),
+    AMANAH_DELETION_LEDGER_REFERENCE_FILE_ALLOWED: "yes",
+    AMANAH_DELETION_LEDGER_REFERENCE_INSTANCE: "t1test",
   };
   let backup = "";
   let keepId = "";
@@ -162,9 +167,76 @@ describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated P
     spy.mockRestore();
     expect(exit).not.toHaveBeenCalled();
     expect(errors.join("\n")).toContain("[deletion-ledger] ALARM deleted data reappeared and was deleted again");
+    expect(errors.join("\n")).toContain('"restored":true');
     expect(await exists(goneId)).toBe(false);
     await dropPrisma();
   }, 120_000);
+
+  it("watchdog: a manual restore under the running application is noticed within one look, gate closed, deleted again (NP2-M2)", async () => {
+    vi.resetModules();
+    const gate = await import("@/lib/server/deletion-gate");
+    gate.resetWatchForTests();
+    expect(await gate.watchDatabaseState()).toBe("ok"); // remembers the current state
+    manualRestore();
+    expect(await exists(goneId)).toBe(true);
+    const errors: string[] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((m: string) => void errors.push(m));
+    const exit = vi.fn() as unknown as (code: number) => never;
+    expect(await gate.watchDatabaseState(exit)).toBe("reconciled");
+    spy.mockRestore();
+    expect(errors.join("\n")).toContain("database set back under the running application");
+    expect(exit).not.toHaveBeenCalled();
+    expect(await exists(goneId)).toBe(false);
+    await dropPrisma();
+  });
+
+  it("an anchor row copied from the current database into a restored older one is refused (NP2-H3)", async () => {
+    const [current] = await sql<{ epoch: number; seq: number; mac: string }>("SELECT epoch, seq, mac FROM deletion_ledger_anchor WHERE id = 1");
+    manualRestore(); // old database, old sequence value
+    await sql("UPDATE deletion_ledger_anchor SET epoch = $1, seq = $2, mac = $3 WHERE id = 1", [current.epoch, current.seq, current.mac]);
+    vi.resetModules();
+    const { enforceDeletionLedger } = await import("@/lib/server/deletion-gate");
+    await expect(enforceDeletionLedger()).rejects.toThrow("anchor_transplanted");
+    await dropPrisma();
+    // back to a consistent state for the next cases: replay through the operator tool
+    manualRestore();
+    vi.resetModules();
+    const again = await import("@/lib/server/deletion-gate");
+    await again.enforceDeletionLedger();
+    await dropPrisma();
+  });
+
+  it("switching the ledger off does not help: a database with anchor refuses to start without ledger (NP2-H1)", async () => {
+    vi.stubEnv("AMANAH_DELETION_LEDGER", "");
+    vi.resetModules();
+    const { refuseIfLedgerSwitchedOff } = await import("@/lib/server/deletion-gate");
+    await expect(refuseIfLedgerSwitchedOff()).rejects.toThrow("ledger_disabled");
+    vi.stubEnv("AMANAH_DELETION_LEDGER", "required");
+    await dropPrisma();
+  });
+
+  it("init refuses next to a database anchor (a lost ledger is not a first start); sign-anchor needs an external copy", () => {
+    const fresh = mkdtempSync(join(tmpdir(), "ledger-reinit-"));
+    const otherEnv = {
+      ...ledgerEnv,
+      AMANAH_DELETION_LEDGER_DIR: join(fresh, "l"),
+      AMANAH_DELETION_LEDGER_HEAD: join(fresh, "h", "head.json"),
+      AMANAH_DELETION_LEDGER_WATERMARK: join(fresh, "m", "w.json"),
+    };
+    const init = spawnSync("node", ["scripts/deletion-ledger.mjs", "init"], {
+      env: { ...process.env, ...otherEnv, DATABASE_URL: URL!, AMANAH_LEDGER_INIT: "yes" },
+      encoding: "utf8",
+    });
+    expect(init.status).not.toBe(0);
+    expect(init.stderr).toContain("anchor_exists");
+    const sign = spawnSync("node", ["scripts/deletion-ledger.mjs", "sign-anchor"], {
+      env: { ...process.env, ...ledgerEnv, DATABASE_URL: URL!, AMANAH_LEDGER_REPAIR: "yes" },
+      encoding: "utf8",
+    });
+    expect(sign.status).toBe(2);
+    expect(sign.stderr).toContain("--external");
+    rmSync(fresh, { recursive: true, force: true });
+  });
 
   it("a database without anchor next to the existing ledger (backup from before the ledger) is refused", async () => {
     const [saved] = await sql<{ epoch: number; seq: number; mac: string }>("SELECT epoch, seq, mac FROM deletion_ledger_anchor WHERE id = 1");

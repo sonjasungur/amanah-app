@@ -90,6 +90,7 @@ describe("configuration", () => {
 describe("content", () => {
   it("holds no id, name or e-mail, and the pseudonym needs the key", () => {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     recordDeletion(c, { kind: "account_deleted", userId: "user-klartext-id" });
     const raw = readFileSync(file(), "utf8");
     expect(raw).not.toContain("user-klartext-id");
@@ -103,6 +104,7 @@ describe("content", () => {
 describe("manipulation and loss are noticed", () => {
   function filled() {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     recordDeletion(c, event("u1"));
     recordDeletion(c, event("u2"));
     recordDeletion(c, event("u3"));
@@ -192,6 +194,7 @@ describe("manipulation and loss are noticed", () => {
 describe("accepting a loss", () => {
   it("is a new epoch and refuses older backups", () => {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     recordDeletion(c, event());
     renameSync(file(), `${file()}.gone`);
     const now = new Date("2026-11-02T12:00:00Z");
@@ -206,6 +209,7 @@ describe("accepting a loss", () => {
 describe("key rotation", () => {
   it("old entries stay valid and replayable; a removed old key stops the start", async () => {
     const old = config();
+    openLedger(old);
     const before = recordDeletion(old, event("u-old"));
     const rotated = config({ AMANAH_DELETION_LEDGER_KEYS: `a:${KEY_A},b:${KEY_B}`, AMANAH_DELETION_LEDGER_KEY_ACTIVE: "b" });
     const after = recordDeletion(rotated, event("u-new"));
@@ -270,6 +274,7 @@ describe("retention", () => {
 describe("replay", () => {
   it("skips cancelled deletions and unknown accounts, and carries the kind's condition", async () => {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     recordDeletion(c, { kind: "account_deleted", userId: "gone" });
     const cancelled = recordDeletion(c, { kind: "folder_deleted", userId: "kept" });
     cancelDeletion(c, cancelled.seq);
@@ -312,6 +317,7 @@ describe("recording around a deletion", () => {
 
   it("nothing is deleted if recording fails", async () => {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     recordDeletion(c, event());
     writeFileSync(file(), "broken\n");
     const repo = fakeRepo();
@@ -321,6 +327,7 @@ describe("recording around a deletion", () => {
 
   it("a failed deletion is cancelled and its error passed on", async () => {
     const c = config();
+    openLedger(c); // the application never creates a ledger itself (Fable NP2-H1)
     const repo = fakeRepo({ deleteUser: vi.fn(async () => Promise.reject(new Error("db"))) });
     await expect(withDeletionLedger(repo, c).deleteUser("u")).rejects.toThrow("db");
     expect(verifyLedger(c).map((e) => e.type)).toEqual(["genesis", "account_deleted", "cancelled"]);
@@ -339,6 +346,7 @@ describe("through the real routes", () => {
     delete process.env.AMANAH_SERVER_STORAGE;
     delete process.env.DATABASE_URL;
     for (const [key, value] of Object.entries(envFor())) vi.stubEnv(key, value as string);
+    openLedger(readLedgerConfig()); // created once by the operator tool (init), never by the application
   });
   afterEach(() => resetServerRepository());
 

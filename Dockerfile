@@ -59,6 +59,7 @@ COPY src/lib/server/data-encryption.ts ./src/lib/server/data-encryption.ts
 # user, so that new named volumes inherit the owner. Operator tool and code come along for restores.
 COPY scripts/deletion-ledger.mjs ./scripts/deletion-ledger.mjs
 COPY src/lib/server/deletion-ledger.ts ./src/lib/server/deletion-ledger.ts
+COPY src/lib/server/ledger-reference.ts ./src/lib/server/ledger-reference.ts
 RUN chmod +x ./docker-entrypoint.sh \
   && mkdir -p /var/lib/amanah/ledger /var/lib/amanah/ledger-head /var/lib/amanah/ledger-mark \
   && chown -R nextjs:nodejs /app /var/lib/amanah \

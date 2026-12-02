@@ -109,10 +109,10 @@ describe("T-2 every /api/ai route answers 404 in production", () => {
     stub({ ...prodBase, ...aiOn });
     const { proxy } = await import("@/proxy");
     for (const path of ["/api/ai", "/api/ai/status", "/api/ai/extract", "/api/ai/future-route"]) {
-      expect(proxy(new NextRequest(`http://localhost${path}`)).status, path).toBe(404);
+      expect((await proxy(new NextRequest(`http://localhost${path}`))).status, path).toBe(404);
     }
     for (const path of ["/api/aid", "/api/knowledge/search", "/"]) {
-      expect(proxy(new NextRequest(`http://localhost${path}`)).status, path).not.toBe(404);
+      expect((await proxy(new NextRequest(`http://localhost${path}`))).status, path).not.toBe(404);
     }
   });
 });
