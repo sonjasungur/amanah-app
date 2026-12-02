@@ -115,10 +115,14 @@
       "art": "artikel",
       "version": 4,
       "fachgebiete": [
-        "religion"
+        "religion",
+        "medizin",
+        "recht"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "medizin",
+        "recht"
       ],
       "hash": null,
       "teile": null,
@@ -178,10 +182,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -218,10 +224,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -256,10 +264,12 @@
       "version": 6,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -276,10 +286,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -318,10 +330,12 @@
       "version": 6,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -380,10 +394,12 @@
       "version": 5,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -479,10 +495,12 @@
       "art": "artikel",
       "version": 5,
       "fachgebiete": [
-        "religion"
+        "religion",
+        "recht"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "recht"
       ],
       "hash": null,
       "teile": null,
@@ -538,10 +556,12 @@
       "version": 7,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -662,10 +682,12 @@
       "version": 7,
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -735,10 +757,12 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "hash": null,
       "pruefung": "ausstehend",
@@ -752,10 +776,12 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
-        "religion"
+        "religion",
+        "recht"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "recht"
       ],
       "hash": null,
       "pruefung": "ausstehend",
@@ -770,10 +796,12 @@
       "version": "qp-20261201",
       "fachgebiete": [
         "religion",
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
         "religion",
+        "medizin",
         "recht"
       ],
       "hash": null,
@@ -788,10 +816,12 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "hash": null,
       "pruefung": "ausstehend",
@@ -1177,10 +1207,12 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "fachgebieteAbgeleitet": [
-        "religion"
+        "religion",
+        "medizin"
       ],
       "hash": null,
       "pruefung": "ausstehend",
@@ -1232,9 +1264,11 @@
       "art": "hilfetext",
       "version": "qp-20261201",
       "fachgebiete": [
+        "medizin",
         "recht"
       ],
       "fachgebieteAbgeleitet": [
+        "medizin",
         "recht"
       ],
       "hash": null,

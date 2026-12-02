@@ -85,6 +85,11 @@ export function articleContentHash(a: FullArticle): string {
   return contentHash(a);
 }
 
+/** Fable N8: an article that no release can open (blocked article or sub-topic). */
+export function isHardBlocked(a: FullArticle): boolean {
+  return BLOCKED_ARTICLES.has(a.id) || a.subtopicIds.some((s) => BLOCKED_SUBTOPICS.has(s));
+}
+
 export function isEditoriallyReleased(
   a: FullArticle,
   entries: readonly ReleaseEntry[] = RELEASE_ENTRIES,

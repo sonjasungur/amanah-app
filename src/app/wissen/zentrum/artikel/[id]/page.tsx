@@ -4,6 +4,7 @@ import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { getRubric, relatedFatwaAnswers } from "@/modules/islamic-knowledge/full-articles/rubrics";
 import { centreReviewState, relatedTopics } from "@/modules/islamic-knowledge/full-articles/centre";
 import { isCentreOpen, visibleCentreArticle, visibleCentreArticles } from "@/modules/islamic-knowledge/full-articles/access";
+import { isHardBlocked } from "@/modules/islamic-knowledge/full-articles/release";
 import { ArrowLeft } from "lucide-react";
 import { ArticleBody, SourceList, anchor } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
@@ -50,6 +51,12 @@ export default async function CentreArticlePage({ params }: { params: Promise<{ 
         </p>
       </CentreHero>
 
+      {preview && isHardBlocked(article) && (
+        <p className="mx-auto max-w-[46rem] px-5 pt-6 text-sm font-semibold text-[var(--wz-ink)]" role="note" data-testid="blocked-note">
+          Gesperrt – nicht veröffentlichbar (Erbrechner-Sperrbereich, Abnahmematrix 19a–19e, bzw. Kanzleiprüfung). Nur in der
+          Vorschau sichtbar.
+        </p>
+      )}
       <main className="px-5 pt-10 pb-16 sm:pt-12">
         <div className="wz-read space-y-12" data-testid="article-reading-column">
           <ArticleBody article={article} />

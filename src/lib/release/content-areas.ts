@@ -1,14 +1,20 @@
+import terms from "./stichwoerter.json";
 import type { Fachgebiet } from "./release-list";
 
 /**
- * Fable Strang C H3/M6: which subject areas a text touches, by keyword. Used to derive and to cross-check the
- * subject-area marks of the release list (a mark may be broader, never narrower) and the per-part tags of the help box.
- * Word boundaries keep "Sonde" out of "besondere" and "Register" out of "registrieren".
+ * Fable Strang C H3/R1: which subject areas a text touches, by keyword (src/lib/release/stichwoerter.json, shared with
+ * scripts/validate-islamic-release.mjs). Used to derive and cross-check the subject-area marks of the release list (a
+ * mark may be broader, never narrower) and the per-part tags of the help box. Word boundaries are Unicode-aware, so
+ * "Ärzte" and "ärztliche" match at the start of a word, while "Sonde" stays out of "besondere".
  */
-export const MEDICAL_TERMS =
-  /\b(Behandlung\w*|Hirntod\w*|Hirnfunktion\w*|Geräte?n?|Beatmung\w*|Reanimation|Wiederbelebung|künstliche[nr]? Ernährung|Magensonde|PEG-Sonde|Sonde|Infusion\w*|Sedierung|palliativ\w*|Palliativ\w*|Morphin|Organspende\w*|Transplantation|Ärztin|Ärzte|Arzt\w*|ärztlich\w*|Intensivstation|Dialyse|Leitlinie\w*|Bundesärztekammer|Wachkoma|Schmerzbehandlung|lebenserhaltend\w*|Medikament\w*)\b/i;
-export const LEGAL_TERMS =
-  /§|\b(BGB|TPG|PStG|PStV|BestG\w*|BestattG\w*|EuErbVO|Pflichtteil\w*|Erbschein\w*|Testierfreiheit|Vollmacht\w*|Vorsorgevollmacht|Betreuungsverfügung|Patientenverfügung\w*|gesetzliche[nr]? Erbfolge|Nachlassgericht\w*|Notar\w*|Standesamt|Bestattungsgesetz\w*|Bestattungsrecht\w*|Landesrecht|deutschen? Recht\w*|Rechtsprechung|Zugewinn\w*|Erbengemeinschaft|Ausschlagung\w*|Totenfürsorge\w*)\b/i;
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export function termPattern(list: readonly string[]): RegExp {
+  const alts = list.map((t) => (t.endsWith("*") ? `${esc(t.slice(0, -1))}\\p{L}*` : esc(t)));
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join("|")})(?![\\p{L}\\p{N}])`, "iu");
+}
+
+export const MEDICAL_TERMS = termPattern(terms.medizin);
+export const LEGAL_TERMS = termPattern(terms.recht);
 
 export function detectAreas(text: string): Fachgebiet[] {
   const out: Fachgebiet[] = [];

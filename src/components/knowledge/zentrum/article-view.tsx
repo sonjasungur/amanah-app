@@ -62,7 +62,8 @@ const KIND: Record<ParagraphKind, { label: string; tone: string }> = {
   fiqh: { label: "Gelehrtenmeinungen – Zusammenfassung", tone: "border-[var(--wz-gold)]/60" },
   fatwa: { label: "Fatwa – Zusammenfassung", tone: "border-[var(--wz-gold)]/80" },
   recht: { label: "Deutsches Recht – nicht juristisch geprüft", tone: "border-[#5b7bb0]/60" },
-  beispiel: { label: "Beispiel der Redaktion", tone: "border-[var(--wz-line)]" },
+  // Fable N8: worked cases are visible in the staging preview only, marked as never publishable.
+  beispiel: { label: "Beispiel der Redaktion – gesperrt, nicht veröffentlichbar", tone: "border-[var(--wz-line)]" },
 };
 
 function BlockLabel({ children }: { children: ReactNode }) {

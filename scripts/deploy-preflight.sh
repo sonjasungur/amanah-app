@@ -68,6 +68,8 @@ if [[ -f "$ENV_FILE" ]]; then
       fail "islamic content release check failed"
     fi
   else
+    # Fable Nachprüfung R3: without node the content check of the Islamic release cannot run – abort, no warning only.
+    fail "node not installed — islamic content release check (validate-islamic-release.mjs) cannot run"
     echo "⚠ node not installed — using bash env checks"
     [[ -n "${DATABASE_URL:-}" ]] && pass "DATABASE_URL set" || fail "DATABASE_URL missing"
     [[ -n "${SESSION_SECRET:-}" ]] && [[ ${#SESSION_SECRET} -ge 32 ]] && pass "SESSION_SECRET length OK" || fail "SESSION_SECRET invalid"

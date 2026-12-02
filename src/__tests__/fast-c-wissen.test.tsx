@@ -788,3 +788,66 @@ describe("Fable code review Strang C (H1–H4, M1–M6, N1–N6)", () => {
     expect(sourceCheckIssues()).toEqual([]);
   });
 });
+
+// ---------------------------------------------------------------------------------------------
+describe("Fable re-check 1 (R1–R3) and N7/N8", () => {
+  it("R1: keywords match umlauts at word start and the added medical terms; borderline articles are marked", async () => {
+    for (const t of ["Ärzte raten", "ärztliche Hilfe", "Heilbehandlung", "Schmerzen lindern", "Sedierung", "Hirntod", "nach dem Hirntod"]) expect(detectAreas(t), t).toContain("medizin");
+    expect(detectAreas("besondere Hinweise registrieren")).toEqual([]);
+    const list = (await import("@/lib/release/islamische-inhalte.json")).default as unknown as { inhalte: { id: string; fachgebiete: string[] }[] };
+    for (const id of ["p25-b-geduld-trauer-beileid", "p25-d-persoenliche-wuensche"]) expect(list.inhalte.find((r) => r.id === id)!.fachgebiete, id).toEqual(["religion", "medizin", "recht"]);
+  });
+
+  it("R2: the validator derives the areas itself; shortening both marks fails, and its derivation never exceeds the marks", async () => {
+    const { spawnSync } = await import("node:child_process");
+    const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+    const derived = JSON.parse(spawnSync("node", ["scripts/validate-islamic-release.mjs", "--print-derived"], { encoding: "utf8" }).stdout) as Record<string, string[]>;
+    const list = JSON.parse(readFileSync("src/lib/release/islamische-inhalte.json", "utf8"));
+    for (const r of list.inhalte) for (const a of derived[`${r.art}:${r.id}`] ?? []) expect(r.fachgebieteAbgeleitet, `${r.id} ${a}`).toContain(a);
+    const dir = mkdtempSync(`${process.cwd()}/node_modules/.cache-fast-c-r2-`);
+    try {
+      list.fachgebiete = { religion: true, medizin: false, recht: false };
+      const r = list.inhalte.find((x: { id: string }) => x.id === "p25-b-krankheit-tod");
+      Object.assign(r, { aktiv: true, pruefung: "redaktionell_quellengeprueft", opusBericht: "o", fableBericht: "f", datum: "2026-12-02", hash: "0".repeat(32), fachgebiete: ["religion"], fachgebieteAbgeleitet: ["religion"] });
+      writeFileSync(`${dir}/list.json`, JSON.stringify(list));
+      writeFileSync(`${dir}/freigaben.json`, JSON.stringify({ freigaben: [{ id: "religion-redaktionell", status: "freigegeben", pruefer: "Owner", datum: "2026-12-02", dokument: "x" }] }));
+      const res = spawnSync("node", ["scripts/validate-islamic-release.mjs", "--list", `${dir}/list.json`, "--freigaben", `${dir}/freigaben.json`], { encoding: "utf8" });
+      expect(res.status).toBe(1);
+      expect(res.stderr).toContain("p25-b-krankheit-tod: Fachgebiet medizin fehlt in der Markierung (vom Prüfskript aus dem Inhalt abgeleitet)");
+      expect(res.stderr).toContain("fehlt in fachgebieteAbgeleitet");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("R3: production markers switch the preview off even with AMANAH_DEPLOYMENT_ENV=staging; preflight aborts without node", async () => {
+    const { hasProductionMarkers, isKnowledgePreviewEnabled } = await import("@/lib/flags/knowledge-preview");
+    const base = { NODE_ENV: "production", AMANAH_DEPLOYMENT_ENV: "staging" } as unknown as NodeJS.ProcessEnv;
+    expect(hasProductionMarkers({ ...base, DATABASE_URL: "postgresql://amanah:x@postgres:5432/amanah_staging", NEXT_PUBLIC_SITE_URL: "https://staging.example.org" })).toBe(false);
+    expect(hasProductionMarkers({ ...base, DATABASE_URL: "postgresql://amanah:x@postgres:5432/amanah" })).toBe(true);
+    expect(hasProductionMarkers({ ...base, NEXT_PUBLIC_SITE_URL: "https://wasiyya.example" })).toBe(true);
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AMANAH_DEPLOYMENT_ENV", "staging");
+    vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
+    vi.stubEnv("DATABASE_URL", "postgresql://amanah:x@postgres:5432/amanah");
+    const withProdDb = isKnowledgePreviewEnabled();
+    vi.unstubAllEnvs();
+    expect(withProdDb).toBe(false);
+    const preflight = readFileSync("scripts/deploy-preflight.sh", "utf8");
+    expect(preflight).toContain('fail "node not installed — islamic content release check');
+  });
+
+  it("N7: the \"?\" help states no legal definition; N8: blocked content is marked in the preview", async () => {
+    const { HELP_TOPICS } = await import("@/lib/content/help-topics");
+    for (const id of ["patientenverfuegung", "vorsorgevollmacht", "betreuungsverfuegung"] as const) {
+      expect(HELP_TOPICS[id].meaning, id).toMatch(/^Hier geht es um deine/);
+      expect(HELP_TOPICS[id].meaning, id).toContain("rechtlich geprüfte Erklärung");
+      expect(HELP_TOPICS[id].meaning, id).not.toMatch(/festlegst|bevollmächtigst|bestellt werden/);
+    }
+    previewOn();
+    const { default: Article } = await import("@/app/wissen/zentrum/artikel/[id]/page");
+    const blocked = render(await Article({ params: Promise.resolve({ id: "p25-a-erbverse" }) }));
+    expect(blocked.container.querySelector('[data-testid="blocked-note"]')?.textContent).toContain("Gesperrt – nicht veröffentlichbar");
+    expect(readFileSync("src/components/knowledge/zentrum/article-view.tsx", "utf8")).toContain("Beispiel der Redaktion – gesperrt, nicht veröffentlichbar");
+  });
+});

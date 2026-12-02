@@ -4,6 +4,8 @@ import { hasCompleteReview, type ModuleTextReview } from "@/lib/content/module-t
  * Fable check 01.12.2026 (1-M2): this file is part of the client bundle, so it carries no religious explanation of a
  * term. Religious terms (Ghusl, Kafan, Janazah-Gebet, Waṣiyya, Sadaqa Jariya) only name the field and point to the
  * knowledge centre; their explanations with sources are delivered by the server (lib/help/registry.ts) after release.
+ * Likewise no legal definition (Fable N7): Patientenverfügung, Vorsorgevollmacht and Betreuungsverfügung only name
+ * the field until a legally reviewed explanation is released.
  *
  * Short help next to fields that need explaining. Like the module texts, only neutral wording is
  * shown: what a term names, why the family may need it, what to enter, an example and whom to ask.
@@ -83,21 +85,21 @@ export const HELP_TOPICS = {
   },
   patientenverfuegung: {
     title: "Patientenverfügung",
-    meaning: "Ein eigenes Dokument, in dem du festlegst, welche ärztlichen Behandlungen du wünschst oder ablehnst, wenn du selbst nicht mehr entscheiden kannst.",
+    meaning: "Hier geht es um deine Patientenverfügung: ob es sie gibt und wo sie liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Ärzte und Familie müssen wissen, ob es eine Patientenverfügung gibt und wo sie liegt.",
     enter: "Hier nur, ob es sie gibt und wo das Original liegt, und deine Wünsche in eigenen Worten. Wasiyya erstellt keine Patientenverfügung.",
     ask: `Zur medizinischen Seite berät dein Arzt. ${ASK_LAWYER} ${ASK_IMAM}`,
   },
   vorsorgevollmacht: {
     title: "Vorsorgevollmacht",
-    meaning: "Ein eigenes Dokument, mit dem du eine Person bevollmächtigst, für dich zu handeln, wenn du es selbst nicht kannst.",
+    meaning: "Hier geht es um deine Vorsorgevollmacht: wen du vorgesehen hast und wo das Dokument liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Deine Familie muss wissen, wen du vorgesehen hast und wo das Dokument liegt.",
     enter: "Wen du vorgesehen hast und wo das Original liegt. Der Eintrag hier ist keine Vollmacht.",
     ask: ASK_LAWYER,
   },
   betreuungsverfuegung: {
     title: "Betreuungsverfügung",
-    meaning: "Ein eigenes Dokument mit deinen Wünschen, wer für dich als rechtlicher Betreuer bestellt werden soll und wer nicht.",
+    meaning: "Hier geht es um deine Betreuungsverfügung: welche Wünsche du festgehalten hast und wo das Dokument liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Deine Familie kann deine Wünsche dann weitergeben.",
     enter: "Wen du dir wünschst, wen nicht, und wo das Dokument liegt.",
     ask: ASK_LAWYER,
