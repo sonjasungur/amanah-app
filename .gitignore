@@ -100,3 +100,6 @@ id_ecdsa
 security-scan-report*
 secret-scan-report*
 
+
+# Python bytecode (scripts/knowledge)
+__pycache__/
