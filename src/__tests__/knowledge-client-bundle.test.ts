@@ -32,6 +32,10 @@ const FORBIDDEN = [
   "lib/vorsorge/digital-letter-templates.ts",
   "lib/burial/checklisten-bestattung.json",
   "lib/digital-letters/schreibvorlagen-digital.json",
+  // Fast Track Strang C: the research files behind the help texts and the server-side context links.
+  "lib/help/content/",
+  "lib/knowledge/context-links.ts",
+  "modules/islamic-knowledge/legacy-overview.ts",
 ];
 
 const walk = (dir: string): string[] =>

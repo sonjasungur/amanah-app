@@ -20,7 +20,7 @@ describe("P2.7 knowledge centre: preview only, nothing published", () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(isKnowledgePreviewEnabled()).toBe(false);
     vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
-    // Fable N23: in production the switch has no effect; staging (also NODE_ENV=production) may use it.
+    // Fable Strang C M4: never in production at runtime; on staging (production build) only with the switch.
     expect(isKnowledgePreviewEnabled()).toBe(false);
     vi.stubEnv("AMANAH_DEPLOYMENT_ENV", "staging");
     expect(isKnowledgePreviewEnabled()).toBe(true);
@@ -52,7 +52,8 @@ describe("P2.7 knowledge centre: preview only, nothing published", () => {
     expect(pages.length).toBe(5);
     for (const f of pages) {
       const src = readFileSync(f, "utf8");
-      expect(src, f).toContain("if (!isKnowledgePreviewEnabled()) notFound();");
+      // Owner decision 01.12.2026: outside the preview only once an article is editorially released (isCentreOpen).
+      expect(src, f).toContain("if (!preview && !isCentreOpen(preview)) notFound();");
       expect(src, f).toContain('export const dynamic = "force-dynamic"');
       expect(src, f).toContain("index: false");
       expect(src, f).not.toMatch(/^["']use client["']/m);

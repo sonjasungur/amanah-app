@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, Feather, Landmark, Scale, ScrollText, Users } from "lucide-react";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { ENTRY_ARTICLE } from "@/modules/islamic-knowledge/full-articles";
-import { RUBRICS, articlesInRubric, getCentreArticle } from "@/modules/islamic-knowledge/full-articles/rubrics";
-import { ArticleBody, MixedText, OpenQuestions, SourceList } from "@/components/knowledge/zentrum/article-view";
+import { isCentreOpen, visibleCentreArticles, visibleEntryArticle } from "@/modules/islamic-knowledge/full-articles/access";
+import { RUBRICS, articlesInRubric } from "@/modules/islamic-knowledge/full-articles/rubrics";
+import { ArticleBody, MixedText, SourceList } from "@/components/knowledge/zentrum/article-view";
 import { PreviewNote } from "@/components/knowledge/zentrum/preview-note";
 import { CentreSearchForm } from "@/components/knowledge/zentrum/centre-ui";
 
@@ -14,7 +14,7 @@ import { CentreSearchForm } from "@/components/knowledge/zentrum/centre-ui";
  * questions and the family examples further down. Only existing texts. 404 unless the preview switch is on.
  */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Wissenszentrum (Vorschau) — Wasiyya", robots: { index: false, follow: false } };
+export const metadata = { title: "Wissenszentrum — Wasiyya", robots: { index: false, follow: false } };
 
 /** The three main topics the owner named, each leading straight to its key article. */
 const MAIN_TOPICS = [
@@ -56,8 +56,11 @@ function SectionTitle({ id, eyebrow, title, text }: { id: string; eyebrow: strin
 }
 
 export default function KnowledgeCentrePage() {
-  if (!isKnowledgePreviewEnabled()) notFound();
-  const entry = ENTRY_ARTICLE;
+  const preview = isKnowledgePreviewEnabled();
+  if (!preview && !isCentreOpen(preview)) notFound();
+  const entry = visibleEntryArticle(preview);
+  const visibleArticles = visibleCentreArticles(preview);
+  const visibleIds = new Set(visibleArticles.map((a) => a.id));
   // The existing short answer of the entry article: its first paragraph opens the page, the rest stays in the full answer.
   const answer = entry?.sections.find((s) => s.key === "einleitung")?.paragraphs[0]?.text ?? "";
   // Phones show the first two sentences at once and the rest on request, so the first topic stays in view.
@@ -66,7 +69,7 @@ export default function KnowledgeCentrePage() {
   const answerRest = cut.slice(2).join(" ");
   return (
     <div className="wz min-h-screen" data-testid="knowledge-centre">
-      <PreviewNote />
+      {preview && <PreviewNote />}
 
       {/* Opening: question, short answer and the three main topics together */}
       <section className="wz-hero border-b border-[var(--wz-line)]" aria-labelledby="frage">
@@ -142,7 +145,7 @@ export default function KnowledgeCentrePage() {
                   <span className="min-w-0">
                     <span className="block font-semibold text-[1.0625rem] text-[var(--wz-green)]">{r.title}</span>
                     <span className="block mt-1 text-[0.9375rem] leading-snug text-[var(--wz-muted)]">{r.description}</span>
-                    <span className="block mt-2 text-sm font-semibold text-[var(--wz-gold-text)]">{articlesInRubric(r.nr).length} Beiträge</span>
+                    <span className="block mt-2 text-sm font-semibold text-[var(--wz-gold-text)]">{articlesInRubric(r.nr).filter((a) => visibleIds.has(a.id)).length} Beiträge</span>
                   </span>
                 </Link>
               );
@@ -184,7 +187,7 @@ export default function KnowledgeCentrePage() {
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {t.articleIds.slice(0, 2).map((id) => {
-                        const a = getCentreArticle(id);
+                        const a = visibleArticles.find((x) => x.id === id);
                         return a ? (
                           <Link key={id} href={`/wissen/zentrum/artikel/${id}`} className="wz-text-link">
                             {a.readerQuestion ?? a.title}
@@ -215,7 +218,6 @@ export default function KnowledgeCentrePage() {
               <div className="mt-6 space-y-10 rounded-xl bg-white p-4 sm:p-6">
                 <ArticleBody article={entry} />
                 <SourceList article={entry} />
-                <OpenQuestions article={entry} />
               </div>
             </details>
           </section>

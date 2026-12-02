@@ -8,7 +8,7 @@ import {
   SOURCE_LEVEL_LABELS,
   allSources,
   fullArticleIssues,
-  getFullArticle,
+  getStoredFullArticle,
   manualChecks,
   paragraphReview,
   requiredFullArticleReviews,
@@ -163,7 +163,7 @@ function SourceList({ a }: { a: FullArticle }) {
 export default async function FullArticleReviewPage({ params }: { params: Promise<{ id: string }> }) {
   if (!isEditorialPreviewEnabled()) notFound();
   const { id } = await params;
-  const a = getFullArticle(id);
+  const a = getStoredFullArticle(id);
   if (!a) notFound();
   const area = getKnowledgeArea(a.area);
   const issues = fullArticleIssues(a);

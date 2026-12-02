@@ -1,4 +1,5 @@
 import type { KnowledgeArticle } from "@/lib/types";
+import { isWithheldLegacy } from "./withheld-legacy";
 
 function topic(
   id: string,
@@ -324,5 +325,6 @@ export function getWissenTopicBySlug(slug: string): KnowledgeArticle | undefined
 }
 
 export function getPublicWissenTopics(): KnowledgeArticle[] {
-  return wissenTopics.filter((topic) => topic.reviewStatus === "reviewed");
+  // Owner decision 01.12.2026: withheld by the source check until re-checked (lib/knowledge/withheld-legacy.ts).
+  return wissenTopics.filter((topic) => topic.reviewStatus === "reviewed" && !isWithheldLegacy(topic.id));
 }

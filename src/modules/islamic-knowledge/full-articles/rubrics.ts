@@ -42,6 +42,7 @@ export function getCentreArticle(id: string): FullArticle | undefined {
 }
 
 /** Fatwa answers (rubric 6) that name this article, so articles link straight to the relevant fatwas. */
-export function relatedFatwaAnswers(id: string): { question: string; articleId: string; refs: string[] }[] {
-  return FULL_ARTICLES.flatMap((a) => (a.faq ?? []).filter((f) => f.relatedArticleIds.includes(id) && a.id !== id).map((f) => ({ question: f.question, articleId: a.id, refs: f.refs })));
+export function relatedFatwaAnswers(id: string, articles: readonly FullArticle[] = FULL_ARTICLES): { question: string; articleId: string; refs: string[] }[] {
+  // Fable H2: the caller passes the articles the reader may see (visibleCentreArticles), so no cross path opens more.
+  return articles.flatMap((a) => (a.faq ?? []).filter((f) => f.relatedArticleIds.includes(id) && a.id !== id).map((f) => ({ question: f.question, articleId: a.id, refs: f.refs })));
 }

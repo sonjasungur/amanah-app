@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { isEditorialPreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { KNOWLEDGE_AREAS } from "@/modules/islamic-knowledge";
 import {
-  FULL_ARTICLES,
+  FULL_ARTICLES_STORED,
   OPEN_EDITORIAL_TASKS,
   SOURCE_LEVEL_LABELS,
   VERIFICATION,
@@ -32,7 +32,7 @@ export default async function FullArticleDraftsPage() {
       </p>
       <h1 className="text-2xl font-bold text-primary mb-2">Prüfbereich: Wissensartikel A–F</h1>
       <p className="text-sm text-muted mb-3">
-        {FULL_ARTICLES.length} Artikel. Qur’an wörtlich nach Bubenheim &amp; Elyas (QuranEnc), Tafsir Ibn Kaṯīr als eigene
+        {FULL_ARTICLES_STORED.length} Artikel. Qur’an wörtlich nach Bubenheim &amp; Elyas (QuranEnc), Tafsir Ibn Kaṯīr als eigene
         Zusammenfassung des arabischen Textes, Hadithe nur aus Sahih al-Bukhari und Sahih Muslim. Jeder Absatz ist einer Kategorie
         zugeordnet; jede Quelle hat ihren Prüfstand. „Inhalt und Kontext geprüft“ heißt: redaktionell durch Claude, keine
         fachliche Freigabe.
@@ -45,7 +45,7 @@ export default async function FullArticleDraftsPage() {
       )}
       <div className="mb-8 flex flex-wrap items-start gap-3" data-testid="owner-review-tools">
         <OwnerReviewExport />
-        <OwnerReviewImport knownKeys={FULL_ARTICLES.flatMap((a) => allSources(a).map((s) => `${a.id}#${s.ref}`))} />
+        <OwnerReviewImport knownKeys={FULL_ARTICLES_STORED.flatMap((a) => allSources(a).map((s) => `${a.id}#${s.ref}`))} />
         <p className="basis-full text-xs text-muted">
           Ihr Prüfstand liegt nur in diesem Browser. Bitte nach jeder Sitzung exportieren; „Prüfung aus Datei laden“ führt eine
           Exportdatei wieder zusammen, ohne etwas zu löschen.
@@ -64,7 +64,7 @@ export default async function FullArticleDraftsPage() {
         </section>
       )}
       {KNOWLEDGE_AREAS.map((area) => {
-        const list = FULL_ARTICLES.filter((a) => a.area === area.id);
+        const list = FULL_ARTICLES_STORED.filter((a) => a.area === area.id);
         if (!list.length) return null;
         return (
           <section key={area.id} className="mb-8">

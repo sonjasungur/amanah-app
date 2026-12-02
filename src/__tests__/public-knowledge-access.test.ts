@@ -49,7 +49,9 @@ describe("reviewed only with a documented review", () => {
     expect(isProductionSafe(entry)).toBe(false);
     expect(isProductionSafe({ ...entry, reviewedStatus: "reviewed" })).toBe(false);
     expect(isProductionSafe({ ...entry, reviewedStatus: "reviewed", reviewEvidence: { reviewer: "", reviewedAt: "2026-01-01", document: "x" } })).toBe(false);
-    expect(isProductionSafe({ ...entry, reviewedStatus: "reviewed", reviewEvidence: { reviewer: "Prüfer", reviewedAt: "2026-01-01", document: "Protokoll" } })).toBe(true);
+    // kb-ghusl-kafan itself is withheld by the source check (never safe); the rule is shown on a copy with another id.
+    expect(isProductionSafe({ ...entry, reviewedStatus: "reviewed", reviewEvidence: { reviewer: "Prüfer", reviewedAt: "2026-01-01", document: "Protokoll" } })).toBe(false);
+    expect(isProductionSafe({ ...entry, id: "kb-test", reviewedStatus: "reviewed", reviewEvidence: { reviewer: "Prüfer", reviewedAt: "2026-01-01", document: "Protokoll" } })).toBe(true);
   });
 
   it("nothing public yet: no article, topic or link", async () => {

@@ -121,6 +121,51 @@ if (mode === "public-release") {
   else fail(`Erbrecht-Register: ${(res.stderr || res.stdout).trim()}`);
 }
 
+{
+  // Fable Strang C M1: the same content check as in deploy-preflight.sh.
+  const { spawnSync } = await import("node:child_process");
+  const res = spawnSync("node", [join(root, "scripts/validate-islamic-release.mjs")], { encoding: "utf8" });
+  if (res.status === 0) ok("Islamische Inhaltsfreigabe: Inhaltsprüfung ohne Befund");
+  else fail(`Islamische Inhaltsfreigabe: ${(res.stderr || res.stdout).trim()}`);
+}
+
+// Owner decision 01.12.2026: editorial release of Islamic content after the internal source checks (Opus, Fable).
+// Agents prepare src/lib/release/islamische-inhalte.json with aktiv=false; any active entry needs both reports and
+// the owner's documented entry "religion-redaktionell" in docs/release/freigaben.json. Checked in every mode.
+{
+  const { inhalte, fachgebiete = {} } = JSON.parse(read("src/lib/release/islamische-inhalte.json"));
+  const active = inhalte.filter((r) => r.aktiv === true);
+  // Fable 8-H2: subject-area release. Each area switched on in the list needs the owner's documented entry, and each
+  // active entry needs every area it touches switched on (medicine and law are never covered by the religious release).
+  const AREA_ENTRY = { religion: "religion-redaktionell", medizin: "medizin", recht: "recht" };
+  const { freigaben: allFreigaben } = JSON.parse(read("docs/release/freigaben.json"));
+  const documented = (id) => {
+    const f = allFreigaben.find((x) => x.id === id);
+    return f?.status === "freigegeben" && f.pruefer?.trim() && f.datum?.trim() && f.dokument?.trim();
+  };
+  for (const [area, on] of Object.entries(fachgebiete)) {
+    if (on === true && !documented(AREA_ENTRY[area])) fail(`Fachgebiet ${area} in islamische-inhalte.json freigegeben, aber Eintrag ${AREA_ENTRY[area]} in docs/release/freigaben.json fehlt`);
+  }
+  for (const r of active) {
+    for (const area of r.fachgebiete?.length ? r.fachgebiete : ["religion"]) {
+      if (fachgebiete[area] !== true) fail(`${r.art} ${r.id}: Fachgebiet ${area} nicht freigegeben`);
+    }
+  }
+  for (const r of active) {
+    if (r.pruefung !== "redaktionell_quellengeprueft" || !r.opusBericht?.trim() || !r.fableBericht?.trim() || !r.datum?.trim() || !r.hash?.trim()) {
+      fail(`Islamische Inhaltsfreigabe unvollständig: ${r.art} ${r.id} (Prüfung, Opus-/Fable-Bericht, Datum, Inhalts-Hash)`);
+    }
+  }
+  if (active.length) {
+    const { freigaben } = JSON.parse(read("docs/release/freigaben.json"));
+    const owner = freigaben.find((f) => f.id === "religion-redaktionell");
+    if (owner?.status === "freigegeben" && owner.pruefer?.trim() && owner.datum?.trim() && owner.dokument?.trim()) ok(`Islamische Inhalte: ${active.length} redaktionell freigegeben (Owner-Eintrag religion-redaktionell)`);
+    else fail("Islamische Inhalte aktiv freigegeben, aber Owner-Eintrag religion-redaktionell in docs/release/freigaben.json fehlt");
+  } else {
+    ok("Islamische Inhalte: keine aktive redaktionelle Freigabe");
+  }
+}
+
 if (mode === "public-pilot" || mode === "public-release") {
   requireEnv("NEXT_PUBLIC_SITE_URL");
   if (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.startsWith("https://")) {

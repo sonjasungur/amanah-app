@@ -32,7 +32,8 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
     for (const extra of ["p26-c-faq", "p26-e-bestattungsrecht", "p25-a-wasiyya", "p25-e-testament-form-international"]) expect(ids).toContain(extra);
     for (const a of FULL_ARTICLES) {
       expect(a.status, a.id).toBe("DRAFT");
-      expect([2, 3], a.id).toContain(a.version);
+      // Fast Track 01.12.2026: articles corrected after the R3 list carry one version more.
+      expect(a.version, a.id).toBeGreaterThanOrEqual(2);
       expect(a.reviews, a.id).toEqual([]);
       expect(fullArticleReviewsComplete(a), a.id).toBe(false);
       expect(isFullArticlePublishable(a), a.id).toBe(false);
@@ -68,13 +69,19 @@ describe("P2.6 knowledge articles: nothing can be published", () => {
         "src/app/wissen/redaktion/page.tsx",
         "src/components/knowledge/zentrum/centre-ui.tsx",
         "src/modules/islamic-knowledge/legacy-overview.ts",
+        // Fast Track Strang C: field help article links and the context links from the forms (both server only).
+        "src/lib/help/registry.ts",
+        "src/lib/knowledge/context-links.ts",
+        // Fable Strang C H3: subject areas derived from the delivered content (types only, server only).
+        "src/lib/release/derive-areas.ts",
       ].sort(),
     );
     for (const f of importers) {
       const src = readFileSync(f, "utf8");
       expect(src, f).not.toMatch(/^["']use client["']/m);
       if (f.startsWith("src/app/")) {
-        expect(src, f).toMatch(/if \(!(isInternalToolsEnabled|isKnowledgePreviewEnabled|isEditorialPreviewEnabled)\(\)\) notFound\(\);/);
+        // Owner decision 01.12.2026: the centre pages may also open for editorially released articles (isCentreOpen).
+        expect(src, f).toMatch(/if \(!(isInternalToolsEnabled|isKnowledgePreviewEnabled|isEditorialPreviewEnabled)\(\)\) notFound\(\);|if \(!preview && !isCentreOpen\(preview\)\) notFound\(\);/);
         expect(src, f).toContain("index: false");
       }
     }

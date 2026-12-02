@@ -62,7 +62,8 @@ const KIND: Record<ParagraphKind, { label: string; tone: string }> = {
   fiqh: { label: "Gelehrtenmeinungen – Zusammenfassung", tone: "border-[var(--wz-gold)]/60" },
   fatwa: { label: "Fatwa – Zusammenfassung", tone: "border-[var(--wz-gold)]/80" },
   recht: { label: "Deutsches Recht – nicht juristisch geprüft", tone: "border-[#5b7bb0]/60" },
-  beispiel: { label: "Beispiel der Redaktion", tone: "border-[var(--wz-line)]" },
+  // Fable N8: worked cases are visible in the staging preview only, marked as never publishable.
+  beispiel: { label: "Beispiel der Redaktion – gesperrt, nicht veröffentlichbar", tone: "border-[var(--wz-line)]" },
 };
 
 function BlockLabel({ children }: { children: ReactNode }) {
@@ -128,16 +129,30 @@ export function QuranCard({ q }: { q: QuranSource }) {
   );
 }
 
+/**
+ * Owner source strategy (Fast Track 01.12.2026): Buḫārī and Muslim count as ṣaḥīḥ; Abū Dāwūd only with its grading
+ * and who graded it; at-Tirmiḏī only as a supplementary source, marked as such.
+ */
 function grading(h: HadithSource): string {
   if (h.collection === "bukhari" || h.collection === "muslim") return `überliefert in ${HADITH_COLLECTION_LABELS[h.collection]} (ṣaḥīḥ)`;
-  return (h.grading ?? []).map((g) => `${g.by}: ${g.grade}`).join(" · ");
+  // K-Q1 (H2): scholar, and where known the work and place of the grading.
+  const grades = (h.grading ?? []).map((g) => `${g.by}${g.work ? ` (${g.work}${g.locator ? `, ${g.locator}` : ""})` : ""}: ${g.grade}`).join(" · ");
+  return grades ? `${grades} (Angaben laut Hadith-Spiegel, nicht gegen eine Druckausgabe geprüft)` : "keine Echtheitsbewertung erfasst";
 }
+
+/** Collections outside the source strategy may only be cited as supplementary. */
+export const SUPPLEMENTARY_COLLECTIONS: readonly string[] = ["tirmidhi"];
 
 export function HadithCard({ h }: { h: HadithSource }) {
   return (
     <div className="wz-card rounded-2xl p-5 sm:p-6 space-y-3" data-testid="hadith-card">
       <p className="text-sm font-semibold text-[var(--wz-ink)]" data-testid="hadith-reference">
         Hadith · {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number}
+        {SUPPLEMENTARY_COLLECTIONS.includes(h.collection) && (
+          <span className="ml-2 rounded-full bg-[var(--wz-gold-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--wz-gold-text)]" data-testid="hadith-supplementary">
+            ergänzend, außerhalb der Quellenstrategie
+          </span>
+        )}
       </p>
       {h.arabicExcerpt && (
         <div>
@@ -156,7 +171,9 @@ export function HadithCard({ h }: { h: HadithSource }) {
         <p>{withoutMarker(h.summary)}</p>
       </div>
       <p className="text-sm text-[var(--wz-muted)] border-t border-[var(--wz-line)] pt-3" data-testid="hadith-meta">
-        {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number} · Erzähler: {h.narrator} · Einstufung: {grading(h)} ·{" "}
+        {HADITH_COLLECTION_LABELS[h.collection]} Nr. {h.number}
+        {h.numbering ? ` (${h.numbering})` : ""}
+        {h.locator ? ` · ${h.locator}` : ""} · Erzähler: {h.narrator} · Einstufung: {grading(h)} ·{" "}
         <a href={h.sunnahComUrl} className="wz-text-link" rel="noreferrer">
           sunnah.com
         </a>
@@ -171,7 +188,8 @@ export function TafsirCard({ t }: { t: TafsirSource }) {
       <BlockLabel>Tafsīr Ibn Kaṯīr – Zusammenfassung der Redaktion, kein Zitat</BlockLabel>
       <p>{withoutMarker(t.summary)}</p>
       <p className="text-sm text-[var(--wz-muted)] border-t border-[var(--wz-line)] pt-3">
-        Fundstelle: {t.locator}
+        {/* Source check v3 (M13): a printed page marks where the commentary on the verse starts, not the quoted sentence. */}
+        Fundstelle: {t.locator.replace(/(Bd\.\s*\d+,\s*S\.\s*\d+)/, "Abschnitt ab $1")}
         {t.germanEdition && (
           <>
             {" "}· Deutsche Ausgabe: {t.germanEdition.title}, Band {t.germanEdition.volume}, S. {t.germanEdition.pages} ({t.germanEdition.check})
@@ -190,6 +208,10 @@ export function FatwaCard({ f }: { f: FatwaSource }) {
   return (
     <div className="wz-card rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 !border-l-[var(--wz-gold)]" data-testid="fatwa-card">
       <BlockLabel>{f.type === "fatwa" ? "Fatwa" : "Gelehrtenaussage"}: {f.author}</BlockLabel>
+      {/* K-Q3 (owner 01.12.2026): a view is only ever reported as explicitly attributed, never as consensus. */}
+      <p className="text-sm font-semibold text-[var(--wz-ink)]" data-testid="fatwa-attribution">
+        {f.attribution ?? `Auffassung von ${f.author}`}
+      </p>
       <p>
         <span className="font-semibold">Ursprüngliche Frage: </span>
         {f.question}
@@ -415,12 +437,13 @@ export function SourceList({ article }: { article: FullArticle }) {
   );
 }
 
+/** Editorial open questions: only on the internal review pages (source check v3: never delivered to readers). */
 export function OpenQuestions({ article }: { article: FullArticle }) {
   if (!article.openQuestions.length) return null;
   const FOR = { gelehrte: "Gelehrte", jurist: "Juristen", redaktion: "Redaktion" } as const;
   return (
     <details className="wz-card rounded-2xl p-4 sm:p-5 text-[0.975rem]" data-testid="open-questions">
-      <summary className="font-semibold cursor-pointer text-[var(--wz-green)]">Noch offen: {article.openQuestions.length} Punkte zur fachlichen Prüfung</summary>
+      <summary className="font-semibold cursor-pointer text-[var(--wz-green)]">Offene Punkte der Redaktion: {article.openQuestions.length}</summary>
       <ul className="mt-2 list-disc pl-5 space-y-1">
         {article.openQuestions.map((q, i) => (
           <li key={i}>

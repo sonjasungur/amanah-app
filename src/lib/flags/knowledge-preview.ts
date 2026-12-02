@@ -7,9 +7,32 @@ import { getDeploymentEnv } from "@/lib/deployment-env";
  * Staging passes it through (default off) and may switch it on only behind its password, by owner decision.
  * Publishing needs an explicit owner decision and its own change.
  */
+/**
+ * Fable Nachprüfung R3: production markers beside the deployment flag. A production build (NODE_ENV=production) counts
+ * as production when its database or its public address is not a staging one, even if AMANAH_DEPLOYMENT_ENV says
+ * "staging" (staging uses the database amanah_staging and a staging.* / localhost address).
+ */
+export function hasProductionMarkers(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (env.NODE_ENV !== "production") return false;
+  const db = env.DATABASE_URL?.trim();
+  if (db && !/staging/i.test(db)) return true;
+  for (const url of [env.NEXT_PUBLIC_SITE_URL, env.NEXT_PUBLIC_APP_URL]) {
+    const u = url?.trim();
+    if (!u) continue;
+    let host = "";
+    try {
+      host = new URL(u).hostname;
+    } catch {
+      return true;
+    }
+    if (!/staging|localhost|127\.0\.0\.1/i.test(host)) return true;
+  }
+  return false;
+}
+
 export function isKnowledgePreviewEnabled(): boolean {
-  // Fable N23: in production the preview is off in the program itself, whatever the variable says.
-  if (getDeploymentEnv() === "production") return false;
+  // Fable Strang C M4/R3: never in production, whatever the variable says (checked at runtime, not only at deploy).
+  if (getDeploymentEnv() === "production" || hasProductionMarkers()) return false;
   return process.env.NODE_ENV === "development" || process.env.AMANAH_KNOWLEDGE_PREVIEW === "true";
 }
 
@@ -22,5 +45,6 @@ export function isKnowledgePreviewEnabled(): boolean {
  * tools switch is refused by the deploy check.
  */
 export function isEditorialPreviewEnabled(): boolean {
+  if (getDeploymentEnv() === "production" || hasProductionMarkers()) return false;
   return isKnowledgePreviewEnabled() || process.env.AMANAH_INTERNAL_TOOLS === "true";
 }

@@ -1,3 +1,4 @@
+import { isWithheldLegacy } from "./withheld-legacy";
 import type { KnowledgeEntry, KnowledgeSafetyLevel } from "./types";
 
 const LEGAL_INDIVIDUAL = [
@@ -54,6 +55,8 @@ export function hasReviewEvidence(entry: KnowledgeEntry): boolean {
 
 /** May be delivered publicly: documented review, or organisational help without religious or legal statements. */
 export function isProductionSafe(entry: KnowledgeEntry): boolean {
+  // Fable Strang C N1: entries the source check withheld (lib/knowledge/withheld-legacy.ts) never count as safe.
+  if (isWithheldLegacy(entry.id)) return false;
   return hasReviewEvidence(entry) || entry.reviewedStatus === "orientation";
 }
 

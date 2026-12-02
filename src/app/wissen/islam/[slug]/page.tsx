@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ArticleActions } from "@/components/islamic-knowledge/article-actions";
 import { ArticlePrintSource } from "@/components/islamic-knowledge/article-print-source";
@@ -18,6 +18,8 @@ import {
   articleJsonLd,
 } from "@/modules/islamic-knowledge";
 import { getSiteUrl } from "@/lib/seo/site-url";
+import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
+import { visibleSuccessorForLegacy } from "@/modules/islamic-knowledge/legacy-overview";
 
 export function generateStaticParams() {
   return getPublishedArticles().map((a) => ({ slug: a.slug }));
@@ -40,7 +42,16 @@ const REVIEW_KIND_LABELS = { source: "Quellenprüfung", scholar: "Fachliche Prü
 export default async function IslamicKnowledgeArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = getPublishedArticleBySlug(slug);
-  if (!article) notFound();
+  if (!article) {
+    // AP22 EA-05.7: an old topic that a knowledge-centre article took over leads there, but only where the preview
+    // switch is on (staging behind its password, local development). No slug is prerendered (none is published), so
+    // the switch is read when the server first renders the slug, never at build time. connection() must not be used
+    // here: in this statically generated route it fails with DYNAMIC_SERVER_USAGE (Playwright 01.12.2026).
+    // Fable M5: also after the successor's editorial release, not only in the preview.
+    const successor = visibleSuccessorForLegacy(slug, isKnowledgePreviewEnabled());
+    if (successor) redirect(`/wissen/zentrum/artikel/${successor.id}`);
+    notFound();
+  }
 
   const area = getKnowledgeArea(article.area);
   const related = getRelatedPublished(article);

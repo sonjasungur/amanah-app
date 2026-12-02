@@ -1,6 +1,12 @@
 import { hasCompleteReview, type ModuleTextReview } from "@/lib/content/module-texts";
 
 /**
+ * Fable check 01.12.2026 (1-M2): this file is part of the client bundle, so it carries no religious explanation of a
+ * term. Religious terms (Ghusl, Kafan, Janazah-Gebet, Waṣiyya, Sadaqa Jariya) only name the field and point to the
+ * knowledge centre; their explanations with sources are delivered by the server (lib/help/registry.ts) after release.
+ * Likewise no legal definition (Fable N7): Patientenverfügung, Vorsorgevollmacht and Betreuungsverfügung only name
+ * the field until a legally reviewed explanation is released.
+ *
  * Short help next to fields that need explaining. Like the module texts, only neutral wording is
  * shown: what a term names, why the family may need it, what to enter, an example and whom to ask.
  * Religious rulings and legal effects are not stated here. Their draft texts wait for review in
@@ -27,7 +33,7 @@ const ASK_LAWYER = "Ob und wie etwas rechtlich wirkt, klärt ein Anwalt oder Not
 export const HELP_TOPICS = {
   ghusl: {
     title: "Ghusl",
-    meaning: "Ghusl ist die rituelle Waschung eines verstorbenen Menschen vor der Bestattung.",
+    meaning: "Hier geht es um deine Wünsche zur Waschung (Ghusl). Die Erklärung des Begriffs mit Quellen steht im Wissenszentrum, sobald sie nach der redaktionellen Quellenprüfung freigegeben ist.",
     why: "Deine Familie und der Bestatter wissen dann, wen sie ansprechen sollen und was dir wichtig ist.",
     enter: "Wer die Waschung übernehmen soll oder welche Gemeinde bzw. welches Team du dir wünschst.",
     example: "„Die Frauen der Gemeinde X; meine Schwester soll dabei sein.“",
@@ -35,7 +41,7 @@ export const HELP_TOPICS = {
   },
   kafan: {
     title: "Kafan",
-    meaning: "Kafan ist das Leichentuch, in das ein verstorbener Mensch eingehüllt wird.",
+    meaning: "Hier geht es um deine Wünsche zum Leichentuch (Kafan). Die Erklärung des Begriffs mit Quellen steht im Wissenszentrum, sobald sie nach der redaktionellen Quellenprüfung freigegeben ist.",
     why: "Wenn du Wünsche dazu hast, muss sie niemand erraten.",
     enter: "Persönliche Wünsche zum Leichentuch, falls du welche hast. Wenn nicht, lass das Feld leer.",
     ask: ASK_IMAM,
@@ -57,7 +63,7 @@ export const HELP_TOPICS = {
   },
   "janazah-gebet": {
     title: "Janazah-Gebet",
-    meaning: "Das Gemeinschaftsgebet für einen verstorbenen Menschen vor der Beisetzung.",
+    meaning: "Hier geht es um deine Wünsche zum Janazah-Gebet. Die Erklärung des Begriffs mit Quellen steht im Wissenszentrum, sobald sie nach der redaktionellen Quellenprüfung freigegeben ist.",
     why: "Die Familie weiß dann, in welcher Moschee oder durch wen das Gebet stattfinden soll.",
     enter: "Wünsche zu Ort, Moschee oder Imam.",
     ask: ASK_IMAM,
@@ -79,21 +85,21 @@ export const HELP_TOPICS = {
   },
   patientenverfuegung: {
     title: "Patientenverfügung",
-    meaning: "Ein eigenes Dokument, in dem du festlegst, welche ärztlichen Behandlungen du wünschst oder ablehnst, wenn du selbst nicht mehr entscheiden kannst.",
+    meaning: "Hier geht es um deine Patientenverfügung: ob es sie gibt und wo sie liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Ärzte und Familie müssen wissen, ob es eine Patientenverfügung gibt und wo sie liegt.",
     enter: "Hier nur, ob es sie gibt und wo das Original liegt, und deine Wünsche in eigenen Worten. Wasiyya erstellt keine Patientenverfügung.",
     ask: `Zur medizinischen Seite berät dein Arzt. ${ASK_LAWYER} ${ASK_IMAM}`,
   },
   vorsorgevollmacht: {
     title: "Vorsorgevollmacht",
-    meaning: "Ein eigenes Dokument, mit dem du eine Person bevollmächtigst, für dich zu handeln, wenn du es selbst nicht kannst.",
+    meaning: "Hier geht es um deine Vorsorgevollmacht: wen du vorgesehen hast und wo das Dokument liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Deine Familie muss wissen, wen du vorgesehen hast und wo das Dokument liegt.",
     enter: "Wen du vorgesehen hast und wo das Original liegt. Der Eintrag hier ist keine Vollmacht.",
     ask: ASK_LAWYER,
   },
   betreuungsverfuegung: {
     title: "Betreuungsverfügung",
-    meaning: "Ein eigenes Dokument mit deinen Wünschen, wer für dich als rechtlicher Betreuer bestellt werden soll und wer nicht.",
+    meaning: "Hier geht es um deine Betreuungsverfügung: welche Wünsche du festgehalten hast und wo das Dokument liegt. Eine rechtlich geprüfte Erklärung erscheint hier, sobald sie freigegeben ist.",
     why: "Deine Familie kann deine Wünsche dann weitergeben.",
     enter: "Wen du dir wünschst, wen nicht, und wo das Dokument liegt.",
     ask: ASK_LAWYER,
@@ -107,14 +113,14 @@ export const HELP_TOPICS = {
   },
   wasiyya: {
     title: "Waṣiyya",
-    meaning: "Waṣiyya bezeichnet das islamische Vermächtnis bzw. die letztwillige Verfügung.",
+    meaning: "Hier geht es um deine Notizen zur Waṣiyya. Die Erklärung des Begriffs mit Quellen steht im Wissenszentrum, sobald sie nach der redaktionellen Quellenprüfung freigegeben ist.",
     why: "Wenn du Notizen dazu hast, kannst du sie im Gespräch mit Fachleuten verwenden.",
     enter: "Deine Gedanken und Fragen. Eine Notiz hier ist kein Testament.",
     ask: `${ASK_IMAM} ${ASK_LAWYER}`,
   },
   "sadaqa-jariya": {
     title: "Sadaqa Jariya",
-    meaning: "Sadaqa Jariya bezeichnet eine fortlaufende Wohltätigkeit, zum Beispiel eine Spende für einen Brunnen oder eine Schule.",
+    meaning: "Hier geht es um Projekte, die nach deinem Tod weiter Gutes tun sollen (Sadaqa Jariya). Die Erklärung des Begriffs mit Quellen steht im Wissenszentrum, sobald sie nach der redaktionellen Quellenprüfung freigegeben ist.",
     why: "Deine Familie weiß dann, welche Projekte dir am Herzen liegen.",
     enter: "Projekte, Organisationen oder Ideen, die dir wichtig sind.",
     ask: ASK_IMAM,

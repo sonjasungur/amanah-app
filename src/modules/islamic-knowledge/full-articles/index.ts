@@ -2,6 +2,8 @@ import data from "./p26-articles.json";
 import v3 from "./p27-articles.json";
 import meta from "./p27-meta.json";
 import type { KnowledgeAreaId, ReviewRecord } from "../types";
+import { withoutWithheld } from "./withheld";
+import { isEditoriallyReleased } from "./release";
 
 /**
  * P2.6: the full knowledge articles A–F (26 reworked, 2 new) as editorial drafts, version 2.
@@ -100,6 +102,9 @@ export interface HadithGrading {
   by: string;
   grade: string;
   where: string;
+  /** K-Q1 (owner 01.12.2026, H2): the work in which the scholar graded this narration, and the place in it. */
+  work?: string;
+  locator?: string;
 }
 
 export interface HadithSource {
@@ -109,6 +114,10 @@ export interface HadithSource {
   /** The editors' own German rendering of the quoted Arabic core sentence. */
   germanRendering?: string;
   number: string;
+  /** K-Q1 (H3): the numbering the number follows, e.g. "Zählung sunnah.com / Fuʾād ʿAbd al-Bāqī". */
+  numbering?: string;
+  /** K-Q1 (H3): book/chapter or printed place of the narration. */
+  locator?: string;
   numberingNote?: string;
   narrator: string;
   arabicExcerpt?: string;
@@ -131,21 +140,47 @@ export interface LawSource {
 /** A fatwa or a classical scholar's statement, with its original question or case (P2.7). */
 export interface FatwaSource {
   ref: string;
-  type: "fatwa" | "gelehrter";
+  /**
+   * K-Q4 (owner 01.12.2026): "gelehrter" = a named scholar (Ibn Bāz, Ibn ʿUṯaimīn, Ibn Ǧibrīn, Ibn Taymiyya …) with
+   * work/collection, fatwa number, volume/page or official link; "gremium" = a body such as al-Laǧna ad-Dāʾima.
+   * IslamQA and Islamweb are never evidence on their own.
+   */
+  type: "fatwa" | "gelehrter" | "gremium";
+  /** Fatwa number in the scholar's or body's collection, where there is one. */
+  fatwaNumber?: string;
   author: string;
   work: string;
   edition?: string;
   locator: string;
   url: string;
   date?: string;
+  /**
+   * K-Q3 (owner 01.12.2026, F1–F6): the explicit attribution under which the view is reported, e.g.
+   * "Nach Auffassung der ḥanbalitischen Schule (Ibn Qudāma, al-Muġnī 6/141)". Never a consensus of its own.
+   */
+  attribution?: string;
   question: string;
   arabicExcerpt?: string;
   summary: string;
   status: SourceStatus;
 }
 
-export interface Paragraph {
+/**
+ * Owner decision 01.12.2026 (source check): a statement that is withheld stays in the data but is never delivered.
+ * `withheldUntil` names an open owner question (e.g. "K-Q1"); see RESOLVED_OWNER_QUESTIONS in ./withheld.ts.
+ */
+export interface WithheldMark {
+  withheld?: boolean;
+  withheldUntil?: string | null;
+  withheldReason?: string;
+  /** Exact parts cut from the delivered text. */
+  withheldParts?: { text: string; until: string | null; reason?: string }[];
+}
+
+export interface Paragraph extends WithheldMark {
   kind: ParagraphKind;
+  /** Source check v3: inheritance-calculation area 19a–19e, blocked by paragraph id, never delivered. */
+  blocked19?: boolean;
   text: string;
   /** Sources of this paragraph's own kind (a Qur'an paragraph cites Qur'an, and so on). */
   refs?: string[];
@@ -190,9 +225,11 @@ export interface FullArticle {
   faq?: FaqEntry[];
   /** Entry page: topics with what happens without a regulation and the next step. */
   topics?: EntryTopic[];
+  /** Withheld marks for fields that are not paragraphs: "summary", "differingOpinions", "leadAnswer", "faq.3.answer", "topic.1.nextStep" … */
+  withheldFields?: Record<string, WithheldMark>;
 }
 
-export interface FaqEntry {
+export interface FaqEntry extends WithheldMark {
   topic: string;
   question: string;
   answer: string;
@@ -223,12 +260,28 @@ const META = (meta as unknown as { articles: Record<string, Pick<FullArticle, "r
  * version 3 (p27-articles.json) replace their version 2 entry, new ones are added.
  */
 const rewritten = new Set(V3.articles.map((a) => a.id));
-export const FULL_ARTICLES: readonly FullArticle[] = [
-  ...FILE.articles.filter((a) => !rewritten.has(a.id)).map((a) => ({ ...a, ...(META[a.id] ?? {}) })),
+/**
+ * The articles as stored, withheld statements included. Only the editorial review pages read these, and they mark
+ * what is withheld. Everything else uses FULL_ARTICLES.
+ */
+export const FULL_ARTICLES_STORED: readonly FullArticle[] = [
+  ...FILE.articles
+    .filter((a) => !rewritten.has(a.id))
+    .map((a) => {
+      const meta = (META[a.id] ?? {}) as Partial<FullArticle>;
+      return { ...a, ...meta, withheldFields: { ...(a.withheldFields ?? {}), ...(meta.withheldFields ?? {}) } };
+    }),
   ...V3.articles,
 ];
+export const ENTRY_ARTICLE_STORED: FullArticle | null = V3.einstieg;
+
+/**
+ * Owner decision 01.12.2026: what the source check withheld is never delivered, not even in the preview. These are the
+ * articles with withheld paragraphs, FAQ entries and text parts removed (./withheld.ts).
+ */
+export const FULL_ARTICLES: readonly FullArticle[] = FULL_ARTICLES_STORED.map(withoutWithheld);
 /** The knowledge centre's entry page ("Was passiert, wenn ich in Deutschland nichts geregelt habe?"). */
-export const ENTRY_ARTICLE: FullArticle | null = V3.einstieg;
+export const ENTRY_ARTICLE: FullArticle | null = ENTRY_ARTICLE_STORED && withoutWithheld(ENTRY_ARTICLE_STORED);
 export const V3_GENERATED_AT = V3.generatedAt;
 export const VERIFICATION: VerificationSummary | undefined = FILE.verification;
 
@@ -237,6 +290,10 @@ export const FULL_ARTICLE_DRAFTS = FULL_ARTICLES;
 
 export function getFullArticle(id: string): FullArticle | undefined {
   return FULL_ARTICLES.find((a) => a.id === id);
+}
+/** The stored article with withheld statements and open questions, for the editorial review pages only. */
+export function getStoredFullArticle(id: string): FullArticle | undefined {
+  return FULL_ARTICLES_STORED.find((a) => a.id === id) ?? (ENTRY_ARTICLE_STORED?.id === id ? ENTRY_ARTICLE_STORED : undefined);
 }
 export const getFullArticleDraft = getFullArticle;
 
@@ -262,13 +319,13 @@ export function fullArticleReviewsComplete(a: FullArticle): boolean {
 }
 
 /**
- * Always false: there is no publishing path for these drafts. Complete reviews are a precondition,
- * not a release; publication needs an explicit owner decision and its own change. Automatic and
- * editorial checks never count as a review.
+ * Owner decision 01.12.2026: an article is published once it is editorially released after the internal source
+ * check – an entry in the release list (src/lib/release/islamische-inhalte.json) for exactly this version, with
+ * both reports, set active by the owner – and it is outside the blocked inheritance-calculation area (19a–19e).
+ * Complete reviews alone are no release; automatic and editorial checks never count as a review.
  */
-export function isFullArticlePublishable(article: FullArticle): false {
-  void article;
-  return false;
+export function isFullArticlePublishable(article: FullArticle): boolean {
+  return isEditoriallyReleased(article);
 }
 
 const wordCount = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);

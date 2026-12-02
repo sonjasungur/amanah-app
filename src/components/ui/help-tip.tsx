@@ -39,7 +39,11 @@ export function HelpTip({ topic }: { topic: HelpTopicId }) {
           }}
         >
           <span className="flex items-start justify-between gap-3">
-            <strong className="text-primary-dark">{help.title}</strong>
+            <span>
+              <strong className="text-primary-dark">{help.title}</strong>
+              {/* Fable 1-M3: the "?" is only a neutral fill-in help; explanations with sources are the ⓘ. */}
+              <span className="block text-xs text-muted" data-testid="help-tip-role">Ausfüllhilfe</span>
+            </span>
             <button type="button" aria-label="Erklärung schließen" className="text-muted hover:text-foreground" onClick={() => setOpen(false)}>
               <X size={16} aria-hidden />
             </button>
@@ -50,7 +54,7 @@ export function HelpTip({ topic }: { topic: HelpTopicId }) {
           {help.example && <span className="mt-2 block"><b>Beispiel:</b> {help.example}</span>}
           {reviewed && <span className="mt-2 block">{reviewed}</span>}
           <span className="mt-2 block"><b>Klären mit Fachleuten:</b> {help.ask}</span>
-          <span className="mt-2 block text-xs text-muted">Allgemeine Orientierung, keine Rechts- oder Fatwa-Beratung.</span>
+          <span className="mt-2 block text-xs text-muted">Ausfüllhilfe zum Feld ohne religiöse Erklärung; keine Rechts- oder Fatwa-Beratung.</span>
         </span>
       )}
     </span>

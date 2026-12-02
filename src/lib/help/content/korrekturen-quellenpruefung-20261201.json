@@ -1,0 +1,1689 @@
+{
+  "_meta": {
+    "stand": "2026-12-01",
+    "grundlage": "aussagen.csv / KORREKTURLISTE.md (Opus-Quellenprüfung 01.12.2026)",
+    "teilnamen": "Registry (vorgabe = islamischeVorgabe/islamischeGrundlagen, entscheidung = wasDuEntscheidest)",
+    "quellenWithheld_until_null": "Quelle entfällt laut Korrektur bzw. wird nach Streichung nicht mehr zitiert",
+    "nachtrag": {
+      "stand": "2026-12-01",
+      "grundlage": "KORREKTURLISTE-NACHTRAG-KQ1-KQ3.md und aussagen.csv (Spalten urteil_v2, einstufung_*, korrektur_v2, begruendung_v2), Owner-Entscheidung ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md (Fortschreibung; K-Q4 entschieden)",
+      "regeln": "v2 BELEGT: Zurückstellung entfernt, Wortlaut unverändert. v2 KORRIGIEREN: Zurückstellung entfernt, Text nach korrektur_v2 über replace (old = Originaltext der Recherche-JSON). v2 ZURÜCKSTELLEN: bleibt, until null (Hadithe außerhalb Buḫārī/Muslim ohne ṣaḥīḥ-Fundstelle bzw. Aussagen ohne zugeordnete Quelle; keine hängt an IslamQA/Einzelfatwas/islamweb).",
+      "quellen": "Wieder belegte Handbuch- und IIFA-Quellen werden durch Entfernen aus quellenWithheld wieder angezeigt (Originaleintrag mit Shamela-/iifa-aifi-Link). Nicht im Original enthaltene Fundstellen stehen in quellenAdd. Originaleinträge mit ungültigem href (zwei URLs, „OpenITI …“) sind until null zurückgehalten und mit gleichem bzw. präziserem Text und einem Shamela-Link in quellenAdd neu eingetragen. Gestrichene Hadith-Quellen und nicht mehr zitierte Quellen: until null.",
+      "statusV2": "B = BELEGT, K = KORRIGIEREN, Z = ZURÜCKSTELLEN (nur Opus-ids des Nachtrags)",
+      "keineKQ1KQ3": "Nach dem Nachtrag hängt kein until mehr an K-Q1 oder K-Q3."
+    },
+    "nachtragV3": {
+      "stand": "2026-12-01",
+      "grundlage": "KORREKTURLISTE-NACHTRAG-FABLE1.md und KORREKTURLISTE-NACHTRAG-KQ4.md (Abschnitte hilfetexte-janazah.json, hilfetexte-krankheit.json) sowie aussagen.csv (Spalten urteil_v3, korrektur_v3, begruendung_v3); v3 ersetzt v1/v2 und den KQ1–KQ3-Nachtrag, wo abweichend. Vorläufige Koordinationsentscheidungen: Aussagen des Ständigen Komitees entfernt; Hadithe außerhalb Buḫārī/Muslim entfernt; IslamQA/islamweb nie als Beleg.",
+      "regeln": "v3 KORRIGIEREN: Wortlaut nach korrektur_v3 über replace (old = Originaltext der Recherche-JSON), Zurückstellung aufgehoben, Quelle mit Original-/offiziellem Link in quellenAdd. v3 ENTFERNEN: withheld bzw. withheldParts mit until null; Status „zurueckgestellt“ mit until null bedeutet ab v3 „entfernt, nicht veröffentlichen“. v3 BELEGT: nicht zurückgestellt. Quellenkorrekturen, die ein Feld der Recherche-JSON ändern (Zusammenfassung, „Sinngemäß“ → wörtlich), werden als Zurückhaltung des Originaleintrags (until null) plus Neueintrag in quellenAdd abgebildet. Qurʾān-Zitate nur wörtlich aus germanVerbatim (p26-/p27-articles.json).",
+      "statusV3": "B = BELEGT, K = KORRIGIEREN, E = ENTFERNEN (alle hilfe:- und hilfe-alt:-Zeilen mit v3-Urteil B/K/E, je Feld)",
+      "keineKQ": "Nach v3 hängt kein until mehr an einer K-Q-Frage (K-Q4 entschieden); alles, was v3 nicht zulässt, ist until null.",
+      "offen": "medicalWishes.lifeSustainingGeneral #1/#2 (Q5:32, Q4:29 ohne germanVerbatim); Muslim 963 Suffix/Link in janazah.janazahPrayer."
+    },
+    "widersprueche": {
+      "stand": "2026-12-01",
+      "grundlage": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/WIDERSPRUECHE.md (W01–W21), Abschnitt „Hinweise zur Umsetzung“; v3-Hinweise dort (Ständiges Komitee, IslamQA, Hadithe außerhalb Buḫārī/Muslim bleiben entfernt).",
+      "statusW": "umgesetzt = Text/Quellen im Overlay geändert; bereits = Stelle schon entfernt oder bereits stimmig. status und statusV3 bleiben unverändert.",
+      "ohneFeld": {
+        "W20": "bereits – regeln[11] (totgeborenes Kind) gehört zu hilfetexte-janazah.json/regeln, die die Registry nicht ausliefert (nur felder.*.hilfebaustein); kein Formularfeld nutzt die Aussage.",
+        "W02, W14, W15, W16, W17, W18, W21": "kein Hilfetext betroffen (nur Wissensartikel, siehe widersprueche-artikel.json).",
+        "W03 hinweis_fest / W08–W09 regeln[…]": "nicht ausgeliefert (Feld außerhalb des Hilfebausteins bzw. regeln)."
+      }
+    }
+  },
+  "felder": {
+    "janazah.islamicBurialDesired": {
+      "replace": {
+        "vorgabe": {
+          "old": "Für einen verstorbenen Muslim sind Waschung, Einhüllen, Totengebet und Beisetzung Aufgabe der Gemeinschaft. Erfüllen es einige, ist die Pflicht für alle erfüllt.",
+          "new": "Ibn Kaṯīr schreibt zu Sure 9, Vers 84: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn. Der Prophet ﷺ ordnete die Waschung seiner verstorbenen Tochter an (Buḫārī 1253).",
+          "opusIds": [
+            "hilfe:janazah.islamicBurialDesired:islamischeVorgabe"
+          ]
+        },
+        "spielraum": {
+          "old": "Kein Spielraum, ob es stattfindet. Spielraum gibt es bei Personen, Ort und einigen Ausführungsdetails – dazu die folgenden Fragen.",
+          "new": "Ob Waschung, Leichentuch, Totengebet und Beisetzung stattfinden, wird hier nicht abgefragt. Festlegen kannst du Personen, Ort und einige Wünsche – dazu die folgenden Fragen.",
+          "opusIds": [
+            "hilfe:janazah.islamicBurialDesired:spielraum"
+          ]
+        },
+        "auffassungen": {
+          "old": "Die Rechtsschulen unterscheiden sich in Einzelheiten (Zahl der Waschgänge, Tücher, Gebetsort), nicht darin, dass all das stattfindet.",
+          "new": "Dass der verstorbene Muslim (außer dem im Kampf Gefallenen) gewaschen wird, darüber sind sich die Gelehrten nach Ibn Rušd (Bidāyat al-muǧtahid 1/239) einig. Unterschiede bestehen in Einzelheiten, etwa der Zahl der Waschgänge und Tücher und dem Ort des Gebets (Ibn Rušd, Bidāya 1/244–245, 256).",
+          "opusIds": [
+            "hilfe:janazah.islamicBurialDesired:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 244–245 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/236"
+        },
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/248"
+        },
+        {
+          "text": "Q 9:84 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Und bete niemals über jemandem von ihnen, der gestorben ist, und stehe nicht an seinem Grab! Sie verleugneten ja Allah und Seinen Gesandten, und sie starben als Frevler.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/9/84"
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben) – Zusammenfassung der Redaktion: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn.",
+          "href": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 90 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Q 9:84",
+          "until": null
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.islamicBurialDesired:islamischeVorgabe": "umgesetzt",
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "umgesetzt",
+        "hilfe:janazah.islamicBurialDesired:spielraum": "umgesetzt",
+        "hilfe:janazah.islamicBurialDesired:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 ersetzt, Bidāya 1/239 wieder angezeigt, 1/244–245 und 1/256 ergänzt. al-Muġnī 2/90 und 2/388 belegten nur die ersetzte Pflichteinordnung und werden nicht mehr zitiert (quellenWithheld, until null). Nachtrag v3: Vorgabe nach korrektur_v3 („untersagt“, „Taten der Annäherung an Allah“, „eingeführt (šuriʿa)“ statt „vorgeschrieben“; M6). Quellen: Q 9:84 als wörtliche Übersetzung Bubenheim/Elyas (QuranEnc 1.1.5, Wortlaut aus germanVerbatim p26/p27) und IK9:84 mit korrigierter Zusammenfassung neu eingetragen; die Originaleinträge (Feld „Sinngemäß“ bzw. Zusammenfassung „vorgeschrieben“) sind until null zurückgehalten, weil das Overlay keine Felder umbenennen kann. Widerspruch W08: Vorgabe nennt keine „Gemeinschaftspflicht“ mehr (Ibn Kaṯīr zu 9:84, v3) – bereits stimmig.",
+      "statusV2": {
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.islamicBurialDesired:begriff": "B",
+        "hilfe:janazah.islamicBurialDesired:islamischeVorgabe": "K",
+        "hilfe:janazah.islamicBurialDesired:auffassungen": "K",
+        "hilfe:janazah.islamicBurialDesired:spielraum": "K",
+        "hilfe:janazah.islamicBurialDesired:quellen": "K"
+      },
+      "statusW": {
+        "W08": "bereits"
+      }
+    },
+    "janazah.noUnnecessaryDelay": {
+      "replace": {
+        "begriff": {
+          "old": "Zügige Bestattung: Vorbereitung, Gebet und Beisetzung sollen ohne unnötige Verzögerung geschehen.",
+          "new": "Zügige Bestattung: Der Prophet ﷺ sagte: „Beeilt euch mit der Bahre …“ (Buḫārī 1315; Muslim 944a).",
+          "opusIds": [
+            "hilfe:janazah.noUnnecessaryDelay:begriff"
+          ]
+        },
+        "vorgabe": {
+          "old": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Die ausgewerteten Handbücher nennen das Beschleunigen der Vorbereitung eine Empfehlung, sobald der Tod sicher ist. Eile soll Gebet und würdiges Leichentuch nicht verdrängen (Muslim 943).",
+          "new": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Nach Ibn Qudāma (al-Muġnī 2/337) ist es empfohlen, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist; Aḥmad sagte: „Die Ehre des Verstorbenen ist, ihn zügig [zu bestatten].“ Der Prophet ﷺ tadelte, dass ein Gefährte nachts begraben wurde, ohne dass über ihn gebetet werden konnte, und sagte: „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943).",
+          "opusIds": [
+            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3",
+            "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2"
+          ]
+        },
+        "spielraum": {
+          "old": "Ob zügig bestattet wird, steht nicht zur Wahl. Du kannst sagen, wie im Konfliktfall abgewogen werden soll.",
+          "new": "Du kannst festhalten, wie im Konfliktfall zwischen Schnelligkeit und der Teilnahme von Angehörigen abgewogen werden soll.",
+          "opusIds": [
+            "hilfe:janazah.noUnnecessaryDelay:spielraum"
+          ]
+        },
+        "auffassungen": {
+          "old": "Ein kurzes Warten, bis sich die Gemeinde versammelt, ist nach Aḥmad zulässig, solange es dem Verstorbenen nicht schadet. In der mālikitischen Schule wird beim Ertrunkenen gewartet, bis der Tod sicher ist. Ob eine Überführung ins Ausland die Verzögerung rechtfertigt, bewerten Gelehrte unterschiedlich.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/337) ist es nach Aḥmad unbedenklich, so lange zu warten, bis sich eine Gemeinschaft zum Gebet versammelt, solange für den Verstorbenen nichts zu befürchten ist und es den Leuten nicht schwerfällt. Nach Ibn Rušd (Bidāya 1/238–239) ist es in der mālikitischen Schule empfohlen, die Bestattung eines Ertrunkenen hinauszuschieben, bis sicher ist, dass er tot ist.",
+          "opusIds": [
+            "hilfe:janazah.noUnnecessaryDelay:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 238–239 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/230"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 238–239 (Shamela-Buch 21739; Text über OpenITI)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.noUnnecessaryDelay:begriff": "umgesetzt",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3": "umgesetzt",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "umgesetzt",
+        "hilfe:janazah.noUnnecessaryDelay:spielraum": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe-Satz #2 und Auffassungen nach korrektur_v2 (Satz zur Überführung ins Ausland gestrichen). al-Muġnī 2/337 wieder angezeigt; Bidāya 1/238–239 mit einem gültigen Link neu eingetragen (Original-href enthielt zwei URLs und wäre verworfen worden). Widerspruch W03: „steht nicht zur Wahl“ ist bereits ersetzt (spielraum), Vorgabe/Auffassungen nennen al-Muġnī 2/337 (empfohlen; Warten auf die Gemeinschaft nach Aḥmad) – bereits stimmig. Widerspruch W04: der Satz zur Überführung („bewerten Gelehrte unterschiedlich“, ohne Quelle) ist durch v3 bereits entfernt.",
+      "statusV2": {
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "K",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.noUnnecessaryDelay:begriff": "K",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#1": "B",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#2": "K",
+        "hilfe:janazah.noUnnecessaryDelay:islamischeVorgabe#3": "K",
+        "hilfe:janazah.noUnnecessaryDelay:auffassungen": "K",
+        "hilfe:janazah.noUnnecessaryDelay:spielraum": "K",
+        "hilfe:janazah.noUnnecessaryDelay:quellen": "B"
+      },
+      "statusW": {
+        "W03": "bereits",
+        "W04": "bereits"
+      }
+    },
+    "janazah.ghusl": {
+      "replace": {
+        "begriff": {
+          "old": "Ghusl ist die rituelle Ganzwaschung des Verstorbenen vor Leichentuch und Totengebet.",
+          "new": "Ghusl ist die Waschung des Verstorbenen; danach wird er in das Leichentuch gehüllt (Buḫārī 1253).",
+          "opusIds": [
+            "hilfe:janazah.ghusl:begriff"
+          ]
+        },
+        "vorgabe": {
+          "old": "Gewaschen wird mit Wasser und einem reinigenden Zusatz (Sidr), in ungerader Zahl, beginnend rechts und mit den Stellen der Gebetswaschung, zuletzt mit Kampfer; die Scham (Nabel bis Knie) bleibt bedeckt. Männer waschen Männer, Frauen waschen Frauen.",
+          "new": "Der Prophet ﷺ wies bei der Waschung seiner verstorbenen Tochter an: mit Wasser und Sidr, in ungerader Zahl – drei-, fünfmal oder öfter, wenn nötig –, rechts und mit den Stellen der Gebetswaschung beginnend, beim letzten Mal Kampfer (Buḫārī 1253, 1255, 1263). Die Scham (zwischen Nabel und Knie) bleibt bedeckt; Ibn Qudāma (al-Muġnī 2/338) kennt dazu keine abweichende Meinung. Männer waschen Männer, Frauen waschen Frauen; darin sind sich die Gelehrten nach Ibn Rušd (Bidāyat al-muǧtahid 1/240) einig.",
+          "opusIds": [
+            "hilfe:janazah.ghusl:islamischeVorgabe#1",
+            "hilfe:janazah.ghusl:islamischeVorgabe#2",
+            "hilfe:janazah.ghusl:islamischeVorgabe#3"
+          ]
+        },
+        "spielraum": {
+          "old": "Den Ablauf bestimmt das Waschteam nach seiner Schule. Spielraum hast du bei den Personen und bei der Angabe deiner Rechtsschule.",
+          "new": "Den Ablauf bestimmt das Waschteam. Du kannst Personen nennen und Hinweise geben.",
+          "opusIds": [
+            "hilfe:janazah.ghusl:spielraum"
+          ]
+        },
+        "auffassungen": {
+          "old": "Die Schulen unterscheiden sich u. a. in der Pflichtzahl der Waschgänge (Abū Ḥanīfa drei; aš-Šāfiʿī mindestens drei; Aḥmad höchstens sieben; Mālik ungerade Zahl empfohlen), ob eine Gebetswaschung dazugehört und ob im Hemd gewaschen wird.",
+          "new": "Nach Ibn Rušd (Bidāya 1/243–244) unterscheiden sich die Gelehrten u. a. in der Zahl der Waschgänge (Abū Ḥanīfa: drei verpflichtend; aš-Šāfiʿī: mindestens drei; Aḥmad: höchstens sieben; Mālik: ungerade Zahl empfohlen, ohne Grenze), darin, ob eine Gebetswaschung dazugehört (Abū Ḥanīfa nein, aš-Šāfiʿī ja, Mālik: gut, wenn sie erfolgt), und ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa).",
+          "opusIds": [
+            "hilfe:janazah.ghusl:auffassungen"
+          ]
+        },
+        "fachauskunft": {
+          "old": "Nach Obduktion, bei Infektionskrankheit oder schweren Verletzungen entscheiden Waschteam und Gelehrter, ob gewaschen, nur übergossen oder Tayammum vollzogen wird.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/402) wird ein Verstorbener gewaschen, wenn es möglich ist; droht der Körper dabei Schaden zu nehmen, wird Wasser nur übergossen, ohne ihn zu berühren; ist auch das nicht möglich, wird Tayammum vollzogen. Bei Obduktion, Infektionskrankheit oder schweren Verletzungen frag das Waschteam und einen Gelehrten.",
+          "opusIds": [
+            "hilfe:janazah.ghusl:fachauskunft"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/232"
+        }
+      ],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:janazah.ghusl:begriff": "umgesetzt",
+        "hilfe:janazah.ghusl:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "umgesetzt",
+        "hilfe:janazah.ghusl:auffassungen": "umgesetzt",
+        "hilfe:janazah.ghusl:spielraum": "umgesetzt",
+        "hilfe:janazah.ghusl:fachauskunft": "umgesetzt"
+      },
+      "note": "Satz #1 endet in der Korrektur mit Punkt; Satz #2 steht deshalb als eigener Satz mit großem Anfangsbuchstaben („Die Scham (zwischen Nabel und Knie) …“) statt nach Semikolon wie im „…“ der korrektur_v2. Nachtrag K-Q1/K-Q3: #2, #3, Auffassungen und Fachauskunft nach korrektur_v2; alle Handbuch-Quellen wieder angezeigt, Bidāya 1/240 ergänzt. Widerspruch W06: Nabel–Knie einheitlich „Ibn Qudāma (al-Muġnī 2/338) kennt dazu keine abweichende Meinung“ (F5), gleichlautend mit Hilfetext „Würde“ und Artikel Ghusl/Kafan. Widerspruch W05: Grundregel bereits Ibn Rušd (Bidāya 1/240) zugeordnet.",
+      "statusV2": {
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "K",
+        "hilfe:janazah.ghusl:auffassungen": "K",
+        "hilfe:janazah.ghusl:fachauskunft": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.ghusl:begriff": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#1": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#2": "K",
+        "hilfe:janazah.ghusl:islamischeVorgabe#3": "K",
+        "hilfe:janazah.ghusl:auffassungen": "K",
+        "hilfe:janazah.ghusl:spielraum": "K",
+        "hilfe:janazah.ghusl:fachauskunft": "K",
+        "hilfe:janazah.ghusl:quellen": "B"
+      },
+      "statusW": {
+        "W06": "umgesetzt",
+        "W05": "bereits"
+      }
+    },
+    "janazah.preferredGhuslPersons": {
+      "replace": {
+        "vorgabe": {
+          "old": "Grundsätzlich waschen Männer Männer und Frauen Frauen (Ibn Rušd: Einigkeit). Die Ehefrau darf ihren Ehemann waschen (Konsens nach Ibn Rušd und Ibn al-Munḏir). Die waschende Person soll vertrauenswürdig sein und über das Gesehene schweigen.",
+          "new": "Nach Ibn Rušd (Bidāya 1/240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass die Ehefrau ihren Ehemann waschen darf, ist nach Ibn Rušd (1/241) und nach Ibn al-Munḏir (zitiert bei Ibn Qudāma, al-Muġnī 2/390) Konsens. Nach Ibn Qudāma (al-Muġnī 2/339–340) soll die waschende Person vertrauenswürdig sein und über das Gesehene schweigen.",
+          "opusIds": [
+            "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe"
+          ]
+        },
+        "auffassungen": {
+          "old": "Ob der Ehemann seine Ehefrau waschen darf: Mālik, aš-Šāfiʿī, die bekannte Lehre Aḥmads – ja; Abū Ḥanīfa – nein; bei al-Ḫiraqī nur, wenn sonst niemand da ist. Fehlt eine Person gleichen Geschlechts: die Mehrheit sieht Tayammum vor; bei nahen Verwandten (Maḥram) im Notfall teils Waschung über der Kleidung.",
+          "new": "Ob der Ehemann seine Ehefrau waschen darf: nach Ibn Qudāma (al-Muġnī 2/390) die bekannte Lehre Aḥmads sowie Mālik und aš-Šāfiʿī – ja; Abū Ḥanīfa (und eine zweite Überlieferung von Aḥmad) – nein; al-Ḫiraqī nennt es für den Fall der Not. Fehlt eine Person gleichen Geschlechts, wird nach Ibn Rušd (Bidāya 1/240) nach aš-Šāfiʿī, Abū Ḥanīfa und der Mehrheit Tayammum vollzogen; für nahe Verwandte (Maḥram) ist nach der bekanntesten Aussage Māliks die Waschung über der Kleidung möglich (Bidāya 1/241).",
+          "opusIds": [
+            "hilfe:janazah.preferredGhuslPersons:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 391–392 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/839"
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/788"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 391–392 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "umgesetzt",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2, Spielraum und Fachauskunft belegt (Wortlaut unverändert). Abū Dāwūd 3141 gestrichen (nur ḥasan, H5; until null). Handbuch-Quellen wieder angezeigt, al-Muġnī 2/340 ergänzt, al-Muġnī 2/391–392 mit einem gültigen Link neu eingetragen. Nachtrag v3: AD3141 laut v3 gestrichen (bereits until null). Widerspruch W05: Waschende Personen bereits zugeordnet (Bidāya 1/240–241; al-Muġnī 2/390, 2/392), gleichlautend mit dem Artikel Ghusl/Kafan; „möglich nach allen Schulen“ steht nur in einer Formularoption (Strang B), nicht im Hilfetext.",
+      "statusV2": {
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "K",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "K",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "B",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "B",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.preferredGhuslPersons:islamischeVorgabe": "K",
+        "hilfe:janazah.preferredGhuslPersons:auffassungen": "K",
+        "hilfe:janazah.preferredGhuslPersons:spielraum": "B",
+        "hilfe:janazah.preferredGhuslPersons:fachauskunft": "B",
+        "hilfe:janazah.preferredGhuslPersons:quellen": "K"
+      },
+      "statusW": {
+        "W05": "bereits"
+      }
+    },
+    "janazah.genderSpecificWishes": {
+      "replace": {
+        "vorgabe": {
+          "old": "Männer waschen Männer, Frauen waschen Frauen; Ausnahmen: Ehegatten (siehe dort) und kleine Kinder.",
+          "new": "Dass Männer Männer und Frauen Frauen waschen, darüber sind sich die Gelehrten nach Ibn Rušd (Bidāya 1/240) einig. Ausnahmen: Ehegatten (siehe dort; beim Ehemann strittig) und kleine Kinder – dass Frauen einen kleinen Jungen waschen dürfen, ist nach Ibn al-Munḏir Konsens (zitiert bei Ibn Qudāma, al-Muġnī 2/392).",
+          "opusIds": [
+            "hilfe:janazah.genderSpecificWishes:islamischeVorgabe"
+          ]
+        },
+        "spielraum": {
+          "old": "Keiner bei der Grundregel.",
+          "new": "Für die Grundregel berichtet Ibn Rušd Einigkeit; Ausnahmen siehe oben.",
+          "opusIds": [
+            "hilfe:janazah.genderSpecificWishes:spielraum"
+          ]
+        },
+        "entscheidung": {
+          "old": "Nichts – die Regel wird als Information angezeigt.",
+          "new": "Hier musst du nichts entscheiden. Wen du dir für die Waschung wünschst, gibst du bei „Wer soll die Waschung übernehmen?“ an.",
+          "opusIds": [
+            "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:janazah.genderSpecificWishes:begriff": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "umgesetzt",
+        "hilfe:janazah.genderSpecificWishes:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Begriff und Quellen belegt, Vorgabe, Spielraum und „Was du entscheidest“ nach korrektur_v2. Der Baustein ist damit wieder vollständig. Widerspruch W05: Waschende Personen bereits zugeordnet (Bidāya 1/240–241; al-Muġnī 2/390, 2/392), gleichlautend mit dem Artikel Ghusl/Kafan; „möglich nach allen Schulen“ steht nur in einer Formularoption (Strang B), nicht im Hilfetext.",
+      "statusV2": {
+        "hilfe:janazah.genderSpecificWishes:begriff": "B",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "K",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "K",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "K",
+        "hilfe:janazah.genderSpecificWishes:quellen": "B"
+      },
+      "statusV3": {
+        "hilfe:janazah.genderSpecificWishes:begriff": "B",
+        "hilfe:janazah.genderSpecificWishes:islamischeVorgabe": "K",
+        "hilfe:janazah.genderSpecificWishes:spielraum": "K",
+        "hilfe:janazah.genderSpecificWishes:wasDuEntscheidest": "K",
+        "hilfe:janazah.genderSpecificWishes:quellen": "B"
+      },
+      "statusW": {
+        "W05": "bereits"
+      }
+    },
+    "ghuslKafan.whoMayBePresent": {
+      "replace": {
+        "spielraum": {
+          "old": "Du kannst festlegen, ob außer dem Team eine vertraute Person gleichen Geschlechts mithilft.",
+          "new": "Du kannst festlegen, ob außer dem Waschteam eine vertraute Person mithilft.",
+          "opusIds": [
+            "hilfe:ghuslKafan.whoMayBePresent:spielraum"
+          ]
+        },
+        "vorgabe": {
+          "old": "Empfohlen ist ein geschlossener Raum und nur so viele Personen, wie zum Helfen nötig sind; man soll den Verstorbenen nur bei Bedarf ansehen. Wer dabei ist, schweigt über das Gesehene.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/339–340) ist ein geschlossener Raum empfohlen und es sollen nur Personen anwesend sein, die helfen; man soll den Verstorbenen nur bei Bedarf ansehen. Wer dabei ist, soll verbergen, was er sieht, und nicht davon erzählen.",
+          "opusIds": [
+            "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "umgesetzt",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "umgesetzt",
+        "hilfe:ghuslKafan.whoMayBePresent:spielraum": "umgesetzt",
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe nach korrektur_v2; Auffassungen belegt, Wortlaut unverändert (der optionale Zusatz zu al-Ḫiraqī ist nicht übernommen).",
+      "statusV2": {
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "B",
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "B"
+      },
+      "statusV3": {
+        "hilfe:ghuslKafan.whoMayBePresent:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.whoMayBePresent:auffassungen": "B",
+        "hilfe:ghuslKafan.whoMayBePresent:spielraum": "K",
+        "hilfe:ghuslKafan.whoMayBePresent:quellen": "B"
+      }
+    },
+    "ghuslKafan.dignityBoundaries": {
+      "replace": {
+        "spielraum": {
+          "old": "Nur Zusatzwünsche über die Regeln hinaus.",
+          "new": "Hier kannst du Zusatzwünsche festhalten.",
+          "opusIds": [
+            "hilfe:ghuslKafan.dignityBoundaries:spielraum"
+          ]
+        },
+        "vorgabe": {
+          "old": "Der Bereich zwischen Nabel und Knie bleibt bei der Waschung bedeckt (nach Ibn Qudāma unstrittig). Der Waschende verbirgt, was er sieht, und erzählt nicht davon.",
+          "new": "Der Bereich zwischen Nabel und Knie bleibt bei der Waschung bedeckt; Ibn Qudāma (al-Muġnī 2/338) kennt dazu keine abweichende Meinung. Der Waschende verbirgt nach Ibn Qudāma (al-Muġnī 2/340), was er sieht, und erzählt nicht davon.",
+          "opusIds": [
+            "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe"
+          ]
+        },
+        "auffassungen": {
+          "old": "Ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa, Aḥmad), ist Schulunterschied.",
+          "new": "Nach Ibn Rušd (Bidāya 1/243) wird nach aš-Šāfiʿī im Hemd gewaschen, nach Mālik und Abū Ḥanīfa entkleidet bei bedeckter Scham.",
+          "opusIds": [
+            "hilfe:ghuslKafan.dignityBoundaries:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "umgesetzt",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "umgesetzt",
+        "hilfe:ghuslKafan.dignityBoundaries:spielraum": "umgesetzt",
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe und Auffassungen nach korrektur_v2 („…“ = unveränderter Satzanfang des Originals). Aḥmad nicht genannt, bis eine Fundstelle nachgeliefert wird. Abū Dāwūd 3141 gestrichen (until null). Nachtrag v3: AD3141 laut v3 gestrichen (bereits until null). Widerspruch W06: „unstrittig“ ersetzt durch „Ibn Qudāma (al-Muġnī 2/338) kennt dazu keine abweichende Meinung“ (F5; kein Konsensanspruch).",
+      "statusV2": {
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "K"
+      },
+      "statusV3": {
+        "hilfe:ghuslKafan.dignityBoundaries:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:auffassungen": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:spielraum": "K",
+        "hilfe:ghuslKafan.dignityBoundaries:quellen": "K"
+      },
+      "statusW": {
+        "W06": "umgesetzt"
+      }
+    },
+    "ghuslKafan.familyFarewell": {
+      "replace": {
+        "vorgabe": {
+          "old": "Wenn Angehörige den Verstorbenen sehen möchten, werden sie nicht gehindert (Ibn Qudāma mit Belegen: Ǧābir deckte das Gesicht seines Vaters auf, Abū Bakr küsste den Propheten).",
+          "new": "Ǧābir b. ʿAbdallāh deckte das Gesicht seines gefallenen Vaters auf und weinte; die Leute wollten es ihm verwehren, der Prophet ﷺ verwehrte es ihm nicht (Buḫārī 1244). Abū Bakr deckte das Gesicht des verstorbenen Propheten ﷺ auf, küsste ihn und weinte (Buḫārī 1241).",
+          "opusIds": [
+            "hilfe:ghuslKafan.familyFarewell:islamischeVorgabe"
+          ]
+        },
+        "spielraum": {
+          "old": "Ja – das kannst du festlegen. Bedeckung und Würde bleiben gewahrt; lautes Klagen gehört nicht dazu.",
+          "new": "Ja – das kannst du festlegen. Der Prophet ﷺ sagte: „Nicht zu uns gehört, wer sich auf die Wangen schlägt, die Kleider zerreißt und nach Art der vorislamischen Zeit ruft“ (Buḫārī 1294).",
+          "opusIds": [
+            "hilfe:ghuslKafan.familyFarewell:spielraum"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1244 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1244"
+        },
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1241 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1241"
+        },
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1294 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1294"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 350 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:ghuslKafan.familyFarewell:islamischeVorgabe": "umgesetzt",
+        "hilfe:ghuslKafan.familyFarewell:spielraum": "umgesetzt",
+        "hilfe:ghuslKafan.familyFarewell:quellen": "umgesetzt"
+      },
+      "note": "MG-sehen wird laut Korrektur ersetzt (quellenWithheld, until null = entfällt), B1244/B1241/B1294 ergänzt.",
+      "statusV3": {
+        "hilfe:ghuslKafan.familyFarewell:islamischeVorgabe": "K",
+        "hilfe:ghuslKafan.familyFarewell:spielraum": "K",
+        "hilfe:ghuslKafan.familyFarewell:quellen": "K"
+      }
+    },
+    "janazah.kafan": {
+      "replace": {
+        "vorgabe": {
+          "old": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. Das Tuch soll würdig sein („gut“), nicht prunkvoll. Weiß ist empfohlen.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) ist das Einhüllen Pflicht, und es werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein Gewand (ḥulla) wurde nicht verwendet. „Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen“ (Muslim 943). Ein weißes Leichentuch ist nach Ibn Qudāma (al-Muġnī 2/346) empfohlen.",
+          "opusIds": [
+            "hilfe:janazah.kafan:islamischeVorgabe#3",
+            "hilfe:janazah.kafan:islamischeVorgabe#1",
+            "hilfe:janazah.kafan:islamischeVorgabe#4",
+            "hilfe:janazah.kafan:islamischeVorgabe#2"
+          ]
+        },
+        "spielraum": {
+          "old": "Kein Spielraum bei Pflicht und Bedeckung. Spielraum bei: eigenes vorbereitetes Tuch, Duft (Kampfer, Moschus) und Stoff innerhalb von schlicht und weiß.",
+          "new": "Du kannst angeben, ob du ein eigenes Tuch vorbereitet hast und ob du einen Duft wünschst.",
+          "opusIds": [
+            "hilfe:janazah.kafan:spielraum"
+          ]
+        },
+        "fachauskunft": {
+          "old": "Tod im Weihezustand (Ḥaǧǧ/ʿUmra): dann gelten nach aš-Šāfiʿī und Aḥmad besondere Regeln (kein Duft, Kopf unbedeckt).",
+          "new": "Tod im Weihezustand (Ḥaǧǧ/ʿUmra): Über einen Mann, der am ʿArafa-Tag im Weihezustand starb, sagte der Prophet ﷺ: „Wascht ihn mit Wasser und Sidr, hüllt ihn in zwei Tücher, parfümiert ihn nicht und bedeckt seinen Kopf nicht“ (Buḫārī 1265). Frag dazu deinen Imam.",
+          "opusIds": [
+            "hilfe:janazah.kafan:fachauskunft"
+          ]
+        },
+        "auffassungen": {
+          "old": "Mann: aš-Šāfiʿī und Aḥmad drei Tücher; Abū Ḥanīfa mindestens zwei, Sunna drei (Lendentuch, Obertuch, Hemd); Mālik keine feste Zahl, ein Tuch genügt. Frau: meist fünf Tücher (aš-Šāfiʿī, Aḥmad; Abū Ḥanīfa Sunna fünf, mindestens drei; Mālik keine feste Zahl). Der Hadith zu den fünf Tüchern (Abū Dāwūd 3157) gilt als schwach. Ibn Rušd: „Das alles ist weit.“",
+          "new": "Nach Ibn Rušd (Bidāya 1/245): Mann drei Tücher, Frau fünf (aš-Šāfiʿī, Aḥmad); Abū Ḥanīfa: Mann mindestens zwei, Sunna drei; Frau mindestens drei, Sunna fünf; Mālik: keine feste Zahl, ein Tuch genügt, ungerade Zahl empfohlen. Ibn Rušd: „Das alles ist weit.“",
+          "opusIds": [
+            "hilfe:janazah.kafan:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1265 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1265"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3878 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 351 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3157 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 349 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 348 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.kafan:islamischeVorgabe#3": "umgesetzt",
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "umgesetzt",
+        "hilfe:janazah.kafan:auffassungen": "umgesetzt",
+        "hilfe:janazah.kafan:spielraum": "umgesetzt",
+        "hilfe:janazah.kafan:fachauskunft": "umgesetzt",
+        "hilfe:janazah.kafan:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.kafan:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #1, #4 und Auffassungen nach korrektur_v2. Abū Dāwūd 3878 und 3157 gestrichen (until null). al-Muġnī 2/348, 2/349, 2/351 belegten nur die ersetzten Teile (Spielraum, Frauen-Tücher ohne Ibn-Rušd-Zuordnung) und werden nicht mehr zitiert (until null). Nachtrag v3: Vorgabe #2: „kostbares Gewand“ → „Gewand (ḥulla)“ (N10/Q2); „jemenitisch“ steht nicht im Text. Quellen: AD3878 und AD3157 waren bereits gestrichen; „weiß“ ist über Buḫārī 1264 (Originalquelle, angezeigt) belegt. Widerspruch W01: Vorgabe #1 als Auffassung Ibn Qudāmas (al-Muġnī 2/388, ḥanbalitisch) gleichlautend mit den Wissensartikeln gefasst (Leichentuch und notwendige Kosten von Vorbereitung und Beisetzung vor Schulden, Vermächtnis und Erbe). Widerspruch W07: Tücher bereits nach Bidāya 1/245 zugeordnet, ohne „meist“ und ohne Abū Dāwūd 3157 – bereits stimmig.",
+      "statusV2": {
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "K",
+        "hilfe:janazah.kafan:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.kafan:begriff": "B",
+        "hilfe:janazah.kafan:islamischeVorgabe#1": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#2": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#3": "K",
+        "hilfe:janazah.kafan:islamischeVorgabe#4": "K",
+        "hilfe:janazah.kafan:auffassungen": "K",
+        "hilfe:janazah.kafan:spielraum": "K",
+        "hilfe:janazah.kafan:fachauskunft": "K",
+        "hilfe:janazah.kafan:quellen": "K"
+      },
+      "statusW": {
+        "W01": "umgesetzt",
+        "W07": "bereits"
+      }
+    },
+    "janazah.janazahPrayer": {
+      "replace": {
+        "begriff": {
+          "old": "Ṣalāt al-Ǧanāza: das gemeinsame Gebet für den Verstorbenen, stehend, mit vier Takbīr, ohne Verbeugung und Niederwerfung.",
+          "new": "Ṣalāt al-Ǧanāza: das gemeinsame Gebet für den Verstorbenen; der Prophet ﷺ sprach dabei vier Takbīr (Buḫārī 1245).",
+          "opusIds": [
+            "hilfe:janazah.janazahPrayer:begriff"
+          ]
+        },
+        "vorgabe": {
+          "old": "Das Totengebet ist vorgeschrieben (Gemeinschaftspflicht); sein Kern ist das aufrichtige Bittgebet. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
+          "new": "Nach Ibn Kaṯīr (zu 9:84) ist das Gebet über Gläubige eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
+          "opusIds": [
+            "hilfe:janazah.janazahPrayer:islamischeVorgabe#1"
+          ]
+        },
+        "auffassungen": {
+          "old": "Fātiḥa: Pflicht bei aš-Šāfiʿī und Aḥmad, nicht rezitiert bei Mālik und Abū Ḥanīfa. Gebet in Abwesenheit: zulässig bei aš-Šāfiʿī und (bekannteste Überlieferung) Aḥmad, nicht bei Mālik und Abū Ḥanīfa; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.",
+          "new": "Fātiḥa: Ibn ʿAbbās rezitierte die Fātiḥa und nannte es Sunna (Buḫārī 1335). Nach Ibn Qudāma (al-Muġnī 2/362) ist sie Pflicht nach Aḥmad, aš-Šāfiʿī und Isḥāq; nach Mālik und Abū Ḥanīfa wird im Totengebet nicht rezitiert. Gebet in Abwesenheit: nach Ibn Qudāma (al-Muġnī 2/382) zulässig nach aš-Šāfiʿī und Aḥmad; nicht nach Mālik und Abū Ḥanīfa (so auch eine Überlieferung von Aḥmad); Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.",
+          "opusIds": [
+            "hilfe:janazah.janazahPrayer:auffassungen#1"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1245 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1245"
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben) – Zusammenfassung der Redaktion: Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern untersagt hat, ist eben dies gegenüber den Gläubigen eine der größten Taten der Annäherung an Allah; es wurde eingeführt (šuriʿa) und bringt großen Lohn.",
+          "href": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir"
+        },
+        {
+          "text": "Ṣaḥīḥ Muslim 963 (ʿAbd al-Bāqī 963)"
+        },
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1335 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1335"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3199 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+          "until": null
+        },
+        {
+          "text": "Ṣaḥīḥ Muslim 963b (ʿAbd al-Bāqī 963.02; hadith-api lfd. Nr. 2233)",
+          "until": null
+        },
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 249 (Shamela-Buch 21739; Text über OpenITI)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.janazahPrayer:begriff": "umgesetzt",
+        "hilfe:janazah.janazahPrayer:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "umgesetzt",
+        "hilfe:janazah.janazahPrayer:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 nach korrektur_v2; der Schlusspunkt der Korrektur entfällt, weil der unveränderte Ibn-Taymiyya-Teil („; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.“) folgt. al-Muġnī 2/362 wird nicht mehr zitiert (Fātiḥa jetzt nur nach Bidāya 1/249), AD3199 belegte nur den gestrichenen „Kern ist Bittgebet“-Teil (beide until null). Nachtrag v3: Vorgabe #1 nach korrektur_v3 (M6). AD3201 gestrichen (H4, until null); AD3199 bereits gestrichen. IK9:84 mit korrigierter Zusammenfassung („eingeführt (šuriʿa)“) neu eingetragen. Muslim „963b“ als „Ṣaḥīḥ Muslim 963 (ʿAbd al-Bāqī 963)“ ohne Link eingetragen; Suffix (vermutlich 963a) ist laut v3 auf sunnah.com von Hand zu bestätigen, danach Link ergänzen. Widerspruch W09: Fātiḥa einheitlich wie in den Artikeln – Ibn ʿAbbās (Buḫārī 1335, quellenAdd) und al-Muġnī 2/362 (Pflicht nach Aḥmad, aš-Šāfiʿī, Isḥāq; Mālik und Abū Ḥanīfa: keine Rezitation); die Pflicht-Angabe steht damit bei al-Muġnī, nicht bei Bidāya. Originaleintrag al-Muġnī 2/362 (Shamela 8463/810) wieder angezeigt (aus quellenWithheld entfernt); Bidāya 1/249 wird nicht mehr zitiert (until null). Widerspruch W08: Vorgabe ohne „Gemeinschaftspflicht“ (v3) – bereits stimmig. Widerspruch W10: Abwesenheitsgebet bereits nach al-Muġnī 2/382 und Ibn Taymiyya (Ǧāmiʿ al-Masāʾil 4/177) zugeordnet; „hat Vorrang“ (hinweis_fest) gehört nicht zum ausgelieferten Hilfebaustein.",
+      "statusV2": {
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.janazahPrayer:begriff": "K",
+        "hilfe:janazah.janazahPrayer:islamischeVorgabe#1": "K",
+        "hilfe:janazah.janazahPrayer:islamischeVorgabe#2": "B",
+        "hilfe:janazah.janazahPrayer:auffassungen#1": "K",
+        "hilfe:janazah.janazahPrayer:auffassungen#2": "B",
+        "hilfe:janazah.janazahPrayer:quellen": "K"
+      },
+      "statusW": {
+        "W09": "umgesetzt",
+        "W08": "bereits",
+        "W10": "bereits"
+      }
+    },
+    "janazah.preferredMosque": {
+      "replace": {},
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3191 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1329 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.preferredMosque:auffassungen": "umgesetzt",
+        "hilfe:janazah.preferredMosque:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen laut korrektur_v2 inhaltlich unverändert; Fundstellen al-Muġnī 2/368–369 und Bidāya 1/256–257 wieder in den Quellen. AD3191 gestrichen (H4/H5, until null). B1329 laut erster Korrektur gestrichen (until null). Nachtrag v3: AD3191 und B1329 laut v3 gestrichen (bereits until null).",
+      "statusV2": {
+        "hilfe:janazah.preferredMosque:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.preferredMosque:islamischeVorgabe": "B",
+        "hilfe:janazah.preferredMosque:auffassungen": "K",
+        "hilfe:janazah.preferredMosque:quellen": "K"
+      }
+    },
+    "janazah.peopleToNotify": {
+      "replace": {
+        "vorgabe": {
+          "old": "Der Prophet gab den Tod des Negus noch am Todestag bekannt und tadelte, dass man ihn über einen Todesfall nicht informiert hatte (Buḫārī 1245, 1337). Viele Betende nützen dem Verstorbenen.",
+          "new": "Der Prophet gab den Tod des Negus noch am Todestag bekannt und tadelte, dass man ihn über einen Todesfall nicht informiert hatte (Buḫārī 1245, 1337). Der Prophet ﷺ sagte: Beten hundert Muslime bzw. vierzig Männer, die Allah nichts beigesellen, über einen Verstorbenen, wird ihre Fürsprache für ihn angenommen (Muslim 947, 948).",
+          "opusIds": [
+            "hilfe:janazah.peopleToNotify:islamischeVorgabe#2"
+          ]
+        },
+        "auffassungen": {
+          "old": "Verpönt ist nach Ibn Qudāma das öffentliche Ausrufen nach Art der vorislamischen Zeit; Freunde und Bekannte ohne Ausrufen zu informieren, ist nach vielen Gelehrten unbedenklich. Einige Gefährten (z. B. Ḥuḏaifa, Ibn Masʿūd) wollten nicht bekannt gegeben werden.",
+          "new": "Nach Ibn Qudāma (al-Muġnī 2/425) ist das öffentliche Ausrufen (naʿy) verpönt; viele Gelehrte halten es für unbedenklich, Brüder, Bekannte und angesehene Leute ohne Ausrufen zu informieren. Einige Frühere wollten nicht bekannt gegeben werden, darunter nach Ibn Qudāma ʿAbdallāh ibn Masʿūd und seine Schüler ʿAlqama, ar-Rabīʿ b. Ḫuṯaim und ʿAmr b. Šuraḥbīl.",
+          "opusIds": [
+            "hilfe:janazah.peopleToNotify:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ Muslim 947 (ʿAbd al-Bāqī 947)",
+          "href": "https://sunnah.com/muslim:947"
+        },
+        {
+          "text": "Ṣaḥīḥ Muslim 948 (ʿAbd al-Bāqī 948)",
+          "href": "https://sunnah.com/muslim:948"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 426 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Ǧāmiʿ at-Tirmiḏī 986 (Zählung sunnah.com)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:janazah.peopleToNotify:islamischeVorgabe#2": "umgesetzt",
+        "hilfe:janazah.peopleToNotify:auffassungen": "umgesetzt",
+        "hilfe:janazah.peopleToNotify:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen nach korrektur_v2 (Ḥuḏaifa gestrichen). TI986 gestrichen (until null). al-Muġnī 2/426 belegte nur den ersetzten Satz „Viele Betende nützen …“ (until null). Nachtrag v3: TI986 laut v3 gestrichen (bereits until null).",
+      "statusV2": {
+        "hilfe:janazah.peopleToNotify:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:janazah.peopleToNotify:begriff": "B",
+        "hilfe:janazah.peopleToNotify:islamischeVorgabe#1": "B",
+        "hilfe:janazah.peopleToNotify:islamischeVorgabe#2": "K",
+        "hilfe:janazah.peopleToNotify:auffassungen": "K",
+        "hilfe:janazah.peopleToNotify:quellen": "K"
+      }
+    },
+    "neu.rechtsschule": {
+      "replace": {
+        "vorgabe": {
+          "old": "Waschung, Leichentuch und Gebet sind in allen Schulen vorgesehen.",
+          "new": "Dass der verstorbene Muslim (außer dem im Kampf Gefallenen) gewaschen wird, ist nach Ibn Rušd (Bidāya 1/239) unstrittig. Die Schulen unterscheiden sich in Einzelheiten (siehe die anderen Hinweise).",
+          "opusIds": [
+            "hilfe:neu.rechtsschule:islamischeVorgabe"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 239 (Shamela-Buch 21739; Text über OpenITI)",
+          "href": "https://shamela.ws/book/21739/231"
+        }
+      ],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "umgesetzt",
+        "hilfe:neu.rechtsschule:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe nach korrektur_v2, Bidāya 1/239 ergänzt; Quellen belegt und wieder angezeigt.",
+      "statusV2": {
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "K",
+        "hilfe:neu.rechtsschule:quellen": "B"
+      },
+      "statusV3": {
+        "hilfe:neu.rechtsschule:islamischeVorgabe": "K",
+        "hilfe:neu.rechtsschule:quellen": "B"
+      }
+    },
+    "neu.frauenTeilnahme": {
+      "replace": {
+        "vorgabe": {
+          "old": "Frauen dürfen am Totengebet teilnehmen: Die Frauen des Propheten beteten über Saʿd b. Abī Waqqāṣ (Muslim 973). Zum Leichenzug sagt Umm ʿAṭiyya: „Uns wurde verboten, Leichenzügen zu folgen, aber es wurde uns nicht streng auferlegt“ (Buḫārī 1278, Muslim 938). Das frühere Verbot des Grabbesuchs wurde aufgehoben (Muslim 977); der Prophet lehrte ʿĀʾiša den Gruß an die Gräber (Muslim 974).",
+          "new": "Die Frauen des Propheten ﷺ ließen die Bahre Saʿd b. Abī Waqqāṣ’ in die Moschee bringen und beteten über ihn (Muslim 973b). Zum Leichenzug sagt Umm ʿAṭiyya: „Uns wurde verboten, Leichenzügen zu folgen, aber es wurde uns nicht streng auferlegt“ (Buḫārī 1278, Muslim 938). Das frühere Verbot des Grabbesuchs wurde aufgehoben (Muslim 977); der Prophet lehrte ʿĀʾiša den Gruß an die Gräber (Muslim 974).",
+          "opusIds": [
+            "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1"
+          ]
+        },
+        "auffassungen": {
+          "old": "Ḥanbalitisch (Ibn Qudāma): Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; Grabbesuch: zwei Überlieferungen (verpönt / nicht verpönt). Ibn Taymiyya neigt zur Zurückhaltung beim Grabbesuch, hält Vorbeigehen mit Gruß und Duʿāʾ für gut. Die Positionen der ḥanafitischen, mālikitischen und šāfiʿitischen Schule wurden in dieser Recherche nicht belegt. Die strengsten Hadithe hierzu sind teils schwach.",
+          "new": "Ḥanbalitisch (Ibn Qudāma): Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; Grabbesuch: zwei Überlieferungen (verpönt / nicht verpönt). Nach dem Kompilator der Iḫtiyārāt (al-Fatāwā al-Kubrā 5/364) neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen; kommt eine Frau auf ihrem Weg an einem Grab vorbei, grüßt und bittet für den Toten, sei das gut. Die Positionen der ḥanafitischen, mālikitischen und šāfiʿitischen Schule wurden in dieser Recherche nicht belegt. Die strengsten Hadithe hierzu sind teils schwach.",
+          "opusIds": [
+            "hilfe:neu.frauenTeilnahme:auffassungen#2"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "auffassungen",
+          "text": "Die strengsten Hadithe hierzu sind teils schwach.",
+          "until": null,
+          "opusIds": [
+            "hilfe:neu.frauenTeilnahme:auffassungen#3"
+          ]
+        }
+      ],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/872"
+        },
+        {
+          "text": "al-Fatāwā al-Kubrā (Ibn Taymiyya), Bd. 5, S. 364 – Zusammenfassung der Redaktion: Nach dem Kompilator der Iḫtiyārāt neigt Ibn Taymiyya dazu, den Grabbesuch durch Frauen als verboten anzusehen; kommt eine Frau auf ihrem Weg an einem Grab vorbei, grüßt und bittet für den Toten, sei das gut.",
+          "href": "https://shamela.ws/book/9690/2271"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ǧāmiʿ at-Tirmiḏī 1056 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3236 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3123 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "al-Fatāwā al-Kubrā (Ibn Taymiyya), Bd. 5, S. 364",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:neu.frauenTeilnahme:auffassungen#2": "umgesetzt",
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "umgesetzt",
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "zurueckgestellt",
+        "hilfe:neu.frauenTeilnahme:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Auffassungen #1 belegt (Wortlaut unverändert), Ibn-Qudāma-Quellen wieder angezeigt (2/424–425 mit einem gültigen Link neu eingetragen). #3 („Die strengsten Hadithe hierzu sind teils schwach.“) bleibt zurückgestellt und ist laut korrektur_v2 zu streichen; TI1056, AD3236, AD3123 entfallen (until null). Nachtrag v3: #3 („Die strengsten Hadithe hierzu sind teils schwach.“) laut v3 ENTFERNEN (K4: pauschale Einstufung ohne Fundstelle) – withheldParts, until null. TI1056, AD3236, AD3123 gestrichen (bereits until null). IT-frauen-grab mit an al-Fatāwā al-Kubrā 5/364 angepasster Zusammenfassung (Tendenz zum Verbot, wie Auffassungen #2) neu eingetragen, Original until null. Widerspruch W11: Vorgabe nennt Muslim 973b bereits. Widerspruch W12: Auffassungen bereits zugeordnet (al-Muġnī 2/356, 2/424–425; al-Fatāwā al-Kubrā 5/364, „neigt dazu, … als verboten anzusehen“); die Artikel übernehmen diese Zuordnung.",
+      "statusV2": {
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "Z"
+      },
+      "statusV3": {
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#1": "K",
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#2": "B",
+        "hilfe:neu.frauenTeilnahme:islamischeVorgabe#3": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#1": "B",
+        "hilfe:neu.frauenTeilnahme:auffassungen#2": "K",
+        "hilfe:neu.frauenTeilnahme:auffassungen#3": "E",
+        "hilfe:neu.frauenTeilnahme:quellen": "K"
+      },
+      "statusW": {
+        "W11": "bereits",
+        "W12": "bereits"
+      }
+    },
+    "neu.duaWunsch": {
+      "replace": {
+        "vorgabe": {
+          "old": "Das Bittgebet ist Kern des Totengebets. Nach der Beisetzung sagte der Prophet: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit“ (Abū Dāwūd 3221). Die Nachkommenden bitten für die Vorausgegangenen (Q 59:10).",
+          "new": "Im Totengebet sprach der Prophet ﷺ ein Bittgebet für den Verstorbenen: „O Allah, vergib ihm, erbarme dich seiner …“ (Muslim 963b). Nach der Beisetzung sagte der Prophet: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit“ (Abū Dāwūd 3221). Die Nachkommenden bitten für die Vorausgegangenen (Q 59:10).",
+          "opusIds": [
+            "hilfe:neu.duaWunsch:islamischeVorgabe#1"
+          ]
+        },
+        "auffassungen": {
+          "old": "Für das Bittgebet im Totengebet gibt es nach Aḥmad keinen festgelegten Wortlaut; überliefert sind u. a. Muslim 963 und Abū Dāwūd 3201.",
+          "new": "Überliefert ist u. a. das Bittgebet des Propheten ﷺ im Totengebet bei Muslim 963b.",
+          "opusIds": [
+            "hilfe:neu.duaWunsch:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "vorgabe",
+          "text": "Nach der Beisetzung sagte der Prophet: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit“ (Abū Dāwūd 3221).",
+          "until": null,
+          "opusIds": [
+            "hilfe:neu.duaWunsch:islamischeVorgabe#2"
+          ]
+        }
+      ],
+      "quellenAdd": [
+        {
+          "text": "Q 59:10 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Und diejenigen, die nach ihnen gekommen sind, sagen: Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind, und lasse in unseren Herzen keinen Groll sein gegen diejenigen, die glauben. Unser Herr, Du bist ja Gnädig und Barmherzig.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/59/10"
+        },
+        {
+          "text": "Q 47:19 – deutsch wörtlich nach Bubenheim/Elyas, QuranEnc.com, Version 1.1.5: „Wisse also, daß es keinen Gott außer Allah gibt. Und bitte um Vergebung für deine Sünde und für die gläubigen Männer und die gläubigen Frauen. Allah kennt euren Wandel und euren Aufenthalt.“",
+          "href": "https://quranenc.com/de/browse/german_bubenheim/47/19"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3221 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 364 (Shamela-Buch 8463; Text über OpenITI)",
+          "until": null
+        },
+        {
+          "text": "Q 59:10",
+          "until": null
+        },
+        {
+          "text": "Q 47:19",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:neu.duaWunsch:islamischeVorgabe#1": "umgesetzt",
+        "hilfe:neu.duaWunsch:islamischeVorgabe#2": "zurueckgestellt",
+        "hilfe:neu.duaWunsch:auffassungen": "umgesetzt",
+        "hilfe:neu.duaWunsch:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 (Abū Dāwūd 3221) bleibt zurückgestellt, bis eine ṣaḥīḥ-Einstufung mit Fundstelle nachgelesen und die abweichende ḥasan-Einstufung bewertet ist (until null). AD3201 und al-Muġnī 2/364 belegten nur die ersetzte Auffassungen-Fassung (until null). Nachtrag v3: Vorgabe #2 (Abū Dāwūd 3221) laut v3 ENTFERNEN (K4/H1–H5) – withheldParts, until null. AD3221 und AD3201 gestrichen (bereits until null). Q 59:10 und Q 47:19 als wörtliche Übersetzung Bubenheim/Elyas (QuranEnc 1.1.5, Wortlaut aus germanVerbatim) neu eingetragen, Originaleinträge („Sinngemäß“) until null.",
+      "statusV2": {
+        "hilfe:neu.duaWunsch:islamischeVorgabe#2": "Z"
+      },
+      "statusV3": {
+        "hilfe:neu.duaWunsch:islamischeVorgabe#1": "K",
+        "hilfe:neu.duaWunsch:islamischeVorgabe#2": "E",
+        "hilfe:neu.duaWunsch:islamischeVorgabe#3": "B",
+        "hilfe:neu.duaWunsch:auffassungen": "K",
+        "hilfe:neu.duaWunsch:quellen": "K"
+      }
+    },
+    "medicalWishes.medicalWishes": {
+      "replace": {
+        "vorgabe": {
+          "old": "Behandlung ist im Islam anerkannt: „Allah hat keine Krankheit herabgesandt, ohne für sie auch eine Heilung herabzusenden“ (Buḫārī 5678). Zugleich liegt die Lebensfrist bei Allah (Qurʾān 3:145) und Allah will Erleichterung (2:185).",
+          "new": "Der Prophet ﷺ sagte: „Allah hat keine Krankheit herabgesandt, ohne für sie auch eine Heilung herabzusenden“ (Buḫārī 5678). Zugleich liegt die Lebensfrist bei Allah (Qurʾān 3:145).",
+          "opusIds": [
+            "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1",
+            "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3"
+          ]
+        },
+        "auffassungen": {
+          "old": "Gelehrte bewerten Behandlung unterschiedlich: nach Ibn Taymiyya ist sie nach der Mehrheit der Imame keine Pflicht (Maǧmūʿ al-Fatāwā 24/269); nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage erlaubt, empfohlen oder Pflicht, etwa wenn ohne sie der Verlust des Lebens droht. Was für dich gilt, besprichst du mit deinem Imam.",
+          "new": "Gelehrte bewerten Behandlung unterschiedlich: nach Ibn Taymiyya ist sie nach der Mehrheit der Imame keine Pflicht (Maǧmūʿ al-Fatāwā 24/269); nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage Pflicht (etwa wenn ohne sie der Verlust des Lebens, eines Organs oder Ansteckung anderer droht), empfohlen, erlaubt oder verpönt. Was für dich gilt, besprichst du mit deinem Imam.",
+          "opusIds": [
+            "hilfe:medicalWishes.medicalWishes:auffassungen#2"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Qurʾān 2:185, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1": "umgesetzt",
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3": "umgesetzt",
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "umgesetzt"
+      },
+      "note": "Q2:185 wird nach Streichung von Satz #3 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: Fiqh-Akademie-Teil der Auffassungen nach korrektur_v2 (vier Stufen), IIFA 67 wieder angezeigt. Widerspruch W19: Auffassungen nennen Ibn Taymiyya 24/269 und IIFA 67 bereits mit allen vier Stufen.",
+      "statusV2": {
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.medicalWishes:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.medicalWishes:auffassungen#1": "B",
+        "hilfe:medicalWishes.medicalWishes:auffassungen#2": "K"
+      },
+      "statusW": {
+        "W19": "bereits"
+      }
+    },
+    "medicalWishes.lifeSustainingGeneral": {
+      "replace": {
+        "vorgabe": {
+          "old": "Das Leben hat hohen Wert: „wer es am Leben erhält, so ist es, als ob er alle Menschen am Leben erhält“ (5:32); sich selbst zu töten ist verboten (4:29). Allah legt keiner Seele mehr auf, als sie vermag (2:286). Die Fiqh-Akademie verlangt auch bei aussichtsloser Lage Pflege und Linderung der seelischen und körperlichen Schmerzen (Beschluss 67).",
+          "new": "Das Leben hat hohen Wert: „wer es am Leben erhält, so ist es, als ob er alle Menschen am Leben erhält“ (5:32); sich selbst zu töten ist verboten (4:29). Die Fiqh-Akademie verlangt auch bei aussichtsloser Lage Pflege und Linderung der seelischen und körperlichen Schmerzen (Beschluss 67).",
+          "opusIds": [
+            "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3"
+          ]
+        },
+        "auffassungen": {
+          "old": "1) Behandlung ist keine Pflicht nach der Mehrheit (Ibn Taymiyya). 2) Behandlung kann Pflicht sein, wenn ohne sie der Lebensverlust droht (Fiqh-Akademie 67). 3) Auf aussichtslose lebensverlängernde Maßnahmen darf verzichtet werden, aktives Töten ist verboten (Fiqh-Akademie 17 für den Hirntod; weitere Stellungnahmen nicht verifiziert). Welche Auffassung du folgst, klärst du mit deinem Imam.",
+          "new": "Ob Behandlung Pflicht ist, beantworten Gelehrte unterschiedlich: nach Ibn Taymiyya (Maǧmūʿ al-Fatāwā 24/269) ist sie nach der Mehrheit der Imame keine Pflicht; die Internationale Islamische Fiqh-Akademie (Beschluss 67, 1992) unterscheidet je nach Lage Pflicht, Empfehlung, Erlaubtes und Verpöntes. Nach Feststellung des endgültigen Ausfalls aller Hirnfunktionen dürfen nach der Fiqh-Akademie die Geräte abgenommen werden (Beschluss 17); ob in anderen aussichtslosen Lagen Behandlung beendet werden darf, hat sie als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen). Welche Auffassung du folgst, klärst du mit deinem Imam.",
+          "opusIds": [
+            "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2"
+          ]
+        }
+      },
+      "withheld": [
+        {
+          "teil": "vorgabe",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#1",
+            "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#2"
+          ]
+        }
+      ],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Qurʾān 2:286, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3": "umgesetzt",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#1": "offen",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#2": "offen",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "umgesetzt",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "umgesetzt"
+      },
+      "note": "Korrekturen #1 (5:32) und #2 (4:29) verlangen wörtliche Bubenheim-Zitate; Q5:32 und Q4:29 haben in p26-/p27-articles.json kein germanVerbatim → nicht umgesetzt, Status offen, ganzer Teil „vorgabe“ zurückgehalten. #3 (2:286) gestrichen, Q2:286 nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #4 belegt (Wortlaut unverändert), bleibt aber wegen der weiter zurückgehaltenen ganzen „vorgabe“ (#1/#2 offen, until null) unsichtbar. Auffassungen 2)/3) nach korrektur_v2; IIFA 67/17 wieder angezeigt. Nachtrag v3: v3 bestätigt #1/#2 als KORRIGIEREN; Q5:32 und Q4:29 haben weiterhin kein germanVerbatim in p26-/p27-articles.json, daher nicht umgesetzt (Status offen, ganzer Teil „vorgabe“ until null). Widerspruch W19: Auffassungen 1) und 2) durch die gleichlautende Fassung der Artikel ersetzt; IIFA 67 mit allen vier Stufen (Pflicht, Empfehlung, Erlaubtes, Verpöntes), Ibn Taymiyya mit Fundstelle 24/269.",
+      "statusV2": {
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#2": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.lifeSustainingGeneral:islamischeGrundlagen#4": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#1": "B",
+        "hilfe:medicalWishes.lifeSustainingGeneral:auffassungen#2": "K"
+      },
+      "statusW": {
+        "W19": "umgesetzt"
+      }
+    },
+    "medicalWishes.ventilation": {
+      "replace": {
+        "vorgabe": {
+          "old": "Behandlung ist anerkannt (Abū Dāwūd 3855: „Lasst euch behandeln …“). Zur Abnahme von Beatmungsgeräten gibt es einen Beschluss der Fiqh-Akademie nur für den Hirntod (Beschluss 17, 1986): Dann dürfen die Geräte abgenommen werden.",
+          "new": "Der Prophet ﷺ sagte: „Allah hat keine Krankheit herabgesandt, ohne für sie auch eine Heilung herabzusenden“ (Buḫārī 5678). Zur Abnahme von Beatmungsgeräten gibt es einen Beschluss der Fiqh-Akademie nur für den Hirntod (Beschluss 17, 1986): Dann dürfen die Geräte abgenommen werden.",
+          "opusIds": [
+            "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1"
+          ]
+        },
+        "auffassungen": {
+          "old": "Bei festgestelltem Hirntod: Abnahme zulässig (Fiqh-Akademie 17; ebenso der Fiqh-Rat der Weltliga 1987, der den Tod aber erst nach Herzstillstand annimmt – nur Sekundärquelle). Ob eine Beatmung außerhalb des Hirntods beendet werden darf, lässt die Fiqh-Akademie (Beschluss 67) ausdrücklich offen. Bitte mit deinem Imam klären.",
+          "new": "Bei festgestelltem Hirntod dürfen die Geräte nach der Fiqh-Akademie abgenommen werden (Beschluss 17, 1986). Ob Behandlung in anderen aussichtslosen Lagen beendet werden darf und wer darüber entscheidet, hat die Akademie 1992 als offene Frage zur weiteren Beratung gestellt (Beschluss 67, Empfehlungen). Bitte mit deinem Imam klären.",
+          "opusIds": [
+            "hilfe:medicalWishes.ventilation:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 5678",
+          "href": "https://sunnah.com/bukhari:5678"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3855 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "until": null
+        },
+        {
+          "text": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1": "umgesetzt",
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.ventilation:auffassungen": "umgesetzt",
+        "hilfe:medicalWishes.ventilation:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt, Auffassungen nach korrektur_v2 (Weltliga-Angabe gestrichen, Quelle until null). AD3855 durch Buḫārī 5678 ersetzt und nicht mehr zitiert (until null). Nachtrag v3: AD3855 laut v3 gestrichen (bereits until null).",
+      "statusV2": {
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.ventilation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#1": "K",
+        "hilfe:medicalWishes.ventilation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.ventilation:auffassungen": "K",
+        "hilfe:medicalWishes.ventilation:quellen": "K"
+      }
+    },
+    "medicalWishes.artificialNutrition": {
+      "replace": {
+        "vorgabe": {
+          "old": "Pflege und Linderung sind auch bei aussichtsloser Lage geschuldet (Fiqh-Akademie 67). Ibn Qudāma beschreibt, dass man dem Sterbenden Wasser in den Mund träufelt und die Lippen befeuchtet (al-Muġnī, Kitāb al-Ǧanāʾiz).",
+          "new": "Pflege und Linderung sind auch bei aussichtsloser Lage geschuldet (Fiqh-Akademie 67). Ibn Qudāma beschreibt, dass man dem Sterbenden Wasser in den Mund träufelt und die Lippen befeuchtet (al-Muġnī 2/335, Faṣl 1493).",
+          "opusIds": [
+            "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen"
+          ]
+        }
+      },
+      "withheld": [
+        {
+          "teil": "auffassungen",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.artificialNutrition:auffassungen"
+          ]
+        }
+      ],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "umgesetzt",
+        "hilfe:medicalWishes.artificialNutrition:auffassungen": "zurueckgestellt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Fundstelle in der Vorgabe ergänzt (al-Muġnī 2/335, Faṣl 1493); Quelle „al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)“ (ohne gültigen Link) durch Band/Seite mit Shamela-Link ersetzt. Auffassungen bleibt zurückgestellt (until null); die neutrale Ersatzfassung aus korrektur_v2 ist nicht übernommen. Nachtrag v3: Auffassungen laut v3 ENTFERNEN (K4: keine zugeordnete Gelehrtenmeinung mit Fundstelle) – ganzer Teil bleibt until null zurückgehalten; die in v3 mit „ggf.“ genannte neutrale Ersatzfassung ist nicht übernommen (Owner-Entscheidung).",
+      "statusV2": {
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.artificialNutrition:auffassungen": "Z"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.artificialNutrition:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.artificialNutrition:auffassungen": "E"
+      }
+    },
+    "medicalWishes.resuscitation": {
+      "replace": {
+        "auffassungen": {
+          "old": "1) Verzicht auf Wiederbelebung bei unheilbarer Krankheit und sicherem Tod, nach Feststellung durch drei Fachärzte (Ständiges Komitee Saudi-Arabien, nur Sekundärquelle, nicht verifiziert). 2) Frage offen (Fiqh-Akademie 67). Bitte mit deinem Imam klären.",
+          "new": "Die Fiqh-Akademie hat die Frage als offen zur weiteren Beratung gestellt (Beschluss 67). Bitte mit deinem Imam klären.",
+          "opusIds": [
+            "hilfe:medicalWishes.resuscitation:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen nach korrektur_v2 (Teil 1, Ständiges Komitee nur Sekundärquelle, gestrichen).",
+      "statusV2": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.resuscitation:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.resuscitation:auffassungen": "K"
+      }
+    },
+    "medicalWishes.painAndSedation": {
+      "replace": {
+        "vorgabe": {
+          "old": "Die Fiqh-Akademie verlangt, die seelischen und körperlichen Schmerzen des Kranken zu lindern, auch wenn keine Heilung erwartet wird (Beschluss 67). „Die Taten sind nur gemäß den Absichten“ (Buḫārī 1). Allah will Erleichterung (2:185).",
+          "new": "Die Fiqh-Akademie verlangt, die seelischen und körperlichen Schmerzen des Kranken zu lindern, auch wenn keine Heilung erwartet wird (Beschluss 67).",
+          "opusIds": [
+            "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#2"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1",
+          "until": null
+        },
+        {
+          "text": "Qurʾān 2:185, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "umgesetzt"
+      },
+      "note": "B1 und Q2:185 werden nicht mehr zitiert (quellenWithheld, until null). Nachtrag K-Q1/K-Q3: #1 belegt, „vorgabe“ damit wieder sichtbar; IIFA 67 wieder angezeigt.",
+      "statusV2": {
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "B"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.painAndSedation:islamischeGrundlagen#2": "K"
+      }
+    },
+    "medicalWishes.organDonation": {
+      "replace": {
+        "vorgabe": {
+          "old": "Fiqh-Akademie Beschluss 17 (1986): Ein Mensch gilt als verstorben, wenn alle Gehirnfunktionen endgültig ausgefallen sind, Fachärzte dies für unumkehrbar erklären und der Zerfall des Gehirns begonnen hat; dann dürfen die Geräte abgenommen werden. Beschluss 26 (1988): Organentnahme nach dem Tod ist mit Erlaubnis des Verstorbenen oder der Erben zulässig, Organhandel verboten. Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+          "new": "Fiqh-Akademie Beschluss 17 (1986): Ein Mensch gilt als verstorben, wenn alle Gehirnfunktionen endgültig ausgefallen sind, Fachärzte dies für unumkehrbar erklären und der Zerfall des Gehirns begonnen hat; dann dürfen die Geräte abgenommen werden. Beschluss 26 (1988): Die Entnahme eines Organs von einem Verstorbenen ist zulässig, wenn es das Leben des Empfängers erhält oder eine Grundfunktion seines Körpers wiederherstellt, und wenn der Verstorbene vor seinem Tod oder seine Erben danach zugestimmt haben; Organe dürfen in keinem Fall verkauft werden. Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+          "opusIds": [
+            "hilfe:medicalWishes.organDonation:islamischeGrundlagen"
+          ]
+        },
+        "auffassungen": {
+          "old": "1) Hirntod ist Tod (Fiqh-Akademie 17). 2) Hirntod erlaubt das Abnehmen der Geräte, der Tod tritt aber erst mit dem Herzstillstand ein (Fiqh-Rat der Weltliga 1987, nur Sekundärquelle). Die Frage ist unter Gelehrten umstritten. Bitte mit deinem Imam klären.",
+          "new": "Die Fiqh-Akademie (Beschluss 17, 1986) sieht den endgültigen Ausfall aller Hirnfunktionen als Tod an. Andere Stellungnahmen wurden hier nicht verifiziert. Bitte mit deinem Imam klären.",
+          "opusIds": [
+            "hilfe:medicalWishes.organDonation:auffassungen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "vorgabe",
+          "text": "Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.organDonation:islamischeGrundlagen"
+          ]
+        }
+      ],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3207 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "umgesetzt",
+        "hilfe:medicalWishes.organDonation:auffassungen": "umgesetzt",
+        "hilfe:medicalWishes.organDonation:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe – Beschluss-26-Satz nach korrektur_v2; der Satz mit Abū Dāwūd 3207 wird laut korrektur_v2 nicht ausgeliefert, bis die Einstufung mit Fundstelle nachgelesen ist (withheldParts, until null; Quelle until null). Auffassungen nach korrektur_v2, Weltliga-Quelle gestrichen (until null). IIFA 17/26 wieder angezeigt. Nachtrag v3: AD3207 laut v3 gestrichen (bereits until null).",
+      "statusV2": {
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.organDonation:auffassungen": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.organDonation:islamischeGrundlagen": "K",
+        "hilfe:medicalWishes.organDonation:auffassungen": "K",
+        "hilfe:medicalWishes.organDonation:quellen": "K"
+      }
+    },
+    "medicalWishes.religiousWishes": {
+      "replace": {
+        "auffassungen": {
+          "old": "Das Vorsprechen der Šahāda ist in den gefundenen Quellen einheitlich Sunna. Zur Qibla-Ausrichtung und zu Yā-Sīn ist die Beleglage unterschiedlich: Der Hadith „Rezitiert Yā-Sīn über euren Sterbenden“ (Abū Dāwūd 3121) gilt bei mehreren Hadithgelehrten als schwach; Aḥmad und Ibn Taymiyya empfehlen die Rezitation dennoch. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
+          "new": "Ibn Taymiyya nennt das Vorsprechen der Šahāda beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Aḥmad empfahl nach Ibn Qudāma (al-Muġnī 2/335), beim Sterbenden Yā-Sīn zu lesen, und ordnete die Lesung der Fātiḥa an. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
+          "opusIds": [
+            "hilfe:medicalWishes.religiousWishes:auffassungen#1",
+            "hilfe:medicalWishes.religiousWishes:auffassungen#2"
+          ]
+        },
+        "vorgabe": {
+          "old": "„Sprecht euren Sterbenden ‚lā ilāha illā llāh‘ vor“ (Muslim 916a). „Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116). Ibn Taymiyya nennt das Vorsprechen beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Ibn Qudāma: sanft, ohne Wiederholung und ohne den Sterbenden zu ermüden; außerdem Ausrichtung zur Qibla (al-Muġnī).",
+          "new": "„Sprecht euren Sterbenden ‚lā ilāha illā llāh‘ vor“ (Muslim 916a). „Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116). Ibn Taymiyya nennt das Vorsprechen beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Ibn Qudāma (al-Muġnī 2/335, Faṣl 1493): sanft, ohne den Sterbenden mit Wiederholungen zu ermüden – es sei denn, er spricht danach noch etwas –, und Ausrichtung zur Qibla.",
+          "opusIds": [
+            "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "vorgabe",
+          "text": "„Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116).",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2"
+          ]
+        }
+      ],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
+        },
+        {
+          "text": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/297",
+          "href": "https://shamela.ws/book/7289/12366"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Sunan Abī Dāwūd 3116 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 3121 (Ḍaʿīf nach al-Albānī u. a. laut hadith-api)",
+          "until": null
+        },
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "until": null
+        },
+        {
+          "text": "Sunan Abī Dāwūd 2875 (Ḥasan nach al-Albānī laut hadith-api)",
+          "until": null
+        },
+        {
+          "text": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/297 (laut Bericht)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "zurueckgestellt",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#1": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#3": "umgesetzt",
+        "hilfe:medicalWishes.religiousWishes:quellen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #4 und Auffassungen #2 nach korrektur_v2 (Satz zu AD3121 und Ibn-Taymiyya-Angabe ohne Fundstelle gestrichen; AD3121 until null). Vorgabe #2 (AD3116) bleibt zurückgestellt (until null); das Vorsprechen bleibt durch Muslim 916a belegt. al-Muġnī-Quelle ohne Band/Seite durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt. Nachtrag v3: #2 (Abū Dāwūd 3116) laut v3 ENTFERNEN (K4/H1–H5) – withheldParts, until null. Quellen: AD3116, AD3121 (bereits until null) und AD2875 gestrichen. #3: Quellenangabe „(laut Bericht)“ gestrichen – Maǧmūʿ al-Fatāwā 24/297 ohne Zusatz mit Shamela-Link neu eingetragen, Original until null. Widerspruch W13: Qibla, sanftes Vorsprechen und Yā-Sīn bereits Ibn Qudāma (al-Muġnī 2/335) bzw. Aḥmad zugeordnet; Abū Dāwūd 3116 zurückgehalten. Die Artikel übernehmen diese Zuordnung.",
+      "statusV2": {
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "Z",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "K"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#2": "E",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#3": "K",
+        "hilfe:medicalWishes.religiousWishes:islamischeGrundlagen#4": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#1": "K",
+        "hilfe:medicalWishes.religiousWishes:auffassungen#2": "K",
+        "hilfe:medicalWishes.religiousWishes:quellen": "K"
+      },
+      "statusW": {
+        "W13": "bereits"
+      }
+    },
+    "medicalWishes.dignityBoundaries": {
+      "replace": {},
+      "withheld": [],
+      "withheldParts": [
+        {
+          "teil": "auffassungen",
+          "text": "Zur Behandlung durch das andere Geschlecht im Notfall und bei fehlender Alternative gibt es Erleichterungen; Einzelheiten wurden hier nicht erhoben.",
+          "until": null,
+          "opusIds": [
+            "hilfe:medicalWishes.dignityBoundaries:auffassungen"
+          ]
+        }
+      ],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "umgesetzt",
+        "hilfe:medicalWishes.dignityBoundaries:auffassungen": "zurueckgestellt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe #2 belegt; Auffassungen bleibt zurückgestellt (until null), die Ersatzfassung aus korrektur_v2 ist nicht übernommen. Nachtrag v3: Auffassungen laut v3 ENTFERNEN (K4: keine zugeordnete Quelle): nur der Satz zu den Erleichterungen ist zurückgehalten (withheldParts, until null); „Bitte mit deinem Imam klären.“ bleibt.",
+      "statusV2": {
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.dignityBoundaries:auffassungen": "Z"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#1": "B",
+        "hilfe:medicalWishes.dignityBoundaries:islamischeGrundlagen#2": "B",
+        "hilfe:medicalWishes.dignityBoundaries:auffassungen": "E"
+      }
+    },
+    "medicalWishes.whoSpeaksToDoctors": {
+      "replace": {},
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 335, Faṣl 1493 (Shamela-Buch 8463; Text über OpenITI)",
+          "href": "https://shamela.ws/book/8463/783"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "umgesetzt"
+      },
+      "note": "Nachtrag K-Q1/K-Q3: Vorgabe belegt (Wortlaut unverändert). al-Muġnī-Quelle ohne Band/Seite und ohne gültigen Link durch 2/335, Faṣl 1493 mit Shamela-Link ersetzt.",
+      "statusV2": {
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "B"
+      },
+      "statusV3": {
+        "hilfe:medicalWishes.whoSpeaksToDoctors:islamischeGrundlagen": "B"
+      }
+    },
+    "medicalWishes.documentLocation": {
+      "replace": {
+        "vorgabe": {
+          "old": "Zum Aufschreiben dessen, was man hinterlässt, vgl. Buḫārī 2738 (im p26-Artikel belegt); für die Patientenverfügung selbst keine eigene Quelle.",
+          "new": "–",
+          "opusIds": [
+            "hilfe:medicalWishes.documentLocation:islamischeGrundlagen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.documentLocation:islamischeGrundlagen": "umgesetzt"
+      },
+      "note": "",
+      "statusV3": {
+        "hilfe:medicalWishes.documentLocation:islamischeGrundlagen": "K"
+      }
+    },
+    "medicalWishes.placeOfDeath": {
+      "replace": {
+        "vorgabe": {
+          "old": "Der Prophet ﷺ starb im Haus ʿĀʾišas, an sie gelehnt (Buḫārī 5674; vgl. p26-Artikel). Eine Pflicht zu einem bestimmten Sterbeort wurde in den Quellen nicht gefunden.",
+          "new": "Der Prophet ﷺ starb im Haus ʿĀʾišas, an sie gelehnt (Buḫārī 4451). Eine Vorgabe zu einem bestimmten Sterbeort enthalten die geprüften Quellen nicht.",
+          "opusIds": [
+            "hilfe:medicalWishes.placeOfDeath:islamischeGrundlagen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 4451",
+          "href": "https://sunnah.com/bukhari:4451"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 5674",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe:medicalWishes.placeOfDeath:islamischeGrundlagen": "umgesetzt"
+      },
+      "note": "B5674 laut Korrektur falscher Beleg für das Haus ʿĀʾišas, durch B4451 ersetzt (quellenWithheld, until null).",
+      "statusV3": {
+        "hilfe:medicalWishes.placeOfDeath:islamischeGrundlagen": "K"
+      }
+    },
+    "medicalWishes.imamSeelsorge": {
+      "replace": {
+        "vorgabe": {
+          "old": "Den Kranken zu besuchen gehört zu den Rechten der Muslime untereinander (Buḫārī 1240, Muslim 2162b – im p26-Artikel belegt).",
+          "new": "Den Kranken zu besuchen gehört zu den Rechten der Muslime untereinander (Buḫārī 1240, Muslim 2162b).",
+          "opusIds": [
+            "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ Muslim 2162b",
+          "href": "https://sunnah.com/muslim:2162b"
+        }
+      ],
+      "quellenWithheld": [],
+      "status": {
+        "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen": "umgesetzt"
+      },
+      "note": "Nachtrag v3: Zusatz „– im p26-Artikel belegt“ gestrichen, Muslim 2162b in den Quellen ergänzt (M7).",
+      "statusV3": {
+        "hilfe:medicalWishes.imamSeelsorge:islamischeGrundlagen": "K"
+      }
+    }
+  },
+  "alt": {
+    "ghusl-waschung": {
+      "replace": {
+        "begriff": {
+          "old": "Ghusl ist die rituelle Waschung eines verstorbenen Menschen vor der Bestattung.",
+          "new": "Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).",
+          "opusIds": [
+            "hilfe-alt:ghusl-waschung:begriff"
+          ]
+        }
+      },
+      "withheld": [
+        {
+          "teil": "vorgabe",
+          "until": null,
+          "opusIds": [
+            "hilfe-alt:ghusl-waschung:vorgabe"
+          ]
+        },
+        {
+          "teil": "auffassungen",
+          "until": null,
+          "opusIds": [
+            "hilfe-alt:ghusl-waschung:auffassungen"
+          ]
+        }
+      ],
+      "withheldParts": [],
+      "quellenAdd": [
+        {
+          "text": "Ṣaḥīḥ al-Buḫārī 1253 (Zählung sunnah.com/Fatḥ al-Bārī)",
+          "href": "https://sunnah.com/bukhari:1253"
+        }
+      ],
+      "quellenWithheld": [
+        {
+          "text": "Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe-alt:ghusl-waschung:begriff": "umgesetzt",
+        "hilfe-alt:ghusl-waschung:vorgabe": "zurueckgestellt",
+        "hilfe-alt:ghusl-waschung:auffassungen": "zurueckgestellt",
+        "hilfe-alt:ghusl-waschung:quellen": "zurueckgestellt"
+      },
+      "note": "begriff = HELP_TOPICS.ghusl.meaning (help-topics.ts:30); Änderung gilt auch dort (siehe \"help-topics:ghusl\"). vorgabe = GHUSL_GUIDANCE + fiqhSource.translationDe: „Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Der Verstorbene wird gewaschen (Ghusl), in Leichentücher (Kafan) gehüllt und das Janazah-Gebet wird verrichtet.“ (berechnet in registry.ts:30/39). auffassungen = fiqhSource.note. Quelle „Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen“ ohne konkrete Stelle zurückgehalten; Liste nennt alternativ Ablösung durch janazah.ghusl oder Ersatz durch B1253, B1255, B1263, B1264 – Owner-Entscheidung; hier nur B1253 ergänzt (von der begriff-Korrektur genannt).",
+      "statusV3": {
+        "hilfe-alt:ghusl-waschung:begriff": "K",
+        "hilfe-alt:ghusl-waschung:vorgabe": "E",
+        "hilfe-alt:ghusl-waschung:auffassungen": "E",
+        "hilfe-alt:ghusl-waschung:quellen": "E"
+      }
+    },
+    "ghusl-anwesende": {
+      "replace": {},
+      "withheld": [
+        {
+          "teil": "vorgabe",
+          "until": null,
+          "opusIds": [
+            "hilfe-alt:ghusl-anwesende:vorgabe"
+          ]
+        },
+        {
+          "teil": "auffassungen",
+          "until": null,
+          "opusIds": [
+            "hilfe-alt:ghusl-anwesende:auffassungen"
+          ]
+        }
+      ],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe-alt:ghusl-anwesende:vorgabe": "zurueckgestellt",
+        "hilfe-alt:ghusl-anwesende:auffassungen": "zurueckgestellt"
+      },
+      "note": "vorgabe = gk-ghusl content („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral. Wer anwesend sein darf, sollte vorher dokumentiert werden.“), auffassungen = fiqhSource.note. Gleiche Quelle wie ghusl-waschung (Status dort: hilfe-alt:ghusl-waschung:quellen).",
+      "statusV3": {
+        "hilfe-alt:ghusl-anwesende:vorgabe": "E",
+        "hilfe-alt:ghusl-anwesende:auffassungen": "E"
+      }
+    },
+    "ghusl-wuerde": {
+      "replace": {},
+      "withheld": [
+        {
+          "teil": "vorgabe",
+          "until": null,
+          "opusIds": [
+            "hilfe-alt:ghusl-wuerde:vorgabe"
+          ]
+        }
+      ],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [
+        {
+          "text": "Ghusl, Kafan und Janazah-Gebet: Klassische Fiqh-Literatur — fachlich prüfen",
+          "until": null
+        }
+      ],
+      "status": {
+        "hilfe-alt:ghusl-wuerde:vorgabe": "zurueckgestellt"
+      },
+      "note": "vorgabe = GHUSL_GUIDANCE („Beim Ghusl wird der Verstorbene nach islamischer Tradition gewaschen. Schamgrenzen und Würde sind zentral.“). Gleiche Quelle wie ghusl-waschung (Status dort).",
+      "statusV3": {
+        "hilfe-alt:ghusl-wuerde:vorgabe": "E"
+      }
+    },
+    "help-topics:ghusl": {
+      "replace": {
+        "meaning": {
+          "old": "Ghusl ist die rituelle Waschung eines verstorbenen Menschen vor der Bestattung.",
+          "new": "Ghusl ist die Waschung eines verstorbenen Menschen vor der Bestattung (vgl. Buḫārī 1253).",
+          "opusIds": [
+            "hilfe-alt:ghusl-waschung:begriff"
+          ]
+        }
+      },
+      "withheld": [],
+      "withheldParts": [],
+      "quellenAdd": [],
+      "quellenWithheld": [],
+      "status": {},
+      "note": "HELP_TOPICS.ghusl.meaning in src/lib/content/help-topics.ts:30 (auch HelpTip/Formular preferredGhuslTeam). Status geführt unter alt.\"ghusl-waschung\". Quellenangabe „Buḫārī 1253“ steht im Text; help-topics hat kein Quellenfeld."
+    }
+  }
+}

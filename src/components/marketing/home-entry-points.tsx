@@ -7,7 +7,7 @@ const ENTRY_POINTS = [
     id: "wissen",
     icon: BookOpen,
     title: "Islamisches Wissen",
-    text: "Erbe, Tod, Janazah und Vorsorge — veröffentlicht erst nach fachlicher Prüfung der Quellen.",
+    text: "Erbe, Tod, Janazah und Vorsorge — veröffentlicht erst nach redaktioneller Quellenprüfung.",
     badge: "Dauerhaft kostenlos, ohne Registrierung",
     href: "/wissen",
     cta: "Wissen lesen",

@@ -67,7 +67,15 @@ if [[ -f "$ENV_FILE" ]]; then
     else
       fail "inheritance register release check failed"
     fi
+    # Fable Strang C M1: content check of the editorial release of Islamic content (hash, subject areas, hard blocks).
+    if node scripts/validate-islamic-release.mjs; then
+      pass "islamic content release check passed"
+    else
+      fail "islamic content release check failed"
+    fi
   else
+    # Fable Nachprüfung R3: without node the content check of the Islamic release cannot run – abort, no warning only.
+    fail "node not installed — islamic content release check (validate-islamic-release.mjs) cannot run"
     echo "⚠ node not installed — using bash env checks"
     [[ -n "${DATABASE_URL:-}" ]] && pass "DATABASE_URL set" || fail "DATABASE_URL missing"
     [[ -n "${SESSION_SECRET:-}" ]] && [[ ${#SESSION_SECRET} -ge 32 ]] && pass "SESSION_SECRET length OK" || fail "SESSION_SECRET invalid"

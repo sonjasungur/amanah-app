@@ -134,3 +134,5 @@ id_dsa
 *.sql.bz2
 *.tfstate
 # --- Ende MSC-Vorlage ---
+# Python bytecode (scripts/knowledge)
+__pycache__/

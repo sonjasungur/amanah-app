@@ -6,7 +6,8 @@ import Link from "next/link";
  */
 const LINKS = [
   { href: "/wissen/redaktion/artikel", label: "Alle Artikel (Redaktion)" },
-  { href: "/wissen/redaktion", label: "Themen und Prüfpakete" },
+  { href: "/wissen/redaktion", label: "Bestand und Archiv" },
+  { href: "/wissen/redaktion/hilfetexte", label: "Hilfetexte" },
   { href: "/wissen/zentrum", label: "Wissenszentrum (Vorschau)" },
 ] as const;
 

@@ -1,0 +1,1085 @@
+{
+  "_kopf": "UNGEPRÜFT – Entwurf zur medizinischen, rechtlichen und islamischen Prüfung. Keine Fatwa, keine medizinische oder rechtliche Beratung. Stand 27.11.2026.",
+  "_zweck": "Hilfebausteine je Formularfeld für das Modul Krankheit & Patientenverfügung (EA-08.1). Schema: begriff · islamischeGrundlagen · auffassungen · beispiele · wasDuEntscheidest · quellen · artikel. Nicht freigegeben; Einbau erst nach dokumentierter Prüfung (HelpTopic.released).",
+  "_begleitdokument": "KRANKHEIT-PATIENTENVERFUEGUNG.md",
+  "_grundregel": "Keine pauschale Aussage, dass Geräte abgeschaltet oder nicht abgeschaltet werden sollen. Jede Auswahlgruppe enthält 'Ich bin unsicher / möchte das besprechen' und 'Keine Angabe'; nichts ist vorausgewählt.",
+  "_artikelHinweis": "Kein passender veröffentlichter Slug zu den Lebensende-Themen vorhanden; full-article-IDs aus p26-articles.json (DRAFT) und Slugs aus src/lib/knowledge/patientenverfuegung.ts (needs_scholar_review).",
+  "felder": [
+    {
+      "id": "medicalWishes.medicalWishes",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Medizinische Wünsche",
+      "labelVorschlag": "Was ist dir bei einer Behandlung sonst noch wichtig?",
+      "begriff": "Hier schreibst du in eigenen Worten, was dir bei schwerer Krankheit wichtig ist: zum Beispiel möglichst klar bleiben, zu Hause sein, nicht allein sein, oder dass vor wichtigen Entscheidungen ein Imam gefragt wird.",
+      "islamischeGrundlagen": "Behandlung ist im Islam anerkannt: „Allah hat keine Krankheit herabgesandt, ohne für sie auch eine Heilung herabzusenden“ (Buḫārī 5678). Zugleich liegt die Lebensfrist bei Allah (Qurʾān 3:145) und Allah will Erleichterung (2:185).",
+      "auffassungen": "Gelehrte bewerten Behandlung unterschiedlich: nach Ibn Taymiyya ist sie nach der Mehrheit der Imame keine Pflicht (Maǧmūʿ al-Fatāwā 24/269); nach der Internationalen Islamischen Fiqh-Akademie (Beschluss 67, 1992) ist sie je nach Lage erlaubt, empfohlen oder Pflicht, etwa wenn ohne sie der Verlust des Lebens droht. Was für dich gilt, besprichst du mit deinem Imam.",
+      "beispiele": [
+        "„Ich möchte so lange wie möglich bei Bewusstsein sein, um beten zu können.“",
+        "„Vor jeder großen Entscheidung soll meine Familie mit den Ärzten und einem Imam sprechen.“",
+        "„Ich habe Angst vor Schmerzen; Linderung ist mir sehr wichtig.“"
+      ],
+      "wasDuEntscheidest": "Du hältst deine Werte und Wünsche fest. Ärztinnen und Vertreter können sie als Hinweis auf deinen Willen nutzen (§ 1827 Abs. 2 BGB nennt ausdrücklich religiöse Überzeugungen). Ob eine Behandlung medizinisch angezeigt ist, prüft immer zuerst die Ärztin oder der Arzt (§ 1828 Abs. 1 BGB).",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "B5678",
+          "titel": "Ṣaḥīḥ al-Buḫārī 5678",
+          "url": "https://sunnah.com/bukhari:5678"
+        },
+        {
+          "id": "Q3:145",
+          "titel": "Qurʾān 3:145, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/3/145"
+        },
+        {
+          "id": "Q2:185",
+          "titel": "Qurʾān 2:185, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/2/185"
+        },
+        {
+          "id": "IT-MF24-269",
+          "titel": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/269",
+          "url": "https://shamela.ws/book/7289/12338"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        },
+        {
+          "id": "BGB1828",
+          "titel": "§ 1828 BGB Gespräch zur Feststellung des Patientenwillens",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1828.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        },
+        {
+          "typ": "slug",
+          "id": "was-ist-patientenverfuegung",
+          "titel": "Was ist eine Patientenverfügung?",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Wirkung eines App-Eintrags als Behandlungswunsch (§ 1827 Abs. 2) [RECHT]",
+          "Darstellung Ibn Taymiyya vs. IIFA 67 [ISLAM]"
+        ]
+      },
+      "feldvorschlag": "Freitext behalten, aber nach den Auswahlfeldern lifeSustainingGeneral, ventilation, artificialNutrition, resuscitation, painAndSedation anzeigen."
+    },
+    {
+      "id": "medicalWishes.lifeSustainingGeneral",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Wenn Ärzte keine Aussicht auf Besserung mehr sehen: Was ist deine Grundhaltung?",
+      "optionen": [
+        "Alles medizinisch Sinnvolle soll getan werden.",
+        "Mein Sterben soll nicht künstlich verlängert werden. Pflege, Zuwendung und Linderung möchte ich immer.",
+        "Je nach Lage – erst Gespräch mit Familie, Ärzten und Imam.",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Lebenserhaltende Maßnahmen ersetzen oder unterstützen versagende Körperfunktionen, zum Beispiel Beatmung, künstliche Ernährung, Dialyse oder Wiederbelebung. Davon getrennt ist die Grundpflege, die immer geschuldet ist: Zuwendung, Körperpflege, Lindern von Schmerz und Atemnot, Stillen von Hunger und Durst (Bundesärztekammer 2011).",
+      "islamischeGrundlagen": "Das Leben hat hohen Wert: „wer es am Leben erhält, so ist es, als ob er alle Menschen am Leben erhält“ (5:32); sich selbst zu töten ist verboten (4:29). Allah legt keiner Seele mehr auf, als sie vermag (2:286). Die Fiqh-Akademie verlangt auch bei aussichtsloser Lage Pflege und Linderung der seelischen und körperlichen Schmerzen (Beschluss 67).",
+      "auffassungen": "1) Behandlung ist keine Pflicht nach der Mehrheit (Ibn Taymiyya). 2) Behandlung kann Pflicht sein, wenn ohne sie der Lebensverlust droht (Fiqh-Akademie 67). 3) Auf aussichtslose lebensverlängernde Maßnahmen darf verzichtet werden, aktives Töten ist verboten (Fiqh-Akademie 17 für den Hirntod; weitere Stellungnahmen nicht verifiziert). Welche Auffassung du folgst, klärst du mit deinem Imam.",
+      "beispiele": [
+        "„Solange eine realistische Chance besteht, möchte ich behandelt werden.“",
+        "„Im Sterben möchte ich keine Maschinen, aber Pflege und Schmerzlinderung.“"
+      ],
+      "wasDuEntscheidest": "Deine Grundhaltung hilft Familie und Ärzten im Gespräch. Der Satz „keine lebenserhaltenden Maßnahmen“ allein reicht für eine wirksame Patientenverfügung nicht; dort müssen Situation und Maßnahme konkret beschrieben sein (BMJ-Textbausteine, BGH 2016/2017).",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "Q5:32",
+          "titel": "Qurʾān 5:32, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/5/32"
+        },
+        {
+          "id": "Q4:29",
+          "titel": "Qurʾān 4:29, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/4/29"
+        },
+        {
+          "id": "Q2:286",
+          "titel": "Qurʾān 2:286, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/2/286"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "IIFA-17",
+          "titel": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
+          "url": "https://iifa-aifi.org/ar/1667.html"
+        },
+        {
+          "id": "IT-MF24-269",
+          "titel": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/269",
+          "url": "https://shamela.ws/book/7289/12338"
+        },
+        {
+          "id": "BAEK-2011",
+          "titel": "Bundesärztekammer, Grundsätze zur ärztlichen Sterbebegleitung (2011)",
+          "url": "https://www.bundesaerztekammer.de/fileadmin/user_upload/downloads/Sterbebegleitung_17022011.pdf"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        },
+        {
+          "typ": "slug",
+          "id": "was-ist-patientenverfuegung",
+          "titel": "Was ist eine Patientenverfügung?",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Optionstexte gegen BMJ 2.3.1 prüfen [RECHT]",
+          "Formulierung der drei Auffassungen [ISLAM]",
+          "Abgrenzung Basisbetreuung [MED]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.ventilation",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Künstliche Beatmung",
+      "optionen": [
+        "Ja, wenn sie mein Leben verlängern kann.",
+        "Ja zur Überbrückung, aber nicht dauerhaft ohne Aussicht auf Besserung.",
+        "In den beschriebenen Lagen keine Beatmung bzw. Beendigung – mit Medikamenten gegen Luftnot.",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Eine Maschine übernimmt oder unterstützt das Atmen, über eine Maske oder über einen Schlauch in der Luftröhre. Wird sie beendet, bekommst du Medikamente gegen Luftnot; diese können das Bewusstsein dämpfen (BMJ-Textbausteine 2.3.5).",
+      "islamischeGrundlagen": "Behandlung ist anerkannt (Abū Dāwūd 3855: „Lasst euch behandeln …“). Zur Abnahme von Beatmungsgeräten gibt es einen Beschluss der Fiqh-Akademie nur für den Hirntod (Beschluss 17, 1986): Dann dürfen die Geräte abgenommen werden.",
+      "auffassungen": "Bei festgestelltem Hirntod: Abnahme zulässig (Fiqh-Akademie 17; ebenso der Fiqh-Rat der Weltliga 1987, der den Tod aber erst nach Herzstillstand annimmt – nur Sekundärquelle). Ob eine Beatmung außerhalb des Hirntods beendet werden darf, lässt die Fiqh-Akademie (Beschluss 67) ausdrücklich offen. Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Nach einer Operation oder bei einer Lungenentzündung mit Aussicht auf Besserung: ja.“",
+        "„Vor einer Beendigung soll ein Imam meiner Wahl gerufen werden.“"
+      ],
+      "wasDuEntscheidest": "Nach deutschem Recht sind Nicht-Beginnen und Beenden gleich zu behandeln, wenn es deinem Willen entspricht (Bundesärztekammer 2011; S3-Leitlinie Palliativmedizin 3.0). Verbindlich wird das nur in einer schriftlichen Patientenverfügung für eine konkret beschriebene Situation.",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "AD3855",
+          "titel": "Sunan Abī Dāwūd 3855 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "url": "https://sunnah.com/abudawud:3855"
+        },
+        {
+          "id": "IIFA-17",
+          "titel": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
+          "url": "https://iifa-aifi.org/ar/1667.html"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "MWL-1408",
+          "titel": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
+          "url": "https://fiqh.islamonline.net/"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "BAEK-2011",
+          "titel": "Bundesärztekammer, Grundsätze zur ärztlichen Sterbebegleitung (2011)",
+          "url": "https://www.bundesaerztekammer.de/fileadmin/user_upload/downloads/Sterbebegleitung_17022011.pdf"
+        },
+        {
+          "id": "S3-PALL-3.0",
+          "titel": "S3-Leitlinie Palliativmedizin, Kurzversion 3.0 (Juli 2026), AWMF 128-001OL",
+          "url": "https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        },
+        {
+          "id": "BGB1829",
+          "titel": "§ 1829 BGB Genehmigung des Betreuungsgerichts",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1829.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Begriff Beatmung/Weaning [MED]",
+          "Gleichstellung Nicht-Beginn/Beendigung islamisch [ISLAM]",
+          "§ 1829 Abs. 2–4 [RECHT]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.artificialNutrition",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Künstliche Ernährung und Flüssigkeit (Sonde, PEG, Infusion)",
+      "optionen": [
+        "Ja, wenn sie mein Leben verlängern kann.",
+        "Nur zur Linderung von Beschwerden.",
+        "Nein – aber Mundpflege und Hilfe beim Essen und Trinken, solange ich kann.",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Nahrung oder Flüssigkeit, die nicht durch normales Essen und Trinken aufgenommen wird: Magensonde durch Nase oder Mund, PEG-Sonde durch die Bauchdecke oder Infusion über die Vene. Hunger und Durst zu stillen und den Mund zu pflegen gehört immer zur Grundpflege. Viele Sterbende haben kein Hungergefühl; Durst lässt sich oft besser durch Mundpflege lindern (BMJ-Textbausteine, Fußnote 9).",
+      "islamischeGrundlagen": "Pflege und Linderung sind auch bei aussichtsloser Lage geschuldet (Fiqh-Akademie 67). Ibn Qudāma beschreibt, dass man dem Sterbenden Wasser in den Mund träufelt und die Lippen befeuchtet (al-Muġnī, Kitāb al-Ǧanāʾiz).",
+      "auffassungen": "Ob künstliche Ernährung als Behandlung (dann kann auf sie verzichtet werden, wenn sie aussichtslos ist) oder als Grundversorgung wie Essen und Trinken (dann soll sie nicht entzogen werden) gilt, ist umstritten. Ein überprüfbarer Beschluss eines Fiqh-Gremiums wurde dazu nicht gefunden. Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Eine Sonde nach einem Schlaganfall mit Aussicht auf Besserung: ja.“",
+        "„Im Sterben keine neue Sonde, aber Mundpflege.“"
+      ],
+      "wasDuEntscheidest": "Die S3-Leitlinie Palliativmedizin 3.0 empfiehlt, bei Sterbenden nach Abwägung im Einzelfall künstliche Ernährung und Flüssigkeit nicht zu beginnen oder fortzuführen (Empfehlung 21.36). Das betrifft Sterbende, nicht jede schwere Krankheit. Deine Entscheidung wird erst in einer schriftlichen Patientenverfügung verbindlich.",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "MUGHNI-1493",
+          "titel": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "url": "OpenITI Shamela0008463"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "BAEK-2011",
+          "titel": "Bundesärztekammer, Grundsätze zur ärztlichen Sterbebegleitung (2011)",
+          "url": "https://www.bundesaerztekammer.de/fileadmin/user_upload/downloads/Sterbebegleitung_17022011.pdf"
+        },
+        {
+          "id": "S3-PALL-3.0",
+          "titel": "S3-Leitlinie Palliativmedizin, Kurzversion 3.0 (Juli 2026), AWMF 128-001OL",
+          "url": "https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Begriffe PEG/Infusion, Nutzen am Lebensende [MED]",
+          "Behandlung oder Grundversorgung? [ISLAM]",
+          "BMJ 2.3.3 Alternativen [RECHT]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.resuscitation",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Wiederbelebung bei Herz-Kreislauf-Stillstand",
+      "optionen": [
+        "Ja, Wiederbelebung versuchen.",
+        "Ja bei unerwarteten Ereignissen (z. B. bei einer Operation), nein im Endstadium einer unheilbaren Krankheit.",
+        "Nein, keine Wiederbelebung.",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Wiederbelebung (Reanimation) sind Herzdruckmassage, Beatmung, Elektroschock und Medikamente, wenn das Herz stillsteht. „DNR“ oder „keine Reanimation“ heißt, dass darauf verzichtet wird. Wiederbelebung lindert kein Leiden, sie soll das Leben erhalten; bei Operationen kann sie kurzfristige Probleme ohne Folgeschäden beheben (BMJ-Textbausteine, Fußnote 11).",
+      "islamischeGrundlagen": "Leben zu retten hat hohen Wert (5:32; Muǧāhid nach Ibn Kaṯīr: retten vor Ertrinken, Verbrennen oder Untergang). Die Fiqh-Akademie nennt die Frage, ob bei schwerkranken Hochbetagten nach plötzlichem Herzstillstand wiederbelebt werden soll, ausdrücklich als offen (Beschluss 67, 1992).",
+      "auffassungen": "1) Verzicht auf Wiederbelebung bei unheilbarer Krankheit und sicherem Tod, nach Feststellung durch drei Fachärzte (Ständiges Komitee Saudi-Arabien, nur Sekundärquelle, nicht verifiziert). 2) Frage offen (Fiqh-Akademie 67). Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Bei einer Operation: ja.“",
+        "„Im Endstadium meiner Krankheit: nein; bitte informiert dann meine Familie und einen Imam.“"
+      ],
+      "wasDuEntscheidest": "Im Notfall muss der Rettungsdienst eine schriftliche Festlegung sofort sehen können; ein Eintrag in Wasiyya wirkt im Notfall voraussichtlich nicht. Bewahre eine Patientenverfügung oder ärztliche Notfallanordnung so auf, dass sie schnell gefunden wird.",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "Q5:32",
+          "titel": "Qurʾān 5:32, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/5/32"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "S3-PALL-3.0",
+          "titel": "S3-Leitlinie Palliativmedizin, Kurzversion 3.0 (Juli 2026), AWMF 128-001OL",
+          "url": "https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Erfolgsaussichten, DNR-Begriff, ICD-Deaktivierung [MED]",
+          "Wirkung im Notfall [RECHT]",
+          "Laǧna-Fatwa verifizieren [ISLAM]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.painAndSedation",
+      "status": "vorschlag",
+      "typ": "multiselect",
+      "labelVorschlag": "Schmerzbehandlung und Sedierung",
+      "optionen": [
+        "Schmerzbehandlung auch mit starken Mitteln",
+        "Möglichst ohne Bewusstseinsdämpfung, damit ich beten kann",
+        "Wenn nichts anderes hilft, auch Sedierung",
+        "Vor einer Sedierung Zeit für Šahāda, Gebet und Abschied",
+        "Eine mögliche ungewollte Lebensverkürzung nehme ich in Kauf",
+        "Eine mögliche Lebensverkürzung nehme ich nicht in Kauf",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Schmerz- und Symptombehandlung lindert Schmerz, Atemnot, Angst und Unruhe. Palliative Sedierung ist der überwachte Einsatz von Medikamenten, die das Bewusstsein vermindern oder aufheben, wenn Beschwerden anders nicht zu lindern sind; sie kann vorübergehend oder dauerhaft sein (S3-Leitlinie Palliativmedizin 3.0). Fachgerechte Schmerzbehandlung, auch mit Morphin, verkürzt das Leben in der Regel nicht; nur sehr selten kann eine geringe, ungewollte Verkürzung die Folge sein (BMJ-Textbausteine, Fußnote 8).",
+      "islamischeGrundlagen": "Die Fiqh-Akademie verlangt, die seelischen und körperlichen Schmerzen des Kranken zu lindern, auch wenn keine Heilung erwartet wird (Beschluss 67). „Die Taten sind nur gemäß den Absichten“ (Buḫārī 1). Allah will Erleichterung (2:185).",
+      "auffassungen": "Ein überprüfbarer Beschluss eines Fiqh-Gremiums zur palliativen Sedierung und zur möglichen Lebensverkürzung als Nebenwirkung wurde nicht gefunden. Offen sind: Darf das Bewusstsein gedämpft werden, wenn dadurch Gebet und Šahāda nicht mehr möglich sind? Ist eine ungewollte Lebensverkürzung zulässig? Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Ich möchte starke Schmerzmittel. Wenn möglich, möchte ich so klar bleiben, dass ich beten kann.“",
+        "„Vor einer Sedierung soll meine Familie mir die Šahāda vorsprechen können.“"
+      ],
+      "wasDuEntscheidest": "Nach deutschem Recht ist lindernde Behandlung erlaubt, wenn sie angezeigt ist und du nach Aufklärung zustimmst; eine mögliche Lebensverkürzung darf dann in Kauf genommen werden (S3-Leitlinie 3.0, Tabelle 61). In einer Patientenverfügung kannst du wählen „ohne bewusstseinsdämpfende Wirkung“ oder „wenn nötig auch mit“ (BMJ 2.3.2).",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        },
+        {
+          "id": "B1",
+          "titel": "Ṣaḥīḥ al-Buḫārī 1",
+          "url": "https://sunnah.com/bukhari:1"
+        },
+        {
+          "id": "Q2:185",
+          "titel": "Qurʾān 2:185, Bubenheim/Elyas (QuranEnc 1.1.5)",
+          "url": "https://quranenc.com/de/browse/german_bubenheim/2/185"
+        },
+        {
+          "id": "S3-PALL-3.0",
+          "titel": "S3-Leitlinie Palliativmedizin, Kurzversion 3.0 (Juli 2026), AWMF 128-001OL",
+          "url": "https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "BAEK-2011",
+          "titel": "Bundesärztekammer, Grundsätze zur ärztlichen Sterbebegleitung (2011)",
+          "url": "https://www.bundesaerztekammer.de/fileadmin/user_upload/downloads/Sterbebegleitung_17022011.pdf"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Aussage zu Morphin/Lebensverkürzung [MED]",
+          "Doppelte Wirkung, Bewusstsein und Gebet [ISLAM]",
+          "Tabelle 61 / indirekte Sterbehilfe [RECHT]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.organDonation",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Organspende und Hirntod",
+      "optionen": [
+        "Ja, ich möchte Organe spenden.",
+        "Nein.",
+        "Nur nach Rücksprache meiner Familie mit einem Imam.",
+        "Unentschieden."
+      ],
+      "zusatzfelder": [
+        {
+          "id": "organDonation.documented",
+          "label": "Organspendeausweis oder Eintrag im Organspende-Register vorhanden?",
+          "optionen": [
+            "Ja",
+            "Nein",
+            "Weiß nicht"
+          ]
+        },
+        {
+          "id": "organDonation.priority",
+          "label": "Wenn Organspende und Patientenverfügung sich widersprechen, soll vorgehen:",
+          "optionen": [
+            "Organspende",
+            "Patientenverfügung",
+            "Weiß nicht"
+          ]
+        }
+      ],
+      "begriff": "Hirntod heißt in Deutschland „irreversibler Hirnfunktionsausfall“: Großhirn, Kleinhirn und Hirnstamm haben endgültig aufgehört zu arbeiten. Zwei qualifizierte Ärzte stellen das nach festen Regeln fest; damit ist medizinisch der Tod festgestellt (Bundesärztekammer, Richtlinie 5. Fortschreibung). Hirntod ist nicht dasselbe wie Wachkoma. Für eine Organspende müssen Kreislauf und Beatmung bis zur Entnahme weiterlaufen; das kann einer Patientenverfügung widersprechen.",
+      "islamischeGrundlagen": "Fiqh-Akademie Beschluss 17 (1986): Ein Mensch gilt als verstorben, wenn alle Gehirnfunktionen endgültig ausgefallen sind, Fachärzte dies für unumkehrbar erklären und der Zerfall des Gehirns begonnen hat; dann dürfen die Geräte abgenommen werden. Beschluss 26 (1988): Organentnahme nach dem Tod ist mit Erlaubnis des Verstorbenen oder der Erben zulässig, Organhandel verboten. Zur Achtung des Verstorbenen: „Das Brechen des Knochens eines Toten ist wie das Brechen bei einem Lebenden“ (Abū Dāwūd 3207).",
+      "auffassungen": "1) Hirntod ist Tod (Fiqh-Akademie 17). 2) Hirntod erlaubt das Abnehmen der Geräte, der Tod tritt aber erst mit dem Herzstillstand ein (Fiqh-Rat der Weltliga 1987, nur Sekundärquelle). Die Frage ist unter Gelehrten umstritten. Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Ich bin zur Spende bereit; vorher soll meine Familie einen Imam fragen.“",
+        "„Ich möchte nicht spenden.“"
+      ],
+      "wasDuEntscheidest": "Deine Erklärung zur Organspende gibst du im Organspendeausweis oder im Register ab; ohne Erklärung entscheiden deine nächsten Angehörigen nach deinem mutmaßlichen Willen (§ 4 TPG). Wasiyya hält nur deinen Wunsch und den Ort fest.",
+      "hinweis": "Das ist keine Erklärung zur Organspende und keine Patientenverfügung.",
+      "quellen": [
+        {
+          "id": "BAEK-IHA5",
+          "titel": "Bundesärztekammer, Richtlinie irreversibler Hirnfunktionsausfall, 5. Fortschreibung",
+          "url": "https://baek.de/fileadmin/user_upload/BAEK/Themen/Medizin_und_Ethik/RichtlinieIHA_FuenfteFortschreibung.pdf"
+        },
+        {
+          "id": "TPG3-4",
+          "titel": "§§ 3, 4 TPG Organentnahme",
+          "url": "https://www.gesetze-im-internet.de/tpg/__4.html"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        },
+        {
+          "id": "IIFA-17",
+          "titel": "IIFA (OIC) Beschluss Nr. 17 (5/3), Amman 1986, Wiederbelebungsgeräte",
+          "url": "https://iifa-aifi.org/ar/1667.html"
+        },
+        {
+          "id": "IIFA-26",
+          "titel": "IIFA (OIC) Beschluss Nr. 26 (1/4), Dschidda 1988, Organverpflanzung",
+          "url": "https://iifa-aifi.org/en/32287.html"
+        },
+        {
+          "id": "MWL-1408",
+          "titel": "Fiqh-Rat der Muslimischen Weltliga, 10. Sitzung 1408/1987 (nur Sekundärquelle, nicht verifiziert)",
+          "url": "https://fiqh.islamonline.net/"
+        },
+        {
+          "id": "AD3207",
+          "titel": "Sunan Abī Dāwūd 3207 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "url": "https://sunnah.com/abudawud:3207"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "IIFA-Bedingung „Zerfall des Gehirns“ vs. deutsche Richtlinie [MED][ISLAM]",
+          "TPG-Stand (Zustimmungslösung, Register § 2a) [RECHT]",
+          "Weltliga/ECFR verifizieren [ISLAM]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.religiousWishes",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Religiöse Wünsche",
+      "labelVorschlag": "Religiöse Wünsche für die letzten Tage und Stunden",
+      "feldvorschlag": "Mehrfachauswahl endOfLifeReligious davor; Freitext für Ergänzungen behalten.",
+      "optionenVorschlag": [
+        "Šahāda leise vorsprechen (Talqīn), ohne mich zu bedrängen",
+        "Wenn möglich Ausrichtung zur Qibla",
+        "Qurʾān-Rezitation (z. B. Yā-Sīn)",
+        "Imam oder muslimische Seelsorgerin rufen",
+        "Gebet so lange wie möglich ermöglichen (Hilfe bei Waschung/Tayammum, Gebetsrichtung)",
+        "Halal-Essen, solange ich esse",
+        "Familie soll anwesend sein",
+        "Sonstiges"
+      ],
+      "begriff": "Hier hältst du fest, wie du religiös begleitet werden möchtest: wer da ist, was gelesen oder gesprochen wird und was im Krankenhaus beachtet werden soll.",
+      "islamischeGrundlagen": "„Sprecht euren Sterbenden ‚lā ilāha illā llāh‘ vor“ (Muslim 916a). „Wessen letztes Wort ‚lā ilāha illā llāh‘ ist, der tritt ins Paradies ein“ (Abū Dāwūd 3116). Ibn Taymiyya nennt das Vorsprechen beim Sterbenden eine gebotene Sunna (Maǧmūʿ al-Fatāwā 24/297). Ibn Qudāma: sanft, ohne Wiederholung und ohne den Sterbenden zu ermüden; außerdem Ausrichtung zur Qibla (al-Muġnī).",
+      "auffassungen": "Das Vorsprechen der Šahāda ist in den gefundenen Quellen einheitlich Sunna. Zur Qibla-Ausrichtung und zu Yā-Sīn ist die Beleglage unterschiedlich: Der Hadith „Rezitiert Yā-Sīn über euren Sterbenden“ (Abū Dāwūd 3121) gilt bei mehreren Hadithgelehrten als schwach; Aḥmad und Ibn Taymiyya empfehlen die Rezitation dennoch. Diese Bräuche werden hier nicht bewertet; frag deinen Imam.",
+      "beispiele": [
+        "„Bitte sprecht mir leise die Šahāda vor.“",
+        "„Ich möchte, dass meine Tochter Qurʾān liest.“",
+        "„Bitte ruft Imam … (Telefon …).“"
+      ],
+      "wasDuEntscheidest": "Diese Wünsche brauchen keine Patientenverfügung, aber Krankenhaus und Pflege müssen sie kennen. Gib sie deiner Vertrauensperson und lege sie zur Notfallmappe. Nach § 1827 Abs. 2 BGB zählen religiöse Überzeugungen auch bei der Ermittlung deines mutmaßlichen Willens.",
+      "hinweis": "Das ist keine Patientenverfügung.",
+      "quellen": [
+        {
+          "id": "M916a",
+          "titel": "Ṣaḥīḥ Muslim 916a",
+          "url": "https://sunnah.com/muslim:916a"
+        },
+        {
+          "id": "AD3116",
+          "titel": "Sunan Abī Dāwūd 3116 (Ṣaḥīḥ nach al-Albānī laut hadith-api)",
+          "url": "https://sunnah.com/abudawud:3116"
+        },
+        {
+          "id": "IT-MF24-297",
+          "titel": "Ibn Taymiyya, Maǧmūʿ al-Fatāwā 24/297 (laut Bericht)",
+          "url": "https://shamela.ws/book/7289/12366"
+        },
+        {
+          "id": "MUGHNI-1493",
+          "titel": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "url": "OpenITI Shamela0008463"
+        },
+        {
+          "id": "AD3121",
+          "titel": "Sunan Abī Dāwūd 3121 (Ḍaʿīf nach al-Albānī u. a. laut hadith-api)",
+          "url": "https://sunnah.com/abudawud:3121"
+        },
+        {
+          "id": "AD2875",
+          "titel": "Sunan Abī Dāwūd 2875 (Ḥasan nach al-Albānī laut hadith-api)",
+          "url": "https://sunnah.com/abudawud:2875"
+        },
+        {
+          "id": "B5674",
+          "titel": "Ṣaḥīḥ al-Buḫārī 5674",
+          "url": "https://sunnah.com/bukhari:5674"
+        },
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        },
+        {
+          "id": "S3-PALL-3.0",
+          "titel": "S3-Leitlinie Palliativmedizin, Kurzversion 3.0 (Juli 2026), AWMF 128-001OL",
+          "url": "https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-begleitung-sterbender",
+          "titel": "Kranke besuchen und Sterbende begleiten",
+          "status": "DRAFT"
+        },
+        {
+          "typ": "slug",
+          "id": "religioese-wuensche",
+          "titel": "Religiöse Wünsche dokumentieren",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Qibla und Yā-Sīn: Beleglage und Darstellung [ISLAM]",
+          "Hadith in al-Muġnī zur Qibla bewerten [ISLAM]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.imamSeelsorge",
+      "status": "bestehend",
+      "typ": "text",
+      "labelBisher": "Imam / Seelsorge",
+      "labelVorschlag": "Imam oder Seelsorgerin, die gerufen werden soll",
+      "feldvorschlag": "Teilfelder Name, Moschee/Gemeinde, Telefon; Auswahl „Klinikseelsorge darf mich besuchen: ja / nur muslimisch / nein“.",
+      "begriff": "Die Person, die deine Familie oder das Krankenhaus anrufen soll, wenn du religiösen Beistand brauchst. Viele Kliniken haben Seelsorgedienste; ob es muslimische Ansprechpartner gibt, fragst du vor Ort.",
+      "islamischeGrundlagen": "Den Kranken zu besuchen gehört zu den Rechten der Muslime untereinander (Buḫārī 1240, Muslim 2162b – im p26-Artikel belegt).",
+      "auffassungen": "Hier keine unterschiedlichen Auffassungen erfasst.",
+      "beispiele": [
+        "„Imam … , Moschee …, Telefon …“",
+        "„Muslimische Seelsorge der Klinik, falls mein Imam nicht erreichbar ist.“"
+      ],
+      "wasDuEntscheidest": "Du bestimmst, wen deine Familie ruft. Die Person bekommt dadurch keine Entscheidungsrechte.",
+      "hinweis": "",
+      "quellen": [
+        {
+          "id": "B1240",
+          "titel": "Ṣaḥīḥ al-Buḫārī 1240 (laut p26-Artikel)",
+          "url": "https://sunnah.com/bukhari:1240"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-begleitung-sterbender",
+          "titel": "Kranke besuchen und Sterbende begleiten",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": false,
+        "islamisch": true,
+        "punkte": [
+          "gering"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.dignityBoundaries",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Schamgrenzen / Pflege",
+      "labelVorschlag": "Würde und Privatsphäre bei Pflege und Untersuchung",
+      "optionenVorschlag": [
+        "Pflege möglichst durch Frauen",
+        "Pflege möglichst durch Männer",
+        "Untersuchung möglichst durch Ärztin/Arzt gleichen Geschlechts",
+        "Körper möglichst bedeckt halten",
+        "Eine Angehörige oder ein Angehöriger soll bei Untersuchungen dabei sein",
+        "Sonstiges"
+      ],
+      "begriff": "Deine Grenzen, wer dich sehen oder berühren darf, bei Pflege, Untersuchung und im Krankenhaus.",
+      "islamischeGrundlagen": "Die Frau mit Anfällen bat den Propheten ﷺ, für sie zu beten, dass sie sich nicht entblößt, und er betete für sie (Buḫārī 5652). Die Fiqh-Akademie hat die Behandlung durch das andere Geschlecht als eigenes Thema zur Beratung empfohlen (Beschluss 67, Empfehlungen).",
+      "auffassungen": "Zur Behandlung durch das andere Geschlecht im Notfall und bei fehlender Alternative gibt es Erleichterungen; Einzelheiten wurden hier nicht erhoben. Bitte mit deinem Imam klären.",
+      "beispiele": [
+        "„Wenn möglich, pflegen mich Frauen.“",
+        "„Bitte deckt meinen Körper bei Untersuchungen so weit wie möglich ab.“"
+      ],
+      "wasDuEntscheidest": "Pflege und Ärzte können deine Wünsche nur achten, wenn sie sie kennen. Im Notfall oder bei Personalmangel ist nicht alles umsetzbar.",
+      "hinweis": "",
+      "quellen": [
+        {
+          "id": "B5652",
+          "titel": "Ṣaḥīḥ al-Buḫārī 5652",
+          "url": "https://sunnah.com/bukhari:5652"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "slug",
+          "id": "religioese-wuensche",
+          "titel": "Religiöse Wünsche dokumentieren",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": false,
+        "islamisch": true,
+        "punkte": [
+          "Umsetzbarkeit im Notfall [MED]",
+          "Erleichterungen bei Notlage [ISLAM]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.whoSpeaksToDoctors",
+      "status": "bestehend",
+      "typ": "text",
+      "labelBisher": "Wer darf mit Ärzten sprechen?",
+      "labelVorschlag": "Vertrauensperson für Gespräche mit Ärzten",
+      "feldvorschlag": "Zusatzfrage „Hat diese Person eine schriftliche Vorsorgevollmacht für Gesundheit? ja / nein / weiß nicht“ mit Verweis auf das Modul Vollmacht.",
+      "begriff": "Die Person, die du dir als Ansprechpartnerin für Ärzte wünschst.",
+      "islamischeGrundlagen": "Ibn Qudāma empfiehlt, dass sich die Sanfteste, Kundigste und Gottesfürchtigste aus der Familie um den Kranken kümmert (al-Muġnī, Faṣl 1493). Die Fiqh-Akademie verlangt die Einwilligung des Kranken; ist er nicht einwilligungsfähig, entscheidet sein Vertreter in seinem Interesse (Beschluss 67).",
+      "auffassungen": "Hier keine abweichenden Auffassungen erfasst.",
+      "beispiele": [
+        "„Meine Schwester …, Telefon …“"
+      ],
+      "wasDuEntscheidest": "Die Angabe hier ist keine Vollmacht und keine Entbindung von der Schweigepflicht. Entscheidungen über lebenswichtige Behandlungen darf eine Bevollmächtigte nur mit schriftlicher Vollmacht treffen, die diese Maßnahmen ausdrücklich umfasst (§ 1820 Abs. 2 BGB). Ehegatten haben ein begrenztes Notvertretungsrecht für höchstens sechs Monate (§ 1358 BGB). Angehörige sollen bei der Ermittlung deines Willens angehört werden (§ 1828 Abs. 2 BGB).",
+      "hinweis": "Das ist keine Vorsorgevollmacht.",
+      "quellen": [
+        {
+          "id": "BGB1820",
+          "titel": "§ 1820 BGB Vorsorgevollmacht",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1820.html"
+        },
+        {
+          "id": "BGB1358",
+          "titel": "§ 1358 BGB Ehegattenvertretung Gesundheitssorge",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1358.html"
+        },
+        {
+          "id": "BGB1828",
+          "titel": "§ 1828 BGB Gespräch zur Feststellung des Patientenwillens",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1828.html"
+        },
+        {
+          "id": "MUGHNI-1493",
+          "titel": "Ibn Qudāma, al-Muġnī, Kitāb al-Ǧanāʾiz, Faṣl 1493 (ergänzend)",
+          "url": "OpenITI Shamela0008463"
+        },
+        {
+          "id": "IIFA-67",
+          "titel": "IIFA (OIC) Beschluss Nr. 67 (5/7), Dschidda 1992, Ärztliche Behandlung",
+          "url": "https://iifa-aifi.org/ar/1858.html"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "slug",
+          "id": "vorsorgevollmacht-betreuung",
+          "titel": "Vorsorgevollmacht und Betreuungsverfügung",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": true,
+        "islamisch": false,
+        "punkte": [
+          "Darstellung §§ 1820, 1358, 1828 [RECHT]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.documentLocation",
+      "status": "bestehend",
+      "typ": "text",
+      "labelBisher": "Wo liegt die offizielle Patientenverfügung?",
+      "labelVorschlag": "Wo liegt deine Patientenverfügung?",
+      "optionenVorschlag": [
+        "Ordner zu Hause",
+        "Bei meiner Vertrauensperson",
+        "Beim Hausarzt",
+        "Beim Notar oder Anwalt",
+        "Sonstiges"
+      ],
+      "befund": "Im Guided Flow (gf-doc-location) wird dieses Feld mit der Frage „Wo findet deine Familie wichtige Dokumente?“ befüllt – dadurch landet ein allgemeiner Dokumentenort im Feld für die Patientenverfügung.",
+      "begriff": "Der Ort, an dem das unterschriebene Original deiner Patientenverfügung liegt.",
+      "islamischeGrundlagen": "Zum Aufschreiben dessen, was man hinterlässt, vgl. Buḫārī 2738 (im p26-Artikel belegt); für die Patientenverfügung selbst keine eigene Quelle.",
+      "auffassungen": "–",
+      "beispiele": [
+        "„Blauer Ordner im Arbeitszimmer, Fach 2; Kopie bei meinem Bruder.“"
+      ],
+      "wasDuEntscheidest": "Ärzte und Vertreter können deinen Willen nur beachten, wenn sie die Patientenverfügung schnell finden. Gib eine Kopie deiner Vertrauensperson.",
+      "hinweis": "Keine Passwörter oder Zugangsdaten eintragen.",
+      "quellen": [
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "slug",
+          "id": "was-ist-patientenverfuegung",
+          "titel": "Was ist eine Patientenverfügung?",
+          "status": "needs_scholar_review"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": true,
+        "islamisch": false,
+        "punkte": [
+          "Hinweis Zentrales Vorsorgeregister nur für Vollmacht/Betreuungsverfügung? [RECHT]"
+        ]
+      }
+    },
+    {
+      "id": "emergencyCard.hasPatientenverfuegung",
+      "status": "bestehend",
+      "typ": "boolean",
+      "labelBisher": "Patientenverfügung vorhanden?",
+      "labelVorschlag": "Hast du eine Patientenverfügung?",
+      "optionenVorschlag": [
+        "Ja, unterschrieben",
+        "In Arbeit",
+        "Nein",
+        "Weiß nicht"
+      ],
+      "zusatzfelder": [
+        {
+          "id": "lastConfirmed",
+          "label": "Zuletzt bestätigt am",
+          "typ": "date"
+        }
+      ],
+      "begriff": "Eine Patientenverfügung ist ein eigenes, schriftliches Dokument. Darin legst du für den Fall, dass du nicht mehr entscheiden kannst, fest, ob du in bestimmte ärztliche Maßnahmen einwilligst oder sie ablehnst (§ 1827 Abs. 1 BGB). Du kannst sie jederzeit formlos widerrufen. Niemand kann dich verpflichten, eine zu schreiben.",
+      "islamischeGrundlagen": "Die islamische Fachperson prüft noch, was eine Patientenverfügung aus islamischer Sicht enthalten darf (offene Frage im p26-Artikel).",
+      "auffassungen": "Noch nicht erhoben.",
+      "beispiele": [
+        "„Ja, seit 2025, liegt im Ordner.“",
+        "„In Arbeit – Termin beim Hausarzt.“"
+      ],
+      "wasDuEntscheidest": "Wasiyya erstellt keine Patientenverfügung. Die BMJ-Textbausteine helfen beim Schreiben; regelmäßiges Bestätigen mit Datum und Unterschrift wird dort angeregt.",
+      "hinweis": "Das ist keine Patientenverfügung. Damit dein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung. Sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "quellen": [
+        {
+          "id": "BGB1827",
+          "titel": "§ 1827 BGB Patientenverfügung",
+          "url": "https://www.gesetze-im-internet.de/bgb/__1827.html"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "slug",
+          "id": "was-ist-patientenverfuegung",
+          "titel": "Was ist eine Patientenverfügung?",
+          "status": "needs_scholar_review"
+        },
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-krankheit-tod",
+          "titel": "Den Tod bedenken und mit schwerer Krankheit umgehen",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": true,
+        "islamisch": true,
+        "punkte": [
+          "Form und Bestätigung [RECHT]",
+          "islamischer Inhalt einer PV [ISLAM]"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.placeOfDeath",
+      "status": "vorschlag",
+      "typ": "select",
+      "labelVorschlag": "Wo möchtest du am liebsten sterben, wenn es sich abzeichnet?",
+      "optionen": [
+        "Zu Hause bzw. in vertrauter Umgebung",
+        "Im Krankenhaus",
+        "Im Hospiz",
+        "Egal",
+        "Ich bin unsicher / möchte das besprechen",
+        "Keine Angabe"
+      ],
+      "begriff": "Der Ort, an dem du deine letzte Lebenszeit verbringen möchtest. Ob das möglich ist, hängt von Pflege, Versorgung und Familie ab.",
+      "islamischeGrundlagen": "Der Prophet ﷺ starb im Haus ʿĀʾišas, an sie gelehnt (Buḫārī 5674; vgl. p26-Artikel). Eine Pflicht zu einem bestimmten Sterbeort wurde in den Quellen nicht gefunden.",
+      "auffassungen": "–",
+      "beispiele": [
+        "„Wenn möglich zu Hause, mit meiner Familie.“"
+      ],
+      "wasDuEntscheidest": "Dein Wunsch hilft der Familie bei der Planung (z. B. ambulante Palliativversorgung oder Hospiz). In einer Patientenverfügung kannst du ihn ebenfalls nennen (BMJ 2.4).",
+      "hinweis": "",
+      "quellen": [
+        {
+          "id": "B5674",
+          "titel": "Ṣaḥīḥ al-Buḫārī 5674",
+          "url": "https://sunnah.com/bukhari:5674"
+        },
+        {
+          "id": "BMJ-TB",
+          "titel": "BMJ, Textbausteine Patientenverfügung (Stand Januar 2023)",
+          "url": "https://www.bmj.de/SharedDocs/Downloads/DE/Service/Formulare/Patientenverfuegung_Textbausteine_pdf.pdf"
+        }
+      ],
+      "artikel": [
+        {
+          "typ": "full-article-id",
+          "id": "p25-b-begleitung-sterbender",
+          "titel": "Kranke besuchen und Sterbende begleiten",
+          "status": "DRAFT"
+        }
+      ],
+      "pruefung": {
+        "medizinisch": true,
+        "rechtlich": false,
+        "islamisch": false,
+        "punkte": [
+          "gering"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.openQuestionsDoctor",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Offene Fragen an Arzt",
+      "labelVorschlag": "Offene Fragen an Arzt",
+      "feldvorschlag": "Antippbare Vorschlagsfragen (Chips) zusätzlich zum Freitext.",
+      "vorschlagsfragen": [
+        "Was bedeutet meine Krankheit für die nächsten Jahre?",
+        "Welche Behandlungen kommen in Frage, und was würden sie mir bringen?",
+        "Was bedeutet Beatmung, Sonde oder Wiederbelebung in meiner Lage?"
+      ],
+      "begriff": "Fragen, die du dir für das nächste Gespräch notierst.",
+      "islamischeGrundlagen": "–",
+      "auffassungen": "–",
+      "beispiele": [
+        "Was bedeutet meine Krankheit für die nächsten Jahre?"
+      ],
+      "wasDuEntscheidest": "Du sammelst Fragen; die Antworten gibt die jeweilige Fachperson.",
+      "hinweis": "",
+      "quellen": [],
+      "artikel": [],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": false,
+        "islamisch": false,
+        "punkte": [
+          "Vorschlagsfragen fachlich gegenlesen"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.openQuestionsLawyer",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Offene Fragen an Anwalt",
+      "labelVorschlag": "Offene Fragen an Anwalt",
+      "feldvorschlag": "Antippbare Vorschlagsfragen (Chips) zusätzlich zum Freitext.",
+      "vorschlagsfragen": [
+        "Reicht meine Vollmacht für Entscheidungen über lebenswichtige Behandlungen (§ 1820 Abs. 2 BGB)?",
+        "Ist meine Patientenverfügung konkret genug?",
+        "Was gilt, wenn Organspende und Patientenverfügung sich widersprechen?"
+      ],
+      "begriff": "Fragen, die du dir für das nächste Gespräch notierst.",
+      "islamischeGrundlagen": "–",
+      "auffassungen": "–",
+      "beispiele": [
+        "Reicht meine Vollmacht für Entscheidungen über lebenswichtige Behandlungen (§ 1820 Abs. 2 BGB)?"
+      ],
+      "wasDuEntscheidest": "Du sammelst Fragen; die Antworten gibt die jeweilige Fachperson.",
+      "hinweis": "",
+      "quellen": [],
+      "artikel": [],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": false,
+        "islamisch": false,
+        "punkte": [
+          "Vorschlagsfragen fachlich gegenlesen"
+        ]
+      }
+    },
+    {
+      "id": "medicalWishes.openQuestionsImam",
+      "status": "bestehend",
+      "typ": "textarea",
+      "labelBisher": "Offene Fragen an Imam",
+      "labelVorschlag": "Offene Fragen an Imam",
+      "feldvorschlag": "Antippbare Vorschlagsfragen (Chips) zusätzlich zum Freitext.",
+      "vorschlagsfragen": [
+        "Darf ich auf eine belastende Behandlung verzichten, wenn keine Heilung mehr zu erwarten ist?",
+        "Wie bewertest du Hirntod und Organspende?",
+        "Ist eine Sedierung erlaubt, wenn ich dann nicht mehr beten kann?"
+      ],
+      "begriff": "Fragen, die du dir für das nächste Gespräch notierst.",
+      "islamischeGrundlagen": "–",
+      "auffassungen": "–",
+      "beispiele": [
+        "Darf ich auf eine belastende Behandlung verzichten, wenn keine Heilung mehr zu erwarten ist?"
+      ],
+      "wasDuEntscheidest": "Du sammelst Fragen; die Antworten gibt die jeweilige Fachperson.",
+      "hinweis": "",
+      "quellen": [],
+      "artikel": [],
+      "pruefung": {
+        "medizinisch": false,
+        "rechtlich": false,
+        "islamisch": false,
+        "punkte": [
+          "Vorschlagsfragen fachlich gegenlesen"
+        ]
+      }
+    }
+  ]
+}

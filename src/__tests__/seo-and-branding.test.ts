@@ -115,7 +115,8 @@ describe("branding", () => {
       const text = readFileSync(`${ARTICLE_DIR}/${f}`, "utf8");
       expect(text.match(APP_NAME_AMANAH)?.[0], f).toBeUndefined();
     }
-    expect(readFileSync(`${ARTICLE_DIR}/p27-articles.json`, "utf8")).toContain("Vorsorge ist eine Amanah");
+    // The Islamic term stays (wording of single sentences changed by the source check 01.12.2026).
+    expect(readFileSync(`${ARTICLE_DIR}/p27-articles.json`, "utf8")).toMatch(/\bAmanah\b/);
   });
 
   it("no unused framework placeholder graphics are published", () => {

@@ -4,14 +4,17 @@
     "p25-a-erbverse": {
       "rubric": 4,
       "readerQuestion": "Was sagen die Erbverse des Qurʾān über die Anteile von Kindern, Eltern und Ehepartnern?",
-      "leadAnswer": "Die Verse 4:11, 4:12 und 4:176 legen die meisten festen Erbanteile fest: für Kinder, Eltern, Ehepartner und Geschwister. Ihr Wortlaut beantwortet viele Fälle direkt; einige Fragen, etwa zwei Töchter, die Mutter neben Ehepartner und Vater oder die Kalāla, haben die Gelehrten unterschiedlich ausgelegt. Die Lernbeispiele im Artikel zeigen den Rechenweg, ersetzen aber keine Berechnung für deine Familie.",
+      "leadAnswer": "Die Verse 4:11, 4:12 und 4:176 legen die meisten festen Erbanteile fest: für Kinder, Eltern, Ehepartner und Geschwister. Ihr Wortlaut beantwortet viele Fälle direkt; einige Fragen, etwa zwei Töchter, die Mutter neben Ehepartner und Vater oder die Kalāla, haben die Gelehrten unterschiedlich ausgelegt.",
       "nextStep": "Schreibe deine Familiensituation auf (Ehepartner, Kinder, Eltern, Geschwister, Religion der Angehörigen) und lass die Anteile von einer fachkundigen Person berechnen, bevor du ein Testament formulierst."
     },
     "p25-a-grundlagen": {
       "rubric": 4,
       "readerQuestion": "Wie funktioniert das islamische Erbrecht im Grundsatz?",
-      "leadAnswer": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Ob die Bestattungskosten noch vor den Schulden stehen, führt der Artikel als offene Frage. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
-      "nextStep": "Halte in Wasiyya fest, wer zu deiner Familie gehört und welche Schulden und Vermächtnisse bestehen. Das ist die Grundlage jeder Berechnung."
+      "leadAnswer": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
+      "nextStep": "Halte in Wasiyya fest, wer zu deiner Familie gehört und welche Schulden und Vermächtnisse bestehen. Das ist die Grundlage jeder Berechnung.",
+      "withheldFields": {
+        "leadAnswer": {}
+      }
     },
     "p25-a-missverstaendnisse-rechtsschulen": {
       "rubric": 4,
@@ -22,7 +25,7 @@
     "p25-a-schulden": {
       "rubric": 5,
       "readerQuestion": "Warum werden Schulden vor dem Erbe beglichen?",
-      "leadAnswer": "Die Erbverse nennen die Anteile ausdrücklich „nach Abzug eines Vermächtnisses oder einer Schuld“. Nach Ibn Kaṯīr gehen Schulden dem Vermächtnis und der Erbteilung vor, und die Sunna zeigt, wie ernst offene Schulden genommen werden. Wer seine Schulden aufschreibt, schützt Gläubiger und Familie.",
+      "leadAnswer": "Die Erbverse nennen die Anteile ausdrücklich „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“. Nach Ibn Kaṯīr gehen Schulden dem Vermächtnis und der Erbteilung vor, und die Sunna zeigt, wie ernst offene Schulden genommen werden.",
       "nextStep": "Lege in Wasiyya eine Liste deiner Schulden und Forderungen an: Betrag, Gläubiger oder Schuldner, Fälligkeit und wo die Unterlagen liegen."
     },
     "p25-b-begleitung-sterbender": {
@@ -40,7 +43,7 @@
     "p25-b-krankheit-tod": {
       "rubric": 2,
       "readerQuestion": "Wie gehe ich als Muslim mit schwerer Krankheit und dem Gedanken an den Tod um?",
-      "leadAnswer": "Der Qurʾān erinnert daran, dass jedes Leben endet; Ibn Kaṯīr versteht das auch als Trost. In al-Buḫārī und Muslim ist Krankheit keine Strafe, sondern Prüfung, in der Behandlung, Bittgebet und Geduld ihren Platz haben. Fragen zu Behandlungsgrenzen am Lebensende gehören zu Gelehrten und Ärzten.",
+      "leadAnswer": "Der Qurʾān erinnert daran, dass jedes Leben endet (3:185); Ibn Kaṯīr nennt den Vers einen Trost für alle Menschen. Nach Buḫārī tilgt Allah durch Krankheit und Leid Verfehlungen (Buḫārī 5640, 5642); Allah hat für jede Krankheit eine Heilung herabgesandt (Buḫārī 5678). Fragen zu Behandlungsgrenzen am Lebensende bleiben offen und gehören zu Gelehrten und Ärzten.",
       "nextStep": "Sprich mit deiner Familie über deine Wünsche für die letzte Lebensphase und halte sie in einer Patientenverfügung fest."
     },
     "p25-b-nach-dem-tod": {
@@ -76,7 +79,7 @@
     "p25-c-vorbereitung": {
       "rubric": 3,
       "readerQuestion": "Was ist bei der Vorbereitung einer islamischen Bestattung zu beachten?",
-      "leadAnswer": "Waschung, Leichentuch, Gebet und Beisetzung sollen nach der Sunna zügig geschehen, ohne unnötiges Warten. In Deutschland liegen dazwischen Leichenschau, Totenschein, Beurkundung und Absprachen mit dem Friedhof; die Eile bedeutet deshalb, nicht unnötig zu warten, nicht Unmögliches zu verlangen.",
+      "leadAnswer": "Der Prophet sagte: Beeilt euch mit dem Verstorbenen (Buḫārī 1315; Muslim 944a). In Deutschland liegen zwischen Tod und Beisetzung Leichenschau, Totenschein, Beurkundung und Absprachen mit dem Friedhof; wie die Eile in dieser Lage zu verstehen ist, ist eine Frage an Gelehrte.",
       "nextStep": "Notiere einen Bestatter mit Erfahrung in islamischen Bestattungen und eine Moscheegemeinde, die im Todesfall angerufen werden."
     },
     "p26-c-faq": {
@@ -88,13 +91,13 @@
     "p26-e-bestattungsrecht": {
       "rubric": 3,
       "readerQuestion": "Was erlaubt das Bestattungsrecht meines Bundeslandes bei einer islamischen Bestattung?",
-      "leadAnswer": "Die religiösen Grundsätze – Eile, Einhüllen in Tücher, Erdbestattung – treffen auf sechzehn Landesbestattungsgesetze. Der Artikel stellt für jedes Land Sargpflicht und Tuchbestattung, Fristen, Friedhofszwang und Leichenschau nach dem gelesenen Gesetzestext dar; die Rechtsangaben sind juristisch zu prüfen.",
+      "leadAnswer": "Die Überlieferungen zu Eile (Buḫārī 1315) und Einhüllen in Tücher (Buḫārī 1264) und die Erdbestattung treffen auf sechzehn Landesbestattungsgesetze. Der Artikel stellt für jedes Land Sargpflicht und Tuchbestattung, Fristen, Friedhofszwang und Leichenschau nach dem gelesenen Gesetzestext dar; die Rechtsangaben sind juristisch zu prüfen.",
       "nextStep": "Lies den Abschnitt zu deinem Bundesland und halte deinen Wunsch zu Tuch oder Sarg schriftlich fest, wenn dein Land das verlangt."
     },
     "p25-d-persoenliche-wuensche": {
       "rubric": 1,
       "readerQuestion": "Welche persönlichen Wünsche kann ich festhalten, und was bewirken sie?",
-      "leadAnswer": "Ibrāhīm und Yaʿqūb gaben ihren Kindern ein geistiges Vermächtnis mit, und Gefährten äußerten vor ihrem Tod klare Wünsche zu Grab und Leichentuch. Religiös gestützt sind Wünsche, die der Sunna entsprechen; ihre rechtliche Wirkung in Deutschland ist getrennt zu prüfen.",
+      "leadAnswer": "Ibrāhīm und Yaʿqūb gaben ihren Kindern ein geistiges Vermächtnis mit (2:132–133), und Gefährten äußerten vor ihrem Tod klare Wünsche zu Grab und Leichentuch (Muslim 966; Buḫārī 1387, 1392). Die rechtliche Wirkung solcher Wünsche in Deutschland ist getrennt zu prüfen.",
       "nextStep": "Schreib deine Wünsche datiert und unterschrieben auf, besprich sie mit deiner Familie und leg sie an einen Ort, den sie kennt."
     },
     "p25-d-schulden-amana": {
@@ -112,8 +115,11 @@
     "p25-d-verantwortung-kinder": {
       "rubric": 1,
       "readerQuestion": "Wie sorge ich für meine Familie und minderjährigen Kinder vor?",
-      "leadAnswer": "Jeder Mensch ist nach einem Hadith ein Hirte und für die ihm Anvertrauten verantwortlich, und der Qurʾān mahnt, an die schwachen Nachkommen zu denken (4:9). Für Eltern in Deutschland heißt das vor allem: einen Vormund benennen, Versorgung klären und mit der Familie sprechen.",
-      "nextStep": "Frag die Person, die du dir als Vormund wünschst, und halte die Benennung in einer Sorgerechtsverfügung fest."
+      "leadAnswer": "Jeder Mensch ist nach einem Hadith ein Hirte und für die ihm Anvertrauten verantwortlich, und der Qurʾān mahnt, an die schwachen Nachkommen zu denken (4:9). In Wasiyya kannst du einen Vormund benennen, die Versorgung festhalten und das Gespräch mit der Familie vorbereiten.",
+      "nextStep": "Frag die Person, die du dir als Vormund wünschst, und halte die Benennung in einer Sorgerechtsverfügung fest.",
+      "withheldFields": {
+        "leadAnswer": {}
+      }
     },
     "p25-e-anwalt-notar": {
       "rubric": 1,
@@ -142,13 +148,13 @@
     "p25-f-bittgebete-verstorbene": {
       "rubric": 2,
       "readerQuestion": "Welche Bittgebete kann ich für Verstorbene sprechen?",
-      "leadAnswer": "Für Verstorbene zu bitten ist in Qurʾān und Sunna fest verankert: Bittgebete für die Eltern und die vorausgegangenen Gläubigen im Qurʾān, Bittgebete nach dem Tod, beim Totengebet und beim Grabbesuch bei Muslim und al-Buḫārī. Sie sind an keinen Ort gebunden.",
+      "leadAnswer": "Für Verstorbene zu bitten ist in Qurʾān und Sunna fest verankert: Bittgebete für die Eltern und die vorausgegangenen Gläubigen im Qurʾān, Bittgebete nach dem Tod, beim Totengebet und beim Grabbesuch bei Muslim und al-Buḫārī.",
       "nextStep": "Lerne eines der überlieferten Bittgebete aus dem Artikel und sprich es für einen verstorbenen Angehörigen."
     },
     "p25-f-rechenschaft": {
       "rubric": 1,
       "readerQuestion": "Was hat Rechenschaft vor Allah mit Vorsorge zu tun?",
-      "leadAnswer": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18). Al-Buḫārī und Muslim betonen die Rechte anderer Menschen. Daraus folgt eine praktische Vorsorge: Schulden, Anvertrautes und Konflikte zu Lebzeiten ordnen.",
+      "leadAnswer": "Der Qurʾān fordert jede Seele auf zu schauen, was sie für morgen vorausschickt (59:18). Al-Buḫārī und Muslim betonen die Rechte anderer Menschen. Wasiyya bietet dazu an, Schulden, Anvertrautes und offene Angelegenheiten festzuhalten.",
       "nextStep": "Nimm dir eine Stunde Zeit und schreibe auf, wem du etwas schuldest oder wer dir etwas anvertraut hat."
     },
     "p25-f-sadaqa-jariya-wissen": {

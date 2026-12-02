@@ -85,12 +85,31 @@ test.describe("Islamic knowledge centre", () => {
       "/wissen/redaktion/paket/ik-start-01-faraid-grundlagen",
       "/wissen/redaktion/artikel",
       "/wissen/redaktion/artikel/p25-a-grundlagen",
+      "/wissen/redaktion/hilfetexte",
       "/intern/pruefworkflow",
       "/intern/vorsorge-plus",
     ]) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(404);
     }
+  });
+
+  test("field help without the preview: researched ids answer without any religious text, no article link (Strang C)", async ({ request }) => {
+    const ghusl = await request.get("/api/help/janazah.ghusl");
+    expect(ghusl.status()).toBe(200);
+    const g = (await ghusl.json()).help;
+    expect(g).toMatchObject({ id: "janazah.ghusl", restricted: true, quellen: [], pruefstatus: "ungeprueft" });
+    // Owner decision 01.12.2026: no Islamic text part without an explicit release.
+    expect(g.begriff).toBeUndefined();
+    expect(g.entscheidung).toBeUndefined();
+    expect(g.vorgabe).toBeUndefined();
+    expect(g.artikelHref).toBeUndefined();
+    const vent = (await (await request.get("/api/help/medicalWishes.ventilation")).json()).help;
+    expect(vent.restricted).toBe(true);
+    expect(vent.begriff).toBeUndefined();
+    expect(vent.bereiche).toContain("medizinisch");
+    expect((await request.get("/api/help/janazah.unbekannt")).status()).toBe(404);
+    expect(await (await request.get("/api/help/link/janazah.ghusl")).json()).toEqual({ link: null });
   });
 
   test("homepage has no links to unpublished knowledge pages", async ({ page }) => {
