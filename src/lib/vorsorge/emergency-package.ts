@@ -5,6 +5,8 @@ import { ASSET_TYPES } from "@/lib/testament/asset-labels";
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { MEDICAL_PACKAGE_NOTE, directiveRows, hasMedicalWishes, medicalWishesRows } from "@/lib/vorsorge/medical-wishes";
+import { printSafe } from "@/lib/validation/secret-guard";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { assetDetail, debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import { outputSafe } from "@/lib/validation/secret-guard";
@@ -106,9 +108,10 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
       return rows([
         // Wishes for the power of attorney (new structure, old texts as "früher eingetragen").
         ...powerOfAttorneyRows(data).map(([label, value]) => [label === "Vorgesehene Person" ? "Vorgesehene Person (Vollmacht)" : label, value ?? ""] as [string, string]),
-        ["Patientenverfügung vorhanden", yesNo(card.hasPatientenverfuegung)],
+        // Fable K-M3: status and place from one source (document list, else the card); 8-M2: never the old general place.
+        ...directiveRows(data).map(([label, value]) => [label, value ?? ""] as [string, string]),
         ["Vorsorgevollmacht vorhanden", yesNo(card.hasVorsorgevollmacht)],
-        ["Wo liegt die Patientenverfügung", data.medicalWishes.documentLocation || docLocation(data, "patientenverfuegung")],
+        ["Ort von Dokumenten (früher eingetragen)", printSafe(data.medicalWishes.documentLocation) ?? ""],
         ["Vorsorgevollmacht", docLocation(data, "vorsorgevollmacht")],
       ]);
     case "dokumente":
@@ -118,9 +121,10 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Krankheiten", card.illnesses],
         ["Medikamente", card.medications],
         ["Allergien", card.allergies],
-        ["Wünsche zur Behandlung", data.medicalWishes.medicalWishes],
-        ["Religiöse Wünsche", data.medicalWishes.religiousWishes],
-        ["Imam / Seelsorge", data.medicalWishes.imamSeelsorge],
+        // Fable K-M1 / K2-N2: part 1 is read in an emergency; the note stands before the wishes.
+        ["Hinweis", hasMedicalWishes(data) ? MEDICAL_PACKAGE_NOTE : ""],
+        // AP22 EA-08: structured wishes, own words and old texts, as in the PDF (keine Patientenverfügung).
+        ...medicalWishesRows(data).map(([label, value]) => [label, value ?? ""] as [string, string]),
       ]);
     case "janazah": {
       const j = data.janazahWishes;

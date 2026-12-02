@@ -6,6 +6,8 @@ import { DOCUMENT_CHECKLIST, DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/docum
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { MEDICAL_WISHES_NOTE, medicalWishesRows, openQuestionRows } from "@/lib/vorsorge/medical-wishes";
+import { careDirectiveRows } from "@/lib/vorsorge/care-barzakh";
 import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
 import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
@@ -254,9 +256,9 @@ function documentPlace(data: AmanahOrdnerData, type: (typeof DOCUMENT_CHECKLIST)
 
 function emergencyWarnings(data: AmanahOrdnerData): string[] {
   const w: string[] = [...dateWarnings(data)];
-  const pv = data.documents.find((d) => d.type === "patientenverfuegung")?.status;
   const vv = data.documents.find((d) => d.type === "vorsorgevollmacht")?.status;
-  if (data.emergencyCard.hasPatientenverfuegung === true && pv === "fehlt") w.push("Patientenverfügung: Notfallkarte sagt „vorhanden“, Dokumentenliste sagt „fehlt noch“.");
+  // Fable K2-N4: the Patientenverfügung status has one source (document list, medical-wishes.ts directiveStatus);
+  // the emergency card no longer asks for it, so there is nothing to contradict.
   if (data.emergencyCard.hasVorsorgevollmacht === true && vv === "fehlt") w.push("Vorsorgevollmacht: Notfallkarte sagt „vorhanden“, Dokumentenliste sagt „fehlt noch“.");
   return w;
 }
@@ -784,7 +786,7 @@ export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): D
   data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const m = data.medicalWishes;
-  const care = data.careDirective;
+  const medicalRows = rows(medicalWishesRows(data));
   const name = docValue(c.name) ?? docValue(data.userProfile?.name);
   const birth = dateForDocument(c.birthDate).display;
   const parts = [buildNotfallinfo(data, options), buildJanazah(data, options), buildErbprofil(data), buildSchulden(data), buildVermoegen(data), buildFamilienbrief(data)];
@@ -818,12 +820,17 @@ export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): D
       section("Medizinische Informationen", [
         healthRows(data, options),
         options.includeHealth ? null : docValue(c.allergies) || docValue(c.medications) || docValue(c.illnesses) ? { kind: "callout", tone: "info", text: "Gesundheitsangaben sind in diesem Ausdruck bewusst nicht enthalten." } : null,
-        ...grouped([["Wünsche zur medizinischen Behandlung (keine Patientenverfügung)", [rows([["Medizinische Wünsche", docValue(m.medicalWishes)], ["Religiöse Wünsche", docValue(m.religiousWishes)], ["Imam / Seelsorge", docValue(m.imamSeelsorge)], ["Würde und Grenzen", docValue(m.dignityBoundaries)], ["Wer mit Ärzten sprechen soll", docValue(m.whoSpeaksToDoctors)], ["Wo die Patientenverfügung liegt", docValue(m.documentLocation)]])]]]),
+        // AP22 EA-08: structured wishes first, own words, old texts as "früher eingetragen". The place of the
+        // Patientenverfügung is printed only from the document list (section below, Fable 8-M2).
+        ...grouped([
+          ["Wünsche zur medizinischen Behandlung (keine Patientenverfügung)", [medicalRows, medicalRows ? { kind: "callout", tone: "info", text: MEDICAL_WISHES_NOTE } : null]],
+          ["Offene Fragen an Fachleute", [rows(openQuestionRows(m))]],
+        ]),
       ], { icon: "health" }),
       section("Dokumente und Aufbewahrungsorte", [rows(places)], { icon: "documents", note: "Wo die Originale liegen. Die Angabe hier ersetzt kein Dokument." }),
       section("Vollmacht und Betreuung: meine Angaben", grouped([
         ["Wünsche zur Vollmacht (keine Vollmacht)", [rows(powerOfAttorneyRows(data))]],
-        ["Wünsche zur Betreuung (keine Betreuungsverfügung)", [rows([["Gewünschter Betreuer", docValue(care.preferredGuardian)], ["Nicht gewünscht", docValue(care.excludedGuardian)], ["Wünsche zu Pflege und Wohnen", docValue(care.careHousingWishes)]])]],
+        ["Wünsche zur Betreuung (keine Betreuungsverfügung)", [rows(careDirectiveRows(data))]],
       ]), { icon: "legal", note: "Die Nennung einer Person ist keine Vollmacht." }),
       section("Janazah-Wünsche", janazahBlocks, { icon: "mosque", note: "Persönliche Wünsche, keine rechtliche Verfügung." }),
       section("Vermögen, Schulden und digitaler Nachlass", [

@@ -1,3 +1,4 @@
+import { hasTreatmentWishes } from "@/lib/vorsorge/medical-wishes";
 import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { moduleText } from "@/lib/content/module-texts";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
@@ -43,7 +44,7 @@ export function buildFamilyLetterTemplate(data: AmanahOrdnerData): string {
     `## Im Notfall — wen zuerst kontaktieren`,
     contact1 ? `- Hauptkontakt: ${contact1}` : `- Hauptkontakt: [bitte im Ordner ergänzen — Notfallkarte]`,
     vollmacht ? `- Vorsorgevollmacht: ${vollmacht} ${moduleText("letter-vollmacht")}` : `- Vorsorgevollmacht: [noch nicht dokumentiert — bitte im Ordner prüfen]`,
-    pv ? `- Medizinische Wünsche: ${pv.slice(0, 200)}${pv.length > 200 ? "…" : ""}` : `- Patientenverfügung / medizinische Wünsche: [noch offen — Ordner prüfen]`,
+    pv ? `- Medizinische Wünsche: ${pv.slice(0, 200)}${pv.length > 200 ? "…" : ""}` : hasTreatmentWishes(data.medicalWishes) ? `- Medizinische Wünsche: im Ordner unter „Wünsche bei Krankheit“ (keine Patientenverfügung)` : `- Patientenverfügung / medizinische Wünsche: [noch offen — Ordner prüfen]`,
   ];
   if (contact2) lines.push(`- Zweitkontakt: ${contact2}`);
   lines.push(

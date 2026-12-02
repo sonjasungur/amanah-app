@@ -5,6 +5,7 @@ import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { Card, CardTitle } from "@/components/ui/card";
 import { emergencyCardFields } from "@/lib/modules/fields";
 import { DocumentPanel } from "@/components/documents/document-panel";
+import { DirectiveStatusReference } from "@/components/vorsorge/medical-wishes-editor";
 
 export default function NotfallkartePage() {
   return (
@@ -20,6 +21,9 @@ export default function NotfallkartePage() {
           <div className="grid gap-4 sm:grid-cols-2">
           <PersonPicker field="emergencyContact1" label="Notfallkontakt 1" />
           <PersonPicker field="emergencyContact2" label="Notfallkontakt 2" />
+          </div>
+          <div className="mt-4">
+            <DirectiveStatusReference />
           </div>
         </Card>
       }

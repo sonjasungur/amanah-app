@@ -26,6 +26,7 @@ export const SECRET_CHECKED_SECTIONS = [
   ...PROTECTED_SECTIONS,
   "familyMessage",
   "emergencyCard",
+  // AP22 EA-08 / Fable 1-M1: the free texts of "Krankheit" and "Betreuung" (checked once, K-N8).
   "medicalWishes",
   "careDirective",
   "documents",

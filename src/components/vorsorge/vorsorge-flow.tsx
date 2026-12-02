@@ -8,7 +8,8 @@ import { useAmanahStore, cancelPendingSave } from "@/lib/store/use-amanah-store"
 import { flushPendingSave } from "@/lib/storage/store-sync";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { emergencyCardFields, medicalFields, powerOfAttorneyFields } from "@/lib/modules/fields";
+import { emergencyCardFields, powerOfAttorneyFields } from "@/lib/modules/fields";
+import { DirectiveDocumentFields, MedicalWishesEditor } from "@/components/vorsorge/medical-wishes-editor";
 import { COMPLETION_PATH, FLOW_STEPS, flowHref, flowStepIndex, type FlowStep } from "@/lib/vorsorge/flow";
 import { getArea } from "@/lib/vorsorge/areas";
 import { SectionFields } from "@/components/vorsorge/section-fields";
@@ -27,8 +28,8 @@ const contactFields = emergencyCardFields.filter((f) => f.key.startsWith("emerge
 const attorneyFields = powerOfAttorneyFields
   .filter((f) => f.key === "authorizedPerson" || f.key === "substitutePerson")
   .map((f) => ({ ...f, label: f.key === "authorizedPerson" ? "Vorgesehene Person (Name)" : "Ersatzperson (Name)" }));
-const documentStatusFields = emergencyCardFields.filter((f) => f.key === "hasPatientenverfuegung" || f.key === "hasVorsorgevollmacht");
-const documentLocationField = medicalFields.filter((f) => f.key === "documentLocation");
+// Fable 8-M2 / D-24: the Patientenverfügung (status and place) is kept in the document list, as on the page "Krankheit".
+const documentStatusFields = emergencyCardFields.filter((f) => f.key === "hasVorsorgevollmacht");
 
 function StepBody({ step }: { step: FlowStep }) {
   switch (step.kind) {
@@ -36,6 +37,8 @@ function StepBody({ step }: { step: FlowStep }) {
       return <SectionFields section={step.section!} fields={step.fields!} />;
     case "people":
       return <PeopleEditor />;
+    case "medical":
+      return <MedicalWishesEditor parts="core" />;
     case "contacts":
       return (
         <div className="space-y-6">
@@ -64,8 +67,8 @@ function StepBody({ step }: { step: FlowStep }) {
               <SectionFields section="powerOfAttorney" fields={attorneyFields} />
             </div>
           </details>
+          <DirectiveDocumentFields />
           <SectionFields section="emergencyCard" fields={documentStatusFields} />
-          <SectionFields section="medicalWishes" fields={documentLocationField} />
         </div>
       );
     case "janazah":

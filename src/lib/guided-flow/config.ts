@@ -9,6 +9,15 @@ export const DIGITAL_LEGACY_APPEND_PATH = "digitalLegacy";
 /** Special target (D-14): the answer becomes an entry "to be sorted" in the central debts list, never a Barzakh text. */
 export const DEBTS_APPEND_PATH = "debtsAmanah";
 
+/**
+ * Special target (Fable 8-M2, D-24): the place of the Patientenverfügung, written into the document list
+ * (documents[patientenverfuegung].location), never into the old field medicalWishes.documentLocation.
+ */
+export const DIRECTIVE_LOCATION_PATH = "documents.patientenverfuegung.location";
+
+/** Special target (AP22 EA-08, D-09): a trusted person for talks with doctors, added to the list. */
+export const DOCTOR_CONTACTS_APPEND_PATH = "medicalWishes.wishes.doctorContacts";
+
 export const ALLOWED_FIELD_PATHS = new Set([
   "userProfile.name",
   "emergencyCard.name",
@@ -26,8 +35,9 @@ export const ALLOWED_FIELD_PATHS = new Set([
   "emergencyCard.hasPatientenverfuegung",
   "emergencyCard.hasVorsorgevollmacht",
   "medicalWishes.medicalWishes",
-  "medicalWishes.documentLocation",
-  "medicalWishes.whoSpeaksToDoctors",
+  // Fable 8-M2: medicalWishes.documentLocation and .whoSpeaksToDoctors are old fields; no new writes.
+  DIRECTIVE_LOCATION_PATH,
+  DOCTOR_CONTACTS_APPEND_PATH,
   "medicalWishes.religiousWishes",
   "powerOfAttorney.authorizedPerson",
   "powerOfAttorney.substitutePerson",

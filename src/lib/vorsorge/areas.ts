@@ -3,6 +3,7 @@ import type { AmanahOrdnerData, DocumentType, VorsorgeAreaId } from "@/lib/domai
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
 import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
 import { burialDecision } from "@/lib/vorsorge/burial-decision";
+import { directiveStatus, hasReligiousMedicalWishes, hasTreatmentWishes } from "@/lib/vorsorge/medical-wishes";
 
 /**
  * The six areas of the guided Vorsorge. A status only says whether the person entered the core
@@ -92,14 +93,14 @@ export const VORSORGE_AREAS: readonly VorsorgeArea[] = [
     description: "Wünsche bei Krankheit und wer für dich sprechen soll.",
     sections: ["medicalWishes", "powerOfAttorney", "careDirective"],
     pages: [
-      { title: "Krankheit & Patientenverfügung", path: "/dashboard/krankheit" },
+      { title: "Wünsche bei Krankheit", path: "/dashboard/krankheit" },
       { title: "Vorsorgevollmacht", path: "/dashboard/vollmacht" },
       { title: "Betreuungsverfügung", path: "/dashboard/betreuung" },
     ],
     core: [
-      { label: "Deine Wünsche bei Krankheit", done: (d) => filled(d.medicalWishes.medicalWishes) || filled(d.medicalWishes.religiousWishes) },
+      { label: "Deine Wünsche bei Krankheit", done: (d) => hasTreatmentWishes(d.medicalWishes) || hasReligiousMedicalWishes(d.medicalWishes) },
       { label: "Person, die für dich handeln soll", done: (d) => filled(d.powerOfAttorney.authorizedPerson) },
-      { label: "Ob es eine Patientenverfügung gibt", done: (d) => d.emergencyCard.hasPatientenverfuegung !== null },
+      { label: "Ob es eine Patientenverfügung gibt", done: (d) => directiveStatus(d) !== "" },
       { label: "Ob es eine Vorsorgevollmacht gibt", done: (d) => d.emergencyCard.hasVorsorgevollmacht !== null },
     ],
     optional: [
@@ -210,9 +211,7 @@ export function getReviewReasons(data: AmanahOrdnerData, area: VorsorgeArea, now
   if (area.id === "dokumente") {
     const marked = data.documents.filter((d) => d.status === "pruefen").length;
     if (marked > 0) reasons.push(marked === 1 ? "1 Dokument ist als „prüfen“ markiert." : `${marked} Dokumente sind als „prüfen“ markiert.`);
-    if (data.emergencyCard.hasPatientenverfuegung === true && docStatus(data, "patientenverfuegung") === "fehlt") {
-      reasons.push("Patientenverfügung: Auf der Notfallkarte steht „vorhanden“, in der Dokumentenliste „fehlt noch“.");
-    }
+    // Fable K2-N4: the Patientenverfügung status has one source (document list); no card answer to compare.
     if (data.emergencyCard.hasVorsorgevollmacht === true && docStatus(data, "vorsorgevollmacht") === "fehlt") {
       reasons.push("Vorsorgevollmacht: Auf der Notfallkarte steht „vorhanden“, in der Dokumentenliste „fehlt noch“.");
     }

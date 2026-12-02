@@ -2,6 +2,7 @@ import { moduleConfigs } from "@/lib/modules/config";
 import type { AmanahOrdnerData, InheritanceProfile, ModuleId } from "./types";
 import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
 import { burialDecision } from "@/lib/vorsorge/burial-decision";
+import { directiveStatus, hasTreatmentWishes, hasReligiousMedicalWishes } from "@/lib/vorsorge/medical-wishes";
 
 /**
  * Fields whose state is computed from the new structure and the old answers together (Fable M4),
@@ -9,6 +10,10 @@ import { burialDecision } from "@/lib/vorsorge/burial-decision";
  */
 export const COMPUTED_FIELDS: Record<string, { label: string; filled: (d: AmanahOrdnerData) => boolean }> = {
   "computed:ghuslKafan": { label: "Wünsche zu Ghusl und Kafan", filled: (d) => hasGhuslKafanContent(d) },
+  // AP22 EA-08: choices and the person's own words count alike.
+  "computed:medicalTreatment": { label: "Wünsche zur Behandlung", filled: (d) => hasTreatmentWishes(d.medicalWishes) },
+  "computed:medicalReligious": { label: "Religiöse Wünsche bei Krankheit", filled: (d) => hasReligiousMedicalWishes(d.medicalWishes) },
+  "computed:barzakhFirstCheck": { label: "Was die Familie zuerst prüfen soll", filled: (d) => Boolean(d.barzakhPlan.firstChecks?.length || d.barzakhPlan.familyFirstCheck?.trim()) },
   "computed:burial": { label: "Ort der Beisetzung", filled: (d) => burialDecision(d).first.kind !== "" || Boolean(d.burialPreference?.cityPlz?.trim()) },
 };
 
@@ -113,7 +118,8 @@ export function getCriticalMissing(data: AmanahOrdnerData): string[] {
   const missing: string[] = [];
 
   if (!data.emergencyCard.emergencyContact1.name) missing.push(CRITICAL_LABELS["emergencyCard.emergencyContact1.name"]);
-  if (data.emergencyCard.hasPatientenverfuegung === null) missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
+  // Fable K-N5 / K-M3: the status comes from the document list (also "in Arbeit"), else from the card.
+  if (directiveStatus(data) === "") missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
   if (data.emergencyCard.hasVorsorgevollmacht === null) missing.push(CRITICAL_LABELS["emergencyCard.hasVorsorgevollmacht"]);
   if (!data.janazahWishes.preferredFuneralDirector) missing.push(CRITICAL_LABELS["janazahWishes.preferredFuneralDirector"]);
   if (data.debtsAmanah.length === 0) missing.push(CRITICAL_LABELS.debtsAmanah);

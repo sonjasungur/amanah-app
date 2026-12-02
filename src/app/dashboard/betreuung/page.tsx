@@ -3,6 +3,7 @@
 import { moduleText } from "@/lib/content/module-texts";
 import { ModulePage } from "@/components/modules/module-page";
 import { PersonPicker } from "@/components/vorsorge/person-picker";
+import { CareDirectiveChoices } from "@/components/vorsorge/care-directive-editor";
 import { Card, CardTitle } from "@/components/ui/card";
 import { careDirectiveFields } from "@/lib/modules/fields";
 
@@ -21,6 +22,10 @@ export default function BetreuungPage() {
           <p className="text-sm text-muted mb-3">Gewählte Personen bleiben verbunden: Änderst du sie in „Familie &amp; Kontakte“, ändert sich der Eintrag hier mit.</p>
           <div className="grid gap-4 sm:grid-cols-2">
           <PersonPicker field="preferredGuardian" label="Gewünschter Betreuer" />
+          </div>
+          <div className="mt-5">
+            {/* Fable 1-M1: choices instead of free text; the texts below are additional notes. */}
+            <CareDirectiveChoices />
           </div>
         </Card>
       }

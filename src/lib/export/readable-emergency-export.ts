@@ -1,6 +1,7 @@
 import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { directiveRows, medicalWishesRows } from "@/lib/vorsorge/medical-wishes";
 import { outputSafe, printSafe } from "@/lib/validation/secret-guard";
 import { debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
@@ -46,7 +47,6 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
   const bundle = createEmergencyExportBundle(data);
   const sanitized = sanitizeForExport(bundle.data) as AmanahOrdnerData;
   const ec = sanitized.emergencyCard ?? data.emergencyCard;
-  const mw = data.medicalWishes;
   const poa = data.powerOfAttorney;
   const jw = data.janazahWishes;
   const fm = data.familyMessage;
@@ -73,12 +73,12 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     {
       title: "Dokumente & medizinische Hinweise",
       items: [
-        { label: "Dokumentenort", value: str(mw.documentLocation) },
-        { label: "Patientenverfügung vorhanden", value: str(ec.hasPatientenverfuegung) },
+        // Fable 8-M2 / K-M3: status and place of the Patientenverfügung from one source (document list, else the card).
+        ...directiveRows(data).map(([label, value]) => ({ label, value: str(value) })),
         { label: "Vorsorgevollmacht vorhanden", value: str(ec.hasVorsorgevollmacht) },
-        { label: "Medizinische Hinweise", value: str(mw.medicalWishes) },
         { label: "Allergien", value: str(ec.allergies) },
-        { label: "Ansprechpartner Ärzte", value: str(mw.whoSpeaksToDoctors) },
+        // AP22 EA-08: wishes (keine Patientenverfügung), structured first, old texts as "früher eingetragen".
+        ...medicalWishesRows(data).filter(([, value]) => value !== null).map(([label, value]) => ({ label, value: str(value) })),
       ],
     },
     {

@@ -14,11 +14,11 @@ export const moduleConfigs: ModuleConfig[] = [
   },
   {
     id: "krankheit",
-    title: "Krankheit & Patientenverfügung",
-    description: "Medizinische und religiöse Wünsche dokumentieren.",
+    title: "Wünsche bei Krankheit",
+    description: "Medizinische und religiöse Wünsche festhalten, keine Patientenverfügung.",
     icon: "🏥",
     path: "/dashboard/krankheit",
-    criticalFields: ["medicalWishes.medicalWishes", "medicalWishes.religiousWishes"],
+    criticalFields: ["computed:medicalTreatment", "computed:medicalReligious"],
   },
   {
     id: "vollmacht",
@@ -92,7 +92,7 @@ export const moduleConfigs: ModuleConfig[] = [
     description: "Vorbereitung für die Zeit nach dem Tod.",
     icon: "🌙",
     path: "/dashboard/barzakh",
-    criticalFields: ["barzakhPlan.familyFirstCheck"],
+    criticalFields: ["computed:barzakhFirstCheck"],
   },
   {
     id: "sadaqa-jariya",

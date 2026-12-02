@@ -23,14 +23,15 @@ describe("P2.5-C open tasks", () => {
 
   it("names contradictions, outdated areas, missing places and a missing review", () => {
     const d = empty();
-    d.emergencyCard = { ...d.emergencyCard, name: "A", hasPatientenverfuegung: true, emergencyContact1: { name: "B", phone: "1", relation: "" } };
+    // Fable K2-N4: the contradiction is checked for the Vorsorgevollmacht (still asked on the card).
+    d.emergencyCard = { ...d.emergencyCard, name: "A", hasVorsorgevollmacht: true, emergencyContact1: { name: "B", phone: "1", relation: "" } };
     d.documents = [
-      { id: "1", type: "patientenverfuegung", title: "PV", location: "", status: "fehlt" },
+      { id: "1", type: "vorsorgevollmacht", title: "VV", location: "", status: "fehlt" },
       { id: "2", type: "testament", title: "T", location: "", status: "vorhanden" },
     ];
     d.vorsorgeMeta = { ...d.vorsorgeMeta, areaUpdatedAt: { notfall: "2025-01-01T00:00:00Z" } };
     const tasks = folderTasks(d, NOW);
-    expect(tasks.find((t) => t.kind === "widerspruch")?.detail).toContain("Patientenverfügung");
+    expect(tasks.find((t) => t.kind === "widerspruch")?.detail).toContain("Vorsorgevollmacht");
     expect(tasks.find((t) => t.kind === "aktualitaet")?.title).toContain("Notfallkarte");
     expect(tasks.find((t) => t.title === "Testament")?.detail).toContain("Aufbewahrungsort fehlt");
     expect(tasks.find((t) => t.kind === "ueberpruefung")?.title).toContain("noch nie");

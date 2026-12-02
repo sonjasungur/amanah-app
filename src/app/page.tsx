@@ -86,7 +86,7 @@ const STEPS = [
 ];
 
 const AREAS = [
-  { icon: HeartPulse, title: "Notfall und Gesundheit", text: "Kontakte, Patientenverfügung, medizinische Wünsche.", accent: COLORS.catNotfall },
+  { icon: HeartPulse, title: "Notfall und Gesundheit", text: "Kontakte, deine Wünsche bei Krankheit und wo deine Patientenverfügung liegt.", accent: COLORS.catNotfall },
   { icon: FileSignature, title: "Vollmachten", text: "Wer darf im Ernstfall für dich entscheiden?", accent: COLORS.catNotfall },
   { icon: Activity, title: "Janazah und Bestattung", text: "Islamische Grundsätze verständlich festhalten.", accent: COLORS.catJanazah },
   { icon: Scale, title: "Testament, Erbe, Schulden", text: "Zur Orientierung — mit Anwalt oder Imam prüfen.", accent: COLORS.catVermogen },
