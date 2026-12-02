@@ -465,18 +465,22 @@ describe("Fable review 5: N28, N30, U3 (rule-info)", () => {
     delete process.env.DATABASE_URL;
   });
 
-  it("N28: date fields take only a date (server 422), and outputs check them", async () => {
+  it("N28/N32: a secret in a date field is refused, an old value that is no date is taken; outputs check date fields", async () => {
     const card = (birthDate: string) => ({ emergencyCard: { ...fresh().emergencyCard, birthDate } }) as Partial<AmanahOrdnerData>;
-    expect((await checkSecretWrite(card(`12.03.1956 ${PIN}`), async () => null)).invalidDates).toEqual([{ path: "emergencyCard.birthDate" }]);
-    for (const ok of ["", "1956-03-12", "12.03.1956", "2026-12-01T10:00:00.000Z"]) expect((await checkSecretWrite(card(ok), async () => null)).invalidDates, "valid date").toEqual([]);
+    expect((await checkSecretWrite(card(`12.03.1956 ${PIN}`), async () => null)).secrets).toEqual([{ path: "emergencyCard.birthDate", art: "pin" }]);
+    for (const ok of ["", "1956-03-12", "12.03.1956", "2026-12-01T10:00:00.000Z", "ca. 1950", "12.03.85", "März 2010"]) {
+      expect((await checkSecretWrite(card(ok), async () => null)).secrets, "accepted").toEqual([]);
+    }
     const { demoAmanahData } = await import("@/lib/domain/demo-data");
-    expect((await checkSecretWrite(demoAmanahData, async () => null)).invalidDates).toEqual([]);
+    expect((await checkSecretWrite(demoAmanahData, async () => null)).secrets).toEqual([]);
     const cookie = await registerVerified(BASE, `f5-${crypto.randomUUID()}@test.invalid`, "testpass1");
     const res = await write("PUT", { ...fresh(), ...card(PIN) }, cookie);
     expect(res.status).toBe(422);
     const body = await res.json();
-    expect(body.code).toBe("invalid_date");
+    expect(body.code).toBe("secret_detected");
     expect(JSON.stringify(body).includes("4711")).toBe(false);
+    // N32: a backup with an old value in a date field goes into a new account.
+    expect((await write("PUT", { ...fresh(), ...card("ca. 1950") }, cookie)).status).toBe(200);
     const out = sanitizeForOutput({ ...fresh(), ...card(PIN) } as AmanahOrdnerData);
     expect(JSON.stringify(out).includes("4711")).toBe(false);
   });
@@ -495,5 +499,24 @@ describe("Fable review 5: N28, N30, U3 (rule-info)", () => {
     const src = readFileSync("src/components/vorsorge/rule-info.tsx", "utf8");
     expect(src).toContain("erscheinen hier nach der redaktionellen Quellenprüfung");
     expect(src).not.toContain("nach der fachlichen Prüfung");
+  });
+});
+
+describe("Fable review 6: N33", () => {
+  it.each(["PIN (4711)", 'PIN "4711"', "PIN „4711“", "PIN No. 4711", "PIN, 4711", "PIN: - 4711", "Passwort - Sonne123", "Kennwort: \"geheim\""])("written as %s: sicher", (text) => {
+    expect(hasSicher(text)).toBe(true);
+  });
+
+  it("harmless neighbours stay harmless", () => {
+    for (const t of ["Passwort-Manager liegt im Safe", "Passwort - im Safe", "Passwort, das kennt mein Sohn", "PIN (siehe Ordner)", "Pin, 300 Euro", "PIN-Code liegt bei der Bank"]) expect(looksSecret(t), "harmless").toBe(false);
+  });
+
+  it("generated: keyword × bracket, quote, comma, 'No.' or dash × digits are all recognised", () => {
+    const keywords = ["PIN", "Pin", "PUK", "TAN", "Geheimzahl", "PIN-Nr.", "Passwort", "Kennwort"];
+    const leads = [" (", ' "', " „", " «", " [", " No. ", " no ", ", ", ": - ", " - ", " – ", ":(", ' = "'];
+    const values = ["4711", "123456", "47 11"];
+    let missed = 0;
+    for (const k of keywords) for (const l of leads) for (const v of values) if (!hasSicher(`${k}${l}${v}`)) missed++;
+    expect(missed, "generated variants not recognised").toBe(0);
   });
 });

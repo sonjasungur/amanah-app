@@ -232,3 +232,39 @@ describe("S4: refused fields are named; import and merge offer to go on without 
     expect(screen.getByTestId("account-export-hint").textContent).toContain("auch ältere Einträge");
   });
 });
+
+describe("Fable review 6, N32: a backup with old values in date fields", () => {
+  beforeEach(() => {
+    useAmanahStore.getState().importData(fresh());
+    useSecretFindings.getState().clear();
+  });
+
+  async function importBackup(birthDate: string) {
+    const d = fresh();
+    d.emergencyCard = { ...d.emergencyCard, birthDate };
+    const bundle = createExportBundle(d);
+    const { StorageControls } = await import("@/components/storage/storage-controls");
+    vi.spyOn(window, "alert").mockImplementation(() => undefined);
+    render(
+      <I18nProvider>
+        <StorageControls />
+      </I18nProvider>,
+    );
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File([JSON.stringify(bundle)], "sicherung.json", { type: "application/json" })] } });
+    await waitFor(() => expect(screen.getByTestId("import-date-findings")).toBeTruthy());
+  }
+
+  it("is listed and can be taken as it is", async () => {
+    await importBackup("ca. 1950");
+    expect(screen.getByTestId("import-date-findings").textContent).toContain("Notfallkarte, Feld „birthDate“");
+    fireEvent.click(screen.getByTestId("import-as-is"));
+    expect(useAmanahStore.getState().emergencyCard.birthDate).toBe("ca. 1950");
+  });
+
+  it("'without marked parts' empties such a date field", async () => {
+    await importBackup("12.03.85");
+    fireEvent.click(screen.getByTestId("import-without-marked"));
+    expect(useAmanahStore.getState().emergencyCard.birthDate).toBe("");
+  });
+});

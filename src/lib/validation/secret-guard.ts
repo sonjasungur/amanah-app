@@ -393,8 +393,10 @@ const HINT_WORDS = /^(?:im|in|beim|bei|liegt|steht|ist|sind|hat|weiß|kennt|bitt
 
 /** Upper bounds for reading after a keyword (Fable S1). */
 const LOOK_AHEAD = 200;
-// "PIN - 4711", "PIN-4711": a dash before digits is a separator, not part of a word (Fable U1).
-const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|nummer|is|est)\s*)?(?:([:=])|[-‐‑–—](?=\s*\d))?\s*/i;
+// "PIN - 4711", "PIN-4711" (Fable U1), "PIN (4711)", "PIN \"4711\"", "PIN No. 4711", "PIN, 4711",
+// "PIN: - 4711", "Passwort - Sonne123" (Fable N33): dashes, a comma, an opening bracket or quote
+// before the value are separators.
+const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|no\.?|nummer|is|est)\s*)?(?:([:=])\s*)?(?:[-‐‑–—,](?!\p{L})\s*)?["'„“”‚‘’«»‹›(\[]?\s*/iu;
 const DIGITS_VALUE = new RegExp(`^\\d(?:${SEP_CLASS}{0,4}\\d){2,24}`, "u");
 
 function keywordHits(text: string, hits: SecretHit[]) {
@@ -435,7 +437,7 @@ function keywordHits(text: string, hits: SecretHit[]) {
     }
     const token = rest.match(/^\S{2,80}/);
     if (!token) continue;
-    const value = token[0].replace(/[.,;!?)]+$/, "");
+    const value = token[0].replace(/[.,;!?)\]"'“”‘’«»]+$/, "");
     // Two characters only with a digit ("Master-Passwort: x9").
     if (value.length < 2 || (value.length === 2 && !/\d/.test(value)) || HINT_WORDS.test(value)) continue;
     const strong = /\d/.test(value) || /[^\p{L}\-]/u.test(value);

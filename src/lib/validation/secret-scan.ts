@@ -1,5 +1,5 @@
 import { ART_LABELS, detectSecrets, removeSicher, type SecretArt } from "@/lib/validation/secret-guard";
-import { DATE_KEY, ID_KEY, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
+import { DATE_KEY, ID_KEY, isDateValue, SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 
 /**
  * Walking a folder for the secret check, shared by the server (lib/server/secret-write-check.ts) and
@@ -48,7 +48,7 @@ export function sicherFindings(data: Partial<Record<string, unknown>>, known?: S
   for (const section of SECRET_CHECKED_SECTIONS) {
     if (!(section in data)) continue;
     for (const { path, text, date } of collectTexts(data[section], section)) {
-      if (date || known?.has(text)) continue;
+      if ((date && isDateValue(text)) || known?.has(text)) continue;
       for (const hit of detectSecrets(text)) if (hit.klasse === "sicher") findings.push({ path, art: hit.art });
     }
   }
@@ -122,4 +122,21 @@ function update(node: unknown, keys: (string | number)[], fn: (v: unknown) => un
     return { ...(node as Record<string, unknown>), [k]: update((node as Record<string, unknown>)[k], rest, fn) };
   }
   return node;
+}
+
+/** Fable N32: date fields that hold no date (old values such as "ca. 1950"), for the import notice. */
+export function nonDateFindings(data: Partial<Record<string, unknown>>): { path: string }[] {
+  const out: { path: string }[] = [];
+  for (const section of SECRET_CHECKED_SECTIONS) {
+    if (!(section in data)) continue;
+    for (const t of collectTexts(data[section], section)) if (t.date && !isDateValue(t.text)) out.push({ path: t.path });
+  }
+  return out;
+}
+
+/** The data with the given (date) fields emptied. Immutable. */
+export function withEmptied<T>(data: T, fields: readonly { path: string }[]): T {
+  let out: unknown = data;
+  for (const { path } of fields) out = update(out, parsePath(path), (v) => (typeof v === "string" ? "" : v));
+  return out as T;
 }

@@ -52,8 +52,6 @@ function storedTexts(existing: Partial<AmanahOrdnerData> | null): { texts: Set<s
 export interface SecretWriteResult {
   secrets: SecretWriteFinding[];
   tooLong: TooLongFinding[];
-  /** Fable N28: new values of date fields that are no date. */
-  invalidDates: TooLongFinding[];
   tooMuch: boolean;
 }
 
@@ -69,7 +67,7 @@ export async function checkSecretWrite(
   loadExisting: () => Promise<Partial<AmanahOrdnerData> | null>,
   detect: typeof detectSecrets = detectSecrets,
 ): Promise<SecretWriteResult> {
-  const result: SecretWriteResult = { secrets: [], tooLong: [], invalidDates: [], tooMuch: false };
+  const result: SecretWriteResult = { secrets: [], tooLong: [], tooMuch: false };
   const cache: { stored?: ReturnType<typeof storedTexts> } = {};
   const load = async () => (cache.stored ??= storedTexts(await loadExisting()));
   const known = async (text: string) => (await load()).texts.has(text);
@@ -79,10 +77,9 @@ export async function checkSecretWrite(
     if (!(section in incoming)) continue;
     for (const { path, text, date } of texts(incoming[section], section)) {
       if (cache.stored?.texts.has(text)) continue;
-      if (date) {
-        if (!isDateValue(text) && !(await known(text))) result.invalidDates.push({ path });
-        continue;
-      }
+      // Fable N28/N32: a date passes; anything else in a date field is checked like every text (an old
+      // value such as "ca. 1950" from a backup stays possible, a secret does not).
+      if (date && isDateValue(text)) continue;
       if (text.length > MAX_TEXT_CHARS) {
         if (await known(text)) continue;
         // Only a text that was already this long may stay this long; it is checked like any other.
@@ -122,7 +119,7 @@ export function newSecretFindings(incoming: Partial<AmanahOrdnerData>, existing:
   for (const section of SECRET_CHECKED_SECTIONS) {
     if (!(section in incoming)) continue;
     for (const { path, text, date } of texts(incoming[section], section)) {
-      if (date || stored.has(text)) continue;
+      if ((date && isDateValue(text)) || stored.has(text)) continue;
       for (const hit of detectSecrets(text)) if (hit.klasse === "sicher") findings.push({ path, art: hit.art });
     }
   }
@@ -131,7 +128,6 @@ export function newSecretFindings(incoming: Partial<AmanahOrdnerData>, existing:
 
 export const SECRET_REJECTED_ERROR = "Nicht gespeichert: Ein Text sieht nach einer IBAN, Kartennummer, PIN oder einem Passwort aus. Bitte entferne die Nummer oder den Code.";
 export const TEXT_TOO_LONG_ERROR = "Nicht gespeichert: Ein Text ist zu lang. Bitte kürze ihn.";
-export const INVALID_DATE_ERROR = "Nicht gespeichert: Ein Datumsfeld enthält kein Datum.";
 
 const answer = (error: string, code: string, findings: readonly object[], status: number) =>
   NextResponse.json({ error, code, findings: findings.slice(0, MAX_FINDINGS_IN_ANSWER), total: findings.length }, { status });
@@ -143,7 +139,6 @@ export async function secretWriteRejected(
 ): Promise<NextResponse | null> {
   const r = await checkSecretWrite(incoming, loadExisting);
   if (r.tooLong.length || r.tooMuch) return answer(TEXT_TOO_LONG_ERROR, "text_too_long", r.tooLong, 413);
-  if (r.invalidDates.length) return answer(INVALID_DATE_ERROR, "invalid_date", r.invalidDates, 422);
   if (!r.secrets.length) return null;
   return answer(SECRET_REJECTED_ERROR, "secret_detected", r.secrets, 422);
 }
