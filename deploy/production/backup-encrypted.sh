@@ -44,15 +44,32 @@ fi
 echo "Encrypted backup complete: $(basename "$OUT") ($(du -h "$OUT" | cut -f1))"
 # Deletion ledger (owner order 01.12.2026): copied separately from the database, never into the dump. Only the
 # newest copy is kept (it holds keyed pseudonyms, times and kinds only); the owner pulls it off the server.
+# The copy is taken consistently and VERIFIED inside the app container before it is encrypted (Fable NP2-M3):
+# head and watermark first, then the ledger, then `deletion-ledger.mjs verify` on the copy; up to 3 attempts.
+# A failed copy never stops the backup or the retention below.
+LEDGER_COPY_SH='set -e; D=$(mktemp -d); trap "rm -rf $D" EXIT
+for i in 1 2 3; do
+  rm -rf "$D"/l "$D"/h "$D"/m; mkdir -p "$D"/l "$D"/h "$D"/m
+  cp -p /var/lib/amanah/ledger-head/head.json "$D"/h/
+  [ -f /var/lib/amanah/ledger-mark/watermark.json ] && cp -p /var/lib/amanah/ledger-mark/watermark.json "$D"/m/
+  cp -p /var/lib/amanah/ledger/deletions.jsonl "$D"/l/
+  if AMANAH_DELETION_LEDGER_DIR="$D"/l AMANAH_DELETION_LEDGER_HEAD="$D"/h/head.json AMANAH_DELETION_LEDGER_WATERMARK="$D"/m/watermark.json \
+     node scripts/deletion-ledger.mjs verify >/dev/null 2>&1; then tar -C "$D" -czf - l h m; exit 0; fi
+  sleep 1
+done
+exit 3'
 if docker exec amanah-app test -f /var/lib/amanah/ledger/deletions.jsonl </dev/null 2>/dev/null; then
   LOUT="$BACKUP_DIR/amanah_ledger_latest.tar.gz.age"
-  docker exec amanah-app tar -C /var/lib/amanah -czf - ledger ledger-head ledger-mark </dev/null | "$AGE" "${ARGS[@]}" > "$LOUT.tmp"
-  if [[ "$(head -c 21 "$LOUT.tmp")" == "age-encryption.org/v1" ]]; then
+  if docker exec amanah-app sh -c "$LEDGER_COPY_SH" </dev/null | "$AGE" "${ARGS[@]}" > "$LOUT.tmp" \
+     && [[ "$(head -c 21 "$LOUT.tmp")" == "age-encryption.org/v1" ]] && [[ "$(stat -c %s "$LOUT.tmp")" -gt 200 ]]; then
     [[ -f "$LOUT" ]] && mv -f "$LOUT" "$BACKUP_DIR/amanah_ledger_previous.tar.gz.age"
     mv "$LOUT.tmp" "$LOUT"
-    echo "Ledger copy complete: $(basename "$LOUT")"
+    echo "Ledger copy complete and verified: $(basename "$LOUT")"
+    [[ "$BACKUP_DIR" == "$BASE/backups" ]] && printf 'date=%s\nresult=ok\n' "$(date -Iseconds)" > "$BASE/state-ledger-copy.last"
   else
-    rm -f "$LOUT.tmp"; echo "WARN ledger copy not encrypted, discarded" >&2
+    rm -f "$LOUT.tmp"
+    echo "WARN ledger copy failed or not verifiable, previous copy kept" >&2
+    [[ "$BACKUP_DIR" == "$BASE/backups" ]] && printf 'date=%s\nresult=failed\n' "$(date -Iseconds)" > "$BASE/state-ledger-copy.last"
   fi
 fi
 RETENTION="$(dirname "$0")/backup-retention.sh"

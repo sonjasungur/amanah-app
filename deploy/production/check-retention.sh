@@ -49,4 +49,8 @@ if (( old > 0 )); then
 else
   echo "OK    keine Sicherung ${DAYS} Tage oder aelter"
 fi
+# Deletion-ledger copy (only once the ledger is on): FAIL if the last copy failed (Fable NP2-M3).
+if [[ -f "$BASE/state-ledger-copy.last" ]] && ! grep -qx 'result=ok' "$BASE/state-ledger-copy.last"; then
+  echo "FAIL  Kopie des Loeschprotokolls fehlgeschlagen ($(grep -m1 '^date=' "$BASE/state-ledger-copy.last" | cut -d= -f2))"; rc=1
+fi
 exit "$rc"

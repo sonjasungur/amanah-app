@@ -521,3 +521,52 @@ describe("T-3 owner pull fetches only regular dumps, not the old archive (Fable 
     expect(pull).not.toContain("--include='*.age'");
   });
 });
+
+describe("Fable NP2-M3/M4: ledger copy monitored, owner's daily job as external sign of life", () => {
+  it("check-retention reports a failed ledger copy", () => {
+    const b = scratch("t3-base-");
+    mkdirSync(join(b, "backups"));
+    writeFileSync(join(b, "backups", fresh), AGE_BODY);
+    writeFileSync(join(b, "state-retention.last"), "date=x\nexit=0\n");
+    writeFileSync(join(b, "state-ledger-copy.last"), "date=2026-12-02T03:15:05+01:00\nresult=failed\n");
+    const r = spawnSync("bash", [join(REPO, "deploy/production/check-retention.sh")], {
+      env: { PATH: process.env.PATH ?? "", TZ: "UTC", BASE: b, RETENTION_NOW: String(NOW) } as unknown as NodeJS.ProcessEnv,
+      encoding: "utf8",
+    });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("Kopie des Loeschprotokolls fehlgeschlagen");
+  });
+
+  it("owner-backup-daily.sh alarms when the newest backup is older than 26 h (server or cron stopped), and passes when fresh", () => {
+    const dir = scratch("t3-daily-");
+    const bin = join(dir, "scripts");
+    mkdirSync(bin);
+    cpSync(join(REPO, "scripts/owner-backup-daily.sh"), join(bin, "owner-backup-daily.sh"));
+    writeFileSync(join(bin, "owner-backup-pull.sh"), "#!/usr/bin/env bash\nexit 0\n"); // stand-in: pull already done
+    chmodSync(join(bin, "owner-backup-pull.sh"), 0o755);
+    const target = join(dir, "copies");
+    mkdirSync(target);
+    const f = join(target, "amanah_amanah_20261201_031501.sql.gz.age");
+    writeFileSync(f, AGE_BODY);
+    const old = Date.now() / 1000 - 30 * 3600;
+    utimesSync(f, old, old);
+    const run = () => spawnSync("bash", [join(bin, "owner-backup-daily.sh")], {
+      env: { PATH: process.env.PATH ?? "", HOME: dir, WASIYYA_BACKUP_DIR: target } as unknown as NodeJS.ProcessEnv,
+      encoding: "utf8",
+    });
+    const stale = run();
+    expect(stale.status).toBe(1);
+    expect(stale.stderr).toContain("kein Backup juenger als 26 h");
+    utimesSync(f, Date.now() / 1000, Date.now() / 1000);
+    expect(run().status).toBe(0);
+  });
+
+  it("the backup job copies the ledger consistently and verifies it before encrypting; pull errors are reported", () => {
+    const enc = readFileSync(join(REPO, "deploy/production/backup-encrypted.sh"), "utf8");
+    expect(enc).toContain("node scripts/deletion-ledger.mjs verify");
+    expect(enc).toContain("state-ledger-copy.last");
+    const pull = readFileSync(join(REPO, "scripts/owner-backup-pull.sh"), "utf8");
+    expect(pull).not.toMatch(/amanah_ledger_latest[^\n]*\|\| true/);
+    expect(pull).toContain("cp -f \"$TARGET/amanah_ledger_latest.tar.gz.age\" \"$MIRROR/\"");
+  });
+});
