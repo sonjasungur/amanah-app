@@ -6,7 +6,8 @@ import releaseList from "./islamische-inhalte.json";
  * the release module of the knowledge centre). Server only. Generic part without article data, so pages and
  * the help registry can check a release without reading the drafts.
  */
-export type ReleaseKind = "artikel" | "hilfetext" | "seite";
+/** "regeltext": rule boxes of the Janazah forms (Strang B; Owner 02.12.2026, Fable RC-M3; src/lib/release/b-inhalte.ts). */
+export type ReleaseKind = "artikel" | "hilfetext" | "seite" | "regeltext";
 /** Fable check 8-H2: every subject area a content touches must be released (religion, medicine, law). */
 export type Fachgebiet = "religion" | "medizin" | "recht";
 /** docs/release/freigaben.json entry that documents the owner's release of a subject area (validate-release). */

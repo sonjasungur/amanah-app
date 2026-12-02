@@ -1,3 +1,4 @@
+import "server-only";
 import raw from "@/lib/digital-letters/schreibvorlagen-digital.json";
 import type { LetterTemplate, LetterTemplateSet } from "@/lib/vorsorge/digital-letters";
 

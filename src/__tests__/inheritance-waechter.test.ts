@@ -24,6 +24,11 @@ const GESPERRT = [
   // AB-5: the traffic light rules and the shared gate of the locked server interfaces.
   path.join(SRC, "lib", "release", "erbrecht-ampel.ts"),
   path.join(SRC, "lib", "server", "gesperrte-anfrage.ts"),
+  // RC-M3: release gate of the B contents and their server-only sources.
+  path.join(SRC, "lib", "release", "b-inhalte.ts"),
+  path.join(SRC, "lib", "vorsorge", "rule-texts.ts"),
+  path.join(SRC, "lib", "vorsorge", "digital-letter-templates.ts"),
+  path.join(SRC, "lib", "burial", "checklist-data.ts"),
 ];
 const rel = (f: string) => path.relative(ROOT, f);
 

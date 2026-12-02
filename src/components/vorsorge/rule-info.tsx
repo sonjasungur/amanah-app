@@ -12,7 +12,8 @@ import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId; testId?: string }) {
   const result = useUnreviewed<RuleResponse>(RULES_URL);
   if (result === undefined || result === null) return null;
-  if (!result.preview) {
+  // Fable RC-M3: only released rule texts arrive; a set without any shows the neutral line as well.
+  if (!result.preview || !result.rules[set]?.length) {
     return (
       <p className="rounded-xl border border-border px-4 py-3 text-sm text-muted" role="note" data-testid={testId ? `${testId}-restricted` : undefined}>
         Die religiösen Erläuterungen zu diesem Teil erscheinen hier nach der redaktionellen Quellenprüfung. Bis dahin klären Imam, Gemeinde oder Waschteam die Einzelheiten.
@@ -45,14 +46,16 @@ export function useOptionNotes(): Partial<Record<OptionNoteId, string>> {
   const result = useUnreviewed<RuleResponse>(RULES_URL);
   if (!result || !result.preview) return {};
   return Object.fromEntries(
-    Object.entries(result.notes).map(([k, n]) => [k, n.status === "zurueckgestellt" ? `${n.text} – zurückgestellt, Beleg nicht ausreichend` : n.text]),
+    Object.entries(result.notes)
+      .filter((e): e is [string, NonNullable<(typeof result.notes)[OptionNoteId]>] => Boolean(e[1]))
+      .map(([k, n]) => [k, n.status === "zurueckgestellt" ? `${n.text} – zurückgestellt, Beleg nicht ausreichend` : n.text]),
   ) as Partial<Record<OptionNoteId, string>>;
 }
 
 /** The source of the prayer place note (preview only). */
 export function usePrayerPlaceSource(): string | null {
   const result = useUnreviewed<RuleResponse>(RULES_URL);
-  return result && result.preview ? result.prayerPlaceSource.text : null;
+  return result && result.preview ? (result.prayerPlaceSource?.text ?? null) : null;
 }
 
 /** Adds a remark to a neutral label, e.g. "Kampfer" → "Kampfer (wie überliefert)". */

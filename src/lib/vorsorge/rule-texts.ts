@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * SERVER ONLY (knowledge-client-bundle test): religious statements of the Janazah forms. They reach
  * the browser only through /api/vorsorge/regeln and only with the preview switch (owner rule: no

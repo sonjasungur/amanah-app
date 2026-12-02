@@ -84,7 +84,8 @@ describe("Fachgebietsfreigabe: fail-closed", () => {
   });
 
   it("korrekt freigegeben: jedes Fachgebiet eines Textes freigegeben → der Text geht aus", () => {
-    for (const x of ERBRECHT_INHALTE) expect(erbrechtText(x.id, FREIGEGEBEN, EINTRAEGE_FREIGEGEBEN)).toBe(x.text);
+    for (const x of ERBRECHT_INHALTE) expect(erbrechtText(x.id, { religion: true, medizin: true, recht: true }, EINTRAEGE_FREIGEGEBEN)).toBe(x.text);
+    for (const x of ERBRECHT_INHALTE.filter((y) => !y.fachgebiete.includes("medizin"))) expect(erbrechtText(x.id, FREIGEGEBEN, EINTRAEGE_FREIGEGEBEN)).toBe(x.text);
     expect(erbrechtTextOderNull("norm.pflichtteil", { religion: false, medizin: false, recht: true }, EINTRAEGE_FREIGEGEBEN)).toBe("§§ 2303 ff. BGB");
     expect(erbrechtTextOderNull("schritt.gender", { religion: true, medizin: false, recht: false }, EINTRAEGE_FREIGEGEBEN)).toContain("Erbanteile");
   });
@@ -141,12 +142,13 @@ describe("Freigabe je Text mit Inhalts-Hash (Härtung Risiko 5)", () => {
 });
 
 describe("Register der gesperrten Inhalte", () => {
-  it("jede id ist eindeutig, jedes Fachgebiet ist religion oder recht (getrennt), nie leer", () => {
+  it("jede id ist eindeutig, jedes Fachgebiet ist religion oder recht (getrennt; medizin nur bei B-Inhalten), nie leer", () => {
     const ids = ERBRECHT_INHALTE.map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const x of ERBRECHT_INHALTE) {
       expect(x.fachgebiete.length, x.id).toBeGreaterThan(0);
-      for (const f of x.fachgebiete) expect(["religion", "recht"], x.id).toContain(f);
+      const b = x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
+      for (const f of x.fachgebiete) expect(b ? ["religion", "medizin", "recht"] : ["religion", "recht"], x.id).toContain(f);
       expect(x.text.trim().length, x.id).toBeGreaterThan(0);
     }
   });
@@ -162,7 +164,7 @@ describe("Register der gesperrten Inhalte", () => {
 
   it("deckt alle Kanäle des Inventars ab", () => {
     const kanaele = new Set(ERBRECHT_INHALTE.map((x) => x.kanal));
-    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe"]);
+    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe"]);
     const normen = buildAllNormIds();
     for (const id of normen) expect(ERBRECHT_INHALTE.some((x) => x.id === `norm.${id}`), id).toBe(true);
   });
@@ -532,7 +534,8 @@ describe("Prüfskript je Text (AB-7)", () => {
   });
 
   it("Struktur: falsches Fachgebiet oder fehlender Eintrag", () => {
-    expect(lauf([{ ...form, fachgebiete: ["medizin"] }], {}).status).toBe(1);
+    expect(lauf([{ ...form, fachgebiete: ["steuer"] }], {}).status).toBe(1);
+    expect(lauf([{ ...form, fachgebiete: [] }], {}).status).toBe(1);
     expect(lauf([{ ...form, freigabe: undefined }], {}).status).toBe(1);
   });
 
@@ -585,8 +588,12 @@ describe("Bundle-Prüfskript (RC-M1, RC-L7)", () => {
 
   it("prüft alle Registertexte, auch die kurzen, und die Erbrechner-Ids", async () => {
     const { suchtexte, RECHNER } = await import("../../scripts/check-erbrecht-bundle.mjs");
-    const texte = suchtexte();
-    expect(texte.length).toBe(ERBRECHT_INHALTE.length + RECHNER.length);
+    const texte = suchtexte() as { id: string; text: string; wort: RegExp | null }[];
+    // every single-line register text, the lines of the B templates and checklists, the rule texts (RC-M3), RECHNER
+    for (const x of ERBRECHT_INHALTE.filter((y) => !y.text.includes("\n"))) expect(texte.some((t) => t.id === x.id && t.text === x.text), x.id).toBe(true);
+    for (const x of ERBRECHT_INHALTE.filter((y) => y.text.includes("\n"))) expect(texte.some((t) => t.id === x.id), x.id).toBe(true);
+    expect(texte.some((t) => t.id === "form:rule-texts:KAFAN_RULES.1")).toBe(true);
+    expect(texte.filter((t) => t.id === "rechner").length).toBe(RECHNER.length);
     expect(RECHNER).toContain("sunni-nuclear-family");
     expect(texte.filter((x: { wort: RegExp | null }) => x.wort).length).toBeGreaterThan(8);
   });
@@ -648,5 +655,130 @@ describe("Redaktionsnotizen nicht im Client-Modul (RC-L5)", () => {
     const red = readFileSync(path.join(SRC, "lib", "help", "field-ids-redaktion.ts"), "utf8");
     expect(red.startsWith('import "server-only";')).toBe(true);
     expect(readFileSync(path.join(SRC, "app", "wissen", "redaktion", "hilfetexte", "page.tsx"), "utf8")).toContain("HELP_FIELD_REDAKTION");
+  });
+});
+
+describe("RC-M3: fachliche B-Inhalte im Register, serverseitig und fail-closed (Owner 02.12.2026)", () => {
+  const CLISTE = JSON.parse(readFileSync(path.join(SRC, "lib", "release", "islamische-inhalte.json"), "utf8")) as { fachgebiete: Record<string, boolean>; inhalte: { id: string; art: string; version: string; text?: string; status?: string; fachgebiete: string[]; aktiv: boolean; hash: string | null }[] };
+
+  it("Vollständigkeit: jeder Regeltext, jede Vorlage und jeder Checklisteneintrag steht wortgleich im Register, gesperrt", async () => {
+    const b = await import("@/lib/release/b-inhalte");
+    const { LETTER_TEMPLATE_SET } = await import("@/lib/vorsorge/digital-letter-templates");
+    const { CHECKLIST_ENTRIES } = await import("@/lib/burial/checklist-data");
+    expect(b.ALLE_REGELN).toHaveLength(19);
+    for (const r of b.ALLE_REGELN) {
+      const e = CLISTE.inhalte.find((x) => x.art === "regeltext" && x.id === r.id);
+      expect(e, r.id).toBeTruthy();
+      expect(e!.text, r.id).toBe(r.text);
+      expect(e!.version).toBe(b.REGEL_VERSION);
+      expect(e!.fachgebiete, r.id).toContain("religion");
+      expect(e!.aktiv).toBe(false);
+      expect(e!.hash).toBeNull();
+    }
+    expect(CLISTE.inhalte.find((x) => x.id === "form:rule-texts:KAFAN_RULES.1")!.fachgebiete).toEqual(["religion", "recht"]);
+    expect(LETTER_TEMPLATE_SET.vorlagen).toHaveLength(8);
+    expect(CHECKLIST_ENTRIES).toHaveLength(69);
+    for (const t of LETTER_TEMPLATE_SET.vorlagen) {
+      const e = ERBRECHT_INHALTE.find((x) => x.id === b.vorlageId(t));
+      expect(e?.text, t.id).toBe(b.vorlageText(t));
+      expect(e!.fachgebiete, t.id).toContain("recht");
+      expect(e!.freigabe.aktiv).toBe(false);
+    }
+    for (const c of CHECKLIST_ENTRIES) {
+      const e = ERBRECHT_INHALTE.find((x) => x.id === b.checklisteId(c));
+      expect(e?.text, c.id).toBe(b.checklisteText(c));
+      expect(e!.fachgebiete, c.id).toContain("recht");
+      expect(e!.freigabe.aktiv).toBe(false);
+    }
+    expect(Object.values(CLISTE.fachgebiete)).toEqual([false, false, false]);
+  });
+
+  it("die drei Inhaltsmodule und b-inhalte.ts sind server-only", () => {
+    for (const f of ["lib/vorsorge/rule-texts.ts", "lib/vorsorge/digital-letter-templates.ts", "lib/burial/checklist-data.ts", "lib/release/b-inhalte.ts"]) {
+      expect(readFileSync(path.join(SRC, f), "utf8").startsWith('import "server-only";'), f).toBe(true);
+    }
+  });
+
+  it("ausgeliefert: auch mit Vorschau-Schalter geht nichts hinaus; die Routen antworten {preview:false}", async () => {
+    vi.stubEnv("AMANAH_KNOWLEDGE_PREVIEW", "true");
+    const b = await import("@/lib/release/b-inhalte");
+    expect(b.regelnAntwort({ preview: true })).toEqual({ preview: false });
+    expect(b.vorlagenAntwort({ preview: true })).toEqual({ preview: false });
+    expect(b.checklisteAntwort({ kind: "germany", bundesland: "BW" }, { preview: true })).toEqual({ preview: false });
+    const regeln = await import("@/app/api/vorsorge/regeln/route");
+    const vorlagen = await import("@/app/api/digitaler-nachlass/vorlagen/route");
+    const liste = await import("@/app/api/bestattung/checkliste/route");
+    expect(await (await regeln.GET()).json()).toEqual({ preview: false });
+    expect(await (await vorlagen.GET()).json()).toEqual({ preview: false });
+    expect(await (await liste.GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json()).toEqual({ preview: false });
+    vi.unstubAllEnvs();
+  });
+
+  it("positiv: Vorschau-Schalter UND Freigabe liefern die Inhalte; ohne Schalter nichts, auch freigegeben", async () => {
+    const b = await import("@/lib/release/b-inhalte");
+    const { bFreigabe } = await import("./helpers/b-freigabe");
+    const r = b.regelnAntwort(bFreigabe(true)) as { preview: true; rules: Record<string, unknown[]>; notes: object; prayerPlaceSource?: object };
+    expect(Object.values(r.rules).flat()).toHaveLength(13);
+    expect(Object.keys(r.notes)).toHaveLength(5);
+    expect(r.prayerPlaceSource).toBeTruthy();
+    expect((b.vorlagenAntwort(bFreigabe(true)) as { vorlagen: unknown[] }).vorlagen).toHaveLength(8);
+    expect((b.checklisteAntwort({ kind: "germany", bundesland: "BW" }, bFreigabe(true)) as { entries: unknown[] }).entries.length).toBeGreaterThan(0);
+    expect(b.regelnAntwort(bFreigabe(false))).toEqual({ preview: false });
+    expect(b.vorlagenAntwort(bFreigabe(false))).toEqual({ preview: false });
+  });
+
+  it("negativ: falsches Fachgebiet, fehlender Eintrag, falscher Hash oder geänderter Text sperren je Text", async () => {
+    const b = await import("@/lib/release/b-inhalte");
+    const { bFreigabe, ALLE_FACHGEBIETE } = await import("./helpers/b-freigabe");
+    const f = bFreigabe(true);
+    const kafan = b.ALLE_REGELN.find((x) => x.id === "form:rule-texts:KAFAN_RULES.1")!;
+    expect(b.regelFreigegeben(kafan, f)).toBe(true);
+    expect(b.regelFreigegeben(kafan, { ...f, areas: { ...ALLE_FACHGEBIETE, recht: false } })).toBe(false);
+    expect(b.regelFreigegeben({ ...kafan, text: kafan.text + " geändert" }, f)).toBe(false);
+    const ohneHash = f.entries!.map((e) => (e.id === kafan.id ? { ...e, hash: "0".repeat(32) } : e));
+    expect(b.regelFreigegeben(kafan, { ...f, entries: ohneHash })).toBe(false);
+    const { LETTER_TEMPLATE_SET } = await import("@/lib/vorsorge/digital-letter-templates");
+    const t = LETTER_TEMPLATE_SET.vorlagen[0];
+    expect(b.vorlageFreigegeben(t, f)).toBe(true);
+    expect(b.vorlageFreigegeben(t, { ...f, areas: { religion: true, medizin: true, recht: false } })).toBe(false);
+    expect(b.vorlageFreigegeben({ ...t, hinweise: [...t.hinweise, "neu"] }, f)).toBe(false);
+    expect(b.vorlageFreigegeben(t, { ...f, eintraege: { ...f.eintraege, [b.vorlageId(t)]: { ...(f.eintraege![b.vorlageId(t)] as object), aktiv: false } } })).toBe(false);
+  });
+
+  it("Teilfreigabe: nur freigegebene Regeltexte gehen hinaus; die übrigen Kästen zeigen den neutralen Hinweis", async () => {
+    const b = await import("@/lib/release/b-inhalte");
+    const { bFreigabe, regelEintraegeFreigegeben } = await import("./helpers/b-freigabe");
+    const nurEine = regelEintraegeFreigegeben().map((e) => (e.art === "regeltext" && e.id !== "form:rule-texts:GHUSL_RULES.1" ? { ...e, aktiv: false } : e));
+    const r = b.regelnAntwort({ ...bFreigabe(true), entries: nurEine }) as { preview: true; rules: Record<string, { id: string }[]>; notes: object; prayerPlaceSource?: object };
+    expect(r.rules.ghusl.map((x) => x.id)).toEqual(["form:rule-texts:GHUSL_RULES.1"]);
+    expect(r.rules.kafan).toEqual([]);
+    expect(r.notes).toEqual({});
+    expect(r.prayerPlaceSource).toBeUndefined();
+    const { clearUnreviewedCache } = await import("@/lib/vorsorge/unreviewed");
+    clearUnreviewedCache();
+    vi.stubGlobal("fetch", async () => Response.json(r));
+    const { RuleInfo } = await import("@/components/vorsorge/rule-info");
+    render(<><RuleInfo title="Ghusl" set="ghusl" testId="g" /><RuleInfo title="Kafan" set="kafan" testId="k" /></>);
+    await waitFor(() => expect(screen.getByTestId("g").textContent).toContain("Ṣaḥīḥ al-Buḫārī 1253"));
+    expect(screen.getByTestId("k-restricted")).toBeTruthy();
+    vi.unstubAllGlobals();
+    clearUnreviewedCache();
+  });
+
+  it("Wächter: die B-Inhalte stehen nur in ihren Server-Modulen und den Registern, nicht im übrigen Code", async () => {
+    const { NEUTRALE_ZEILEN } = await import("../../scripts/check-erbrecht-bundle.mjs");
+    // Server-only content stores are left out: the B sources, the two registers and the knowledge articles of Strang C
+    // (server-only, released per article with hash; they quote some of the same statements and law links).
+    const quellen = dateien(SRC).filter((f) => !/lib\/vorsorge\/rule-texts\.ts$|lib\/digital-letters\/schreibvorlagen-digital\.json$|lib\/burial\/checklisten-bestattung\.json$|lib\/release\/(erbrecht-inhalte|islamische-inhalte)\.json$|modules\/islamic-knowledge\/full-articles\//.test(f));
+    const proben = CLISTE.inhalte.filter((x) => x.art === "regeltext").map((x) => x.text!).filter((t) => t.length >= 30);
+    for (const x of ERBRECHT_INHALTE.filter((y) => y.kanal === "bestattung-checklisten" || y.kanal === "digitaler-nachlass-vorlagen")) {
+      proben.push(...x.text.split("\n").filter((z) => z.length >= 40 && !z.startsWith("http") && !NEUTRALE_ZEILEN.has(z)));
+    }
+    const funde: string[] = [];
+    for (const f of quellen) {
+      const code = readFileSync(f, "utf8");
+      for (const p of proben) if (code.includes(p)) funde.push(`${path.relative(ROOT, f)}: ${p.slice(0, 50)}`);
+    }
+    expect(funde).toEqual([]);
   });
 });

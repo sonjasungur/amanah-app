@@ -101,10 +101,14 @@ describe("Owner rule: no unreviewed legal templates in production", () => {
     expect(screen.queryByTestId("digital-letter-open")).toBeNull();
   });
 
-  it("with the preview switch the route sends the 8 templates with status and rule", async () => {
+  it("with the preview switch and the release (RC-M3) the 8 templates go out with status and rule", async () => {
     await serveUnreviewed(true);
     const { GET } = await import("@/app/api/digitaler-nachlass/vorlagen/route");
-    const body = await (await GET()).json();
+    // RC-M3 (Owner 02.12.2026): the preview switch alone sends nothing; every template needs its release.
+    expect(await (await GET()).json()).toEqual({ preview: false });
+    const { vorlagenAntwort } = await import("@/lib/release/b-inhalte");
+    const { bFreigabe } = await import("./helpers/b-freigabe");
+    const body = vorlagenAntwort(bFreigabe(true)) as { preview: true; vorlagen: unknown[]; status: string };
     expect(body.preview).toBe(true);
     expect(body.vorlagen).toHaveLength(8);
     expect(body.status).toContain("UNGEPRÜFT");

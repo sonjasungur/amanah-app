@@ -1,3 +1,4 @@
+import "server-only";
 import raw from "./checklisten-bestattung.json";
 import { filterChecklist, type ChecklistEntry, type ChecklistResult, type ChecklistTarget } from "./checklists";
 

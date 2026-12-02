@@ -203,12 +203,16 @@ describe("Page Bestattung", () => {
 });
 
 describe("Owner rule: no unreviewed legal content in production", () => {
-  it("route: no list without the preview switch; with it, only the requested target; unknown targets refused", async () => {
+  it("route: no list without the preview switch or without the release (RC-M3); released, only the requested target; unknown targets refused", async () => {
     const { GET } = await import("@/app/api/bestattung/checkliste/route");
     await serveUnreviewed(false);
     expect(await (await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json()).toEqual({ preview: false });
     await serveUnreviewed(true);
-    const ok = await (await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json();
+    // RC-M3 (Owner 02.12.2026): the preview switch alone sends nothing; every entry needs its release.
+    expect(await (await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=BW"))).json()).toEqual({ preview: false });
+    const { checklisteAntwort } = await import("@/lib/release/b-inhalte");
+    const { bFreigabe } = await import("./helpers/b-freigabe");
+    const ok = checklisteAntwort({ kind: "germany", bundesland: "BW" }, bFreigabe(true)) as { preview: true; entries: { bundesland: string[] }[] };
     expect(ok.preview).toBe(true);
     expect(ok.entries.every((e: { bundesland: string[] }) => e.bundesland.includes("BW"))).toBe(true);
     expect((await GET(new Request("http://x/api/bestattung/checkliste?kind=germany&bundesland=XX"))).status).toBe(400);

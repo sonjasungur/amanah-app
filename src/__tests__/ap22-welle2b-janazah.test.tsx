@@ -263,10 +263,13 @@ describe("Owner rule: no unreviewed religious statements in production", () => {
     expect(useAmanahStore.getState().ghuslKafan.wishes!.washer).toBe("team");
   });
 
-  it("with the preview switch the route sends all four rule sets", async () => {
+  it("with the preview switch and the release (RC-M3) the route sends all four rule sets; the switch alone sends nothing", async () => {
     await serveUnreviewed(true);
     const route = await import("@/app/api/vorsorge/regeln/route");
-    const body = await (await route.GET()).json();
+    expect(await (await route.GET()).json()).toEqual({ preview: false });
+    const { regelnAntwort } = await import("@/lib/release/b-inhalte");
+    const { bFreigabe } = await import("./helpers/b-freigabe");
+    const body = regelnAntwort(bFreigabe(true)) as { preview: true; rules: Record<string, unknown[]> };
     expect(body.preview).toBe(true);
     expect(Object.keys(body.rules)).toEqual(["ghusl", "kafan", "prayer", "women"]);
   });

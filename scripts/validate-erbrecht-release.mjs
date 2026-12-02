@@ -2,7 +2,8 @@
 /**
  * Owner 02.12.2026 (AB-7): checks the per-text releases of the inheritance register
  * (src/lib/release/erbrecht-inhalte.json) before a release or deployment.
- * - structure: unique ids, subject areas only religion/recht (never empty), a freigabe record per text
+ * - structure: unique ids, subject areas only religion/medizin/recht (never empty; medizin for B checklists, RC-M3),
+ *   a freigabe record per text
  * - every active record: pruefung "freigegeben", bericht and datum set, hash equal to
  *   contentHash({ id, text, fachgebiete }) (same as erbrechtInhaltHash in src/lib/release/erbrecht-freigabe.ts),
  *   and every subject area of the text released in src/lib/release/islamische-inhalte.json (fachgebiete)
@@ -27,8 +28,8 @@ for (const x of register.inhalte ?? []) {
   if (!gesetzt(x.id) || ids.has(x.id)) befunde.push(`id fehlt oder doppelt: ${x.id}`);
   ids.add(x.id);
   if (!gesetzt(x.text)) befunde.push(`${x.id}: text fehlt`);
-  if (!Array.isArray(x.fachgebiete) || x.fachgebiete.length === 0 || x.fachgebiete.some((f) => f !== "religion" && f !== "recht")) {
-    befunde.push(`${x.id}: fachgebiete müssen religion und/oder recht sein`);
+  if (!Array.isArray(x.fachgebiete) || x.fachgebiete.length === 0 || x.fachgebiete.some((f) => !["religion", "medizin", "recht"].includes(f))) {
+    befunde.push(`${x.id}: fachgebiete müssen religion, medizin und/oder recht sein`);
   }
   const f = x.freigabe;
   if (!f || typeof f !== "object") {

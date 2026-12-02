@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
-import { OPTION_NOTES, PRAYER_PLACE_SOURCE, RULE_SETS } from "@/lib/vorsorge/rule-texts";
+import { regelnAntwort } from "@/lib/release/b-inhalte";
 
-/** The preview switch is read at request time (staging may turn it on behind its password). */
+/** The preview switch and the release are read at request time. */
 export const dynamic = "force-dynamic";
 
-/** Unreviewed rule boxes of the Janazah forms: only with the preview switch. No personal data. */
+/**
+ * Rule boxes of the Janazah forms: only with the preview switch AND per released rule text (release list of Strang C,
+ * art "regeltext"; Owner 02.12.2026, Fable RC-M3). Until then {preview:false}. No personal data.
+ */
 export async function GET() {
-  if (!isKnowledgePreviewEnabled()) return NextResponse.json({ preview: false });
-  return NextResponse.json({ preview: true, rules: RULE_SETS, notes: OPTION_NOTES, prayerPlaceSource: PRAYER_PLACE_SOURCE });
+  return NextResponse.json(regelnAntwort(), { headers: { "Cache-Control": "no-store" } });
 }

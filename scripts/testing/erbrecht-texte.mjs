@@ -48,6 +48,12 @@ export const KANAELE = [
   "src/lib/content/module-texts.ts",
   "src/components/ui/disclaimer.tsx",
   "src/lib/vorsorge/janazah-wishes.ts#SCHOOL_LABELS",
+  // RC-M3 (Owner 02.12.2026): client parts around the B contents (neutral stand-ins, labels); the contents themselves
+  // are in the registers and come only from the server.
+  "src/components/vorsorge/rule-info.tsx",
+  "src/components/vorsorge/burial-decision-editor.tsx#BurialChecklist",
+  "src/components/vorsorge/digital-letter.tsx",
+  "src/lib/burial/checklists.ts",
 ];
 
 function dateien(p) {
@@ -125,6 +131,9 @@ export function extrahiereTexte(code, { datei = "x.tsx", nur = null } = {}) {
     if (!t || !/\p{L}/u.test(t)) return;
     if (!jsx && technisch(node)) return;
     if (!jsx && (BEZEICHNER(t) || KLASSEN(t))) return;
+    // Paths, file names and test ids built from templates ("/api/x?${}", "${}-restricted", "${}.txt").
+    const ohne = t.replace(/\$\{\}/g, "");
+    if (!jsx && t.includes("${}") && (TOKEN.test(ohne) || /^\/[^\s]*$/.test(ohne))) return;
     if (!jsx && !sichtbarerOrt(node) && (TOKEN.test(t) || KLASSEN(t))) return;
     out.add(t);
   };

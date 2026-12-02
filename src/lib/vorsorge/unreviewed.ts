@@ -17,10 +17,11 @@ export interface RuleText {
   status: "belegt" | "zurueckgestellt" | "ohne-beleg";
 }
 
+/** Only released rule texts are sent (Owner 02.12.2026, Fable RC-M3): sets may be empty, notes and source missing. */
 export interface RuleResponse {
   rules: Record<RuleSetId, readonly RuleText[]>;
-  notes: Record<OptionNoteId, RuleText>;
-  prayerPlaceSource: RuleText;
+  notes: Partial<Record<OptionNoteId, RuleText>>;
+  prayerPlaceSource?: RuleText;
 }
 
 export const RULES_URL = "/api/vorsorge/regeln";

@@ -105,12 +105,14 @@ export interface ChecklistResult {
 }
 
 /** Why there is no (complete) list yet, in plain words. Needs no checklist data. */
+// RC-M3 (Owner 02.12.2026): usage hints only; the former wording named legal consequences ("Davon hängt ab, wer den
+// Leichenpass ausstellt.", "Für Flug oder Straße können weitere Unterlagen gelten.") – see INTEGRATION-RC1.md.
 export function checklistMissing(target: ChecklistTarget): string[] {
   if (target.kind === "germany") return has(BUNDESLAENDER, target.bundesland) ? [] : ["Bundesland wählen, damit die Unterlagen für Deutschland erscheinen."];
   if (!target.country) return ["Zielland wählen, damit die Unterlagen für die Überführung erscheinen."];
   if (target.country === "other" || !has(REPATRIATION_COUNTRIES, target.country)) return ["Für dieses Land gibt es noch keine Liste: offen – beim Konsulat oder Bestatter erfragen."];
-  const missing = has(BUNDESLAENDER, target.bundesland) ? [] : ["Bundesland wählen: Davon hängt ab, wer den Leichenpass ausstellt."];
-  if (!target.transport) missing.push("Transportart wählen: Für Flug oder Straße können weitere Unterlagen gelten.");
+  const missing = has(BUNDESLAENDER, target.bundesland) ? [] : ["Bundesland wählen, damit die Unterlagen für die Überführung vollständig erscheinen."];
+  if (!target.transport) missing.push("Transportart wählen, damit die Unterlagen vollständig erscheinen.");
   return missing;
 }
 
