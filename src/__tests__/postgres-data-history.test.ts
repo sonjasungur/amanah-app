@@ -214,6 +214,7 @@ describe.runIf(runIntegration)("Postgres: deletion ledger replay", () => {
       AMANAH_DELETION_LEDGER_KEYS: `a:${keyA}`,
       AMANAH_BACKUP_MAX_RETENTION_DAYS: "30",
     } as unknown as NodeJS.ProcessEnv);
+    mod.initLedger(config); // created once by the operator tool, never by recording (Fable NP2-H1)
     return { mod, config };
   }
 

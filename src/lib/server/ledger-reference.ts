@@ -82,14 +82,19 @@ export function isReferenceBehind(next: Pick<ReferenceState, "epoch" | "seq" | "
   return next.seq < stored.seq || next.generation < stored.generation;
 }
 
+// No TypeScript parameter properties: scripts/deletion-ledger.mjs loads this file with Node's type stripping.
 class HttpAdapter implements ReferenceAdapter {
   readonly kind = "http" as const;
-  constructor(
-    private readonly url: string,
-    private readonly token: string,
-    private readonly instance: string,
-    private readonly timeoutMs = 5000,
-  ) {}
+  private readonly url: string;
+  private readonly token: string;
+  private readonly instance: string;
+  private readonly timeoutMs: number;
+  constructor(url: string, token: string, instance: string, timeoutMs = 5000) {
+    this.url = url;
+    this.token = token;
+    this.instance = instance;
+    this.timeoutMs = timeoutMs;
+  }
 
   private async call(method: "GET" | "PUT", body?: unknown): Promise<Response> {
     try {
@@ -124,7 +129,10 @@ class HttpAdapter implements ReferenceAdapter {
 /** Development and tests only. Same forward-only rule as the service. */
 class FileAdapter implements ReferenceAdapter {
   readonly kind = "file" as const;
-  constructor(private readonly path: string) {}
+  private readonly path: string;
+  constructor(path: string) {
+    this.path = path;
+  }
 
   async read(): Promise<ReferenceReadResult> {
     if (!existsSync(this.path)) return { state: null, serverTime: Date.now() };
