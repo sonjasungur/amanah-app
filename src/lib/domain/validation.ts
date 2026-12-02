@@ -174,26 +174,11 @@ export function validateImportData(data: AmanahOrdnerData): ValidationResult {
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export type InheritanceTrafficLight = "green" | "yellow" | "red";
-
-export interface InheritanceCheckResult {
-  status: InheritanceTrafficLight;
-  warnings: string[];
-  recommendations: string[];
-}
-
 /**
- * The check only scans a few keywords. Labels must never read as approval:
- * "green" means "nothing flagged", not "legally or religiously in order".
+ * The keyword traffic light (formerly checkInheritance) is not part of the client code any more (AB-5, 02.12.2026):
+ * its threshold (one third) and keyword rules are religious and legal statements. It runs on the server
+ * (src/lib/release/erbrecht-ampel.ts, POST /api/testament/ampel) and only after the release.
  */
-export const INHERITANCE_HINT_LABELS: Record<InheritanceTrafficLight, string> = {
-  green: "Keine Auffälligkeiten erkannt",
-  yellow: "Klärungsbedarf",
-  red: "Möglicher Konflikt mit festen Erbanteilen",
-};
-
-export const INHERITANCE_HINT_NOTICE =
-  "Automatische Stichwort-Hinweise, keine Prüfung. Sie ersetzen weder Gelehrte noch Anwalt/Notar und sind kein Testament.";
 
 export const INHERITANCE_POINTS_NOTICE =
   "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
@@ -210,48 +195,4 @@ export function inheritanceConversationPoints(profile: InheritanceProfile, centr
   if (profile.foreignProperty) points.push("Du hast Auslandseigentum angegeben: Welches Recht gilt dafür?");
   if (profile.companyGmbH) points.push("Du hast eine Firma oder GmbH angegeben: Was ist für die Nachfolge zu regeln?");
   return points;
-}
-
-export function checkInheritance(profile: InheritanceProfile): InheritanceCheckResult {
-  const warnings: string[] = [];
-  const recommendations: string[] = [];
-  let status: InheritanceCheckResult["status"] = "green";
-
-  const wasiyyah = profile.desiredWasiyyah.toLowerCase();
-
-  if (/\balles\b/.test(wasiyyah) || wasiyyah.includes("100%")) {
-    warnings.push("Alles an eine Person zu geben passt nach islamischen Erbgrundsätzen nicht zu den festen Erbanteilen (Farāʾiḍ).");
-    status = "red";
-  }
-
-  if (/\btöchter|\btochter/.test(wasiyyah) && wasiyyah.includes("ausschlie")) {
-    warnings.push("Nach islamischen Erbgrundsätzen haben Töchter feste Erbanteile. Nach deutschem Recht kann zudem ein Pflichtteil bestehen.");
-    status = "red";
-  }
-
-  if (profile.desiredSadaqaJariya && parseFloat(profile.desiredSadaqaJariya.replace(/[^0-9.]/g, "")) > 33) {
-    warnings.push("Sadaqa Jariya aus dem Nachlass ist auf maximal ein Drittel (Waṣiyya) begrenzt.");
-    if (status !== "red") status = "yellow";
-  }
-
-  if (profile.stepchildren && !profile.desiredWasiyyah) {
-    recommendations.push("Stiefkinder sind nicht automatisch Pflicht-Erben. Waṣiyya bis 1/3 kann hier helfen — mit Imam/Notar prüfen.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.nonMuslimRelatives) {
-    recommendations.push("Nicht-muslimische Angehörige: Erbschaftsregeln unterscheiden sich. Imam UND Anwalt konsultieren.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.foreignProperty || profile.companyGmbH) {
-    recommendations.push("Auslandseigentum oder GmbH-Anteile erfordern spezialisierte rechtliche Beratung.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (warnings.length === 0 && recommendations.length === 0) {
-    recommendations.push("Grunddaten erfasst. Für eine verbindliche Einschätzung Gelehrte und Anwalt/Notar hinzuziehen.");
-  }
-
-  return { status, warnings, recommendations };
 }

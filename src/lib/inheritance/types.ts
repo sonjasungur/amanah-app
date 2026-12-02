@@ -53,6 +53,11 @@ export interface CalculationStep {
   heir: HeirKey | "all";
   rule: string;
   sourceIds: string[];
+  /**
+   * Rule IDs from the AP21 catalogue (R2-0xx in docs/qa/produktion-20261125/ap21-rechtsgrundlagen/R2-regeln.json).
+   * Lets reviewers trace every step to the documented rule and its school positions.
+   */
+  ruleIds?: string[];
 }
 
 export interface HeirShare {

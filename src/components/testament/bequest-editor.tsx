@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import type { BequestWish, YesNoUnsure } from "@/lib/domain/types";
-import { isRuleSetDisplayable, type RuleSet } from "@/lib/inheritance";
 import { BEQUEST_KINDS, bequestFromDraft, bequestToDraft, describeBequestSubject, percentTotal, validateBequestDraft, type BequestDraft } from "@/lib/testament/bequests";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
@@ -14,11 +13,20 @@ const ALSO_HEIR: Record<Exclude<YesNoUnsure, "">, string> = { ja: "Ja", nein: "N
 
 export const BEQUEST_NON_BINDING = "Unverbindliche Wünsche zur fachlichen Prüfung. Damit wird nichts vermacht, und über die rechtliche Wirksamkeit sagt das nichts aus.";
 
-/** § 2087 BGB: a share of the estate can count as appointing an heir. Open in Doku 36, B1. */
-export const BEQUEST_PERCENT_NOTE = "Prozentangaben: Rechtlich noch nicht eingeordnet. Ein Anteil am Vermögen kann als Einsetzung zum Erben gelten, auch wenn du ihn als Wunsch für eine Person meinst (§ 2087 BGB). Bitte mit Anwalt oder Notar klären, auch worauf sich die Prozente beziehen.";
+/** Usage hint on percentages, always shown (AB-3). */
+export const BEQUEST_PERCENT_HINT = "Prozentangaben: Worauf sich die Prozente beziehen, klärt die Kanzlei.";
 
-function PercentNote() {
-  return <p className="text-sm text-muted mt-2" data-testid="bequest-percent-note">{BEQUEST_PERCENT_NOTE}</p>;
+/**
+ * The legal statement on percentages (Doku 36, B1, not reviewed) is delivered by the server: released (subject area
+ * recht and its own release) or the neutral replacement (src/lib/release/erbrecht-inhalte.json, Owner 02.12.2026).
+ */
+function PercentNote({ text }: { text: string }) {
+  return (
+    <div className="text-sm text-muted mt-2">
+      <p data-testid="bequest-percent-note">{BEQUEST_PERCENT_HINT}</p>
+      <p data-testid="bequest-percent-aussage">{text}</p>
+    </div>
+  );
 }
 
 function PercentTotal({ bequests }: { bequests: BequestWish[] }) {
@@ -44,7 +52,7 @@ function BequestLine({ bequest }: { bequest: BequestWish }) {
 }
 
 /** Structured wishes for the conversation. It validates the input and never assesses a wish legally. */
-export function BequestEditor({ bequests, onChange }: { bequests: BequestWish[]; onChange: (next: BequestWish[]) => void }) {
+export function BequestEditor({ bequests, onChange, prozentHinweis }: { bequests: BequestWish[]; onChange: (next: BequestWish[]) => void; prozentHinweis: string }) {
   const [draft, setDraft] = useState<BequestDraft>(EMPTY_DRAFT);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -160,18 +168,18 @@ export function BequestEditor({ bequests, onChange }: { bequests: BequestWish[];
         </ul>
       )}
       <PercentTotal bequests={bequests} />
-      {(draft.kind === "percent" || bequests.some((b) => b.kind === "percent")) && <PercentNote />}
+      {(draft.kind === "percent" || bequests.some((b) => b.kind === "percent")) && <PercentNote text={prozentHinweis} />}
     </div>
   );
 }
 
 /**
- * The wishes in the conversation paper. The questions about the one-third rule and bequests to
- * heirs are religious content: like the shares, they appear only after a recorded scholar review.
+ * The wishes in the conversation paper. The scholar question is religious content: like the shares, it appears only
+ * after a recorded scholar review. prozentHinweis and gelehrtenfrage come from the server (src/lib/release/erbrecht-freigabe.ts): the scholar question
+ * is null unless the farāʾiḍ rule set and the subject area religion are released.
  */
-export function BequestSummary({ bequests, ruleSet, featureEnabled }: { bequests: BequestWish[]; ruleSet: RuleSet; featureEnabled: boolean }) {
+export function BequestSummary({ bequests, prozentHinweis, gelehrtenfrage }: { bequests: BequestWish[]; prozentHinweis: string; gelehrtenfrage: string | null }) {
   if (bequests.length === 0) return null;
-  const scholarQuestions = isRuleSetDisplayable(ruleSet, featureEnabled);
   return (
     <div className="mt-3" data-testid="bequest-summary">
       <p className="text-sm font-medium">Unverbindliche Wünsche zur fachlichen Prüfung (nichts davon ist damit geregelt)</p>
@@ -181,10 +189,10 @@ export function BequestSummary({ bequests, ruleSet, featureEnabled }: { bequests
         ))}
       </ul>
       <PercentTotal bequests={bequests} />
-      {bequests.some((b) => b.kind === "percent") && <PercentNote />}
-      {scholarQuestions && (percentTotal(bequests) > 100 / 3 || bequests.some((b) => b.alsoHeir === "ja")) && (
+      {bequests.some((b) => b.kind === "percent") && <PercentNote text={prozentHinweis} />}
+      {gelehrtenfrage && (percentTotal(bequests) > 100 / 3 || bequests.some((b) => b.alsoHeir === "ja")) && (
         <p className="text-sm text-muted mt-2" data-testid="bequest-scholar-questions">
-          Für das Gespräch mit einer Gelehrten oder einem Gelehrten: Wie sind Wünsche über einem Drittel oder zugunsten von Erben zu bewerten?
+          {gelehrtenfrage}
         </p>
       )}
     </div>

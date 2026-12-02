@@ -73,7 +73,7 @@ describe("preparation page", () => {
     renderPage();
     const answer = (label: string) => fireEvent.click(screen.getAllByRole("button", { name: label })[0]);
     answer("Verheiratet");
-    answer("Zugewinngemeinschaft (kein Ehevertrag)");
+    answer("Zugewinngemeinschaft");
     fireEvent.click(screen.getByTestId("preparation-next")); // citizenship (text)
     answer("In Deutschland");
     answer("Nein"); // existing will
@@ -116,9 +116,10 @@ describe("preparation page", () => {
     expect(screen.getByTestId("preparation-summary")).toBeTruthy();
     expect(screen.getByTestId("bequest-summary").textContent).toContain("1.000 € für Aisha");
     expect(screen.getByTestId("bequest-summary").textContent).toContain("Unverbindliche Wünsche zur fachlichen Prüfung");
-    expect(screen.getByTestId("preparation-lawyer-questions").textContent).toContain("§§ 2147 ff., 2065 BGB");
+    // Owner 02.12.2026: the norm references need the release of the subject area recht; until then one neutral line.
+    expect(screen.getByTestId("preparation-lawyer-questions").textContent).not.toMatch(/§|BGB/);
+    expect(screen.getByTestId("lawyer-norms-locked").textContent).toContain("Hinweis zur rechtlichen Einordnung folgt nach Prüfung");
     expect(screen.getByTestId("faraid-locked").textContent).toContain("gesperrt");
-    expect(screen.getByTestId("preparation-lawyer-questions").textContent).toContain("§§ 2303 ff. BGB");
     expect(screen.getByText(/Gesprächsunterlage – kein Testament/)).toBeTruthy();
   });
 

@@ -4,12 +4,17 @@ import { toIsoDate } from "@/lib/utils/date-input";
 
 /**
  * Questions to take to a lawyer or notary — derived deterministically from the answers.
- * These are questions, never legal answers. Norm references point to the topic, not to a result.
+ * These are questions, never legal answers, and they carry no legal presumption (Owner 02.12.2026, AB-2): what applies
+ * is for the law firm to clarify ("klärt die Kanzlei"). The original wording is kept for the law firm dossier
+ * (docs/qa/produktion-20261125/ap5-kanzlei/pdf-20261127/ANLAGE-ANWALTSFRAGEN-ORIGINAL.md). The norm references (legal classification) are not here: they live in
+ * src/lib/release/erbrecht-inhalte.json (norm.<normId ?? id>) and are delivered by the server only after the
+ * subject-area release "recht" (Owner 02.12.2026).
  */
 export interface LawyerQuestion {
   id: string;
   question: string;
-  reference?: string;
+  /** Key of the norm reference when it differs from id (bound variant of "existing"). */
+  normId?: string;
 }
 
 export function buildLawyerQuestions(data: Pick<AmanahOrdnerData, "testamentPreparation" | "inheritanceProfile" | "familyMembers">): LawyerQuestion[] {
@@ -22,72 +27,71 @@ export function buildLawyerQuestions(data: Pick<AmanahOrdnerData, "testamentPrep
   const w = data.testamentPreparation.personalWishes;
   const q: LawyerQuestion[] = [];
 
-  q.push({ id: "form", question: "Welche Form ist für mein Testament die richtige – eigenhändig oder notariell?", reference: "§§ 2231, 2232, 2247 BGB" });
+  q.push({ id: "form", question: "In welcher Form soll ich mein Testament errichten?" });
   if (i.wantsIslamicDistribution === "ja" || i.wantsIslamicDistribution === "unsicher") {
-    q.push({ id: "islamic", question: "Wie kann mein Wunsch nach islamischer Verteilung in konkrete, wirksame Regelungen übersetzt werden?", reference: "Testierfreiheit; Bestimmtheit; § 2065 BGB" });
-    q.push({ id: "pflichtteil", question: "Welche Pflichtteilsansprüche könnten bei einer islamischen Verteilung entstehen?", reference: "§§ 2303 ff. BGB" });
+    q.push({ id: "islamic", question: "Wie lässt sich mein Wunsch nach islamischer Verteilung umsetzen?" });
+    q.push({ id: "pflichtteil", question: "Können Angehörige Ansprüche haben, die eine islamische Verteilung berühren?" });
   }
   if (f.maritalStatus === "verheiratet") {
-    q.push({ id: "regime", question: "Wie wirkt sich unser Güterstand auf den Erbteil meines Ehepartners aus?", reference: "§§ 1371, 1931 BGB" });
+    q.push({ id: "regime", question: "Spielt unser Güterstand für das Erbe meines Ehepartners eine Rolle?" });
   }
   // Joint will: asked for married, widowed and divorced people (binding after death, § 2271 Abs. 2 BGB).
   const jointWillPossible = f.jointWillWithSpouse === "ja" || f.jointWillWithSpouse === "unsicher";
   if (f.maritalStatus === "verheiratet" && f.jointWillWithSpouse !== "nein") {
-    q.push({ id: "joint", question: "Bindet mich ein gemeinsames Testament oder ein Erbvertrag mit meinem Ehepartner?", reference: "§§ 2265 ff., 2270, 2271 BGB; § 2289 BGB" });
+    q.push({ id: "joint", question: "Was bedeutet ein gemeinsames Testament oder ein Erbvertrag mit meinem Ehepartner für mich?" });
   }
   const boundAfterDeath = f.maritalStatus === "verwitwet" && jointWillPossible;
   if (boundAfterDeath) {
-    q.push({ id: "joint-widowed", question: "Bin ich nach dem Tod meines Ehepartners an unser gemeinsames Testament oder unseren Erbvertrag gebunden, und darf ich überhaupt noch neu verfügen?", reference: "§ 2271 Abs. 2 BGB (Bindungswirkung); §§ 2270, 2289 BGB" });
+    q.push({ id: "joint-widowed", question: "Was bedeutet unser gemeinsames Testament oder unser Erbvertrag für mich nach dem Tod meines Ehepartners, und kann ich noch neu verfügen?" });
   }
   if (f.maritalStatus === "geschieden" && jointWillPossible) {
-    q.push({ id: "joint-divorced", question: "Gilt unser gemeinsames Testament oder unser Erbvertrag nach der Scheidung noch, ganz oder teilweise?", reference: "§§ 2268, 2077, 2279 BGB" });
+    q.push({ id: "joint-divorced", question: "Was gilt nach der Scheidung für unser gemeinsames Testament oder unseren Erbvertrag?" });
   }
   if (f.existingWill !== "nein") {
     q.push(
       boundAfterDeath
-        ? { id: "existing", question: "Was gilt für mein bisheriges Testament, und kann ich es trotz einer möglichen Bindung noch ändern?", reference: "§§ 2253 ff., 2271 Abs. 2 BGB" }
-        : { id: "existing", question: "Was passiert mit meinem bisherigen Testament, und wie widerrufe ich es?", reference: "§§ 2253 ff. BGB" }
+        ? { id: "existing", question: "Was gilt für mein bisheriges Testament, und kann ich es noch ändern?", normId: "existing-bindung" }
+        : { id: "existing", question: "Was gilt für mein bisheriges Testament, und wie kann ich es ändern oder aufheben?" }
     );
   }
   const nationalities = parseCitizenships(f.citizenships);
   if (f.habitualResidence === "ausland" || nationalities.multiple || nationalities.foreign) {
-    q.push({ id: "international", question: "Welches Erbrecht gilt für mich, und ist eine Rechtswahl sinnvoll oder überhaupt möglich?", reference: "EU-Erbrechtsverordnung Art. 21, 22" });
+    q.push({ id: "international", question: "Welches Recht gilt für meinen Nachlass, und kann ich es wählen?" });
   }
   const treatyCountries = [...new Set([...nationalities.treaty, ...treatyCountriesIn(f.assetsAbroad === "ja" ? f.assetsAbroadCountries : "")])];
   if (treatyCountries.length > 0) {
     q.push({
       id: "treaty",
-      question: `Gilt für mich ein Staatsvertrag mit ${treatyCountries.join(" oder ")}, der der EU-Erbrechtsverordnung vorgeht, und was bedeutet das für Rechtswahl und Testament?`,
-      reference: "Art. 75 EuErbVO; deutsch-türkisches Nachlassabkommen (1929); deutsch-iranisches Niederlassungsabkommen (1929)",
+      question: `Spielt ein Abkommen mit ${treatyCountries.join(" oder ")} für meinen Nachlass eine Rolle?`,
     });
   }
-  if (f.assetsAbroad === "ja") q.push({ id: "abroad", question: `Welche Regeln gelten für mein Vermögen im Ausland${f.assetsAbroadCountries ? ` (${f.assetsAbroadCountries})` : ""}?`, reference: "Nachlassspaltung, Staatsverträge" });
-  if (f.businessInterests === "ja") q.push({ id: "business", question: "Was muss für meine Unternehmensbeteiligung geregelt werden?", reference: "Gesellschaftsvertrag" });
+  if (f.assetsAbroad === "ja") q.push({ id: "abroad", question: `Was gilt für mein Vermögen im Ausland${f.assetsAbroadCountries ? ` (${f.assetsAbroadCountries})` : ""}?` });
+  if (f.businessInterests === "ja") q.push({ id: "business", question: "Ist für meine Unternehmensbeteiligung etwas zu regeln?" });
   if (f.differentReligionRelatives === "ja" || p.nonMuslimRelatives) {
-    q.push({ id: "religion", question: "Wie werden Angehörige mit anderer Religion nach deutschem Recht und nach meinen Wünschen berücksichtigt?", reference: "Pflichtteil; ordre public (Art. 35 EuErbVO)" });
+    q.push({ id: "religion", question: "Was gilt für Angehörige mit anderer Religion – nach deutschem Recht und nach meinen Wünschen?" });
   }
-  if (p.stepchildren || p.fosterChildren) q.push({ id: "step", question: "Wie kann ich Stief- oder Pflegekinder bedenken?", reference: "Vermächtnis §§ 2147 ff. BGB" });
+  if (p.stepchildren || p.fosterChildren) q.push({ id: "step", question: "Kann ich Stief- oder Pflegekinder bedenken, und wie?" });
   if (f.minorChildren === "ja" || minorChildren || (hasChildren && data.familyMembers.some((m) => m.roles?.includes("vormund_wunsch")))) {
-    q.push({ id: "guardian", question: "Wie benenne ich wirksam einen Vormund für meine minderjährigen Kinder, und wie schließe ich jemanden aus?", reference: "§§ 1782, 1783 BGB" });
+    q.push({ id: "guardian", question: "Wie kann ich einen Vormund für meine minderjährigen Kinder benennen oder jemanden ausschließen?" });
   }
   if (w.executorWish === "ja" || w.executorWish === "unsicher") {
-    q.push({ id: "executor", question: "Ist für mich eine Testamentsvollstreckung sinnvoll, und was müsste ich dafür regeln?", reference: "§§ 2197 ff. BGB" });
+    q.push({ id: "executor", question: "Ist für mich eine Testamentsvollstreckung sinnvoll?" });
   }
-  if (i.adoptedChildren === "ja") q.push({ id: "adopted", question: "Wie werden meine adoptierten Kinder nach deutschem Recht und nach meinen Wünschen berücksichtigt?", reference: "Gesetzliche Erbfolge; Pflichtteil" });
-  if (i.moreThanOneSpouse === "ja") q.push({ id: "spouses", question: "Wie wird meine familiäre Situation mit mehr als einer Ehe rechtlich behandelt?", reference: "Internationales Familien- und Erbrecht" });
+  if (i.adoptedChildren === "ja") q.push({ id: "adopted", question: "Was gilt für meine adoptierten Kinder – nach deutschem Recht und nach meinen Wünschen?" });
+  if (i.moreThanOneSpouse === "ja") q.push({ id: "spouses", question: "Was gilt für meine familiäre Situation mit mehr als einer Ehe?" });
   if (w.bequests.length > 0) {
-    q.push({ id: "bequests", question: "Wie lassen sich meine Wünsche an einzelne Personen und Einrichtungen umsetzen, und sind sie so bestimmt genug?", reference: "§§ 2147 ff., 2065 BGB" });
+    q.push({ id: "bequests", question: "Wie lassen sich meine Wünsche an einzelne Personen und Einrichtungen umsetzen?" });
     if (w.bequests.some((b) => b.kind === "percent")) {
-      q.push({ id: "bequest-percent", question: "Worauf beziehen sich meine Prozentangaben, und macht ein Anteil am Vermögen die Person zum Erben statt zum Vermächtnisnehmer?", reference: "§ 2087 BGB" });
+      q.push({ id: "bequest-percent", question: "Worauf beziehen sich meine Prozentangaben, und was bedeuten sie?" });
     }
     if (w.bequests.some((b) => b.alsoHeir === "ja" || b.alsoHeir === "unsicher")) {
-      q.push({ id: "bequest-heir", question: "Was gilt, wenn eine bedachte Person auch Erbe wird?", reference: "§ 2150 BGB" });
+      q.push({ id: "bequest-heir", question: "Was gilt, wenn eine bedachte Person auch zu den Erben gehört?" });
     }
   }
   if (w.charitableWishes.trim() || w.bequests.some((b) => b.beneficiaryKind === "organisation")) {
-    q.push({ id: "charity", question: "Wie setze ich ein Vermächtnis an eine gemeinnützige Organisation um?", reference: "§§ 2147 ff. BGB; Erbschaftsteuer" });
+    q.push({ id: "charity", question: "Wie kann ich eine gemeinnützige Organisation bedenken?" });
   }
-  q.push({ id: "storage", question: "Soll mein Testament amtlich verwahrt werden?", reference: "§ 2248 BGB, Zentrales Testamentsregister" });
+  q.push({ id: "storage", question: "Wo und wie sollte mein Testament aufbewahrt werden?" });
   return q;
 }
 

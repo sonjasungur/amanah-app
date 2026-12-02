@@ -1,3 +1,4 @@
+import "server-only";
 import { compare, div, frac, mul, ONE, sub, sum, ZERO, type Fraction } from "./fraction";
 import { SUNNI_NUCLEAR_FAMILY_V1 } from "./rulesets";
 import type { CalculationStep, FaraidCaseInput, FaraidResult, HeirKey, HeirShare, RuleSet } from "./types";
@@ -40,7 +41,12 @@ export function getBlockingReasons(input: FaraidCaseInput): string[] {
     reasons.push("Geschwister können Anteile beeinflussen oder erben — außerhalb des geprüften Umfangs.");
   }
   if (!children && spouse && input.father && input.mother) {
-    reasons.push("ʿUmariyyatān (Ehegatte, Vater, Mutter ohne Kinder): Sonderfall mit unterschiedlichen Lehrmeinungen.");
+    // R2-080 / R2 §4 A2: the four Sunni schools agree (mother receives 1/3 of the remainder after the spouse);
+    // only Ibn ʿAbbās and others dissent. Blocked because "1/3 of the remainder" is not implemented yet —
+    // the general mother rule below would give 1/3 of the whole estate (minority view).
+    // The reason text reaches the user interface (testament preparation page), so it stays neutral: no
+    // statement from the unreviewed rule set and no internal rule IDs (R6 §5 Nr. 4, Fable finding M1).
+    reasons.push("Sonderfall (Ehegatte, Vater und Mutter ohne Kinder): wird nicht berechnet – bitte fachlich klären.");
   }
   if (!children && !spouse && !input.father && !input.mother) {
     reasons.push("Keine Erben im erfassten Familienkreis.");
@@ -69,23 +75,37 @@ export function calculateFaraid(
 
   if (counts.husband) {
     fixed.set("husband", children ? frac(1, 4) : frac(1, 2));
-    steps.push({ heir: "husband", rule: children ? "Ehemann mit Kindern: 1/4" : "Ehemann ohne Kinder: 1/2", sourceIds: [Q_4_12] });
+    steps.push({ heir: "husband", rule: children ? "Ehemann mit Kindern: 1/4" : "Ehemann ohne Kinder: 1/2", sourceIds: [Q_4_12], ruleIds: ["R2-030"] });
   }
   if (counts.wives) {
     fixed.set("wives", children ? frac(1, 8) : frac(1, 4));
-    steps.push({ heir: "wives", rule: children ? "Ehefrau(en) mit Kindern: 1/8 gemeinsam" : "Ehefrau(en) ohne Kinder: 1/4 gemeinsam", sourceIds: [Q_4_12] });
+    steps.push({ heir: "wives", rule: children ? "Ehefrau(en) mit Kindern: 1/8 gemeinsam" : "Ehefrau(en) ohne Kinder: 1/4 gemeinsam", sourceIds: [Q_4_12], ruleIds: ["R2-031"] });
   }
   if (counts.mother) {
-    fixed.set("mother", children ? frac(1, 6) : frac(1, 3));
-    steps.push({ heir: "mother", rule: children ? "Mutter mit Kindern: 1/6" : "Mutter ohne Kinder und Geschwister: 1/3", sourceIds: [Q_4_11] });
+    // R2-036 / R2-062 (R2 §4 A1): children OR two or more siblings reduce the mother to 1/6 — even siblings who are
+    // themselves excluded by the father. A single sibling does not reduce her. Today every case with siblings and
+    // without children is blocked above, so the sibling branch is a safeguard for a later, reviewed extension.
+    const reducedBySiblings = !children && input.siblings >= 2;
+    const reduced = children || reducedBySiblings;
+    fixed.set("mother", reduced ? frac(1, 6) : frac(1, 3));
+    steps.push({
+      heir: "mother",
+      rule: children
+        ? "Mutter mit Kindern: 1/6"
+        : reducedBySiblings
+          ? "Mutter neben zwei oder mehr Geschwistern: 1/6"
+          : "Mutter ohne Kinder und ohne zwei oder mehr Geschwister: 1/3",
+      sourceIds: [Q_4_11],
+      ruleIds: reducedBySiblings ? ["R2-036", "R2-061", "R2-062"] : ["R2-036"],
+    });
   }
   if (counts.father && children) {
     fixed.set("father", frac(1, 6));
-    steps.push({ heir: "father", rule: "Vater mit Kindern: 1/6", sourceIds: [Q_4_11] });
+    steps.push({ heir: "father", rule: "Vater mit Kindern: 1/6", sourceIds: [Q_4_11], ruleIds: ["R2-035"] });
   }
   if (counts.daughters && !counts.sons) {
     fixed.set("daughters", counts.daughters === 1 ? frac(1, 2) : frac(2, 3));
-    steps.push({ heir: "daughters", rule: counts.daughters === 1 ? "Eine Tochter ohne Söhne: 1/2" : "Mehrere Töchter ohne Söhne: 2/3 gemeinsam", sourceIds: [Q_4_11] });
+    steps.push({ heir: "daughters", rule: counts.daughters === 1 ? "Eine Tochter ohne Söhne: 1/2" : "Mehrere Töchter ohne Söhne: 2/3 gemeinsam", sourceIds: [Q_4_11], ruleIds: ["R2-032"] });
   }
 
   const fixedTotal = sum([...fixed.values()]);
@@ -94,7 +114,14 @@ export function calculateFaraid(
 
   if (awl) {
     for (const [heir, share] of fixed) shares.set(heir, div(share, fixedTotal));
-    steps.push({ heir: "all", rule: `ʿAwl: Summe der festen Anteile ${fixedTotal.num}/${fixedTotal.den} — anteilige Kürzung`, sourceIds: [] });
+    // R2-063 / R2 §4 A5: ʿawl has no Qurʾānic wording of its own; it rests on the practice of the Companions
+    // (majority; Ibn ʿAbbās dissenting). sourceIds stay empty on purpose — the evidence lives in rule R2-063.
+    steps.push({
+      heir: "all",
+      rule: `ʿAwl: Summe der festen Anteile ${fixedTotal.num}/${fixedTotal.den} — anteilige Kürzung (nach der Mehrheitsauffassung)`,
+      sourceIds: [],
+      ruleIds: ["R2-063"],
+    });
   } else {
     for (const [heir, share] of fixed) shares.set(heir, share);
     const residue = sub(ONE, fixedTotal);
@@ -102,10 +129,13 @@ export function calculateFaraid(
       const units = 2 * counts.sons + counts.daughters;
       shares.set("sons", mul(residue, frac(2 * counts.sons, units)));
       if (counts.daughters) shares.set("daughters", mul(residue, frac(counts.daughters, units)));
-      steps.push({ heir: "sons", rule: "Rest an Kinder, Sohn doppelt so viel wie Tochter", sourceIds: [Q_4_11] });
+      steps.push({ heir: "sons", rule: "Rest an Kinder, Sohn doppelt so viel wie Tochter", sourceIds: [Q_4_11], ruleIds: counts.daughters ? ["R2-033", "R2-052"] : ["R2-033"] });
     } else if (counts.father) {
       shares.set("father", sum([shares.get("father") ?? ZERO, residue]));
-      steps.push({ heir: "father", rule: "Rest an den Vater als Resterbe", sourceIds: [Q_4_11] });
+      // Only document the residue step when there is a residue (Fable finding N10).
+      if (compare(residue, ZERO) > 0) {
+        steps.push({ heir: "father", rule: "Rest an den Vater als Resterbe", sourceIds: [Q_4_11], ruleIds: ["R2-035", "R2-050", "R2-051"] });
+      }
     } else if (compare(residue, ZERO) > 0) {
       return {
         status: "blocked",

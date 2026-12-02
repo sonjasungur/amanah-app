@@ -16,6 +16,7 @@ import { calculateFaraid, getBlockingReasons } from "@/lib/inheritance";
 import { validateProductionEnv } from "@/lib/server/production-config";
 import { explainLaw } from "@/lib/knowledge/law-explanations";
 import { OpenDetailsOnHash } from "@/components/knowledge/zentrum/open-details-on-hash";
+import { norm, schrittAussage } from "./helpers/erbrecht-freigabe";
 
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/janazah", useRouter: () => ({ replace }) }));
@@ -118,8 +119,10 @@ describe("B2-2: special circumstances are asked and block the model", () => {
       expect(isStepRelevant(data().testamentPreparation, step)).toBe(true);
     }
     const other = PREPARATION_STEPS.find((s) => s.id === "otherSpecialCircumstances")!;
-    expect(other.help).toContain("gleichzeitiger Tod");
-    expect(other.help).toContain("Geschlecht nicht eindeutig");
+    expect(schrittAussage(other.id)).toContain("gleichzeitiger Tod");
+    expect(schrittAussage(other.id)).toContain("Geschlecht nicht eindeutig");
+    expect(other.help).toContain("ein „Ja“ genügt");
+    expect(other.help).not.toContain("gleichzeitiger Tod");
   });
 
   it.each(ids)("'ja' for %s blocks as special circumstances", (id) => {
@@ -157,20 +160,21 @@ describe("B2-3: joint will for widowed and divorced people", () => {
   it("widowed: asks about the binding effect (§ 2271 Abs. 2 BGB) instead of only 'how do I revoke it'", () => {
     const q = buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "ja", existingWill: "ja" }));
     const byId = Object.fromEntries(q.map((x) => [x.id, x]));
-    expect(byId["joint-widowed"].reference).toContain("§ 2271 Abs. 2 BGB");
-    expect(byId.existing.question).not.toContain("wie widerrufe ich");
-    expect(byId.existing.reference).toContain("2271 Abs. 2");
+    expect(norm(byId["joint-widowed"])).toContain("§ 2271 Abs. 2 BGB");
+    expect(byId.existing.question).not.toContain("aufheben");
+    expect(byId.existing.normId).toBe("existing-bindung");
+    expect(norm(byId.existing)).toContain("2271 Abs. 2");
   });
 
   it("divorced: asks whether the joint will still applies (§ 2268 BGB)", () => {
     const q = buildLawyerQuestions(data({}, { maritalStatus: "geschieden", jointWillWithSpouse: "unsicher" }));
-    expect(q.find((x) => x.id === "joint-divorced")?.reference).toContain("§§ 2268");
+    expect(norm(q.find((x) => x.id === "joint-divorced"))).toContain("§§ 2268");
   });
 
   it("no joint will: no binding question", () => {
     const ids = buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).map((x) => x.id);
     expect(ids).not.toContain("joint-widowed");
-    expect(buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).find((x) => x.id === "existing")?.question).toContain("widerrufe");
+    expect(buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).find((x) => x.id === "existing")?.question).toContain("aufheben");
   });
 });
 
@@ -203,7 +207,7 @@ describe("B2-4: citizenships are read robustly; Turkey and Iran get the treaty q
     const ids = q.map((x) => x.id);
     expect(ids).toEqual(expect.arrayContaining(["international", "treaty"]));
     const treaty = q.find((x) => x.id === "treaty")!;
-    expect(treaty.reference).toContain("Art. 75 EuErbVO");
+    expect(norm(treaty)).toContain("Art. 75 EuErbVO");
     expect(treaty.question).toContain("der Türkei");
   });
 

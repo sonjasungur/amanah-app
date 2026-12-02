@@ -1,3 +1,4 @@
+import "server-only";
 import type { RuleSet } from "./types";
 
 /**
@@ -6,13 +7,16 @@ import type { RuleSet } from "./types";
  */
 export const SUNNI_NUCLEAR_FAMILY_V1: RuleSet = {
   id: "sunni-nuclear-family",
-  version: "0.1.0",
+  // 0.1.1 (01.12.2026): no change to any calculated share. Step texts and blocking reasons corrected after
+  // R2 §4 (A1 mother/siblings, A2 ʿUmariyyatān reason, A5 ʿawl evidence) and AP21 rule IDs added to every step.
+  version: "0.1.1",
   schools: ["hanafi", "maliki", "shafii", "hanbali"],
   reviewStatus: "unreviewed_draft",
   sourceIds: ["quran-nisa-4-11", "quran-nisa-4-12"],
   notes:
     "Ehegatte(n), Kinder, Vater, Mutter. ʿAwl enthalten. Radd, Geschwister, Großeltern, Enkel, " +
-    "ʿUmariyyatān, Mehrehe und alle Erbhindernisse werden gesperrt statt berechnet.",
+    "ʿUmariyyatān, Mehrehe und alle Erbhindernisse werden gesperrt statt berechnet. ʿAwl beruht auf der Praxis " +
+    "der Gefährten (Regel R2-063), nicht auf einem eigenen Koranwortlaut.",
 };
 
 export const RULE_SETS: Record<string, RuleSet> = {

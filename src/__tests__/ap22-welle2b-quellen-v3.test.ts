@@ -50,8 +50,14 @@ describe("Quellenprüfung v3, Strang B", () => {
     // help-topics.ts (form:help-topics:definitionen) is reworked by Strang C (fast/c 6ee66ea, Fable 1-M2):
     // the religious terms there only point to the knowledge centre. Strang B leaves the file unchanged.
     const help = (id: string) => PREPARATION_STEPS.find((s) => s.id === id)?.help ?? "";
-    expect(help("religion")).toContain("Ṣaḥīḥ al-Buḫārī 6764");
-    expect(help("gender")).toContain("(Qurʾān 4:12)");
+    // Integration RC1 (Owner 02.12.2026): the statements with their sources are in the inheritance register (locked until
+    // the release of religion), not in the client bundle; the v3 wording is kept there unchanged.
+    expect(help("religion")).not.toContain("6764");
+    const register = JSON.parse(read("src/lib/release/erbrecht-inhalte.json")).inhalte as { id: string; text: string; fachgebiete: string[] }[];
+    const text = (id: string) => register.find((x) => x.id === id);
+    expect(text("schritt.religion.quelle")?.text).toContain("Ṣaḥīḥ al-Buḫārī 6764");
+    expect(text("schritt.religion.quelle")?.fachgebiete).toEqual(["religion"]);
+    expect(text("schritt.gender")?.text).toContain("(Qurʾān 4:12)");
   });
 
   it("letter drafts do not phrase religious valuations; placeholders instead", async () => {

@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from "fs";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { demoAmanahData } from "@/lib/domain/demo-data";
@@ -10,6 +10,9 @@ import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { FullPrintView } from "@/components/print/print-views";
 import PdfPage from "@/app/dashboard/pdf/page";
 import TestamentPage from "@/app/dashboard/testament/page";
+import { TestamentErbe } from "@/app/dashboard/testament/testament-client";
+import { ampelAnfrage } from "@/lib/release/erbrecht-ampel";
+import { EINTRAEGE_FREIGEGEBEN, FREIGEGEBEN } from "./helpers/erbrecht-freigabe";
 import { I18nProvider } from "@/lib/i18n/context";
 
 const profile = (over: Partial<typeof defaultAmanahData.inheritanceProfile> = {}) => ({ ...defaultAmanahData.inheritanceProfile, ...over });
@@ -39,11 +42,37 @@ describe("inheritance hints: the verdict is locked", () => {
     expect(document.body.textContent).not.toMatch(VERDICTS);
   });
 
-  it("with the flag the verdict returns, marked as no check", () => {
+  it("the flag alone does not bring the verdict back: the subject areas religion and recht are not released", () => {
     vi.stubEnv("NEXT_PUBLIC_AMANAH_INHERITANCE_HINTS", "true");
+    useAmanahStore.setState({ inheritanceProfile: profile({ desiredWasiyyah: "alles an meinen Sohn" }) });
     render(<I18nProvider><TestamentPage /></I18nProvider>);
-    expect(document.body.textContent).toContain("Erste Hinweise:");
+    expect(screen.getByTestId("inheritance-conversation-points")).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(VERDICTS);
+  });
+
+  it("with the flag and the simulated release the verdict comes from the server, marked as no check", async () => {
+    useAmanahStore.setState({ inheritanceProfile: profile({ desiredWasiyyah: "alles an meinen Sohn" }) });
+    const bausteine = { nutzer: async () => "u1", rateLimit: () => ({ allowed: true }) };
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const a = await ampelAnfrage(new Request("http://localhost/api/testament/ampel", { method: "POST", body: init?.body as string }), { flag: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN }, bausteine);
+      return new Response(JSON.stringify(a.body), { status: a.status });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<I18nProvider><TestamentErbe ampelFreigegeben /></I18nProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "Hinweise abrufen" }));
+    await waitFor(() => expect(document.body.textContent).toContain("Erste Hinweise: Möglicher Konflikt"));
     expect(document.body.textContent).toContain("keine Prüfung");
+    expect(document.body.textContent).toContain("passt nach islamischen Erbgrundsätzen nicht");
+    vi.unstubAllGlobals();
+  });
+
+  it("without login the person gets a clear message instead of the hints (AB-9)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ fehler: "Nicht angemeldet." }), { status: 401 })));
+    render(<I18nProvider><TestamentErbe ampelFreigegeben /></I18nProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "Hinweise abrufen" }));
+    await waitFor(() => expect(screen.getByTestId("inheritance-hints-message").textContent).toContain("Bitte melde dich an"));
+    expect(document.body.textContent).not.toMatch(VERDICTS);
+    vi.unstubAllGlobals();
   });
 });
 

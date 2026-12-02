@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Exact rational numbers for inheritance shares. Never use floats for quotas.
  * Integers are checked against Number.MAX_SAFE_INTEGER; overflow throws instead of rounding.

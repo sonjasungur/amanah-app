@@ -1,0 +1,752 @@
+{
+  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung. Härtung 02.12.2026 (Risiko 5): Zusätzlich braucht jeder Text eine eigene Freigabe (freigabe: aktiv=true, pruefung=freigegeben, hash = contentHash({id, text, fachgebiete}) aus release-list.ts, geprüft von scripts/validate-erbrecht-release.mjs, bericht und datum gesetzt) – nur der Owner trägt sie nach bestandener Prüfung ein. Ändert sich der Text, ist die Freigabe hinfällig. Fachgebiet allein gibt nichts frei. AB-3 (02.12.2026): Bedienhinweise stehen im Code und sind immer sichtbar; hier nur die fachlichen Aussagen. Integration RC1 (02.12.2026): Aussagen aus fast/b übernommen (schritt.gender mit Quellenangabe, schritt.religion.quelle Hadith; Wortlaut aus fast/b unverändert). Mehrere Teile je Schritt: schritt.<id>.<teil>.",
+  "ersatztext": "Hinweis zur rechtlichen Einordnung folgt nach Prüfung.",
+  "inhalte": [
+    {
+      "id": "ampel.label.green",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Keine Auffälligkeiten erkannt",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.label.yellow",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Klärungsbedarf",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.label.red",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Möglicher Konflikt mit festen Erbanteilen",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.hinweis",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Automatische Stichwort-Hinweise, keine Prüfung. Sie ersetzen weder Gelehrte noch Anwalt/Notar und sind kein Testament.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.alles",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Alles an eine Person zu geben passt nach islamischen Erbgrundsätzen nicht zu den festen Erbanteilen (Farāʾiḍ).",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.toechter",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Nach islamischen Erbgrundsätzen haben Töchter feste Erbanteile. Nach deutschem Recht kann zudem ein Pflichtteil bestehen.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.sadaqa-drittel",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Sadaqa Jariya aus dem Nachlass ist auf maximal ein Drittel (Waṣiyya) begrenzt.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.stiefkinder",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Stiefkinder sind nicht automatisch Pflicht-Erben. Waṣiyya bis 1/3 kann hier helfen — mit Imam/Notar prüfen.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.nicht-muslimisch",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Nicht-muslimische Angehörige: Erbschaftsregeln unterscheiden sich. Imam UND Anwalt konsultieren.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.ausland-firma",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Auslandseigentum oder GmbH-Anteile erfordern spezialisierte rechtliche Beratung.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "ampel.text.grunddaten",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Grunddaten erfasst. Für eine verbindliche Einschätzung Gelehrte und Anwalt/Notar hinzuziehen.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "vorbereitung.prozent-hinweis",
+      "kanal": "testament-vorbereitung",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Rechtlich noch nicht eingeordnet. Ein Anteil am Vermögen kann als Einsetzung zum Erben gelten, auch wenn du ihn als Wunsch für eine Person meinst (§ 2087 BGB).",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "vorbereitung.gelehrtenfrage",
+      "kanal": "testament-vorbereitung",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Für das Gespräch mit einer Gelehrten oder einem Gelehrten: Wie sind Wünsche über einem Drittel oder zugunsten von Erben zu bewerten?",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.regime",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Ohne Ehevertrag ist es in Deutschland meist die Zugewinngemeinschaft. Der Güterstand beeinflusst, was dein Ehepartner erbt.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.citizenship",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Wichtig, weil bei mehreren Staatsangehörigkeiten unterschiedliches Erbrecht in Frage kommen kann. Für die Türkei und den Iran können besondere Abkommen gelten.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.residence",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Für Erbfälle in der EU zählt meist der Ort, an dem man gewöhnlich lebt.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.jointWill",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Gemeinsame Testamente können dich binden – auch nach dem Tod des Ehepartners.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.religion",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Das kann islamrechtlich und nach deutschem Recht unterschiedliche Folgen haben.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.religion.quelle",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Ṣaḥīḥ al-Buḫārī 6764: Der Muslim beerbt nicht den Nichtmuslim und der Nichtmuslim nicht den Muslim.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.islamicWish",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.gender",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Die Erbanteile des Ehepartners hängen davon ab (Qurʾān 4:12).",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.expectedChild",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Ein ungeborenes Kind kann erben.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.unclearParentage",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Islamisches und deutsches Recht behandeln solche Kinder unterschiedlich.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.otherSpecialCircumstances",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "schritt.guardianPerson",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Wirksam wird eine Benennung erst in einer formgültigen letztwilligen Verfügung.",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.form",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2231, 2232, 2247 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.islamic",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Testierfreiheit; Bestimmtheit; § 2065 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.pflichtteil",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2303 ff. BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.regime",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 1371, 1931 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.joint",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2265 ff., 2270, 2271 BGB; § 2289 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.joint-widowed",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2271 Abs. 2 BGB (Bindungswirkung); §§ 2270, 2289 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.joint-divorced",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2268, 2077, 2279 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.existing-bindung",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2253 ff., 2271 Abs. 2 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.existing",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2253 ff. BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.international",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "EU-Erbrechtsverordnung Art. 21, 22",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.abroad",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Nachlassspaltung, Staatsverträge",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.business",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Gesellschaftsvertrag",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.religion",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Pflichtteil; ordre public (Art. 35 EuErbVO)",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.step",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Vermächtnis §§ 2147 ff. BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.guardian",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 1782, 1783 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.executor",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2197 ff. BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.adopted",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Gesetzliche Erbfolge; Pflichtteil",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.spouses",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Internationales Familien- und Erbrecht",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.bequests",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2147 ff., 2065 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.bequest-percent",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2087 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.bequest-heir",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2150 BGB",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.charity",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2147 ff. BGB; Erbschaftsteuer",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.storage",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2248 BGB, Zentrales Testamentsregister",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "norm.treaty",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Art. 75 EuErbVO; deutsch-türkisches Nachlassabkommen (1929); deutsch-iranisches Niederlassungsabkommen (1929)",
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    }
+  ]
+}

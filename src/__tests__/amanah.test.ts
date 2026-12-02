@@ -10,7 +10,7 @@ import { parseImportJson } from "@/lib/storage/amanah-storage";
 import { LocalStorageProvider } from "@/lib/storage/local-storage-provider";
 import { STORAGE_KEY } from "@/lib/storage/types";
 import { cultureFilterCards } from "@/lib/knowledge/kulturfilter";
-import { checkInheritance } from "@/lib/domain/validation";
+import { checkInheritance } from "@/lib/release/erbrecht-ampel";
 
 describe("Islamic Sources", () => {
   it("has required source entries", () => {
@@ -66,16 +66,12 @@ describe("Inheritance Check", () => {
       desiredWasiyyah: "Tochter ausschließen und alles an Sohn",
     });
     expect(result.status).toBe("red");
-    expect(result.warnings.length).toBeGreaterThan(0);
+    expect(result.warnings).toEqual(["alles", "toechter"]);
   });
 
   it("returns green for basic profile", () => {
-    const result = checkInheritance({
-      ...defaultAmanahData.inheritanceProfile,
-      sons: 2,
-      daughters: 1,
-      married: true,
-    });
+    const base: Parameters<typeof checkInheritance>[0] = { ...defaultAmanahData.inheritanceProfile };
+    const result = checkInheritance({ ...base, desiredWasiyyah: "" });
     expect(result.status).toBe("green");
   });
 });
