@@ -15,9 +15,10 @@ const KEY = Buffer.alloc(32, 7).toString("base64"); // synthetic test key, throw
 
 describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated PostgreSQL", () => {
   const base = mkdtempSync(join(tmpdir(), "ledger-restore-"));
-  const db = new globalThis.URL(URL!);
-  const user = decodeURIComponent(db.username);
-  const name = db.pathname.slice(1);
+  // describe bodies are collected even when skipped: no parsing without a database URL
+  const db = URL ? new globalThis.URL(URL) : null;
+  const user = db ? decodeURIComponent(db.username) : "";
+  const name = db ? db.pathname.slice(1) : "";
   const ledgerEnv: Record<string, string> = {
     AMANAH_DELETION_LEDGER: "required",
     AMANAH_DELETION_LEDGER_DIR: join(base, "ledger"),
