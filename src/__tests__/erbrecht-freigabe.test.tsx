@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -199,10 +199,38 @@ describe("Registervollständigkeit, strukturell (AB-4)", () => {
     for (const x of ERBRECHT_INHALTE) expect(alle.some((t) => t.includes(x.text)), x.id).toBe(false);
   });
 
-  it("der Extraktor erkennt neue Texte in Literalen, Vorlagen und JSX (Selbsttest)", async () => {
+  it("der Extraktor (TypeScript-Syntaxbaum) erfasst die von Fable belegten Lücken (RC-M2, Selbsttest)", async () => {
     const { extrahiereTexte } = await import("../../scripts/testing/erbrecht-texte.mjs");
-    const code = 'const a = "Ein neuer Satz."; const b = `Für ${x} gilt etwas.`; const c = <p className="text-sm mt-2">Neuer Hinweis hier</p>; // Kommentar mit Satz';
-    expect(extrahiereTexte(code).sort()).toEqual(["Ein neuer Satz.", "Für ${} gilt etwas.", "Neuer Hinweis hier"]);
+    const code = [
+      '"use client";',
+      'import x from "@/lib/y";',
+      'const a = "Ein neuer Satz."; const b = `Für ${x} gilt ${y ? `innen ${z}` : "z"} etwas.`;',
+      'const c = <p className="text-sm mt-2">Gilt (§ 2087 BGB); a=b & c</p>;',
+      "const d = <p>Wunsch: {wert} danach</p>;",
+      "const e = 'Einfach zitiert'; const f = \"ثلث التركة\"; const g = \"kleiner satz ohne großbuchstaben\";",
+      'const h = { label: "ja", value: "nein" }; const u = "http://x.de // kein Kommentar"; const v = "zweiter";',
+      'if (s === "verheiratet") {}',
+      'const w = <Input aria-label="Frage" placeholder="z. B. Gold" data-testid="foo-bar" />;',
+      "// Kommentar mit Satz",
+    ].join("\n");
+    expect(extrahiereTexte(code)).toEqual(
+      ["Ein neuer Satz.", "Einfach zitiert", "Frage", "Für ${} gilt ${} etwas.", "Gilt (§ 2087 BGB); a=b & c", "Wunsch:", "danach", "http://x.de // kein Kommentar", "innen ${}", "ja", "kleiner satz ohne großbuchstaben", "z. B. Gold", "ثلث التركة"].sort(),
+    );
+  });
+
+  it("ein neuer, nicht eingestufter Text in einem Kanal lässt den Wächter fehlschlagen", async () => {
+    const { extrahiereTexte, pruefe } = await import("../../scripts/testing/erbrecht-texte.mjs");
+    const liste = JSON.parse(readFileSync(path.join(SRC, "__tests__", "fixtures", "erbrecht-texte-neutral.json"), "utf8")).texte as Record<string, string[]>;
+    const datei = "src/lib/testament/steps.ts";
+    const code = readFileSync(path.join(ROOT, datei), "utf8");
+    expect(pruefe({ [datei]: extrahiereTexte(code, { datei }) }, liste)).toEqual([]);
+    const geaendert = code.replace('question: "Hast du schon ein Testament?"', 'question: "Hast du schon ein Testament?", help: "Ein Testament gilt nur handschriftlich."');
+    expect(pruefe({ [datei]: extrahiereTexte(geaendert, { datei }) }, liste)).toEqual([`${datei}: Ein Testament gilt nur handschriftlich.`]);
+  });
+
+  it("die Kanäle umfassen auch Feldbeschriftungen, Modultexte, Hinweisbox und Rechtsschulen (RC-M2)", async () => {
+    const { KANAELE } = await import("../../scripts/testing/erbrecht-texte.mjs");
+    expect(KANAELE).toEqual(expect.arrayContaining(["src/lib/modules/fields.ts#inheritanceFields", "src/lib/content/module-texts.ts", "src/components/ui/disclaimer.tsx", "src/lib/vorsorge/janazah-wishes.ts#SCHOOL_LABELS"]));
   });
 });
 
@@ -511,5 +539,114 @@ describe("Prüfskript je Text (AB-7)", () => {
   it("ist in validate-release.mjs und deploy-preflight.sh eingebunden", () => {
     expect(readFileSync(path.join(ROOT, "scripts", "validate-release.mjs"), "utf8")).toContain("scripts/validate-erbrecht-release.mjs");
     expect(readFileSync(path.join(ROOT, "scripts", "deploy-preflight.sh"), "utf8")).toContain("node scripts/validate-erbrecht-release.mjs");
+  });
+});
+
+describe("Bundle-Prüfskript (RC-M1, RC-L7)", () => {
+  const SKRIPT = path.join(ROOT, "scripts", "check-erbrecht-bundle.mjs");
+  const lauf = (dateien: Record<string, string>) => {
+    const dir = mkdtempSync(path.join(tmpdir(), "bundle-"));
+    for (const [name, inhalt] of Object.entries(dateien)) {
+      const p = path.join(dir, name);
+      mkdirSync(path.dirname(p), { recursive: true });
+      writeFileSync(p, inhalt);
+    }
+    if (!existsSync(path.join(dir, "static"))) mkdirSync(path.join(dir, "static"));
+    if (!existsSync(path.join(dir, "server", "app"))) mkdirSync(path.join(dir, "server", "app"), { recursive: true });
+    return spawnSync("node", [SKRIPT, dir], { cwd: ROOT, encoding: "utf8" });
+  };
+
+  it("findet nichts in einem sauberen Build", () => {
+    expect(lauf({ "static/a.js": 'var a="Hinweis zur rechtlichen Einordnung folgt nach Prüfung.";' }).status).toBe(0);
+  });
+
+  it.each([
+    ["kurzes Normzitat im Bundle", "static/a.js", 'x="(§ 2087 BGB)"'],
+    ["Normzitat mit JS-Escapes", "static/b.js", 'x="\\u00a7\\u00a7 2147 ff., 2065 BGB"'],
+    ["kurzes Label in vorgerendertem HTML", "server/app/seite.html", "<p>Klärungsbedarf</p>"],
+    ["Registertext mit HTML-Entities", "server/app/seite.html", "<p>M&ouml;glicher Konflikt mit festen Erbanteilen</p>"],
+    ["Registertext mit numerischer Entity und React-Trenner", "server/app/s2.html", "<p>Ein ungeborenes Kind<!-- --> kann erben&#46;</p>"],
+    ["Registertext im RSC", "server/app/seite.rsc", '1:["$","p",null,{"children":"Ein ungeborenes Kind kann erben."}]'],
+    ["Regelwerk-Id im Bundle", "static/c.js", 'id:"sunni-nuclear-family"'],
+    ["Regelwerk-Kopf mit freigegeben:true", "server/app/v.html", 'regelwerk":{"id":"sunni-nuclear-family","version":"0.1.1","freigegeben":true}'],
+  ])("Treffer: %s", (_name, datei, inhalt) => {
+    const r = lauf({ [datei]: inhalt });
+    expect(r.status, r.stdout).toBe(1);
+  });
+
+  it("erlaubt nur den Regelwerk-Kopf mit freigegeben:false; kein Fehlalarm bei ähnlichen Normzitaten; Servercode ist kein Browserartefakt", () => {
+    const r = lauf({
+      "server/app/v.html": 'regelwerk\\":{\\"id\\":\\"sunni-nuclear-family\\",\\"version\\":\\"0.1.1\\",\\"freigegeben\\":false}',
+      "static/d.js": 'x="§ 20870 BGB und §§ 2303 ff. BGBl"',
+      "server/app/route.js": 'x="Ehefrau(en) mit Kindern"',
+    });
+    expect(r.status, r.stdout).toBe(0);
+  });
+
+  it("prüft alle Registertexte, auch die kurzen, und die Erbrechner-Ids", async () => {
+    const { suchtexte, RECHNER } = await import("../../scripts/check-erbrecht-bundle.mjs");
+    const texte = suchtexte();
+    expect(texte.length).toBe(ERBRECHT_INHALTE.length + RECHNER.length);
+    expect(RECHNER).toContain("sunni-nuclear-family");
+    expect(texte.filter((x: { wort: RegExp | null }) => x.wort).length).toBeGreaterThan(8);
+  });
+
+  it("läuft im Image-Build nach npm run build, und die Preflight verlangt das", () => {
+    const docker = readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
+    expect(docker.indexOf("RUN node scripts/check-erbrecht-bundle.mjs .next")).toBeGreaterThan(docker.indexOf("RUN npm run build"));
+    expect(readFileSync(path.join(ROOT, "scripts", "deploy-preflight.sh"), "utf8")).toContain('grep -q "node scripts/check-erbrecht-bundle.mjs .next" Dockerfile');
+  });
+});
+
+describe("Größengrenze der gesperrten Schnittstellen (RC-L3)", () => {
+  const frei = { ruleSet: REVIEWED, featureEnabled: true, areas: FREIGEGEBEN };
+  const b: AnfrageBausteine = { nutzer: async () => "u1", rateLimit: () => ({ allowed: true }) };
+
+  it("Content-Length über 16 KB: 413, ohne den Body zu lesen", async () => {
+    const req = new Request("http://localhost/x", { method: "POST", body: JSON.stringify(INPUT), headers: { "content-length": String(17 * 1024) } });
+    const json = vi.spyOn(req, "json");
+    expect((await modellrechnungAnfrage(req, frei, b)).status).toBe(413);
+    expect(json).not.toHaveBeenCalled();
+    expect(req.bodyUsed).toBe(false);
+  });
+
+  it("ohne Content-Length: gestreamt bis zur Grenze, dann 413", async () => {
+    const gross = new ReadableStream({
+      start(c) {
+        for (let i = 0; i < 40; i++) c.enqueue(new TextEncoder().encode("x".repeat(1024)));
+        c.close();
+      },
+    });
+    const req = new Request("http://localhost/x", { method: "POST", body: gross, duplex: "half" } as RequestInit);
+    expect((await ampelAnfrage(req, { flag: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN }, b)).status).toBe(413);
+  });
+
+  it("falsche Content-Length (kleiner als der Body): die Streamgrenze greift trotzdem", async () => {
+    const req = new Request("http://localhost/x", { method: "POST", body: JSON.stringify({ x: "y".repeat(20000) }), headers: { "content-length": "10" } });
+    expect((await modellrechnungAnfrage(req, frei, b)).status).toBe(413);
+  });
+
+  it("die Grenze greift erst nach Sperre, Anmeldung und Rate-Limit; kleine Bodys gehen durch", async () => {
+    const gross = () => new Request("http://localhost/x", { method: "POST", body: "x".repeat(20000) });
+    expect((await modellrechnungAnfrage(gross(), {}, b)).status).toBe(403);
+    expect((await modellrechnungAnfrage(gross(), frei, { ...b, nutzer: async () => null })).status).toBe(401);
+    expect((await modellrechnungAnfrage(new Request("http://localhost/x", { method: "POST", body: JSON.stringify(INPUT) }), frei, b)).status).toBe(200);
+    expect(abrufMeldung(413)).toContain("zu umfangreich");
+  });
+
+  it("der Knopf „Hinweise abrufen“ sagt, dass die Angaben zur Auswertung an den Server gehen und nicht gespeichert werden", async () => {
+    const { TestamentErbe } = await import("@/app/dashboard/testament/testament-client");
+    render(<I18nProvider><TestamentErbe ampelFreigegeben /></I18nProvider>);
+    expect(screen.getByTestId("inheritance-hints-privacy").textContent).toMatch(/an den Server.*nicht gespeichert/);
+  });
+});
+
+describe("Redaktionsnotizen nicht im Client-Modul (RC-L5)", () => {
+  it("field-ids.ts enthält weder empfehlung noch labelBisher; sie liegen server-only für die Redaktionsseite", () => {
+    const client = readFileSync(path.join(SRC, "lib", "help", "field-ids.ts"), "utf8");
+    expect(client).not.toMatch(/empfehlung|labelBisher/);
+    const red = readFileSync(path.join(SRC, "lib", "help", "field-ids-redaktion.ts"), "utf8");
+    expect(red.startsWith('import "server-only";')).toBe(true);
+    expect(readFileSync(path.join(SRC, "app", "wissen", "redaktion", "hilfetexte", "page.tsx"), "utf8")).toContain("HELP_FIELD_REDAKTION");
   });
 });
