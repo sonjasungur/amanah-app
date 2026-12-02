@@ -206,6 +206,14 @@ describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated P
     await dropPrisma();
   });
 
+  it("the anchor is written forward only: a smaller position never overwrites a larger one (NP2-H1)", async () => {
+    const { ANCHOR_SQL } = await import("@/lib/server/deletion-ledger");
+    const [before] = await sql<{ epoch: number; seq: number; mac: string }>("SELECT epoch, seq, mac FROM deletion_ledger_anchor WHERE id = 1");
+    await sql(ANCHOR_SQL, [before.epoch, 1, "t.0.0.x"]);
+    const [after] = await sql<{ epoch: number; seq: number; mac: string }>("SELECT epoch, seq, mac FROM deletion_ledger_anchor WHERE id = 1");
+    expect(after).toEqual(before);
+  });
+
   it("switching the ledger off does not help: a database with anchor refuses to start without ledger (NP2-H1)", async () => {
     vi.stubEnv("AMANAH_DELETION_LEDGER", "");
     vi.resetModules();
