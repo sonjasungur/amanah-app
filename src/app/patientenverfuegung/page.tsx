@@ -9,7 +9,7 @@ export default function PatientenverfuegungPage() {
     <GatedAreaPage
       eyebrow={"Medizinische Vorsorge"}
       title={"Patientenverfügung"}
-      intro={"Wissen zu Patientenverfügung und Vorsorgevollmacht — veröffentlicht erst nach fachlicher Prüfung. Für deine Fragen sind Arzt, Anwalt oder Notar und in religiösen Fragen Imam oder Gelehrte die richtigen Ansprechpartner."}
+      intro={"Wissen zu Patientenverfügung und Vorsorgevollmacht — veröffentlicht erst nach redaktioneller Prüfung; medizinische und rechtliche Inhalte zusätzlich nach fachlicher Prüfung. Für deine Fragen sind Arzt, Anwalt oder Notar und in religiösen Fragen Imam oder Gelehrte die richtigen Ansprechpartner."}
       image="licht"
       actions={[
         { href: "/dashboard/krankheit", label: "Wünsche bei Krankheit", text: "Deine Wünsche als Notizen für Familie und Ärzte – keine Patientenverfügung." },

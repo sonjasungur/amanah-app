@@ -11,13 +11,27 @@ import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation";
-import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeStepValue } from "@/lib/testament/steps";
+import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, schoolState, stepIndexAfter, writeCountValue, writeStepValue, type PreparationStep, type StepContext } from "@/lib/testament/steps";
+import { janazahStructured, SCHOOL_LABELS } from "@/lib/vorsorge/janazah-wishes";
+import { childCounts } from "@/lib/testament/children";
+import { DonationsReference } from "@/components/vorsorge/estate-summary";
+import { donationSummary } from "@/lib/vorsorge/estate";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
 import { SUNNI_NUCLEAR_FAMILY_V1, calculateFaraid, isRuleSetDisplayable } from "@/lib/inheritance";
 import { FaraidModelResult } from "@/components/testament/faraid-model-result";
 import { BequestEditor, BequestSummary } from "@/components/testament/bequest-editor";
 import { AssetPrintEntries, ASSET_PRINT_NOTICE } from "@/components/print/asset-print-view";
+
+/**
+ * Fable N8: the legal school is asked once. A school chosen in the Janazah wishes is used here and the
+ * question is skipped; "Gemeinde" or "weiß ich nicht" there does not answer it.
+ */
+function stepContext(prep: Parameters<typeof schoolState>[0], janazahWishes: Parameters<typeof janazahStructured>[0]): StepContext & { schoolConflict?: string } {
+  const s = schoolState(prep, janazahStructured(janazahWishes).school);
+  return s.known ? { knownSchool: s.known } : s.conflict ? { schoolConflict: s.conflict } : {};
+}
 
 function LockedNotice() {
   return (
@@ -37,7 +51,8 @@ function LockedNotice() {
 export default function TestamentVorbereitungPage() {
   const store = useAmanahStore();
   const prep = store.testamentPreparation;
-  const steps = useMemo(() => PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s)), [prep]);
+  const ctx = stepContext(prep, store.janazahWishes);
+  const steps = useMemo(() => PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s, ctx)), [prep, ctx]);
 
   if (!isTestamentPreparationEnabled()) return <LockedNotice />;
 
@@ -74,7 +89,10 @@ export default function TestamentVorbereitungPage() {
                   type="button"
                   variant={readStepValue(prep, step) === o.value ? "primary" : "outline"}
                   className="w-full justify-start"
-                  onClick={() => save({ ...writeStepValue(prep, step, o.value), currentStep: index + 1 })}
+                  onClick={() => {
+                    const next = writeStepValue(prep, step, o.value);
+                    save({ ...next, currentStep: stepIndexAfter(next, step.id, 1, ctx) });
+                  }}
                 >
                   {o.label}
                 </Button>
@@ -88,6 +106,15 @@ export default function TestamentVorbereitungPage() {
             {step.type === "text" && (
               <Input aria-label={step.question} value={readStepValue(prep, step)} onChange={(e) => save(writeStepValue(prep, step, e.target.value))} />
             )}
+            {step.type === "count" && <CountStep step={step} />}
+            {step.id === "charity" && <DonationsReference />}
+            {step.id === "school" && ctx.schoolConflict && (
+              <p role="alert" className="text-sm text-warning" data-testid="school-conflict">{ctx.schoolConflict}</p>
+            )}
+            {(step.id === "minorChildren" || step.id === "hasChildren") &&
+              childCounts(pickDataFields(store)).contradictions.filter((c) => c.includes("minderjährige")).map((c) => (
+                <p key={c} role="alert" className="text-sm text-warning" data-testid="minor-children-conflict">{c}. Bitte prüfe beide Angaben.</p>
+              ))}
             {step.type === "textarea" && (
               <Textarea aria-label={step.question} value={readStepValue(prep, step)} onChange={(e) => save(writeStepValue(prep, step, e.target.value))} />
             )}
@@ -108,6 +135,38 @@ export default function TestamentVorbereitungPage() {
   );
 }
 
+/**
+ * Owner decision 01.12.2026: the number of sons or daughters, asked directly. A profile value is
+ * offered, never copied silently; a contradiction with the profile or the contacts is shown.
+ */
+function CountStep({ step }: { step: PreparationStep }) {
+  const store = useAmanahStore();
+  const data = pickDataFields(store);
+  const prep = data.testamentPreparation;
+  const value = readStepValue(prep, step);
+  const children = childCounts(data);
+  const suggested = children.suggestion ? (step.field === "sonsCount" ? children.suggestion.sons : children.suggestion.daughters) : null;
+  const save = (raw: string) => store.updateField("testamentPreparation", writeCountValue(prep, step, raw));
+  return (
+    <div className="space-y-2" data-testid={`count-step-${step.field}`}>
+      <Input type="number" inputMode="numeric" min={0} max={30} aria-label={step.question} value={value} onChange={(e) => save(e.target.value)} className="max-w-[8rem]" data-testid={`count-input-${step.field}`} />
+      {value === "" && suggested !== null && (
+        <div className="rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm" data-testid="count-suggestion">
+          Im Erbprofil steht: <b>{suggested}</b>{" "}
+          <Button type="button" size="sm" variant="outline" className="ml-2" onClick={() => save(String(suggested))}>
+            Übernehmen
+          </Button>
+        </div>
+      )}
+      {children.contradictions.map((c) => (
+        <p key={c} role="alert" className="text-sm text-warning" data-testid="count-contradiction">
+          {c}. Bitte prüfe beide Angaben.
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function PreparationSummary({ onEdit }: { onEdit: () => void }) {
   const data = pickDataFields(useAmanahStore());
   const prep = data.testamentPreparation;
@@ -115,6 +174,9 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
   const mapping = toFaraidInput(data);
   const model = "input" in mapping ? calculateFaraid(mapping.input) : null;
   const facts = PREPARATION_STEPS.filter((s) => s.part === "legalFacts" && isStepRelevant(prep, s));
+  const schoolCtx = stepContext(prep, data.janazahWishes);
+  const known = schoolCtx.knownSchool as keyof typeof SCHOOL_LABELS | undefined;
+  const childWarnings = childCounts(data).contradictions;
 
   return (
     <div className="space-y-4" data-testid="preparation-summary">
@@ -125,7 +187,8 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
       <Card>
         <CardTitle className="text-base">1. Persönliche Wünsche</CardTitle>
         <p className="text-sm whitespace-pre-wrap">{prep.personalWishes.wishes || "—"}</p>
-        <p className="text-sm whitespace-pre-wrap mt-2">Wohltätig: {prep.personalWishes.charitableWishes || "—"}</p>
+        <p className="text-sm whitespace-pre-wrap mt-2">Sadaqa Jariya (zentral eingetragen): {donationSummary(data).join("; ") || "—"}</p>
+        <p className="text-sm whitespace-pre-wrap mt-2">Wohltätig, zusätzlich: {prep.personalWishes.charitableWishes || "—"}</p>
         <BequestSummary bequests={prep.personalWishes.bequests} ruleSet={SUNNI_NUCLEAR_FAMILY_V1} featureEnabled={isTestamentPreparationEnabled()} />
         {prep.personalWishes.executorPerson && <p className="text-sm mt-2">Wunsch Testamentsvollstreckung: {prep.personalWishes.executorPerson}</p>}
         {prep.personalWishes.guardianPerson && <p className="text-sm mt-2">Wunsch Vormund: {prep.personalWishes.guardianPerson}</p>}
@@ -134,7 +197,16 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
 
       <Card data-testid="preparation-islamic-model">
         <CardTitle className="text-base">2. Islamische Erbwünsche (Modellinformation)</CardTitle>
-        <p className="text-sm">Wunsch nach islamischer Verteilung: {prep.islamicModel.wantsIslamicDistribution || "—"} · Rechtsschule: {prep.islamicModel.preferredSchool || "—"}</p>
+        <p className="text-sm">Wunsch nach islamischer Verteilung: {prep.islamicModel.wantsIslamicDistribution || "—"} · Rechtsschule: {known ? `${SCHOOL_LABELS[known]} (aus den Janazah-Wünschen)` : prep.islamicModel.preferredSchool || "—"}</p>
+        {schoolCtx.schoolConflict && <p role="alert" className="text-sm text-warning" data-testid="summary-school-conflict">{schoolCtx.schoolConflict}</p>}
+        {childWarnings.map((c) => (
+          <p key={c} role="alert" className="text-sm text-warning" data-testid="summary-child-conflict">{c}</p>
+        ))}
+        {prep.islamicModel.hasChildren === "ja" && (
+          <p className="text-sm" data-testid="preparation-children">
+            Kinder: {prep.islamicModel.sonsCount ?? "—"} Söhne, {prep.islamicModel.daughtersCount ?? "—"} Töchter
+          </p>
+        )}
         {prep.islamicModel.wantsIslamicDistribution === "nein" ? (
           <p className="text-sm text-muted mt-2" data-testid="faraid-not-wanted">Du hast keine islamische Verteilung gewünscht. Deshalb wird hier keine Modellrechnung gezeigt.</p>
         ) : (
@@ -185,7 +257,7 @@ function PreparationSummary({ onEdit }: { onEdit: () => void }) {
         <h2 id="preparation-assets-heading" className="text-lg font-bold text-primary">Anlage: Vermögensbestandsaufnahme (keine Verfügung)</h2>
         <p className="text-sm font-semibold">Diese Anlage gehört nicht zu deinen Wünschen oben. Sie ist kein Testament und bestimmt nichts darüber, wer etwas erhält.</p>
         <p className="text-xs text-muted">{ASSET_PRINT_NOTICE}</p>
-        <AssetPrintEntries assets={data.assets} />
+        <AssetPrintEntries assets={sanitizeForOutput(data).assets} />
         <Link href="/dashboard/vermoegen" className="no-print text-sm text-primary font-semibold hover:underline inline-flex items-center min-h-[44px]">
           Bestandsaufnahme ändern
         </Link>

@@ -289,7 +289,8 @@ describe("EA-10.1/EA-12.2: Janazah fields", () => {
     expect(keys({ mosqueCommunity: "Moschee A", preferredMosque: "Moschee A" })).not.toContain("mosqueCommunity");
     expect(keys({ mosqueCommunity: "Moschee A", preferredMosque: "" })).toContain("mosqueCommunity");
     expect(keys({ mosqueCommunity: "Moschee A", preferredMosque: "Moschee B" })).toContain("mosqueCommunity");
-    expect(keys({})).toContain("preferredMosque");
+    // AP22 Welle 2 B: the one mosque field is part of the prayer step (structured editor).
+    expect(readFileSync("src/components/vorsorge/janazah-wishes-editors.tsx", "utf8")).toContain("janazah-preferredMosque-input");
     const { defaultAmanahData } = await import("@/lib/domain/defaults");
     expect(Object.keys(defaultAmanahData.janazahWishes)).toEqual(expect.arrayContaining(["fullName", "mosqueCommunity", "preferredMosque"]));
   });

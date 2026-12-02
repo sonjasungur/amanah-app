@@ -55,7 +55,7 @@ describe("Shared secret check (Datenlandkarte §5)", () => {
     ["DE89370400440532013000", "iban"],
     ["Karte 4111 1111 1111 1111", "card_number"],
     ["abandon ability able about above absent absorb abstract absurd abuse access accident", "seed_phrase"],
-  ])("flags %s", (text, kind) => {
+  ])("flags case %#", (text, kind) => {
     expect(findSecretLike(text).map((f) => f.kind)).toContain(kind);
   });
 
@@ -163,8 +163,9 @@ describe("EA-01.3 help module", () => {
   });
 
   it("is attached to three Ghusl/Kafan fields and stays out of the client bundle", () => {
-    const fields = readFileSync("src/lib/modules/fields.ts", "utf8");
-    for (const id of FIELD_HELP_IDS) expect(fields).toContain(`fieldHelp: "${id}"`);
+    // AP22 Welle 2 B: the Ghusl/Kafan fields moved into the shared structured editor.
+    const fields = readFileSync("src/lib/modules/fields.ts", "utf8") + readFileSync("src/components/vorsorge/ghusl-kafan-editor.tsx", "utf8");
+    for (const id of FIELD_HELP_IDS) expect(fields).toMatch(new RegExp(`fieldHelp: "${id}"|FieldHelp id="${id}"|fallback="${id}"`));
     const client = readFileSync("src/components/help/field-help.tsx", "utf8");
     expect(client).not.toMatch(/lib\/help\/registry|lib\/knowledge\//);
   });
@@ -268,7 +269,8 @@ describe("EA-07 power-of-attorney wishes", () => {
     expect(screen.getByTestId("poa-legacy-burial").textContent).toContain("Bruder kümmert sich");
     // Derived from the old texts: split, health = preferred person.
     expect((screen.getByTestId("poa-scope-split") as HTMLInputElement).checked).toBe(true);
-    expect(screen.getAllByRole("textbox")).toHaveLength(1); // only "Zusätzliche Hinweise"
+    // Only free text: "Zusätzliche Hinweise"; the other input is a name for "Wer soll NICHT entscheiden" (Welle 2 B).
+    expect(screen.getAllByRole("textbox").filter((el) => el.tagName === "TEXTAREA")).toHaveLength(1);
 
     // Choose a person from "Familie & Kontakte".
     const select = screen.getByTestId("poa-person-authorizedPerson").querySelector("select")!;

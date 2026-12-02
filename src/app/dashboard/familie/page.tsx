@@ -154,7 +154,10 @@ export default function FamiliePage() {
           </p>
           {/* AP22 EA-17.1: optional example sentences; added at the end, never replacing the text. */}
           <div className="mt-3">
-            <LetterPhrases onTake={(phrase) => update({ familyLetter: appendPhrase(useAmanahStore.getState().familyMessage.familyLetter ?? "", phrase) })} />
+            <LetterPhrases
+              onTake={(phrase) => update({ familyLetter: appendPhrase(useAmanahStore.getState().familyMessage.familyLetter ?? "", phrase) })}
+              onGreeting={(letterGreeting) => update({ letterGreeting })}
+            />
           </div>
         </div>
 

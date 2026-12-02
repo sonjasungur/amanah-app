@@ -11,6 +11,25 @@ import { AlertTriangle, CheckCircle, Info } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { RelatedKnowledge } from "@/components/islamic-knowledge/related-knowledge";
+import { AssetsReference, CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
+import { donationSummary, profileAssetHints } from "@/lib/vorsorge/estate";
+
+/** D-13: the profile answers stay the person's own; differences to the asset overview are only pointed out. */
+function ProfileAssetHints() {
+  const store = useAmanahStore();
+  const hints = profileAssetHints({ inheritanceProfile: store.inheritanceProfile, assets: store.assets });
+  if (!hints.length) return null;
+  return (
+    <div className="rounded-xl border border-warning/40 bg-warning/5 px-4 py-3 text-sm" role="note" data-testid="profile-asset-hints">
+      <p className="font-medium">Bitte prüfen</p>
+      <ul className="mt-1 list-disc pl-5 space-y-1">
+        {hints.map((h) => (
+          <li key={h}>{h}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const statusConfig = {
   green: {
@@ -79,7 +98,10 @@ function InheritanceHints() {
 }
 
 function ConversationPoints() {
-  const points = inheritanceConversationPoints(useAmanahStore((s) => s.inheritanceProfile));
+  const profile = useAmanahStore((s) => s.inheritanceProfile);
+  const sadaqaJariya = useAmanahStore((s) => s.sadaqaJariya);
+  const donations = useAmanahStore((s) => s.donations);
+  const points = inheritanceConversationPoints(profile, { hasSadaqaWishes: donationSummary({ sadaqaJariya, donations }).length > 0 });
   return (
     <Card className="mt-6" data-testid="inheritance-conversation-points">
       <CardTitle className="text-base">Fragen für dein Gespräch</CardTitle>
@@ -105,9 +127,18 @@ export default function TestamentPage() {
       disclaimerType="islamic"
     >
       <Card className="mt-6" data-testid="asset-overview-link">
-        <CardTitle className="text-base">Vermögensübersicht</CardTitle>
-        <p className="text-sm text-muted">Was es gibt und wo die Unterlagen liegen, mit einfachem Ausdruck. Eine Bestandsaufnahme, kein Testament.</p>
-        <Link href="/dashboard/vermoegen" className="text-sm text-primary font-semibold hover:underline">
+        <CardTitle className="text-base">Vermögen, Schulden und Sadaqa Jariya</CardTitle>
+        <p className="text-sm text-muted mb-3">
+          Diese Angaben stehen jeweils an einem Ort und werden hier nur angezeigt. Die Vermögensübersicht ist eine Bestandsaufnahme mit einfachem Ausdruck, kein Testament.
+        </p>
+        <div className="space-y-3">
+          <ProfileAssetHints />
+          <AssetsReference />
+          <ObligationsReference />
+          <DonationsReference />
+          <CentralLegacyTexts sections={["inheritanceProfile"]} testId="profile-central-legacy" />
+        </div>
+        <Link href="/dashboard/vermoegen" className="mt-3 inline-block text-sm text-primary font-semibold hover:underline">
           Zur Vermögensübersicht
         </Link>
       </Card>

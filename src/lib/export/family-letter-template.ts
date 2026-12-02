@@ -1,21 +1,25 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { moduleText } from "@/lib/content/module-texts";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getAllModuleProgress } from "@/lib/domain/validation";
 import { moduleConfigs } from "@/lib/modules/config";
+import { burialDecision, effectiveAlternative, placeLabel } from "@/lib/vorsorge/burial-decision";
 
 const DISCLAIMER =
   "\n\n---\nHinweis: Dies ist ein persönlicher Entwurf zur Vorbereitung — keine Rechtsberatung, keine medizinische Beratung, keine Fatwa. Bitte mit Vertrauensperson, Imam/Gelehrten und ggf. Anwalt/Notar fachlich prüfen lassen.";
 
 function burialLabel(data: AmanahOrdnerData): string | null {
-  const b = data.burialPreference;
-  if (!b) return null;
-  if (b.burialGermanyPreferred) return "Beisetzung in Deutschland bevorzugt";
-  if (b.repatriationPreferred) return "Überführung ins Herkunftsland bevorzugt";
-  if (b.decisionCriteria) return b.decisionCriteria;
-  return null;
+  // AP22 EA-13: the guided decision (derived from the old answers until it is saved).
+  const d = burialDecision(data);
+  const first = placeLabel(d.first);
+  if (!first) return null;
+  const alt = effectiveAlternative(d);
+  const alternative = alt.kind && alt.kind !== "none" ? placeLabel(alt) : null;
+  return alternative ? `Erster Wunsch: ${first}; Alternative: ${alternative}` : `Erster Wunsch: ${first}`;
 }
 
 export function buildFamilyLetterTemplate(data: AmanahOrdnerData): string {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const name = data.emergencyCard?.name || data.userProfile?.name || "[Dein Name]";
   const ec1 = data.emergencyCard?.emergencyContact1;
   const ec2 = data.emergencyCard?.emergencyContact2;

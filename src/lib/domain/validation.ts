@@ -1,5 +1,16 @@
 import { moduleConfigs } from "@/lib/modules/config";
 import type { AmanahOrdnerData, InheritanceProfile, ModuleId } from "./types";
+import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { burialDecision } from "@/lib/vorsorge/burial-decision";
+
+/**
+ * Fields whose state is computed from the new structure and the old answers together (Fable M4),
+ * with the same rules as the area status of the guided Vorsorge (lib/vorsorge/areas.ts).
+ */
+export const COMPUTED_FIELDS: Record<string, { label: string; filled: (d: AmanahOrdnerData) => boolean }> = {
+  "computed:ghuslKafan": { label: "Wünsche zu Ghusl und Kafan", filled: (d) => hasGhuslKafanContent(d) },
+  "computed:burial": { label: "Ort der Beisetzung", filled: (d) => burialDecision(d).first.kind !== "" || Boolean(d.burialPreference?.cityPlz?.trim()) },
+};
 
 export interface ValidationResult {
   valid: boolean;
@@ -58,8 +69,8 @@ export function getModuleProgress(data: AmanahOrdnerData, moduleId: ModuleId): M
 
   let filled = 0;
   for (const field of requiredFields) {
-    const value = getNestedValue(data, field);
-    if (isFieldFilled(value)) {
+    const computed = COMPUTED_FIELDS[field];
+    if (computed ? computed.filled(data) : isFieldFilled(getNestedValue(data, field))) {
       filled++;
     } else {
       missingRequired.push(field);
@@ -188,10 +199,11 @@ export const INHERITANCE_POINTS_NOTICE =
   "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
 
 /** Neutral questions for the conversation. Facts only: never reads the free text, never gives a verdict. */
-export function inheritanceConversationPoints(profile: InheritanceProfile): string[] {
+export function inheritanceConversationPoints(profile: InheritanceProfile, central: { hasSadaqaWishes?: boolean } = {}): string[] {
   const points: string[] = [];
   if (profile.desiredWasiyyah.trim()) points.push("Du hast Notizen zur Waṣiyya festgehalten: Wie lassen sie sich religiös und rechtlich einordnen?");
-  if (profile.desiredSadaqaJariya.trim()) points.push("Du hast Notizen zur Sadaqa Jariya festgehalten: Was davon lässt sich aus dem Nachlass umsetzen?");
+  // Fable N10: Sadaqa Jariya is entered centrally; the old profile note still counts.
+  if (central.hasSadaqaWishes || profile.desiredSadaqaJariya.trim()) points.push("Du hast Notizen zur Sadaqa Jariya festgehalten: Was davon lässt sich aus dem Nachlass umsetzen?");
   if (profile.stepchildren) points.push("Du hast Stiefkinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
   if (profile.fosterChildren) points.push("Du hast Pflegekinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
   if (profile.nonMuslimRelatives) points.push("Du hast nicht-muslimische Angehörige angegeben: Was gilt für sie?");

@@ -3,6 +3,7 @@
 import { AssetOverview } from "@/components/testament/asset-overview";
 import { AssetPrintView } from "@/components/print/asset-print-view";
 import { SaveBar } from "@/components/storage/save-bar";
+import { ObligationsReference } from "@/components/vorsorge/estate-summary";
 
 /** Free for good, including account storage and the simple printout (plan matrix: asset_overview). */
 export default function VermoegenPage() {
@@ -16,6 +17,10 @@ export default function VermoegenPage() {
           </div>
         </div>
         <AssetOverview />
+        {/* AP22 EA-16: debts and Amanah are a separate (Plus) part of the same overview; shown, edited on their page. */}
+        <div className="mt-6">
+          <ObligationsReference title="Schulden, Amanah und offene Verpflichtungen" testId="asset-page-obligations" />
+        </div>
         <SaveBar />
       </div>
       {/* The page prints only this document (see globals.css), so no blank first page appears. */}

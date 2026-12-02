@@ -6,7 +6,9 @@ test.describe("Save status display", () => {
     await page.waitForSelector('[data-testid="janazah-guided-flow"]');
     // Fill enough fields to trigger hasMeaningfulLocalData
     await page.getByTestId("janazah-fullName").locator("input").fill("Test User");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.getByTestId("janazah-trustedContact").locator("input").fill("Test Contact");
+    await page.getByTestId("janazah-trustedContact").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     // Wait for debounce + persist + UI update
     await page.waitForTimeout(1000);
     // After successful local save, indicator shows "saved" state — use toBeAttached since
@@ -20,6 +22,7 @@ test.describe("Step navigation without data loss", () => {
     await page.goto("/dashboard/janazah?schritt=0");
     await page.waitForSelector('[data-testid="janazah-guided-flow"]');
     await page.getByTestId("janazah-fullName").locator("input").fill("Maryam Test");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.getByTestId("janazah-next-button").click();
     await expect(page.getByTestId("janazah-step-1")).toBeVisible();
     await page.getByTestId("janazah-back-button").click();
@@ -134,7 +137,9 @@ test.describe("Save error state", () => {
     // The save-status-indicator container is always in the DOM (it renders null only when idle)
     // After filling meaningful fields and waiting for persist, it should appear
     await page.getByTestId("janazah-fullName").locator("input").fill("Save Error Test");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.getByTestId("janazah-trustedContact").locator("input").fill("Contact Test");
+    await page.getByTestId("janazah-trustedContact").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.waitForTimeout(1000);
     // Either "saved" or "error" state — must exist in DOM
     await expect(page.getByTestId("save-status-indicator").first()).toBeAttached({ timeout: 5000 });

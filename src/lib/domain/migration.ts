@@ -6,6 +6,10 @@ import { sanitizeBequests } from "@/lib/testament/bequests";
 import { normalizeVorsorgeMeta } from "@/lib/vorsorge/meta";
 import { normalizePowerOfAttorney } from "@/lib/vorsorge/power-of-attorney";
 import { normalizeDigitalLegacy } from "@/lib/vorsorge/digital-legacy";
+import { normalizeGhuslKafan } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { normalizeJanazahWishes } from "@/lib/vorsorge/janazah-wishes";
+import { normalizeJanazahBurial } from "@/lib/vorsorge/burial-decision";
+import { normalizeDebts } from "@/lib/vorsorge/estate";
 import { toIsoDate } from "@/lib/utils/date-input";
 
 /** Birth dates typed as TT.MM.JJJJ in earlier versions become ISO; anything else stays as typed. */
@@ -42,7 +46,13 @@ export function migrateV0ToV1(raw: LegacyRawData): AmanahOrdnerData {
 function normalizeTestamentPreparation(raw: unknown): TestamentPreparation {
   const prep = (isObject(raw) ? raw : defaultAmanahData.testamentPreparation) as unknown as TestamentPreparation;
   const wishes = isObject(prep.personalWishes) ? prep.personalWishes : defaultAmanahData.testamentPreparation.personalWishes;
-  return { ...prep, personalWishes: { ...wishes, bequests: sanitizeBequests(wishes.bequests) } };
+  // Owner decision 01.12.2026: direct child counts; anything but a whole number 0–30 is dropped.
+  const model = isObject(prep.islamicModel) ? { ...prep.islamicModel } : { ...defaultAmanahData.testamentPreparation.islamicModel };
+  for (const key of ["sonsCount", "daughtersCount"] as const) {
+    const v = model[key];
+    if (v !== undefined && v !== null && !(typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 30)) delete model[key];
+  }
+  return { ...prep, islamicModel: model, personalWishes: { ...wishes, bequests: sanitizeBequests(wishes.bequests) } };
 }
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
@@ -92,7 +102,8 @@ export function normalizeData(data: Partial<AmanahOrdnerData>): AmanahOrdnerData
     testamentPreparation: normalizeTestamentPreparation(merged.testamentPreparation),
     donations: merged.donations ?? [],
     importantInstructions: merged.importantInstructions ?? [],
-    debtsAmanah: merged.debtsAmanah ?? [],
+    // AP22 EA-16: fields of the first version stay; only the new structured fields are checked.
+    debtsAmanah: normalizeDebts(merged.debtsAmanah ?? []),
     // AP22 EA-18.1: old entries keep every field; only values of the wrong type are dropped.
     digitalLegacy: normalizeDigitalLegacy(merged.digitalLegacy ?? []),
     // AP22 EA-07: old free texts stay untouched; the structured wishes are cleaned if present.
@@ -105,7 +116,9 @@ export function normalizeData(data: Partial<AmanahOrdnerData>): AmanahOrdnerData
     vorsorgeMeta: normalizeVorsorgeMeta(merged.vorsorgeMeta),
     userProfile: { ...merged.userProfile, birthDate: isoIfDate(merged.userProfile?.birthDate) },
     emergencyCard: { ...merged.emergencyCard, birthDate: isoIfDate(merged.emergencyCard?.birthDate) },
-    janazahWishes: { ...merged.janazahWishes, birthDate: isoIfDate(merged.janazahWishes?.birthDate) },
+    // AP22 EA-11–14: old free texts stay untouched; structured parts are cleaned if present.
+    janazahWishes: normalizeJanazahBurial(normalizeJanazahWishes({ ...merged.janazahWishes, birthDate: isoIfDate(merged.janazahWishes?.birthDate) })),
+    ghuslKafan: normalizeGhuslKafan(merged.ghuslKafan),
     checkProgress: normalizeCheckProgress(merged.checkProgress ?? defaultAmanahData.checkProgress),
   };
 }

@@ -1,6 +1,8 @@
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData, DocumentType, VorsorgeAreaId } from "@/lib/domain/types";
 import { DOCUMENT_CHECKLIST } from "@/lib/vorsorge/documents";
+import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { burialDecision } from "@/lib/vorsorge/burial-decision";
 
 /**
  * The six areas of the guided Vorsorge. A status only says whether the person entered the core
@@ -123,11 +125,11 @@ export const VORSORGE_AREAS: readonly VorsorgeArea[] = [
       },
       {
         label: "Ort der Beisetzung",
-        done: (d) =>
-          d.janazahWishes.burialGermany !== null || d.janazahWishes.repatriation !== "" || filled(d.burialPreference.cityPlz),
+        // AP22 EA-13: the guided decision (derived from the old answers until saved).
+        done: (d) => burialDecision(d).first.kind !== "" || filled(d.burialPreference.cityPlz),
       },
     ],
-    optional: [{ label: "Wünsche zu Ghusl und Kafan", done: (d) => filled(d.ghuslKafan.whoMayBePresent) }],
+    optional: [{ label: "Wünsche zu Ghusl und Kafan", done: (d) => hasGhuslKafanContent(d) }],
   },
   {
     id: "dokumente",

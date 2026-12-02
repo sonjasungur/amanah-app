@@ -51,17 +51,18 @@ export const careDirectiveFields: FieldConfig[] = [
 
 export { janazahFields } from "@/lib/modules/janazah-sections";
 
+/**
+ * Plain fields of "Ghusl & Kafan" that remain after AP22 EA-11.2. The page and the Janazah assistant use
+ * the structured editor (components/vorsorge/ghusl-kafan-editor.tsx); the free texts whoMayBePresent,
+ * preferredGhuslTeam and spouseNote are shown there as "Früher eingetragen".
+ */
 export const ghuslKafanFields: FieldConfig[] = [
-  // AP22 EA-01.3: the ⓘ help module with the existing Ghusl texts (lib/help/registry.ts).
-  { key: "whoMayBePresent", fieldHelp: "ghusl-anwesende", label: "Wer darf anwesend sein?", type: "textarea" },
-  { key: "preferredGhuslTeam", fieldHelp: "ghusl-waschung", label: "Bevorzugtes Ghusl-Team", type: "text" },
-  { key: "dignityBoundaries", fieldHelp: "ghusl-wuerde", label: "Würde / Schamgrenzen", type: "textarea" },
-  { key: "spouseNote", label: "Ehepartner-Hinweis", type: "textarea" },
-  { key: "familyFarewell", label: "Familie darf Abschied nehmen?", type: "select", options: [
+  { key: "dignityBoundaries", fieldHelp: "ghusl-wuerde", label: "Zusätzliche Wünsche zur Würde (optional)", type: "textarea" },
+  { key: "familyFarewell", label: "Darf meine Familie mich vor dem Schließen des Leichentuchs noch einmal sehen?", type: "select", options: [
     { value: "yes", label: "Ja" }, { value: "no", label: "Nein" }, { value: "conditional", label: "Unter Bedingungen" },
   ]},
   { key: "familyFarewellConditions", label: "Bedingungen", type: "textarea" },
-  { key: "notes", label: "Notizen", type: "textarea" },
+  { key: "notes", label: "Zusätzliche Hinweise", type: "textarea" },
 ];
 
 export const burialFields: FieldConfig[] = [
@@ -88,30 +89,24 @@ export const inheritanceFields: FieldConfig[] = [
   { key: "companyGmbH", label: "Firma / GmbH?", type: "boolean" },
   { key: "foreignProperty", label: "Auslandseigentum?", type: "boolean" },
   { key: "approximateWealth", label: "Vermögen grob", type: "text" },
-  { key: "debts", label: "Schulden", type: "textarea" },
+  // AP22 D-14: debts are read from "Schulden & Amanah"; the old text is shown as "Früher eingetragen".
   {
     key: "desiredWasiyyah", help: "wasiyya",
     label: "Deine Notizen zur Waṣiyya (unverbindlich)",
     type: "textarea",
     helpText: "Nur eine Notiz für das Gespräch. Sie ist kein Testament und regelt nichts. Ob und wie sich ein Wunsch umsetzen lässt, klären Gelehrte und Anwalt oder Notar.",
   },
-  {
-    key: "desiredSadaqaJariya",
-    label: "Deine Notizen zur Sadaqa Jariya (unverbindlich)",
-    type: "textarea",
-    helpText: "Nur eine Notiz für das Gespräch. Damit wird nichts bestimmt oder angewiesen.",
-  },
+  // AP22 D-16: Sadaqa Jariya is entered on its own page; the old note is shown as "Früher eingetragen".
   { key: "openQuestionsImam", label: "Offene Fragen an Imam", type: "textarea" },
   { key: "openQuestionsLawyer", label: "Offene Fragen an Anwalt/Notar", type: "textarea" },
 ];
 
 export const barzakhFields: FieldConfig[] = [
   { key: "familyFirstCheck", label: "Was Familie zuerst prüfen soll", type: "textarea" },
-  { key: "importantDebtsAmanah", label: "Wichtige Schulden / Amanah", type: "textarea" },
+  // AP22 D-14/D-16: debts and Sadaqa Jariya are read from their central pages (barzakh/page.tsx).
   { key: "desiredDuas", label: "Gewünschte Duas", type: "textarea" },
-  { key: "desiredSadaqaJariya", label: "Gewünschte Sadaqa Jariya", type: "textarea" },
   { key: "culturalExclusions", label: "Kulturelle Praktiken, die ich nicht möchte", type: "textarea" },
-  { key: "peopleToContact", label: "Kontaktpersonen", type: "textarea" },
+  // Fable N9 / D-08: people to contact are read from the Janazah wishes (barzakh/page.tsx).
   { key: "messageToFamily", label: "Nachricht an Familie", type: "textarea" },
 ];
 
@@ -127,7 +122,7 @@ export const sadaqaFields: FieldConfig[] = [
   ]},
   { key: "monthlyAmount", label: "Monatlicher Wunschbetrag", type: "text" },
   { key: "oneTimeAmount", label: "Einmaliger Wunschbetrag", type: "text" },
-  { key: "personToVerify", label: "Person, die nach Tod prüfen soll", type: "text" },
+  // Fable N9 / D-07: chosen from "Familie & Kontakte" on the page (sadaqa-jariya/page.tsx).
   { key: "gemeinsam1Link", label: "Link zu einem Spendenprojekt (optional)", type: "text" },
 ];
 

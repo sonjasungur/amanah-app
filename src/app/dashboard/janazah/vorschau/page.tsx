@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { getJanazahSections, visibleJanazahFields } from "@/lib/modules/janazah-sections";
+import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
+import { pickDataFields } from "@/lib/store/store-utils";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { useI18n } from "@/lib/i18n/context";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -36,7 +39,9 @@ export default function JanazahVorschauPage() {
   const store = useAmanahStore();
   const router = useRouter();
   const { locale, t } = useI18n();
-  const values = store.janazahWishes as unknown as Record<string, unknown>;
+  // Fable R4: the preview shows what a printout would show.
+  const clean = sanitizeForOutput(pickDataFields(store));
+  const values = clean.janazahWishes as unknown as Record<string, unknown>;
   const knownBirthDate = store.userProfile.birthDate?.trim() || store.emergencyCard?.birthDate?.trim();
 
   const sections = getJanazahSections(locale);
@@ -74,6 +79,11 @@ export default function JanazahVorschauPage() {
           const missingCritical = section.fields.filter((field) => {
             return CRITICAL_FIELDS.has(field.key) && formatValue(getNestedValue(values, field.key), t) === null;
           });
+          // AP22 EA-11–13: structured editors bring their own rows (new answers first, old ones as "früher eingetragen").
+          const editorRows = section.editor ? janazahEditorRows(clean, section.editor).filter((r): r is [string, string] => r[1] !== null) : [];
+          if (section.editor === "prayer" && store.janazahWishes.islamicBurialDesired === null) {
+            missingCritical.push({ key: "islamicBurialDesired", label: "Bestattung nach islamischen Regeln (Bestätigung)", type: "boolean" });
+          }
 
           return (
             <Card
@@ -108,7 +118,7 @@ export default function JanazahVorschauPage() {
                 </div>
               )}
 
-              {filledFields.length === 0 && missingCritical.length === 0 ? (
+              {filledFields.length === 0 && editorRows.length === 0 && missingCritical.length === 0 ? (
                 <p className="text-sm text-muted italic">{t("janazah.preview.noEntries")}</p>
               ) : (
                 <dl className="space-y-3">
@@ -123,6 +133,12 @@ export default function JanazahVorschauPage() {
                       </div>
                     );
                   })}
+                  {editorRows.map(([label, value]) => (
+                    <div key={label} className="flex flex-col sm:flex-row sm:gap-4">
+                      <dt className="text-sm font-medium text-foreground sm:w-2/5 shrink-0">{label}</dt>
+                      <dd className="text-sm text-muted mt-0.5 sm:mt-0 sm:w-3/5 whitespace-pre-wrap">{value}</dd>
+                    </div>
+                  ))}
                 </dl>
               )}
             </Card>

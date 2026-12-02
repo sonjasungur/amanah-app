@@ -62,7 +62,9 @@ describe("neutral conversation points", () => {
 
 describe("free-text fields", () => {
   it("do not state a religious limit and say they are only notes", () => {
-    for (const key of ["desiredWasiyyah", "desiredSadaqaJariya"]) {
+    // AP22 Welle 2 B (D-16): Sadaqa Jariya is entered on its own page; the old profile note is only shown.
+    expect(inheritanceFields.some((f) => f.key === "desiredSadaqaJariya")).toBe(false);
+    for (const key of ["desiredWasiyyah"]) {
       const field = inheritanceFields.find((f) => f.key === key)!;
       expect(field.label).toContain("unverbindlich");
       expect(field.label).not.toMatch(/1\/3|Drittel/);

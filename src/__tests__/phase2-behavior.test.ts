@@ -114,14 +114,14 @@ describe("getActiveStorageLabel: logic via source inspection", () => {
 // Guided flow structural tests
 // ---------------------------------------------------------------------------
 describe("guided flow: structural integrity", () => {
-  it("each section has at least one field", () => {
+  it("each section has at least one field or a structured editor", () => {
     for (const section of janazahSections) {
-      expect(section.fields.length).toBeGreaterThan(0);
+      expect(section.fields.length > 0 || Boolean(section.editor)).toBe(true);
     }
   });
 
-  it("step 5 (index 4) has the 'persoenlich' section", () => {
-    expect(janazahSections[4].id).toBe("persoenlich");
+  it("the last step (index 5) has the 'persoenlich' section", () => {
+    expect(janazahSections[5].id).toBe("persoenlich");
   });
 });
 

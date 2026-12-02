@@ -2,15 +2,20 @@
 
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
-import { LETTER_PHRASES, LETTER_PHRASES_NOTICE, LETTER_RECIPIENTS, LETTER_TOPICS, type LetterRecipient } from "@/lib/family-letter/phrases";
+import { DUA_NOTE, LETTER_GREETINGS, LETTER_PHRASES, LETTER_PHRASES_NOTICE, LETTER_RECIPIENTS, LETTER_TOPICS, hasPhrase, recipientFromContacts, type LetterRecipient } from "@/lib/family-letter/phrases";
+import { useAmanahStore } from "@/lib/store/use-amanah-store";
 
 /**
  * AP22 EA-17.1: optional wording help for the family letter. A click adds the sentence as a new
  * paragraph at the end of the letter; nothing is replaced, and the sentence can be changed freely.
  */
-export function LetterPhrases({ onTake }: { onTake: (phrase: string) => void }) {
+export function LetterPhrases({ onTake, onGreeting }: { onTake: (phrase: string) => void; onGreeting?: (greeting: string) => void }) {
   const uid = useId();
-  const [recipient, setRecipient] = useState<LetterRecipient>("kinder");
+  const members = useAmanahStore((s) => s.familyMembers);
+  const letter = useAmanahStore((s) => s.familyMessage.familyLetter ?? "");
+  const greeting = useAmanahStore((s) => s.familyMessage.letterGreeting ?? "");
+  // Starts with a group that exists in "Familie & Kontakte"; the person can change it any time.
+  const [recipient, setRecipient] = useState<LetterRecipient>(() => recipientFromContacts(members) ?? "kinder");
   const [announce, setAnnounce] = useState("");
   const phrases = LETTER_PHRASES[recipient];
 
@@ -39,17 +44,33 @@ export function LetterPhrases({ onTake }: { onTake: (phrase: string) => void }) 
             ))}
           </div>
         </fieldset>
+        {onGreeting && !greeting.trim() && (
+          <p data-testid="letter-greeting-suggestion">
+            Anrede:{" "}
+            <button type="button" className="underline text-primary min-h-[44px]" onClick={() => onGreeting(LETTER_GREETINGS[recipient])}>
+              „{LETTER_GREETINGS[recipient]}“ übernehmen
+            </button>
+          </p>
+        )}
         {LETTER_TOPICS.map((t) => (
           <section key={t.id} aria-labelledby={`${uid}-${t.id}`}>
             <h3 id={`${uid}-${t.id}`} className="font-medium mb-1.5">
               {t.label}
             </h3>
+            {t.id === "dua" && (
+              <p className="text-xs text-muted mb-1.5" data-testid="letter-dua-note">
+                {DUA_NOTE}
+              </p>
+            )}
             <ul className="space-y-2">
-              {phrases[t.id].map((phrase) => (
+              {phrases[t.id].map((phrase) => {
+                const taken = hasPhrase(letter, phrase);
+                return (
                 <li key={phrase}>
                   <button
                     type="button"
-                    className="flex w-full items-start gap-2 rounded-lg border border-border px-3 py-2 text-left hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    disabled={taken}
+                    className="flex w-full items-start gap-2 rounded-lg border border-border px-3 py-2 text-left hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60 disabled:hover:bg-transparent"
                     onClick={() => {
                       onTake(phrase);
                       setAnnounce("Satz übernommen. Du kannst ihn im Brief frei ändern.");
@@ -58,12 +79,14 @@ export function LetterPhrases({ onTake }: { onTake: (phrase: string) => void }) 
                   >
                     <Plus size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden />
                     <span>
-                      <span className="sr-only">Übernehmen: </span>
+                      <span className="sr-only">{taken ? "Schon im Brief: " : "Übernehmen: "}</span>
                       {phrase}
+                      {taken && <span className="block text-xs text-muted">Schon im Brief</span>}
                     </span>
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         ))}

@@ -9,7 +9,7 @@ export default function JanazahKompassPage() {
     <GatedAreaPage
       eyebrow={"Wissen & Orientierung"}
       title={"Janazah-Kompass"}
-      intro={"Islamisches Wissen zu Janazah, Ghusl, Kafan und Bestattung — veröffentlicht erst nach fachlicher Prüfung."}
+      intro={"Islamisches Wissen zu Janazah, Ghusl, Kafan und Bestattung — veröffentlicht erst nach redaktioneller Quellenprüfung."}
       image="janazahKompass"
       actions={[
         { href: "/dashboard/janazah", label: "Janazah-Wünsche", text: "Gebet, Ort und Wünsche für die Beisetzung festhalten." },

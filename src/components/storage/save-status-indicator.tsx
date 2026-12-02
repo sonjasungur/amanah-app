@@ -7,6 +7,7 @@ import { flushPendingSave } from "@/lib/storage/store-sync";
 import { AlertCircle, Check, Loader2, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/button";
+import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
 
 /**
  * The one save status of a page. `compact` keeps it to a single line (status and time); problems
@@ -92,6 +93,7 @@ export function SaveStatusIndicator({ className, compact, fallback }: { classNam
           {saveError}
         </p>
       )}
+      {saveStatus === "error" && !compact && <SecretFindingsNotice />}
       {saveStatus === "error" && (
         <Button
           type="button"

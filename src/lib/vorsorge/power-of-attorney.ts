@@ -1,4 +1,5 @@
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { printSafe } from "@/lib/validation/secret-guard";
+import { normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
 import type { AmanahOrdnerData, PoaAreaChoice, PoaAreaId, PoaHolder, PowerOfAttorney, PowerOfAttorneyWishes } from "@/lib/domain/types";
 
 /**
@@ -26,6 +27,9 @@ export const POA_HOLDER_LABELS: Record<PoaHolder, string> = {
 };
 
 export const POA_CHOICE_LABELS = { ja: "Ja", nein: "Nein", offen: "Noch offen" } as const;
+
+/** Owner decision 01.12.2026: both options stay, separately, subject to legal review. */
+export const POA_LEGAL_REVIEW_NOTE = "Rechtliche Prüfung ausstehend: Ob und in welcher Form diese Wünsche wirksam umgesetzt werden können, ist noch nicht geprüft. Bitte mit einem Notar oder Anwalt klären.";
 
 /** Old free-text fields and where their topic lives now. */
 export const POA_LEGACY_FIELDS: readonly { key: keyof PowerOfAttorney; label: string; area?: PoaAreaId; movedTo?: { label: string; href: string } }[] = [
@@ -62,6 +66,7 @@ export function emptyPoaWishes(): PowerOfAttorneyWishes {
     onlineAccounts: "",
     beyondDeath: "",
     additionalNotes: "",
+    excludedPeople: [],
   };
 }
 
@@ -106,6 +111,7 @@ export function normalizePoaWishes(raw: unknown): PowerOfAttorneyWishes | undefi
     onlineAccounts: pick(raw.onlineAccounts, YES_NO_OPEN),
     beyondDeath: pick(raw.beyondDeath, YES_NO_OPEN),
     additionalNotes: text(raw.additionalNotes).slice(0, 5000),
+    excludedPeople: normalizePersonRefs(raw.excludedPeople),
   };
 }
 
@@ -166,7 +172,7 @@ export function describeAreaChoice(data: Pick<AmanahOrdnerData, "powerOfAttorney
 export function powerOfAttorneyRows(data: Pick<AmanahOrdnerData, "powerOfAttorney" | "familyMembers">): [string, string | null][] {
   const poa = data.powerOfAttorney;
   const wishes = powerOfAttorneyWishes(poa);
-  const value = (v: string) => (v.trim() ? (isSecretLike(v) ? SECRET_WITHHELD : v.trim()) : null);
+  const value = (v: string) => printSafe(v);
   const hasPerson = Boolean(poa.authorizedPerson.trim());
   const rows: [string, string | null][] = [
     ["Vorgesehene Person", value(poa.authorizedPerson)],
@@ -180,6 +186,9 @@ export function powerOfAttorneyRows(data: Pick<AmanahOrdnerData, "powerOfAttorne
   }
   if (wishes.onlineAccounts) rows.push(["Auch für Online-Konten", POA_CHOICE_LABELS[wishes.onlineAccounts]]);
   if (wishes.beyondDeath) rows.push(["Auch über den Tod hinaus", POA_CHOICE_LABELS[wishes.beyondDeath]]);
+  if (wishes.onlineAccounts || wishes.beyondDeath) rows.push(["Hinweis", POA_LEGAL_REVIEW_NOTE]);
+  const excluded = personRefNames(wishes.excludedPeople, data.familyMembers ?? []);
+  if (excluded.length) rows.push(["Soll nicht entscheiden", excluded.map((n) => value(n) ?? "").join(", ")]);
   rows.push(["Zusätzliche Hinweise", value(wishes.additionalNotes)]);
   for (const legacy of legacyPoaEntries(poa)) rows.push([`${legacy.label} (früher eingetragen)`, value(legacy.value)]);
   return rows;

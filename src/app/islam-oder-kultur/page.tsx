@@ -9,7 +9,7 @@ export default function IslamOderKulturPage() {
     <GatedAreaPage
       eyebrow={"Kulturfilter"}
       title={"Islam oder Kultur?"}
-      intro={"Was ist islamisch belegt, was kulturelle Gewohnheit? Antworten erscheinen hier erst nach fachlicher Prüfung der Quellen."}
+      intro={"Was ist islamisch belegt, was kulturelle Gewohnheit? Antworten erscheinen hier erst nach redaktioneller Prüfung der Quellen."}
       image="janazah"
       actions={[
         { href: "/dashboard/familiengespraech", label: "Familiengespräch", text: "Festhalten, worüber ihr gesprochen habt und was noch offen ist." },

@@ -43,6 +43,10 @@ export function AccountControls() {
 
   return (
     <div className="space-y-4" data-testid="account-controls">
+      <p className="text-xs text-muted" data-testid="account-export-hint">
+        Der Kontoexport enthält alle gespeicherten Texte vollständig – auch ältere Einträge, die wie eine PIN, IBAN oder ein Passwort aussehen und in Ausdrucken
+        zurückgehalten werden. Bewahre die Datei sicher auf und gib sie nicht weiter.
+      </p>
       <a
         href="/api/account/export"
         download

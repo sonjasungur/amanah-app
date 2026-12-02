@@ -50,15 +50,17 @@ export const moduleConfigs: ModuleConfig[] = [
     description: "Waschung und Leichentuch — Würde und Wünsche.",
     icon: "🤍",
     path: "/dashboard/ghusl-kafan",
-    criticalFields: ["ghuslKafan.whoMayBePresent"],
+    // AP22 EA-11.2 / Fable M4: new structure or old texts, same rule as the area status (areas.ts).
+    criticalFields: ["computed:ghuslKafan"],
   },
   {
     id: "bestattung",
     title: "Bestattung / Überführung",
-    description: "Deutschland oder Heimat — Kriterien festlegen.",
+    description: "Erster Wunsch und Alternative, Unterlagen je Bundesland oder Zielland.",
     icon: "🌍",
     path: "/dashboard/bestattung",
-    criticalFields: ["burialPreference.cityPlz"],
+    // AP22 EA-13 / Fable M4: the guided decision (derived from old answers until saved), as in areas.ts.
+    criticalFields: ["computed:burial"],
   },
   {
     id: "testament",

@@ -1,6 +1,6 @@
 import { moduleText } from "@/lib/content/module-texts";
 import type { GuidedQuestion } from "./types";
-import { DIGITAL_LEGACY_APPEND_PATH } from "./config";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH } from "./config";
 
 export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
@@ -167,7 +167,9 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     id: "gf-janazah-burial",
     moduleId: "janazah",
     fieldPath: "janazahWishes.islamicBurialDesired",
-    questionText: "Ist dir eine islamische Bestattung wichtig — ja oder nein?",
+    // Fable N10: same as the form – a confirmation, not a yes/no choice.
+    questionText: "Möchtest du festhalten, dass du eine Bestattung nach islamischen Regeln wünschst? Antworte mit „ja“ oder überspringe die Frage.",
+    confirmationOnly: true,
     helpText: "Zur Orientierung für Angehörige. Detailfragen mit Imam/Gelehrten besprechen.",
     sensitivity: "medium",
     expectedAnswerType: "boolean",
@@ -204,7 +206,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-debts-hint",
     moduleId: "schulden-amanah",
-    fieldPath: "barzakhPlan.importantDebtsAmanah",
+    // D-14: the answer becomes an entry in the central list "Schulden & Amanah" (to be sorted), no longer a Barzakh text.
+    fieldPath: DEBTS_APPEND_PATH,
     questionText: "Gibt es laufende Verträge, Schulden oder Verpflichtungen, die bekannt sein sollten?",
     helpText: "Kurze Hinweise — z. B. offene Darlehen, Zakat, anvertraute Gegenstände.",
     sensitivity: "medium",
@@ -241,7 +244,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-burial-contact",
     moduleId: "bestattung",
-    fieldPath: "burialPreference.contactPerson",
+    // D-07 / EA-13: the contact for burial questions is the Janazah trusted person (burialPreference.contactPerson is an old field).
+    fieldPath: "janazahWishes.trustedContact",
     questionText: "Wer kann bei Bestattungsfragen als Ansprechpartner dienen?",
     helpText: "Name einer Person, die deine Familie unterstützen kann.",
     sensitivity: "low",

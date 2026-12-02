@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import type { AmanahOrdnerData, FamilyRole } from "@/lib/domain/types";
 import { checkBirthDate, formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 import { ASSET_TYPES, MORTGAGE, OWNERSHIP } from "@/lib/testament/asset-labels";
@@ -5,6 +6,13 @@ import { DOCUMENT_CHECKLIST, DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/docum
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
+import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
+import { personRefNames } from "@/lib/vorsorge/person-refs";
+import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
+import { printSafe } from "@/lib/validation/secret-guard";
+import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
+import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle, donationSummary } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
 import { inheritanceConversationPoints } from "@/lib/domain/validation";
@@ -127,6 +135,11 @@ export interface DocOptions {
   includeHealth?: boolean;
   /** Only for the (locked) inheritance hints. */
   inheritanceHints?: boolean;
+  /**
+   * EA-13.3: loaded burial checklists by target (the server sends them only with the preview switch).
+   * Without them no checklist is printed.
+   */
+  burialChecklist?: (target: ChecklistTarget) => ChecklistResult | undefined;
 }
 
 type Raw = string | number | boolean | null | undefined;
@@ -140,7 +153,6 @@ export function docValue(raw: Raw): string | null {
   return text ? text : null;
 }
 
-const YES_NO_UNSURE: Record<string, string> = { yes: "Ja", no: "Nein", unsure: "Noch unsicher", ja: "Ja", nein: "Nein", unsicher: "Noch unsicher", conditional: "Unter Bedingungen" };
 const enumValue = (raw: string | undefined | null, map: Record<string, string>) => (raw ? (map[raw] ?? raw) : null);
 
 function rows(pairs: [string, string | null][]): DocBlock | null {
@@ -342,6 +354,7 @@ function walletCard(data: AmanahOrdnerData, options: DocOptions): WalletCardData
 
 /** One A4 sheet for helpers and, on its own page, a fold card for the wallet. */
 export function buildNotfallkarte(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const name = docValue(c.name);
   const birth = dateForDocument(c.birthDate).display;
@@ -387,6 +400,7 @@ function peopleContacts(data: AmanahOrdnerData, only?: FamilyRole[]): DocContact
 
 /** Everything a helper needs in the first hours, without the wishes for the time after death. */
 export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const name = docValue(c.name);
   const birth = dateForDocument(c.birthDate).display;
@@ -419,32 +433,61 @@ export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {
   });
 }
 
+/** EA-13.3: one checklist per chosen target, marked unreviewed; never a universal list. */
+function burialChecklistSections(data: AmanahOrdnerData, options: DocOptions): (DocSection | null)[] {
+  if (!options.burialChecklist) return [];
+  return burialChecklists(data, options.burialChecklist).map(({ label, entries, missing }) =>
+    section(
+      `Unterlagen – ${label}`,
+      [
+        { kind: "callout", tone: "info", text: `${CHECKLIST_STATUS}. ${CHECKLIST_NOTICE}` },
+        entries.length ? { kind: "list", items: entries.map((e) => ({ title: e.dokument, detail: checklistEntryDetail(e) })) } : null,
+        missing.length ? { kind: "list", items: missing.map((title) => ({ title })) } : null,
+      ],
+      { icon: "documents" },
+    ),
+  );
+}
+
 /** Sections of the Janazah wishes that hold the person's own entries. */
-function janazahOwnSections(data: AmanahOrdnerData): (DocSection | null)[] {
+// Fable R2: free texts of the Janazah wishes go through the stricter print check.
+function janazahOwnSections(data: AmanahOrdnerData, options: DocOptions = {}): (DocSection | null)[] {
   const j = data.janazahWishes;
-  const g = data.ghuslKafan;
-  const b = data.burialPreference;
+  const w = janazahStructured(j);
   return [
-    section("Das Wichtigste zuerst", [rows([["Name", docValue(j.fullName)], ["Islamische Bestattung gewünscht", docValue(j.islamicBurialDesired)], ["Ohne unnötige Verzögerung", docValue(j.noUnnecessaryDelay)], ["Region", docValue(j.locationRegion)]])], { icon: "info" }),
+    section("Das Wichtigste zuerst", [rows([["Name", printSafe(j.fullName)], ["Bestattung nach islamischen Regeln", j.islamicBurialDesired === true ? "Ja, ausdrücklich gewünscht" : docValue(j.islamicBurialDesired)], ["Wenn abgewogen werden muss", w.delayPriority ? DELAY_LABELS[w.delayPriority] : null], ["Region", printSafe(j.locationRegion)]])], { icon: "info" }),
     section("Wen die Familie ansprechen soll", [
-      contacts([textContact(j.trustedContact, "Vertrauensperson für die Janazah"), textContact(j.preferredMosque || j.mosqueCommunity, "Moschee oder Gemeinde"), textContact(j.preferredFuneralDirector, "Bestatter"), textContact(b.contactPerson, "Ansprechperson für die Beisetzung")]),
-      rows([["Bitte informieren", docValue(j.peopleToNotify)], ["Weitere Kontakte", docValue(j.additionalContacts)]]),
+      // Fable N9: the old burial contact (burialPreference.contactPerson) is printed once, as "früher eingetragen".
+      contacts([textContact(printSafe(j.trustedContact) ?? "", "Vertrauensperson für die Janazah"), textContact(printSafe(j.preferredMosque || j.mosqueCommunity) ?? "", "Moschee oder Gemeinde"), textContact(printSafe(j.preferredFuneralDirector) ?? "", "Bestatter")]),
+      // AP22 EA-12.1 / D-08: people from "Familie & Kontakte"; the old text follows as "früher eingetragen".
+      rows([...janazahEditorRows(data, "notify"), ["Hinweise zu Kontakten", printSafe(j.additionalContacts)]]),
     ], { icon: "people" }),
-    section("Ghusl und Kafan", [
-      rows([["Ghusl", docValue(j.ghusl)], ["Bevorzugte Personen", docValue(j.preferredGhuslPersons) ?? docValue(g.preferredGhuslTeam)], ["Wünsche zu Frauen und Männern", docValue(j.genderSpecificWishes)], ["Wer anwesend sein darf", docValue(g.whoMayBePresent)], ["Würde und Privatsphäre", docValue(g.dignityBoundaries)], ["Kafan", docValue(j.kafan)], ["Abschied der Familie", enumValue(g.familyFarewell, YES_NO_UNSURE)], ["Bedingungen", docValue(g.familyFarewellConditions)]]),
-    ], { icon: "water" }),
-    section("Janazah-Gebet", [rows([["Wunsch zum Gebet", docValue(j.janazahPrayer)], ["Moschee", docValue(j.preferredMosque)], ["Dabei sein sollen", docValue(j.peopleToInclude)]])], { icon: "prayer" }),
-    section("Bestattung oder Überführung", [
-      rows([["Beisetzung in Deutschland", docValue(j.burialGermany)], ["Überführung", enumValue(j.repatriation, YES_NO_UNSURE)], ["Friedhof", docValue(j.preferredCemetery)], ["Muslimisches Gräberfeld", docValue(j.muslimGraveyard)], ["Familiengrab", docValue(j.familyGrave)], ["Ort / PLZ", docValue(b.cityPlz)], ["Hinweise zum Land", docValue(j.burialCountryNotes)], ["Hinweise zur Überführung", docValue(j.repatriationNotes)], ["Unterlagen", docValue(j.documentNotes)]]),
-    ], { icon: "place" }),
+    // AP22 EA-11.2: one place for Ghusl and Kafan (D-20, D-21); old texts of both former places follow.
+    section("Ghusl und Kafan", [rows(janazahEditorRows(data, "ghuslKafan"))], { icon: "water" }),
+    // The first two prayer rows (confirmation, priority) already stand in "Das Wichtigste zuerst".
+    section("Janazah-Gebet", [rows(janazahEditorRows(data, "prayer").slice(2))], { icon: "prayer" }),
+    // AP22 EA-13: first wish and alternative; contradictions "bitte prüfen"; old answers "früher eingetragen".
+    section("Bestattung oder Überführung", [rows(janazahEditorRows(data, "burial"))], { icon: "place" }),
+    ...burialChecklistSections(data, options),
     section("Persönliche Wünsche und Nachricht", [
-      docValue(j.messageToFamily) ? { kind: "text", text: j.messageToFamily.trim() } : null,
-      rows([["Nicht gewünschte Bräuche", docValue(j.culturalExclusions)], ["Spendenwünsche", docValue(j.donationWishes)], ["Weitere Wünsche", docValue(j.additionalWishes)]]),
+      printSafe(j.messageToFamily) ? { kind: "text", text: printSafe(j.messageToFamily)! } : null,
+      rows([["Nicht gewünschte Bräuche", printSafe(j.culturalExclusions)], ["Weitere Wünsche", printSafe(j.additionalWishes)]]),
     ], { icon: "message" }),
+    // D-14, D-16 with Fable M3: debts, Amanah and donations of other areas only when switched on
+    // (the document goes to mosque and funeral director); the person's own old Janazah texts always.
+    section("Schulden, Amanah und Spenden", [rows(janazahEstateRows(data))], { icon: "wallet" }),
   ];
 }
 
-function janazahSteps(data: AmanahOrdnerData): DocSection | null {
+function janazahEstateRows(data: AmanahOrdnerData): [string, string | null][] {
+  const rows = janazahEditorRows(data, "personal");
+  if (janazahStructured(data.janazahWishes).includeEstateInPrint) return rows;
+  const own = rows.filter(([label]) => label.endsWith("(früher eingetragen)"));
+  const hasCentral = rows.some(([label, v]) => !label.endsWith("(früher eingetragen)") && v !== null);
+  return hasCentral ? [["Schulden, Amanah und Spenden", "Stehen in den eigenen Dokumenten „Schulden und Amanah“ und „Sadaqa Jariya“."], ...own] : own;
+}
+
+function janazahSteps(data: AmanahOrdnerData, options: DocOptions = {}): DocSection | null {
   const j = data.janazahWishes;
   const c = data.emergencyCard;
   const funeral = docValue(j.preferredFuneralDirector) ?? docValue(c.preferredFuneralDirector);
@@ -453,8 +496,10 @@ function janazahSteps(data: AmanahOrdnerData): DocSection | null {
   if (docValue(j.trustedContact)) items.push({ title: `Vertrauensperson informieren: ${j.trustedContact.trim()}`, detail: "Sie kennt diese Wünsche und kann die nächsten Schritte abstimmen." });
   items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." });
   items.push(mosque ? { title: `Moschee informieren: ${mosque}`, detail: "Waschung und Janazah-Gebet absprechen." } : { title: "Eine Moschee oder Gemeinde informieren", detail: "Waschung und Janazah-Gebet absprechen." });
-  if (j.repatriation === "yes") items.push({ title: "Überführung ansprechen", detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || "Der Bestatter kennt Ablauf und Unterlagen." });
-  if (docValue(j.peopleToNotify)) items.push({ title: "Diese Menschen benachrichtigen", detail: j.peopleToNotify.trim() });
+  const burial = burialDecision(data);
+  if (burial.first.kind === "repatriation") items.push({ title: `${placeLabel(burial.first)} ansprechen`, detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || (options.burialChecklist ? "Der Bestatter kennt Ablauf und Unterlagen. Die Liste der Unterlagen steht in diesem Dokument." : "Der Bestatter kennt Ablauf und Unterlagen.") });
+  const notify = [...personRefNames(janazahStructured(j).notifyPeople, data.familyMembers), docValue(j.peopleToNotify)].filter(Boolean).join(" · ");
+  if (notify) items.push({ title: "Diese Menschen benachrichtigen", detail: notify });
   return { title: "Nächste Schritte für die Familie", icon: "steps", note: "Eine Orientierung aus meinen Angaben. Fristen und Formalitäten klärt der Bestatter.", blocks: [{ kind: "steps", items }] };
 }
 
@@ -463,11 +508,11 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
   const g = data.ghuslKafan;
   const items: { title: string; detail?: string }[] = [];
   if (j.islamicBurialDesired === null) items.push({ title: "Ob eine islamische Bestattung gewünscht ist, steht noch nicht fest." });
-  if (j.repatriation === "unsure") items.push({ title: "Ob eine Überführung gewünscht ist, ist noch offen." });
+  const burial = burialDecision(data);
+  if (burial.first.kind === "open") items.push({ title: "Ob Beisetzung in Deutschland oder Überführung, ist noch offen." });
+  for (const c of burialConflicts(data)) items.push({ title: "Bitte prüfen", detail: c });
   if (g.familyFarewell === "") items.push({ title: "Ob die Familie Abschied nehmen kann, ist noch nicht festgelegt." });
   if (!docValue(j.preferredFuneralDirector) && !docValue(j.preferredMosque)) items.push({ title: "Weder Bestatter noch Moschee sind eingetragen." });
-  if (docValue(j.obligationsNotes)) items.push({ title: "Verpflichtungen", detail: j.obligationsNotes.trim() });
-  if (docValue(j.debtsAmanahNotes)) items.push({ title: "Schulden und Anvertrautes", detail: j.debtsAmanahNotes.trim() });
   return {
     title: "Offen und zu klären",
     icon: "question",
@@ -479,7 +524,8 @@ function janazahOpen(data: AmanahOrdnerData): DocSection | null {
 }
 
 /** Personal wishes for washing, prayer and burial, with the people to call and the next steps. */
-export function buildJanazah(data: AmanahOrdnerData): DocModel {
+export function buildJanazah(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const j = data.janazahWishes;
   return finish({
     id: "janazah",
@@ -499,28 +545,31 @@ export function buildJanazah(data: AmanahOrdnerData): DocModel {
         return a && b && a !== b ? [`Geburtsdatum unterscheidet sich: Notfallkarte ${a}, Janazah-Wünsche ${b}.`] : [];
       })(),
     ],
-    sections: janazahOwnSections(data),
-    derived: [janazahSteps(data), janazahOpen(data)],
+    sections: janazahOwnSections(data, options),
+    derived: [janazahSteps(data, options), janazahOpen(data)],
   });
 }
 
 function erbprofilSections(data: AmanahOrdnerData): (DocSection | null)[] {
   const p = data.inheritanceProfile;
   const touched = p.married !== null || p.sons > 0 || p.daughters > 0 || p.parentsAlive !== null;
-  const points = inheritanceConversationPoints(p);
+  const points = inheritanceConversationPoints(p, { hasSadaqaWishes: donationSummary(data).length > 0 });
   const pointList: DocBlock | null = points.length ? { kind: "list", items: points.map((title) => ({ title })) } : null;
   return [
     section("Familie", [
       rows([["Verheiratet", docValue(p.married)], ["Ehepartner lebt", docValue(p.spouseAlive)], ["Söhne", touched ? docValue(p.sons) : null], ["Töchter", touched ? docValue(p.daughters) : null], ["Eltern leben", docValue(p.parentsAlive)], ["Geschwister", docValue(p.siblings)], ["Stiefkinder", docValue(p.stepchildren)], ["Pflegekinder", docValue(p.fosterChildren)], ["Nicht-muslimische Angehörige", docValue(p.nonMuslimRelatives)]]),
     ], { icon: "people" }),
-    section("Vermögen", [rows([["Immobilien", docValue(p.realEstate)], ["Firma / GmbH", docValue(p.companyGmbH)], ["Eigentum im Ausland", docValue(p.foreignProperty)], ["Vermögen grob", docValue(p.approximateWealth)], ["Schulden", docValue(p.debts)]])], { icon: "wallet" }),
-    section("Notizen (unverbindlich)", [rows([["Notizen zur Waṣiyya", docValue(p.desiredWasiyyah)], ["Notizen zur Sadaqa Jariya", docValue(p.desiredSadaqaJariya)]])], { icon: "book" }),
+    section("Vermögen", [rows([["Immobilien", docValue(p.realEstate)], ["Firma / GmbH", docValue(p.companyGmbH)], ["Eigentum im Ausland", docValue(p.foreignProperty)], ["Vermögen grob", docValue(p.approximateWealth)]])], { icon: "wallet" }),
+    // D-14, D-16: debts and Sadaqa Jariya come from their central places; the old profile texts follow.
+    section("Schulden und Sadaqa Jariya", [rows(centralObligationRows(data, ["inheritanceProfile"]))], { icon: "wallet" }),
+    section("Notizen (unverbindlich)", [rows([["Notizen zur Waṣiyya", docValue(p.desiredWasiyyah)]])], { icon: "book" }),
     section("Fragen für das Gespräch", [pointList, rows([["An den Imam", docValue(p.openQuestionsImam)], ["An Anwalt oder Notar", docValue(p.openQuestionsLawyer)]])], { icon: "question" }),
   ];
 }
 
 /** Facts and questions for the talk with scholars, lawyer or notary. Never a will, never shares. */
 export function buildErbprofil(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const p = data.inheritanceProfile;
   return finish({
     id: "erbprofil",
@@ -560,6 +609,7 @@ export function letterParagraphs(body: string): string[] {
 }
 
 export function buildFamilienbrief(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4 / owner order: one cleaning step before every output.
   const f = data.familyMessage;
   const body = docValue(f.familyLetter);
   const letter: LetterData = {
@@ -593,20 +643,17 @@ export function buildFamilienbrief(data: AmanahOrdnerData): DocModel {
   });
 }
 
-const PRIORITY: Record<string, string> = { high: "hoch", medium: "mittel", low: "niedrig" };
 
 function debtGroups(data: AmanahOrdnerData): [string, DocBlock][] {
-  const groups = new Map<string, { title: string; detail?: string }[]>();
-  for (const d of data.debtsAmanah) {
-    const key = debtTypeLabels[d.type] ?? "Sonstiges";
-    const list = groups.get(key) ?? [];
-    list.push({ title: d.description, detail: [d.person && `Person/Stelle: ${d.person}`, `Priorität: ${PRIORITY[d.priority] ?? d.priority}`].filter(Boolean).join(" · ") });
-    groups.set(key, list);
-  }
-  return [...groups.entries()].map(([title, items]) => [title, { kind: "list", items }]);
+  // AP22 EA-16: groups of the central list; amounts, counterpart, status and papers in the detail line.
+  return groupDebts(data.debtsAmanah).map(({ title, items }): [string, DocBlock] => [
+    title,
+    { kind: "list", items: items.map((d) => ({ title: `${debtTypeLabels[d.type] ?? "Eintrag"}: ${debtTitle(d)}`, detail: debtDetail(data, d) || undefined })) },
+  ]);
 }
 
 export function buildSchulden(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   return finish({
     id: "schulden",
     title: "Schulden und Amanah",
@@ -627,8 +674,9 @@ const assetList = (data: AmanahOrdnerData): DocBlock | null =>
     ? {
         kind: "list",
         items: data.assets.map((a) => ({
-          title: `${ASSET_TYPES[a.type]}: ${a.description}`,
-          detail: [a.locationHint && `Unterlagen: ${a.locationHint}`, a.mortgage && `Hypothek oder Kredit: ${MORTGAGE[a.mortgage]}`, a.ownership && `Eigentum: ${OWNERSHIP[a.ownership]}`].filter(Boolean).join(" · ") || undefined,
+          title: `${ASSET_TYPES[a.type] ?? "Sonstiges"}: ${a.description}`,
+          // AP22 EA-16: contact and document reference; amounts are still not printed.
+          detail: [assetDetail(data, a), a.mortgage && `Hypothek oder Kredit: ${MORTGAGE[a.mortgage]}`, a.ownership && `Eigentum: ${OWNERSHIP[a.ownership]}`].filter(Boolean).join(" · ") || undefined,
         })),
       }
     : null;
@@ -646,6 +694,7 @@ const digitalList = (data: AmanahOrdnerData): DocBlock | null =>
 
 /** What exists and where the papers are. Amounts and free notes are deliberately left out. */
 export function buildVermoegen(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   return finish({
     id: "vermoegen",
     title: "Vermögensübersicht",
@@ -663,6 +712,7 @@ export function buildVermoegen(data: AmanahOrdnerData): DocModel {
  * ordered by time. General steps only; no individual legal advice.
  */
 export function buildLeitfaden(data: AmanahOrdnerData): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const j = data.janazahWishes;
   const trusted = peopleContacts(data, ["vertrauensperson"]);
@@ -731,15 +781,16 @@ export const FULL_DOC_NOTICE = "Persönliche Übersicht: kein Testament, keine V
  * a legal document says in its heading what it is not.
  */
 export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): DocModel {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const c = data.emergencyCard;
   const m = data.medicalWishes;
   const care = data.careDirective;
   const name = docValue(c.name) ?? docValue(data.userProfile?.name);
   const birth = dateForDocument(c.birthDate).display;
-  const parts = [buildNotfallinfo(data, options), buildJanazah(data), buildErbprofil(data), buildSchulden(data), buildVermoegen(data), buildFamilienbrief(data)];
+  const parts = [buildNotfallinfo(data, options), buildJanazah(data, options), buildErbprofil(data), buildSchulden(data), buildVermoegen(data), buildFamilienbrief(data)];
   const places = DOCUMENT_CHECKLIST.map((d) => [d.title, documentPlace(data, d.type)] as [string, string | null]);
   const emergencyPeople = peopleContacts(data, ["notfallkontakt", "vertrauensperson"]).filter((p) => p.name !== docValue(c.emergencyContact1.name) && p.name !== docValue(c.emergencyContact2.name));
-  const janazahBlocks = janazahOwnSections(data)
+  const janazahBlocks = janazahOwnSections(data, options)
     .filter((s): s is DocSection => s !== null)
     .flatMap((s) => grouped([[s.title, s.blocks]]));
   const erbBlocks = erbprofilSections(data)

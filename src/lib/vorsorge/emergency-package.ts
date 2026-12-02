@@ -1,9 +1,13 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import type { AmanahOrdnerData, DocumentType } from "@/lib/domain/types";
 import { DOCUMENT_CHECKLIST, DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/documents";
 import { ASSET_TYPES } from "@/lib/testament/asset-labels";
 import { debtTypeLabels } from "@/lib/vorsorge/labels";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { janazahEditorRows } from "@/lib/vorsorge/janazah-summary";
+import { assetDetail, debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
+import { outputSafe } from "@/lib/validation/secret-guard";
 import { formatDisplayDate, toIsoDate } from "@/lib/utils/date-input";
 
 /**
@@ -120,19 +124,18 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
       ]);
     case "janazah": {
       const j = data.janazahWishes;
-      const repatriation = { yes: "Ja", no: "Nein", unsure: "Noch unsicher", "": "" }[j.repatriation];
+      // AP22 EA-11/12: structured wishes first, old answers as "früher eingetragen" (nothing entered disappears).
+      const prayer = janazahEditorRows(data, "prayer");
       return rows([
-        ["Islamische Bestattung gewünscht", yesNo(j.islamicBurialDesired)],
-        ["Ohne unnötige Verzögerung", yesNo(j.noUnnecessaryDelay)],
+        ...prayer.slice(0, 2),
         ["Vertrauensperson", j.trustedContact],
         ["Moschee", j.preferredMosque || j.mosqueCommunity],
         ["Bestatter", j.preferredFuneralDirector || card.preferredFuneralDirector],
-        ["Beisetzung in Deutschland", yesNo(j.burialGermany)],
-        ["Überführung", repatriation],
-        ["Friedhof", j.preferredCemetery],
-        ["Wer bei der Waschung dabei sein darf", data.ghuslKafan.whoMayBePresent],
-        ["Ghusl", j.ghusl],
-        ["Wer informiert werden soll", j.peopleToNotify],
+        // AP22 EA-13: first wish and alternative (checklists are in the Janazah document).
+        ...janazahEditorRows(data, "burial"),
+        ...janazahEditorRows(data, "ghuslKafan"),
+        ...prayer.slice(2).filter(([label]) => label !== "Moschee oder Gemeinde"),
+        ...janazahEditorRows(data, "notify"),
       ]);
     }
     case "nachricht":
@@ -141,14 +144,18 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Familienbrief", data.familyMessage.familyLetter],
       ]);
     case "schulden":
-      return data.debtsAmanah.map((d) => ({
-        label: debtTypeLabels[d.type] ?? "Eintrag",
-        value: [d.description, d.person].filter(Boolean).join(" – "),
-      }));
+      // AP22 EA-16: structured entries (amount, counterpart, status, papers); old texts of other areas follow.
+      return [
+        ...data.debtsAmanah.map((d) => ({
+          label: debtTypeLabels[d.type] ?? "Eintrag",
+          value: [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – "),
+        })),
+        ...rows(legacyDebtTexts(data).map((l) => [`${l.label} (früher eingetragen)`, outputSafe(l.value)])),
+      ];
     case "vermoegen":
       return data.assets.map((a) => ({
         label: ASSET_TYPES[a.type] ?? "Vermögen",
-        value: [a.description, a.locationHint && `Unterlagen: ${a.locationHint}`].filter(Boolean).join(" – "),
+        value: [a.description, assetDetail(data, a)].filter(Boolean).join(" – "),
       }));
     case "digital":
       return data.digitalLegacy.map((d) => {
@@ -164,6 +171,7 @@ export function buildPackage(
   selected: ReadonlySet<PackageItemId>,
   confirmed: ReadonlySet<PackageItemId>,
 ): Record<PackagePart, PackageSection[]> {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const result: Record<PackagePart, PackageSection[]> = { notfall: [], todesfall: [] };
   for (const item of PACKAGE_ITEMS) {
     if (!selected.has(item.id)) continue;

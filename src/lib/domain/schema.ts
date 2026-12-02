@@ -1,3 +1,4 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import type { AmanahOrdnerData } from "./types";
 
 export const SCHEMA_VERSION = 3;
@@ -27,6 +28,10 @@ export interface EmergencyExportBundle {
 }
 
 export function createEmergencyExportBundle(data: AmanahOrdnerData): EmergencyExportBundle {
+  // Owner order 01.12.2026: the emergency folder is an output for relatives, cleaned like every printout.
+  // The full account export (createExportBundle) stays complete: it is the person's own data copy
+  // (Art. 15/20 DSGVO) and the source for a re-import.
+  data = sanitizeForOutput(data);
   return {
     schemaVersion: SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),

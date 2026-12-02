@@ -9,7 +9,7 @@ export default function BarzakhPage() {
     <GatedAreaPage
       eyebrow={"Wissen & Orientierung"}
       title={"Barzakh"}
-      intro={"Islamisches Wissen zur Zeit nach dem Tod — veröffentlicht erst nach fachlicher Prüfung."}
+      intro={"Islamisches Wissen zur Zeit nach dem Tod — veröffentlicht erst nach redaktioneller Quellenprüfung."}
       image="licht"
       actions={[
         { href: "/dashboard/barzakh", label: "Barzakh-Vorbereitung", text: "Was du für die Zeit nach dem Tod vorbereiten möchtest." },

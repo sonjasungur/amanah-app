@@ -6,6 +6,7 @@ import { getAuthenticatedUserId, getServerRepository } from "@/lib/server/auth-u
 import { CONSENT_REQUIRED_RESPONSE, hasActiveConsent } from "@/lib/server/consent";
 import { folderWriteBlocked } from "@/lib/server/email-verification";
 import { folderUnreadableResponse } from "@/lib/server/folder-unreadable";
+import { secretWriteRejected } from "@/lib/server/secret-write-check";
 import {
   folderSizeRejected,
   folderWriteScope,
@@ -27,6 +28,9 @@ async function writeFreeSections(repo: ServerRepository, userId: string, body: P
   const storedBytes = jsonBytes({ ...existing, ...free });
   const rejected = tooManyAssets(free.assets, existing) ?? folderSizeRejected(storedBytes, jsonBytes(existing));
   if (rejected) return rejected;
+  // Owner order 01.12.2026: no new secret in a text. After the size checks, only what is really stored (Fable S1, N25).
+  const secret = await secretWriteRejected(free, async () => existing);
+  if (secret) return secret;
   const notStored = notStoredSections(existing, body);
   const saved = await repo.patchAmanahData(userId, free);
   return NextResponse.json({ data: saved, lastSaved: saved.lastSaved, notStored, nearLimit: isNearFolderLimit(storedBytes) });
@@ -73,6 +77,10 @@ export async function PUT(request: Request) {
     if ((await folderWriteScope(repo, userId)) === "free_sections") return await writeFreeSections(repo, userId, read.body);
     const rejected = await fullWriteRejected(repo, userId, read.body, read.bytes);
     if (rejected) return rejected;
+    // Owner order 01.12.2026: no new secret in a text. Checked after the size checks (Fable S1); the
+    // stored folder is read only when a text needs the comparison (old entries stay allowed).
+    const secret = await secretWriteRejected(read.body, () => repo.getAmanahData(userId));
+    if (secret) return secret;
     const saved = await repo.saveAmanahData(userId, read.body as AmanahOrdnerData);
     return NextResponse.json({ data: saved, lastSaved: saved.lastSaved, notStored: [], nearLimit: isNearFolderLimit(read.bytes) });
   } catch (error) {
@@ -99,6 +107,8 @@ export async function PATCH(request: Request) {
     const merged = read.bytes > MAX_FOLDER_BODY_BYTES ? { ...(await repo.getAmanahData(userId)), ...read.body } : read.body;
     const rejected = await fullWriteRejected(repo, userId, read.body, jsonBytes(merged));
     if (rejected) return rejected;
+    const secret = await secretWriteRejected(read.body, () => repo.getAmanahData(userId));
+    if (secret) return secret;
     const saved = await repo.patchAmanahData(userId, read.body);
     return NextResponse.json({ data: saved, lastSaved: saved.lastSaved, notStored: [] });
   } catch (error) {

@@ -26,6 +26,11 @@ export interface GuidedQuestion {
   priority: number;
   critical: boolean;
   safetyNotice?: string;
+  /**
+   * Fable N10: a confirmation, not a yes/no choice (like the form). "ja" writes true; "nein" writes
+   * nothing and leaves the field open.
+   */
+  confirmationOnly?: boolean;
 }
 
 export interface SuggestedUpdate {

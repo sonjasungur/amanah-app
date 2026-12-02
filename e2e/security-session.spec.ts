@@ -85,6 +85,7 @@ test("folder data is saved on the server for this session", async () => {
   await page.goto("/dashboard/janazah");
   await expect(page.getByTestId("janazah-guided-flow")).toBeVisible();
   await page.getByTestId("janazah-fullName").locator("input").fill("Amina E2E");
+  await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
   await page.getByTestId("janazah-next-button").click();
 
   await expect

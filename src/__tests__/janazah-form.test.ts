@@ -34,8 +34,9 @@ describe("product tiles and navigation", () => {
 describe("Janazah wishes form", () => {
   it("defines structured sections covering required areas", () => {
     const sectionIds = janazahSections.map((s) => s.id);
-    expect(sectionIds).toEqual(["grunddaten", "benachrichtigung", "ghusl-janazah", "beisetzung", "persoenlich"]);
-    expect(janazahFields.length).toBeGreaterThanOrEqual(20);
+    // AP22 Welle 2 B: Ghusl/Kafan and the prayer are separate steps with structured editors.
+    expect(sectionIds).toEqual(["grunddaten", "benachrichtigung", "ghusl-kafan", "gebet", "beisetzung", "persoenlich"]);
+    expect(janazahFields.length).toBeGreaterThanOrEqual(10);
   });
 
   it("includes legal notice and persistence UI in form component", () => {

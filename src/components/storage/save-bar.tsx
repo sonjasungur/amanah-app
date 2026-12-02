@@ -9,6 +9,7 @@ import { useFieldCorrections } from "@/lib/store/field-corrections";
 import { draftSummary, useGoToDraft } from "@/components/storage/date-drafts";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
+import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
 
 export type SaveBarState = "gespeichert" | "ungespeichert" | "fehlgeschlagen" | "teilweise" | "leer" | "korrektur";
 
@@ -94,6 +95,7 @@ export function SaveBar({ className, overviewHref = "/dashboard", compact = fals
             {lastSaved ? `Zuletzt gespeichert ${where}: ${fmt(lastSaved)}` : "Änderungen werden automatisch gespeichert."}
           </p>
           {state === "fehlgeschlagen" && saveError && <p className="text-xs text-destructive mt-1">{saveError}</p>}
+          {state === "fehlgeschlagen" && <SecretFindingsNotice />}
           {state === "korrektur" && (
             <p className="text-sm text-destructive mt-1" data-testid="save-bar-correction">
               {draftSummary(Object.values(corrections)[0])}: {Object.values(corrections)[0].message}. Alles andere wird gespeichert.{" "}

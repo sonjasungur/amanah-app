@@ -1,6 +1,8 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
 import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
 import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
-import { SECRET_WITHHELD, isSecretLike } from "@/lib/validation/secret-like";
+import { outputSafe, printSafe } from "@/lib/validation/secret-guard";
+import { debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { createEmergencyExportBundle } from "@/lib/domain/schema";
 
@@ -40,6 +42,7 @@ function str(v: unknown): string {
 }
 
 export function buildReadableEmergencySections(data: AmanahOrdnerData): ReadableEmergencySections[] {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const bundle = createEmergencyExportBundle(data);
   const sanitized = sanitizeForExport(bundle.data) as AmanahOrdnerData;
   const ec = sanitized.emergencyCard ?? data.emergencyCard;
@@ -48,7 +51,7 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
   const jw = data.janazahWishes;
   const fm = data.familyMessage;
   // D-26: digital accounts live in the digital legacy; the old power-of-attorney text is still shown, unless it looks like a secret.
-  const legacyDigital = data.powerOfAttorney.digitalAccounts?.trim() ? (isSecretLike(data.powerOfAttorney.digitalAccounts) ? SECRET_WITHHELD : data.powerOfAttorney.digitalAccounts.trim()) : "";
+  const legacyDigital = printSafe(data.powerOfAttorney.digitalAccounts) ?? "";
   const digitalItems = (data.digitalLegacy ?? []).map((d) => {
     const s = digitalEntrySummary(data, d);
     return { label: `${s.kind}: ${s.title}`, value: str(s.detail) };
@@ -105,12 +108,12 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     {
       title: "Schulden & Verpflichtungen",
       items: [
+        // AP22 EA-16 / D-14: the central list; old free texts of other areas follow as "früher eingetragen".
         {
           label: "Einträge",
-          value: data.debtsAmanah.length
-            ? data.debtsAmanah.map((d) => `${d.description} (${d.person})`).join("; ")
-            : str(data.barzakhPlan?.importantDebtsAmanah),
+          value: data.debtsAmanah.length ? data.debtsAmanah.map((d) => [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – ")).join("; ") : "—",
         },
+        ...legacyDebtTexts(data).map((l) => ({ label: `${l.label} (früher eingetragen)`, value: outputSafe(l.value) })),
       ],
     },
     {

@@ -6,6 +6,9 @@ export const GUIDED_FLOW_STORAGE_KEY = "amanah-guided-flow-state";
  */
 export const DIGITAL_LEGACY_APPEND_PATH = "digitalLegacy";
 
+/** Special target (D-14): the answer becomes an entry "to be sorted" in the central debts list, never a Barzakh text. */
+export const DEBTS_APPEND_PATH = "debtsAmanah";
+
 export const ALLOWED_FIELD_PATHS = new Set([
   "userProfile.name",
   "emergencyCard.name",
@@ -35,9 +38,9 @@ export const ALLOWED_FIELD_PATHS = new Set([
   "janazahWishes.messageToFamily",
   "janazahWishes.islamicBurialDesired",
   "janazahWishes.culturalExclusions",
-  "burialPreference.contactPerson",
-  "burialPreference.familyNote",
-  "barzakhPlan.importantDebtsAmanah",
+  "janazahWishes.trustedContact",
+  // Fable N10: burialPreference.familyNote is an old field (shown as "früher eingetragen"); no new writes.
+  DEBTS_APPEND_PATH,
   "barzakhPlan.messageToFamily",
   "familyMessage.familyLetter",
   "familyMessage.keyWishesSummary",

@@ -7,6 +7,7 @@ import { HelpTip } from "@/components/ui/help-tip";
 import type { HelpTopicId } from "@/lib/content/help-topics";
 import { FieldHelp } from "@/components/help/field-help";
 import type { FieldHelpId } from "@/lib/help/types";
+import { GuardedInput, GuardedTextarea } from "@/components/vorsorge/guarded-text";
 
 export interface FieldConfig {
   key: string;
@@ -30,9 +31,11 @@ interface ModuleFormProps {
   fields: FieldConfig[];
   values: Record<string, unknown>;
   onChange: (field: string, value: unknown) => void;
+  /** Fable N2: free texts do not save input that looks like a password, PIN or account number. */
+  guardSecrets?: boolean;
 }
 
-export function ModuleForm({ section, fields, values, onChange }: ModuleFormProps) {
+export function ModuleForm({ section, fields, values, onChange, guardSecrets = false }: ModuleFormProps) {
   const { t } = useI18n();
   const formId = useId();
   return (
@@ -47,7 +50,10 @@ export function ModuleForm({ section, fields, values, onChange }: ModuleFormProp
             {field.fieldHelp ? <FieldHelp id={field.fieldHelp} label={field.label} /> : field.help && <HelpTip topic={field.help} />}
           </div>
           {field.helpText && <p id={`${id}-help`} className="text-xs text-muted mb-1.5">{field.helpText}</p>}
-          {field.type === "textarea" && (
+          {field.type === "textarea" && guardSecrets && (
+            <GuardedTextarea id={id} describedBy={control["aria-describedby"]} value={(values[field.key] as string) || ""} onSave={(v) => onChange(field.key, v)} placeholder={field.placeholder} />
+          )}
+          {field.type === "textarea" && !guardSecrets && (
             <Textarea
               {...control}
               value={(values[field.key] as string) || ""}
@@ -55,7 +61,10 @@ export function ModuleForm({ section, fields, values, onChange }: ModuleFormProp
               placeholder={field.placeholder}
             />
           )}
-          {field.type === "text" && (
+          {field.type === "text" && guardSecrets && (
+            <GuardedInput id={id} describedBy={control["aria-describedby"]} value={(values[field.key] as string) || ""} onSave={(v) => onChange(field.key, v)} placeholder={field.placeholder} />
+          )}
+          {field.type === "text" && !guardSecrets && (
             <Input
               {...control}
               value={(values[field.key] as string) || ""}

@@ -87,6 +87,12 @@ describe("preparation page", () => {
     answer("Hanafitisch");
     answer("ein Mann");
     answer("Ja"); // living children
+    // Owner decision 01.12.2026: counts asked directly; the profile values are offered, not copied silently.
+    expect(screen.getByTestId("count-suggestion").textContent).toContain("1");
+    fireEvent.click(screen.getByRole("button", { name: "Übernehmen" }));
+    fireEvent.click(screen.getByTestId("preparation-next"));
+    fireEvent.click(screen.getByRole("button", { name: "Übernehmen" }));
+    fireEvent.click(screen.getByTestId("preparation-next"));
     answer("Nein"); // father
     answer("Nein"); // mother
     answer("Nein"); // grandparents
@@ -94,7 +100,7 @@ describe("preparation page", () => {
     answer("Nein"); // half siblings
     answer("Nein"); // adopted children
     answer("Nein"); // more than one marriage
-    answer("Nein"); // other relatives
+    // "other relatives" is not asked when there is a son.
     answer("Nein"); // expected child
     answer("Nein"); // child outside marriage / unclear parentage
     answer("Nein"); // missing relative

@@ -144,6 +144,7 @@ test("other areas stay in the browser, are named as such, and the data survives 
   await page.goto("/dashboard/janazah?schritt=0");
   await expect(async () => {
     await page.getByTestId("janazah-fullName").locator("input").fill("Nur im Browser");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await expect(page.getByTestId("save-status-partial").locator("visible=true").first()).toBeVisible({ timeout: 2000 });
   }).toPass();
   expect((await stored(page)).data.janazahWishes.fullName).toBe("");

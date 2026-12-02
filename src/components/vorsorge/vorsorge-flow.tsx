@@ -18,6 +18,9 @@ import { DocumentChecklist } from "@/components/vorsorge/document-checklist";
 import { DebtsEditor } from "@/components/vorsorge/debts-editor";
 import { DigitalLegacyEditor } from "@/components/vorsorge/digital-legacy-editor";
 import { AssetOverview } from "@/components/testament/asset-overview";
+import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
+import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
+import { JanazahCoreChoices } from "@/components/vorsorge/janazah-wishes-editors";
 import { SaveBar } from "@/components/storage/save-bar";
 
 const contactFields = emergencyCardFields.filter((f) => f.key.startsWith("emergencyContact"));
@@ -65,6 +68,17 @@ function StepBody({ step }: { step: FlowStep }) {
           <SectionFields section="medicalWishes" fields={documentLocationField} />
         </div>
       );
+    case "janazah":
+      return (
+        <div className="space-y-6">
+          <JanazahCoreChoices />
+          <SectionFields section="janazahWishes" fields={step.fields!} />
+        </div>
+      );
+    case "ghuslKafan":
+      return <GhuslKafanEditor />;
+    case "burial":
+      return <BurialDecisionEditor />;
     case "documents":
       return <DocumentChecklist />;
     case "assets":
