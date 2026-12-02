@@ -79,13 +79,13 @@ export const START_KOMPLETT_PLANNED: readonly string[] = [
 
 export const START_PREMIUM_PLANNED: readonly string[] = [
   "Alles aus Wasiyya Komplett",
-  "Später: organisatorische Vorbereitung bis zum Termin bei Notar oder Anwalt – Umfang nach rechtlicher Prüfung",
+  "Später: weitere Leistungen – Umfang wird nach rechtlicher Prüfung festgelegt",
   "Persönliche Rechtshandlungen nimmst du selbst vor",
 ];
 
 /** Short line for the Premium card (pricing page and homepage). No legal service, no appointments, no costs taken over. */
 export const START_PREMIUM_SUMMARY =
-  "Organisatorische Vorbereitung bis zum Termin bei Notar oder Anwalt – Umfang nach rechtlicher Prüfung. Persönliche Rechtshandlungen nimmst du selbst vor.";
+  "Umfang wird nach rechtlicher Prüfung festgelegt. Persönliche Rechtshandlungen nimmst du selbst vor.";
 
 /**
  * What Wasiyya does and does not do (owner acceptance 27.11.2026): it helps to plan and record, so the family can

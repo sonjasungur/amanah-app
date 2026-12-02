@@ -22,3 +22,5 @@ f=$(ls -1 "$BASE"/backups/amanah_*_"${day}"_0315??.sql.gz.age 2>/dev/null | tail
 grep -qF "Encrypted backup complete: $(basename "$f")" "$LOG" || { echo "FAIL kein Logeintrag"; exit 1; }
 recipients=$(head -c 2000 "$f" | sed '/^---/q' | grep -ac '^-> X25519')
 echo "OK   $(basename "$f"), $(stat -c %s "$f") Bytes, verschluesselt, Empfaenger: $recipients, Rechte 600, Logeintrag vorhanden"
+# T-3: retention (at most 30 days) — same check as the cron job prod-check.sh.
+"$(dirname "$0")/check-retention.sh" || exit 1

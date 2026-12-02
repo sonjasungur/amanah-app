@@ -28,8 +28,8 @@ function CheckoutResult() {
     const poll = async () => {
       const res = await fetch("/api/billing/status");
       if (!res.ok) return setStatus("unknown");
-      const body = (await res.json()) as { purchases: { providerRef: string; status: string }[] };
-      const current = body.purchases.find((p) => p.providerRef === ref)?.status ?? "unknown";
+      const body = (await res.json()) as { purchases?: { providerRef: string; status: string }[] };
+      const current = (body.purchases ?? []).find((p) => p.providerRef === ref)?.status ?? "unknown";
       setStatus(current);
       // The webhook usually arrives within seconds; stop after about a minute.
       if (current === "pending" && !cancelled && ++attempts < 20) timer = setTimeout(() => void poll(), 3000);

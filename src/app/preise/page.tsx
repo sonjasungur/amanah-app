@@ -37,7 +37,7 @@ const FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "Was passiert mit meinen Angaben, wenn die Pakete kommen?",
-    a: "Was du gespeichert hast, bleibt lesbar. Export und Löschen bleiben immer kostenlos. Bestehende Konten behalten die Funktionen, die vor der Einführung der Pakete verfügbar waren.",
+    a: "Was du gespeichert hast, bleibt lesbar. Export und Löschen bleiben immer kostenlos. Kostenlos bleiben Vorsorge-Check, Notfallkarte, einfache Vermögensübersicht, Familiengespräch und islamisches Wissen. Welche weiteren Bereiche zu einem Paket gehören, nennen wir, bevor die Pakete buchbar sind.",
   },
   {
     q: "Kann ich später ein größeres Paket wählen?",
@@ -131,7 +131,7 @@ export default function PreisePage() {
 
           <article className="gold-frame rounded-3xl p-7 flex flex-col" data-testid="pricing-later">
             <p className="inline-block self-start px-3 py-1 rounded-full bg-accent-soft text-primary text-xs font-bold uppercase tracking-wider">Später · individuell</p>
-            <h2 className="text-section-title text-primary-dark mt-4">Premium – Rundum-sorglos</h2>
+            <h2 className="text-section-title text-primary-dark mt-4">Premium</h2>
             <p className="text-body text-muted mt-1">{START_PREMIUM_SUMMARY}</p>
             <ul className="mt-6 space-y-3 flex-1">
               {START_PREMIUM_PLANNED.map((t) => (

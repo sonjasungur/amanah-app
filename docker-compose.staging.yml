@@ -112,10 +112,12 @@ services:
       # P2.7 knowledge centre preview (unpublished drafts). Off unless .env.staging sets it to true; staging is
       # only reachable behind the Caddy password (owner decision 22.11.2026). Production never passes it.
       AMANAH_KNOWLEDGE_PREVIEW: ${AMANAH_KNOWLEDGE_PREVIEW:-false}
-      # sandbox (built-in test checkout) or stripe_test (Stripe test mode of the Amanah account, docs 25)
-      AMANAH_BILLING_MODE: ${AMANAH_BILLING_MODE:-sandbox}
+      # disabled by default (Fable 6-M3). sandbox / stripe_test only together with the explicit staging test
+      # approval AMANAH_BILLING_TEST_APPROVED=true; the server checks both at runtime.
+      AMANAH_BILLING_MODE: ${AMANAH_BILLING_MODE:-disabled}
+      AMANAH_BILLING_TEST_APPROVED: ${AMANAH_BILLING_TEST_APPROVED:-false}
       AMANAH_BILLING_ENFORCE: "false"
-      AMANAH_SANDBOX_WEBHOOK_SECRET: ${AMANAH_SANDBOX_WEBHOOK_SECRET:?Set AMANAH_SANDBOX_WEBHOOK_SECRET}
+      AMANAH_SANDBOX_WEBHOOK_SECRET: ${AMANAH_SANDBOX_WEBHOOK_SECRET:-}
       AMANAH_STRIPE_SECRET_KEY: ${AMANAH_STRIPE_SECRET_KEY:-}
       AMANAH_STRIPE_WEBHOOK_SECRET: ${AMANAH_STRIPE_WEBHOOK_SECRET:-}
       AMANAH_TEST_PRICE_VORSORGE_PLUS_CENTS: "3900"

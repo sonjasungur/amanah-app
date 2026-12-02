@@ -251,7 +251,7 @@ describe.runIf(runIntegration)("Postgres: deletion ledger replay", () => {
     expect(first.accounts).toBe(1);
     expect(first.folders).toBe(2);
     expect(first.consents).toBe(1);
-    expect(await mod.replayDeletions(dbFor(gone.prisma, [folder, again, withdrawn, keep].map((a) => a.user.id)), config, entries)).toEqual({ accounts: 0, folders: 0, versions: 0, consents: 0 });
+    expect(await mod.replayDeletions(dbFor(gone.prisma, [folder, again, withdrawn, keep].map((a) => a.user.id)), config, entries)).toEqual({ accounts: 0, folders: 0, versions: 0, consents: 0, credentials: 0, sessions: 0 });
 
     expect(await gone.repo.getUserById(gone.user.id)).toBeNull();
     expect(await folder.repo.getAmanahData(folder.user.id)).toBeNull();

@@ -1,10 +1,11 @@
+import { withProductionAiBlock } from "@/lib/ai/production-guard";
 import { NextResponse } from "next/server";
 import { getAmanahAIProvider } from "@/lib/ai/ai-provider";
 import { getAiProviderName, isAiEnabled, requiresExternalAiConsent } from "@/lib/ai/config";
 import { enforceAiSafety } from "@/lib/ai/safety";
 import { checkRateLimit, logAiEvent } from "@/lib/ai/rate-limit";
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   try {
     if (!isAiEnabled()) {
       return NextResponse.json({ error: "KI deaktiviert" }, { status: 503 });
@@ -47,3 +48,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "AI request failed" }, { status: 500 });
   }
 }
+
+// T-2: in production always 404, independent of any environment switch.
+export const POST = withProductionAiBlock(handlePOST);

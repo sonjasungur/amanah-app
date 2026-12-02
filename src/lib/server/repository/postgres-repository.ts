@@ -291,7 +291,34 @@ export class PostgresRepository implements ServerRepository {
     ]);
   }
 
-  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number }): Promise<void> {
+  async listUnverifiedRegistrations(createdAtOrBefore: Date): Promise<Array<{ id: string; email: string }>> {
+    return prisma.user.findMany({
+      where: { emailVerifiedAt: null, emailVerificationLegacyAt: null, createdAt: { lte: createdAtOrBefore } },
+      select: { id: true, email: true },
+      orderBy: { createdAt: "asc" },
+    });
+  }
+
+  async deleteUnverifiedUser(userId: string, createdAtOrBefore: Date): Promise<boolean> {
+    return prisma.$transaction(async (tx) => {
+      // Row lock first: a confirmation that commits before this point wins and nothing is deleted.
+      const locked = await tx.$queryRaw<{ id: string }[]>`
+        SELECT "id" FROM "users"
+        WHERE "id" = ${userId} AND "email_verified_at" IS NULL AND "email_verification_legacy_at" IS NULL
+          AND "created_at" <= ${createdAtOrBefore}
+        FOR UPDATE`;
+      if (locked.length !== 1) return false;
+      await tx.session.deleteMany({ where: { userId } });
+      await tx.authToken.deleteMany({ where: { userId } });
+      await tx.consentRecord.deleteMany({ where: { userId } });
+      await tx.amanahDataVersion.deleteMany({ where: { userId } });
+      await tx.amanahData.deleteMany({ where: { userId } });
+      const { count } = await tx.user.deleteMany({ where: { id: userId } });
+      return count === 1;
+    });
+  }
+
+  async setDeletionLedgerAnchor(anchor: { epoch: number; seq: number; mac: string }): Promise<void> {
     await prisma.deletionLedgerAnchor.upsert({
       where: { id: 1 },
       create: { id: 1, ...anchor },

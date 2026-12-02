@@ -3,6 +3,7 @@ import { returnUrlQuery } from "@/lib/auth/return-url";
 import { generateSessionToken, hashSessionToken, normalizeEmail } from "./crypto";
 import { sendMail } from "./mailer";
 import type { AuthTokenPurpose, ServerRepository } from "./repository/types";
+import { formatDeletionDate, unverifiedDeletionFrom } from "./unverified-account-policy";
 
 export const VERIFY_EMAIL_TTL_MS = 24 * 60 * 60 * 1000;
 export const RESET_PASSWORD_TTL_MS = 30 * 60 * 1000;
@@ -40,7 +41,23 @@ async function issueToken(repo: ServerRepository, userId: string, purpose: AuthT
  * `returnUrl`: the area the person came from (EA-04.4). Only a sanitised relative path is added to the link, so the
  * confirmation page can send the person back there; anything else is dropped.
  */
-export async function sendVerificationMail(repo: ServerRepository, user: { id: string; email: string }, returnUrl?: string | null): Promise<void> {
+/**
+ * T-1 notice for new, unconfirmed registrations only, with the concrete date (Fable M2, N2). Accounts from before
+ * e-mail confirmation existed (legacy) are never deleted by the purge, so their mail carries no such notice.
+ */
+export function deletionNoticeFor(user: { createdAt?: string | null; emailVerificationLegacyAt?: string | null }): string {
+  if (user.emailVerificationLegacyAt || !user.createdAt) return "";
+  return (
+    "Bestätige deine E-Mail innerhalb von 7 Tagen, sonst wird die Registrierung gelöscht " +
+    `(ohne Bestätigung ab ${formatDeletionDate(unverifiedDeletionFrom(user.createdAt))}). `
+  );
+}
+
+export async function sendVerificationMail(
+  repo: ServerRepository,
+  user: { id: string; email: string; createdAt?: string | null; emailVerificationLegacyAt?: string | null },
+  returnUrl?: string | null
+): Promise<void> {
   const token = await issueToken(repo, user.id, "verify_email", VERIFY_EMAIL_TTL_MS);
   await sendMail({
     to: user.email,
@@ -49,7 +66,12 @@ export async function sendVerificationMail(repo: ServerRepository, user: { id: s
     text:
       "Assalamu alaikum,\n\nbitte bestätige deine E-Mail-Adresse für Wasiyya:\n" +
       `${getPublicBaseUrl()}/konto/bestaetigen?token=${encodeURIComponent(token)}${returnUrlQuery(returnUrl)}\n\n` +
-      "Der Link ist 24 Stunden gültig und nur einmal nutzbar. Wenn du kein Konto angelegt hast, ignoriere diese E-Mail." + mailFooter(),
+      "Der Link ist 24 Stunden gültig und nur einmal nutzbar. " +
+      deletionNoticeFor(user) +
+      (deletionNoticeFor(user)
+        ? "Wenn du kein Konto angelegt hast, ignoriere diese E-Mail – die Registrierung wird dann automatisch gelöscht."
+        : "Wenn du diese E-Mail nicht angefordert hast, ignoriere sie.") +
+      mailFooter(),
   });
 }
 

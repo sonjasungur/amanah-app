@@ -294,7 +294,7 @@ export default function HomePage() {
             </article>
             <article className="gold-frame rounded-2xl p-6" data-testid="home-pending">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">Später · individuell</p>
-              <h3 className="text-card-title font-bold text-foreground mt-1">Premium – Rundum-sorglos</h3>
+              <h3 className="text-card-title font-bold text-foreground mt-1">Premium</h3>
               <p className="text-sm text-muted mt-3">{START_PREMIUM_SUMMARY}</p>
             </article>
           </div>

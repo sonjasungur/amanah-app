@@ -303,7 +303,7 @@ describe("restore lock", () => {
   });
 
   it("does nothing while switched off", async () => {
-    await expect(enforceDeletionLedger()).resolves.toBeUndefined();
+    await expect(enforceDeletionLedger()).resolves.toEqual({ accounts: 0, folders: 0, versions: 0, consents: 0 });
   });
 });
 

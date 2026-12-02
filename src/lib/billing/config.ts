@@ -1,3 +1,6 @@
+import { getDeploymentEnv } from "@/lib/deployment-env";
+// Production deployment or production data behind a staging label (same rule as the AI block).
+import { isProductionRuntime } from "@/lib/ai/production-guard";
 /**
  * AMANAH_BILLING_MODE: "disabled" (default) | "sandbox" | "stripe_test". There is no live mode in
  * the code — real payments need owner approval, contracts and legal texts first. "stripe_test"
@@ -6,13 +9,29 @@
  */
 export type BillingMode = "disabled" | "sandbox" | "stripe_test";
 
-export function getBillingMode(env: NodeJS.ProcessEnv = process.env): BillingMode {
-  if (env.AMANAH_BILLING_MODE === "sandbox") return "sandbox";
-  if (env.AMANAH_BILLING_MODE === "stripe_test") return "stripe_test";
-  return "disabled";
+/**
+ * The server decides at runtime, whatever the switch says (Fable 6-M3):
+ * - production with server storage (or a staging label on production data): always "disabled" — no purchase,
+ *   no test price;
+ * - staging: a test mode only with the explicit staging test approval AMANAH_BILLING_TEST_APPROVED=true;
+ * - development, tests and local production builds WITHOUT server storage (browser E2E runs, no customer data;
+ *   production itself must use Postgres, validate-production-env.mjs): as configured.
+ */
+function isProductionWithCustomerData(env: NodeJS.ProcessEnv): boolean {
+  return isProductionRuntime(env) && env.AMANAH_SERVER_STORAGE === "postgres";
 }
 
+export function getBillingMode(env: NodeJS.ProcessEnv = process.env): BillingMode {
+  const wanted: BillingMode =
+    env.AMANAH_BILLING_MODE === "sandbox" ? "sandbox" : env.AMANAH_BILLING_MODE === "stripe_test" ? "stripe_test" : "disabled";
+  if (wanted === "disabled" || isProductionWithCustomerData(env)) return "disabled";
+  if (getDeploymentEnv(env) === "staging" && env.AMANAH_BILLING_TEST_APPROVED !== "true") return "disabled";
+  return wanted;
+}
+
+/** Never in production: nothing can be bought there, so nothing may be locked (Fable 6-M2). */
 export function isBillingEnforced(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (isProductionWithCustomerData(env)) return false;
   return env.AMANAH_BILLING_ENFORCE === "true";
 }
 

@@ -47,12 +47,15 @@ describe("package statements (owner 27.11.2026)", () => {
 
   it("Premium promises no legal accompaniment, appointments or cost takeover and announces no all-inclusive offer", () => {
     const premium = [...START_PREMIUM_PLANNED, START_PREMIUM_SUMMARY].join(" ");
-    expect(premium).toContain("Umfang nach rechtlicher Prüfung");
+    // Fable 6-M1 (01.12.2026): E-N10/E-N12 undecided, so the Premium wording stays neutral.
+    expect(premium).toContain("Umfang wird nach rechtlicher Prüfung festgelegt");
+    expect(premium).not.toMatch(/bis zum Termin|bis zum Notar|Notar oder Anwalt|Rundum-sorglos/i);
     expect(premium).toContain("Persönliche Rechtshandlungen nimmst du selbst vor");
     expect(premium).not.toMatch(/Begleitung|Beurkundung|Termine? vereinbar|Notar suchen|Kosten übernehm|Gesamtkosten/i);
     for (const file of ["src/app/preise/page.tsx", "src/app/page.tsx"]) {
       const src = read(file);
-      expect(src, file).toContain("Premium – Rundum-sorglos");
+      expect(src, file).toMatch(/>Premium</);
+      expect(src, file).not.toContain("Rundum-sorglos");
       expect(src, file).toContain("START_PREMIUM_SUMMARY");
       expect(src, file).toContain("Später · individuell");
       expect(src, file).not.toMatch(/all[- ]inclusive/i);

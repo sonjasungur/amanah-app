@@ -23,7 +23,11 @@ const STATUS_LABELS: Record<string, string> = { pending: "offen", paid: "freiges
 
 async function fetchStatus(): Promise<Status | null> {
   const res = await fetch("/api/billing/status");
-  return res.ok ? ((await res.json()) as Status) : null;
+  if (!res.ok) return null;
+  const body = (await res.json()) as Partial<Status> & { enabled?: boolean };
+  // Without a payment mode the server only says { enabled: false } (no catalog, no price).
+  if (body.enabled === false) return { mode: "disabled", products: [], purchases: [], entitlements: [] };
+  return { mode: body.mode ?? "disabled", products: body.products ?? [], purchases: body.purchases ?? [], entitlements: body.entitlements ?? [] };
 }
 
 /** "Mein Paket": product status and, in sandbox mode only, a test purchase. */

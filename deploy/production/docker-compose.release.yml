@@ -93,6 +93,19 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
       AI_PROVIDER: ${AI_PROVIDER:-rules}
+      # Deletion ledger (owner order 01.12.2026): off until the owner switches it on in the env file (F9).
+      # Three independent places on three volumes; key only in the env file (never in the database or a volume).
+      AMANAH_DELETION_LEDGER: ${AMANAH_DELETION_LEDGER:-}
+      AMANAH_DELETION_LEDGER_DIR: /var/lib/amanah/ledger
+      AMANAH_DELETION_LEDGER_HEAD: /var/lib/amanah/ledger-head/head.json
+      AMANAH_DELETION_LEDGER_WATERMARK: /var/lib/amanah/ledger-mark/watermark.json
+      AMANAH_DELETION_LEDGER_KEYS: ${AMANAH_DELETION_LEDGER_KEYS:-}
+      AMANAH_DELETION_LEDGER_KEY_ACTIVE: ${AMANAH_DELETION_LEDGER_KEY_ACTIVE:-}
+      AMANAH_BACKUP_MAX_RETENTION_DAYS: ${AMANAH_BACKUP_MAX_RETENTION_DAYS:-30}
+    volumes:
+      - amanah_deletion_ledger:/var/lib/amanah/ledger
+      - amanah_deletion_ledger_head:/var/lib/amanah/ledger-head
+      - amanah_deletion_ledger_mark:/var/lib/amanah/ledger-mark
     depends_on:
       postgres:
         condition: service_healthy
@@ -118,3 +131,11 @@ volumes:
   amanah_pg_prod:
     name: amanah_pg_prod
     external: true
+  # Deletion ledger: never part of the database volume or its backups; copied off the server separately
+  # (backup-encrypted.sh -> amanah_ledger_latest.tar.gz.age -> owner-backup-pull.sh).
+  amanah_deletion_ledger:
+    name: amanah_deletion_ledger
+  amanah_deletion_ledger_head:
+    name: amanah_deletion_ledger_head
+  amanah_deletion_ledger_mark:
+    name: amanah_deletion_ledger_mark

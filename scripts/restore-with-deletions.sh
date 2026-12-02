@@ -31,7 +31,9 @@ POSTGRES_DB="${POSTGRES_DB:-amanah}"
 
 if [[ "${AMANAH_DELETION_LEDGER:-}" != "required" ]]; then echo "FAIL deletion ledger is not switched on" >&2; exit 1; fi
 
-if [[ -n "${APP_CONTAINER:-}" ]] && docker ps --format '{{.Names}}' | grep -qx "$APP_CONTAINER"; then
+# The application must be stopped (Fable NP-H3): checked always, by default for the production container.
+APP_CONTAINER="${APP_CONTAINER:-amanah-app}"
+if docker ps --format '{{.Names}}' | grep -qx "$APP_CONTAINER"; then
   echo "FAIL application container is running: stop it first" >&2; exit 1
 fi
 if [[ -n "${APP_HEALTH_URL:-}" ]] && curl -fsS -m 3 -o /dev/null "$APP_HEALTH_URL"; then

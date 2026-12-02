@@ -55,8 +55,14 @@ COPY scripts/reencrypt-amanah-data.mjs ./scripts/reencrypt-amanah-data.mjs
 COPY scripts/key-reference.mjs ./scripts/key-reference.mjs
 COPY src/lib/server/data-encryption.ts ./src/lib/server/data-encryption.ts
 
+# Deletion ledger (off unless AMANAH_DELETION_LEDGER=required): three places on three volumes, owned by the app
+# user, so that new named volumes inherit the owner. Operator tool and code come along for restores.
+COPY scripts/deletion-ledger.mjs ./scripts/deletion-ledger.mjs
+COPY src/lib/server/deletion-ledger.ts ./src/lib/server/deletion-ledger.ts
 RUN chmod +x ./docker-entrypoint.sh \
-  && chown -R nextjs:nodejs /app
+  && mkdir -p /var/lib/amanah/ledger /var/lib/amanah/ledger-head /var/lib/amanah/ledger-mark \
+  && chown -R nextjs:nodejs /app /var/lib/amanah \
+  && chmod 700 /var/lib/amanah/ledger /var/lib/amanah/ledger-head /var/lib/amanah/ledger-mark
 
 USER nextjs
 EXPOSE 3000

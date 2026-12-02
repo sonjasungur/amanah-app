@@ -36,7 +36,9 @@ case "$JOB" in
     # Owner recipients come from .env.staging (required); the restore-check key is added on top.
     ENV_FILE=.env.staging POSTGRES_CONTAINER=amanah-staging-postgres BACKUP_DIR="$BACKUP_DIR" \
       BACKUP_AGE_EXTRA_RECIPIENTS="${RESTORE_CHECK_RECIPIENT:-}" AGE_BIN="$ROOT/bin/age" BACKUP_REQUIRE_ENCRYPTION=true scripts/backup-postgres.sh > "$LOG" 2>&1 \
-      && find "$BACKUP_DIR" -name 'amanah_*.sql.gz.age' -mtime +"${BACKUP_KEEP_DAYS:-7}" -delete
+      && RETENTION_DB="$(grep -m1 '^POSTGRES_DB=' .env.staging 2>/dev/null | cut -d= -f2- | tr -d "\"'")" \
+         RETENTION_PROOFS="$RESTORE_STAMP:$OWNER_RESTORE_STAMP" \
+         deploy/production/backup-retention.sh "$BACKUP_DIR" "${BACKUP_KEEP_DAYS:-7}" >> "$LOG" 2>&1
     ;;
   restore)
     # Automatic only with the separate restore-check identity on the server (docs 29). The

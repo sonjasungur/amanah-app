@@ -230,6 +230,24 @@ export class MemoryRepository implements ServerRepository {
     if (user) store.usersByEmail.delete(user.email);
   }
 
+  private isDeletableUnverified(user: RepositoryUser | undefined, createdAtOrBefore: Date): boolean {
+    return Boolean(
+      user && !user.emailVerifiedAt && !user.emailVerificationLegacyAt && new Date(user.createdAt).getTime() <= createdAtOrBefore.getTime()
+    );
+  }
+
+  async listUnverifiedRegistrations(createdAtOrBefore: Date): Promise<Array<{ id: string; email: string }>> {
+    return [...getMemoryStore().users.values()]
+      .filter((u) => this.isDeletableUnverified(u, createdAtOrBefore))
+      .map((u) => ({ id: u.id, email: u.email }));
+  }
+
+  async deleteUnverifiedUser(userId: string, createdAtOrBefore: Date): Promise<boolean> {
+    if (!this.isDeletableUnverified(getMemoryStore().users.get(userId), createdAtOrBefore)) return false;
+    await this.deleteUser(userId);
+    return true;
+  }
+
   private deleteSessionsFor(userId: string): void {
     const store = getMemoryStore();
     for (const [token, session] of store.sessions) {
