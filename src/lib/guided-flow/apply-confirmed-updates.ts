@@ -3,7 +3,7 @@ import { defaultAmanahData } from "@/lib/domain/defaults";
 import { getNestedValue } from "@/lib/domain/validation";
 import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, DIRECTIVE_LOCATION_PATH, DOCTOR_CONTACTS_APPEND_PATH, isAllowedFieldPath } from "./config";
 import { upsertDocument } from "@/lib/vorsorge/documents";
-import { directiveDocument, medicalStructured } from "@/lib/vorsorge/medical-wishes";
+import { directiveDocument, directiveStatus, hasDirectiveFor, medicalStructured, withDirectiveAnswer } from "@/lib/vorsorge/medical-wishes";
 import { isSecretLike } from "@/lib/validation/secret-like";
 import { hasSicher } from "@/lib/validation/secret-guard";
 import { digitalEntryFromHint } from "@/lib/vorsorge/digital-legacy";
@@ -41,8 +41,11 @@ function setNestedValue(obj: AmanahOrdnerData, path: string, value: unknown): Am
   throw new Error(`Unsupported path: ${path}`);
 }
 
-/** An answer that says there is no Patientenverfügung is not a place. */
-const NO_DIRECTIVE = /^(nein|keine?|habe keine|hab keine|gibt es nicht|nicht vorhanden|noch nicht)\b/i;
+/**
+ * An answer that says there is no Patientenverfügung, or that the place is unknown, is not a place.
+ * Fable K-N2: a negation anywhere in the answer counts ("ich habe keine", "weiß nicht").
+ */
+const NO_DIRECTIVE = /(^|[^\p{L}])(nein|kein(e|en|er)?|nicht|nichts|unbekannt|keine ahnung|k\. ?a\.)(?=$|[^\p{L}])/iu;
 
 export function applyConfirmedUpdates(
   data: AmanahOrdnerData,
@@ -131,6 +134,17 @@ export function applyConfirmedUpdates(
       if (!wishes.doctorContacts.some((r) => (ref.id ? r.id === ref.id : !r.id && r.name.toLowerCase() === name.toLowerCase()))) {
         result = { ...result, medicalWishes: { ...result.medicalWishes, wishes: { ...wishes, doctorContacts: [...wishes.doctorContacts, ref] } } };
       }
+      applied.push(update.fieldPath);
+      continue;
+    }
+
+    if (update.fieldPath === "emergencyCard.hasPatientenverfuegung" && typeof update.value === "boolean") {
+      // Fable K-M3: card and document list are written together, so they never contradict each other.
+      if (directiveStatus(result) !== "" && !options?.overwrite && hasDirectiveFor(directiveStatus(result), null) !== update.value && directiveStatus(result) !== "pruefen") {
+        rejected.push(`${update.fieldPath} (Konflikt — bestehender Wert bleibt)`);
+        continue;
+      }
+      result = { ...result, ...withDirectiveAnswer(result, update.value) };
       applied.push(update.fieldPath);
       continue;
     }

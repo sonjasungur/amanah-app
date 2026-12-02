@@ -16,6 +16,14 @@ import {
   MEDICAL_HELP_KEYS,
   MEDICAL_WISHES_NOTE,
   VENTILATION_LABELS,
+  WISH_SUFFIX,
+  MEDICAL_PACKAGE_NOTE,
+  ORGAN_DONATION_NOTE,
+  RESUSCITATION_LABELS,
+  NUTRITION_LABELS,
+  PAIN_SEDATION_LABELS,
+  END_OF_LIFE_RELIGIOUS_LABELS,
+  RESUSCITATION_LEGEND,
   directiveRows,
   hasReligiousMedicalWishes,
   hasTreatmentWishes,
@@ -90,7 +98,7 @@ describe("Altdaten: verlustfreie Übernahme", () => {
     expect(legacyMedicalEntries(once.medicalWishes).map((e) => e.key)).toEqual(["whoSpeaksToDoctors", "documentLocation"]);
   });
 
-  it("normalisation drops unknown values and keeps only one of two contradicting choices", () => {
+  it("normalisation drops unknown values (also options withdrawn after K-M2)", () => {
     const w = normalizeMedicalStructured({
       ventilation: "always",
       resuscitation: "no",
@@ -101,8 +109,8 @@ describe("Altdaten: verlustfreie Übernahme", () => {
     })!;
     expect(w.ventilation).toBe("");
     expect(w.resuscitation).toBe("no");
-    expect(w.painAndSedation).toEqual(["strong_relief", "accept_shortening"]);
-    expect(w.endOfLifeReligious).toEqual(["qibla", "muslim_relatives_only"]);
+    expect(w.painAndSedation).toEqual(["strong_relief"]);
+    expect(w.endOfLifeReligious).toEqual(["qibla", "all_relatives_welcome"]);
     expect(w.doctorContacts).toEqual([{ id: "p1", name: "Amina" }]);
     expect("extra" in w).toBe(false);
     // "unsure" stands alone.
@@ -137,9 +145,9 @@ describe("Ausgaben", () => {
 
   it("rows: choices first, own words, old texts as 'früher eingetragen'; the old place never as the place of the Patientenverfügung", () => {
     const rows = Object.fromEntries(medicalWishesRows(structuredFolder()).filter(([, v]) => v !== null));
-    expect(rows["Künstliche Beatmung"]).toBe(VENTILATION_LABELS.bridge_only);
+    expect(rows[`Künstliche Beatmung ${WISH_SUFFIX}`]).toBe(VENTILATION_LABELS.bridge_only);
     expect(rows["Religiöse Begleitung"]).toContain("Talqīn");
-    expect(rows["Weitere Wünsche zur Behandlung"]).toBe("Keine Geräte, wenn es aussichtslos ist");
+    expect(rows[`Weitere Wünsche zur Behandlung ${WISH_SUFFIX}`]).toBe("Keine Geräte, wenn es aussichtslos ist");
     expect(rows["Vertrauensperson für Gespräche mit Ärzten (keine Vollmacht)"]).toBe("Amina, Dr. Kaya");
     expect(rows["Wer darf mit Ärzten sprechen? (früher eingetragen)"]).toBe("Meine Schwester Amina");
     expect(rows["Ort von Dokumenten (früher eingetragen)"]).toBe("Ordner zu Hause, Regal");
@@ -170,12 +178,14 @@ describe("Ausgaben", () => {
     expect(text).toContain("Onkel Karim");
     const pkg = buildPackage(d, new Set(["gesundheit", "vollmacht"]), new Set(["gesundheit"]));
     const health = Object.fromEntries(pkg.notfall.find((s) => s.id === "gesundheit")!.rows.map((r) => [r.label, r.value]));
-    expect(health["Künstliche Beatmung"]).toBe(VENTILATION_LABELS.bridge_only);
+    expect(health[`Künstliche Beatmung ${WISH_SUFFIX}`]).toBe(VENTILATION_LABELS.bridge_only);
+    expect(health["Hinweis"]).toBe(MEDICAL_PACKAGE_NOTE);
     expect(health["Imam / Seelsorge"]).toBe("Imam Yusuf, Mevlana Moschee");
     const vollmacht = Object.fromEntries(pkg.notfall.find((s) => s.id === "vollmacht")!.rows.map((r) => [r.label, r.value]));
-    expect(vollmacht["Wo liegt die Patientenverfügung"]).toBe("Vorhanden, Hausarztpraxis");
+    expect(vollmacht["Wo liegt die Patientenverfügung"]).toBe("Hausarztpraxis");
+    expect(vollmacht["Patientenverfügung"]).toBe("Vorhanden");
     const readable = buildReadableEmergencySections(d).flatMap((s) => s.items);
-    expect(readable.find((i) => i.label === "Schmerzbehandlung und Sedierung")?.value).toContain("starken Mitteln");
+    expect(readable.find((i) => i.label === `Schmerzbehandlung und Sedierung ${WISH_SUFFIX}`)?.value).toContain("starken Mitteln");
   });
 
   it("secrets in the new and old free texts are withheld in every output and refused by the server", () => {
@@ -320,16 +330,16 @@ describe("Seite Krankheit: Bedienung", () => {
       fireEvent.click(screen.getByTestId("medical-ventilation-bridge_only"));
     });
     act(() => {
-      fireEvent.click(screen.getByTestId("medical-pain-accept_shortening"));
+      fireEvent.click(screen.getByTestId("medical-pain-strong_relief"));
     });
     act(() => {
-      fireEvent.click(screen.getByTestId("medical-pain-no_shortening"));
+      fireEvent.click(screen.getByTestId("medical-pain-talk_side_effects"));
     });
     act(() => {
       fireEvent.click(screen.getByTestId("medical-doctor-contacts-member-p1"));
     });
     const w = medicalStructured(useAmanahStore.getState().medicalWishes);
-    expect(w).toMatchObject({ ventilation: "bridge_only", painAndSedation: ["no_shortening"], doctorContacts: [{ id: "p1", name: "Amina" }] });
+    expect(w).toMatchObject({ ventilation: "bridge_only", painAndSedation: ["strong_relief", "talk_side_effects"], doctorContacts: [{ id: "p1", name: "Amina" }] });
     expect(useAmanahStore.getState().medicalWishes.whoSpeaksToDoctors).toBe("Meine Schwester Amina");
     expect(screen.getByTestId("medical-legacy-whoSpeaksToDoctors").textContent).toContain("Meine Schwester Amina");
 
@@ -366,5 +376,78 @@ describe("Seite Krankheit: Bedienung", () => {
     });
     expect(useAmanahStore.getState().barzakhPlan.firstChecks).toEqual(["debts_amanah"]);
     expect(screen.getByTestId("barzakh-cultural-legacy").textContent).toContain("Kein 40. Tag");
+  });
+});
+
+describe("Nachprüfung Fable Abschnitt 7 (K-M1 bis K-N7)", () => {
+  it("K-M1: resuscitation and nutrition name the situation; every treatment line says 'Wunsch, keine Patientenverfügung'; organ donation has its fixed sentence", () => {
+    expect(RESUSCITATION_LEGEND).toContain("In welcher Lage");
+    expect(RESUSCITATION_LABELS.no).toContain("wenn Ärzte keine Aussicht auf Besserung mehr sehen");
+    expect(NUTRITION_LABELS.no_with_care).toContain("wenn Ärzte keine Aussicht auf Besserung mehr sehen");
+    const d = fresh();
+    d.medicalWishes.wishes = { ...medicalStructured(d.medicalWishes), resuscitation: "no", artificialNutrition: "no_with_care", organDonation: "no" };
+    const rows = medicalWishesRows(d).filter(([, v]) => v !== null);
+    expect(rows.find(([l]) => l.startsWith("Wiederbelebung"))).toEqual([`Wiederbelebung bei Herz-Kreislauf-Stillstand ${WISH_SUFFIX}`, RESUSCITATION_LABELS.no]);
+    expect(rows.find(([l]) => l.startsWith("Künstliche Ernährung"))![0]).toContain(WISH_SUFFIX);
+    expect(rows.find(([l]) => l.startsWith("Organspende"))![0]).toContain("keine Erklärung zur Organspende");
+    const part1 = buildPackage(d, new Set(["gesundheit"]), new Set(["gesundheit"])).notfall[0].rows;
+    expect(part1.find((r) => r.label.startsWith("Wiederbelebung"))!.label).toContain(WISH_SUFFIX);
+    expect(part1.find((r) => r.label === "Hinweis")!.value).toBe(MEDICAL_PACKAGE_NOTE);
+    expect(ORGAN_DONATION_NOTE).toBe("Das ist keine Erklärung zur Organspende.");
+  });
+
+  it("K-M2: no option presumes a shortened life, names Yā-Sīn or limits the room to Muslim relatives", () => {
+    const all = [...Object.values(PAIN_SEDATION_LABELS), ...Object.values(END_OF_LIFE_RELIGIOUS_LABELS)].join(" | ");
+    for (const banned of ["Lebensverkürzung", "Yā-Sīn", "nur muslimische Angehörige"]) expect(all).not.toContain(banned);
+  });
+
+  it("K-M3: card 'Nein' and document 'vorhanden' never print two answers; the assistant writes both places", () => {
+    const d = fresh();
+    d.documents = [{ id: "d1", type: "patientenverfuegung", title: "Patientenverfügung", status: "vorhanden", location: "Schrank" }];
+    d.emergencyCard.hasPatientenverfuegung = false;
+    const items = buildReadableEmergencySections(d).flatMap((s) => s.items).filter((i) => i.label.startsWith("Patientenverfügung"));
+    expect(items).toEqual([{ label: "Patientenverfügung", value: "Vorhanden" }]);
+    const pkg = buildPackage(d, new Set(["vollmacht"]), new Set()).notfall[0].rows.filter((r) => r.label.startsWith("Patientenverfügung"));
+    expect(pkg).toEqual([{ label: "Patientenverfügung", value: "Vorhanden" }]);
+
+    const r = applyConfirmedUpdates(fresh(), [{ fieldPath: "emergencyCard.hasPatientenverfuegung", label: "", value: false, confidence: "high", moduleId: "krankheit" }]);
+    expect(r.data.emergencyCard.hasPatientenverfuegung).toBe(false);
+    expect(r.data.documents.find((x) => x.type === "patientenverfuegung")?.status).toBe("fehlt");
+    // Entered in the document list only: the assistant does not ask again.
+    const e = fresh();
+    e.documents = [{ id: "d1", type: "patientenverfuegung", title: "Patientenverfügung", status: "pruefen", location: "" }];
+    expect(isQuestionAnswered(e, getQuestionById("gf-patientenverfuegung")!)).toBe(true);
+  });
+
+  it("K-N5: 'in Arbeit' counts as a status in the overview", async () => {
+    const { getCriticalMissing } = await import("@/lib/domain/validation");
+    const e = fresh();
+    expect(getCriticalMissing(e)).toContain("Patientenverfügung-Status");
+    e.documents = [{ id: "d1", type: "patientenverfuegung", title: "Patientenverfügung", status: "pruefen", location: "" }];
+    expect(getCriticalMissing(e)).not.toContain("Patientenverfügung-Status");
+  });
+
+  it("K-N2: a negation anywhere in the answer is no place", () => {
+    for (const value of ["ich habe keine", "weiß nicht", "Habe noch nichts"]) {
+      const r = applyConfirmedUpdates(fresh(), [{ fieldPath: DIRECTIVE_LOCATION_PATH, label: "", value, confidence: "high", moduleId: "krankheit" }]);
+      expect(r.applied, value).toEqual([]);
+      expect(r.data.emergencyCard.hasPatientenverfuegung, value).toBeNull();
+    }
+  });
+
+  it("K-N3 / K-M3: the page points out the old place with a one-click takeover; the emergency card shows the status read only", async () => {
+    const { useAmanahStore, I18nProvider } = await loadUi(normalizeData(legacyFolder()));
+    const { default: Page } = await import("@/app/dashboard/krankheit/page");
+    const { unmount } = render(<Page />);
+    expect(screen.getByTestId("directive-old-place-hint").textContent).toContain("Ordner zu Hause, Regal");
+    act(() => {
+      fireEvent.click(screen.getByTestId("directive-old-place-hint-take"));
+    });
+    expect(useAmanahStore.getState().documents.find((x) => x.type === "patientenverfuegung")?.location).toBe("Ordner zu Hause, Regal");
+    expect(screen.queryByTestId("directive-old-place-hint")).toBeNull();
+    unmount();
+    const { default: Card } = await import("@/app/dashboard/notfallkarte/page");
+    render(<I18nProvider><Card /></I18nProvider>);
+    expect(screen.getByTestId("directive-status-reference").textContent).toContain("Ja, unterschrieben");
   });
 });

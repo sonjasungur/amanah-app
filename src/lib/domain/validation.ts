@@ -2,7 +2,7 @@ import { moduleConfigs } from "@/lib/modules/config";
 import type { AmanahOrdnerData, InheritanceProfile, ModuleId } from "./types";
 import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
 import { burialDecision } from "@/lib/vorsorge/burial-decision";
-import { hasTreatmentWishes, hasReligiousMedicalWishes } from "@/lib/vorsorge/medical-wishes";
+import { directiveStatus, hasTreatmentWishes, hasReligiousMedicalWishes } from "@/lib/vorsorge/medical-wishes";
 
 /**
  * Fields whose state is computed from the new structure and the old answers together (Fable M4),
@@ -118,7 +118,8 @@ export function getCriticalMissing(data: AmanahOrdnerData): string[] {
   const missing: string[] = [];
 
   if (!data.emergencyCard.emergencyContact1.name) missing.push(CRITICAL_LABELS["emergencyCard.emergencyContact1.name"]);
-  if (data.emergencyCard.hasPatientenverfuegung === null) missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
+  // Fable K-N5 / K-M3: the status comes from the document list (also "in Arbeit"), else from the card.
+  if (directiveStatus(data) === "") missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
   if (data.emergencyCard.hasVorsorgevollmacht === null) missing.push(CRITICAL_LABELS["emergencyCard.hasVorsorgevollmacht"]);
   if (!data.janazahWishes.preferredFuneralDirector) missing.push(CRITICAL_LABELS["janazahWishes.preferredFuneralDirector"]);
   if (data.debtsAmanah.length === 0) missing.push(CRITICAL_LABELS.debtsAmanah);

@@ -73,9 +73,8 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     {
       title: "Dokumente & medizinische Hinweise",
       items: [
-        // Fable 8-M2: the place of the Patientenverfügung only from the document list.
+        // Fable 8-M2 / K-M3: status and place of the Patientenverfügung from one source (document list, else the card).
         ...directiveRows(data).map(([label, value]) => ({ label, value: str(value) })),
-        { label: "Patientenverfügung vorhanden", value: str(ec.hasPatientenverfuegung) },
         { label: "Vorsorgevollmacht vorhanden", value: str(ec.hasVorsorgevollmacht) },
         { label: "Allergien", value: str(ec.allergies) },
         // AP22 EA-08: wishes (keine Patientenverfügung), structured first, old texts as "früher eingetragen".

@@ -18,7 +18,7 @@ import type {
   ResuscitationChoice,
   VentilationChoice,
 } from "@/lib/domain/types";
-import { DOCUMENT_STATUS_LABELS } from "@/lib/vorsorge/documents";
+import { DOCUMENT_STATUS_LABELS, upsertDocument } from "@/lib/vorsorge/documents";
 import { describeAreaChoice, holderName, powerOfAttorneyWishes } from "@/lib/vorsorge/power-of-attorney";
 import { applyExclusive, normalizePersonRefs, personRefNames } from "@/lib/vorsorge/person-refs";
 
@@ -40,6 +40,13 @@ export const NOT_A_DIRECTIVE = "Das ist keine Patientenverfügung.";
 export const MEDICAL_WISHES_NOTE =
   "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Damit ein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung; sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.";
 export const DOCTOR_CONTACT_NOTE = "Diese Angabe ist keine Vollmacht und keine Entbindung von der Schweigepflicht.";
+/** Fable K-M1: printed next to every treatment wish, above all in part 1 of the emergency package. */
+export const WISH_SUFFIX = "(Wunsch, keine Patientenverfügung)";
+export const MEDICAL_PACKAGE_NOTE = "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.";
+export const ORGAN_DONATION_NOTE = "Das ist keine Erklärung zur Organspende.";
+/** Fable K-M1: the situation belongs to the question and to the printed line. */
+export const RESUSCITATION_LEGEND = "Wiederbelebung bei Herz-Kreislauf-Stillstand: In welcher Lage wünschst du sie?";
+export const NUTRITION_LEGEND = "Künstliche Ernährung und Flüssigkeit (Sonde, PEG, Infusion), wenn Ärzte keine Aussicht auf Besserung mehr sehen";
 export const DIGNITY_NOTE = "Im Notfall kann das nicht immer erfüllt werden.";
 export const OPTIONS_UNREVIEWED = "Die Auswahl ist noch nicht fachlich geprüft.";
 
@@ -62,15 +69,15 @@ export const VENTILATION_LABELS: Record<VentilationChoice, string> = {
 export const NUTRITION_LABELS: Record<NutritionChoice, string> = {
   yes: "Ja, wenn sie mein Leben verlängern kann.",
   relief_only: "Nur zur Linderung von Beschwerden.",
-  no_with_care: "Nein, aber Mundpflege und Hilfe beim Essen und Trinken.",
+  no_with_care: "Nein, wenn Ärzte keine Aussicht auf Besserung mehr sehen; aber Mundpflege und Hilfe beim Essen und Trinken.",
   talk: "Ich bin unsicher / möchte das besprechen.",
   no_answer: "Keine Angabe",
 };
 
 export const RESUSCITATION_LABELS: Record<ResuscitationChoice, string> = {
-  yes: "Ja, Wiederbelebung versuchen.",
-  unexpected_only: "Ja bei unerwarteten Ereignissen (z. B. bei einer Operation), nicht im Endstadium einer Krankheit.",
-  no: "Nein.",
+  yes: "Ja, Wiederbelebung soll in jeder Lage versucht werden.",
+  unexpected_only: "Ja bei unerwarteten Ereignissen (z. B. bei einer Operation), nicht wenn Ärzte keine Aussicht auf Besserung mehr sehen.",
+  no: "Keine Wiederbelebung, wenn Ärzte keine Aussicht auf Besserung mehr sehen.",
   talk: "Ich bin unsicher / möchte das besprechen.",
   no_answer: "Keine Angabe",
 };
@@ -80,8 +87,8 @@ export const PAIN_SEDATION_LABELS: Record<PainSedationChoice, string> = {
   stay_awake: "Möglichst ohne Bewusstseinsdämpfung, damit ich beten kann",
   sedation_if_needed: "Wenn nichts anderes hilft, auch Sedierung",
   time_before_sedation: "Vor einer Sedierung Zeit für Šahāda und Abschied",
-  accept_shortening: "Eine mögliche ungewollte Lebensverkürzung nehme ich in Kauf",
-  no_shortening: "Eine mögliche ungewollte Lebensverkürzung nehme ich nicht in Kauf",
+  // Fable K-M2: no option that presumes a medical fact; side effects are a question for the doctors.
+  talk_side_effects: "Über mögliche Nebenwirkungen starker Mittel möchte ich vorher mit Ärzten sprechen",
   talk: "Ich bin unsicher / möchte das besprechen",
 };
 
@@ -109,10 +116,9 @@ export const PLACE_OF_DEATH_LABELS: Record<PlaceOfDeathChoice, string> = {
 export const END_OF_LIFE_RELIGIOUS_LABELS: Record<EndOfLifeReligiousChoice, string> = {
   talqin: "Šahāda leise vorsprechen (Talqīn)",
   qibla: "Ausrichtung zur Qibla, wenn möglich",
-  recitation: "Qurʾān-Rezitation (z. B. Yā-Sīn)",
+  recitation: "Qurʾān-Rezitation",
   call_imam: "Imam oder Seelsorgerin rufen",
   prayer_support: "Gebet so lange wie möglich ermöglichen (Hilfe bei Waschung oder Tayammum, Gebetsrichtung)",
-  muslim_relatives_only: "In den letzten Minuten nur muslimische Angehörige im Raum",
   all_relatives_welcome: "Alle Angehörigen sind willkommen",
   halal_food: "Halal-Ernährung, solange ich esse",
 };
@@ -172,21 +178,6 @@ const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typ
 const pick = <T extends string>(v: unknown, allowed: readonly T[]): T | "" => (allowed.includes(v as T) ? (v as T) : "");
 const pickMany = <T extends string>(v: unknown, allowed: readonly T[]): T[] => (Array.isArray(v) ? allowed.filter((a) => v.includes(a)) : []);
 
-/** Pairs that contradict each other: the later choice replaces the earlier one. */
-export const PAIN_EXCLUSIVE_PAIRS: readonly [PainSedationChoice, PainSedationChoice][] = [["accept_shortening", "no_shortening"]];
-export const RELIGIOUS_EXCLUSIVE_PAIRS: readonly [EndOfLifeReligiousChoice, EndOfLifeReligiousChoice][] = [["muslim_relatives_only", "all_relatives_welcome"]];
-
-/** Keeps the last chosen of two contradicting options (for imports: the first in the list wins). */
-export function resolvePairs<T extends string>(values: T[], pairs: readonly [T, T][], added?: T): T[] {
-  let result = [...values];
-  for (const [a, b] of pairs) {
-    if (!result.includes(a) || !result.includes(b)) continue;
-    const drop = added === a ? b : added === b ? a : result.indexOf(a) < result.indexOf(b) ? b : a;
-    result = result.filter((v) => v !== drop);
-  }
-  return result;
-}
-
 export function emptyMedicalStructured(): MedicalWishesStructured {
   return {
     version: 1,
@@ -216,11 +207,11 @@ export function normalizeMedicalStructured(raw: unknown): MedicalWishesStructure
     ventilation: pick(raw.ventilation, keys(VENTILATION_LABELS)),
     artificialNutrition: pick(raw.artificialNutrition, keys(NUTRITION_LABELS)),
     resuscitation: pick(raw.resuscitation, keys(RESUSCITATION_LABELS)),
-    painAndSedation: resolvePairs(pain, PAIN_EXCLUSIVE_PAIRS),
+    painAndSedation: pain,
     organDonation: pick(raw.organDonation, keys(ORGAN_DONATION_LABELS)),
     organDonationPriority: pick(raw.organDonationPriority, keys(ORGAN_PRIORITY_LABELS)),
     placeOfDeath: pick(raw.placeOfDeath, keys(PLACE_OF_DEATH_LABELS)),
-    endOfLifeReligious: resolvePairs(pickMany(raw.endOfLifeReligious, keys(END_OF_LIFE_RELIGIOUS_LABELS)), RELIGIOUS_EXCLUSIVE_PAIRS),
+    endOfLifeReligious: pickMany(raw.endOfLifeReligious, keys(END_OF_LIFE_RELIGIOUS_LABELS)),
     chaplaincy: pick(raw.chaplaincy, keys(CHAPLAINCY_LABELS)),
     careGender: pick(raw.careGender, keys(CARE_GENDER_LABELS)),
     dignity: pickMany(raw.dignity, keys(DIGNITY_LABELS)),
@@ -288,6 +279,23 @@ export function hasDirectiveFor(status: DocumentStatus | "", current: boolean | 
   return status === "" ? null : current;
 }
 
+/**
+ * Fable K-M3: the yes/no of the emergency card follows the document list. Used wherever the card answer
+ * is written (assistant), so both places never contradict each other. "pruefen" keeps a given answer.
+ */
+export function withDirectiveAnswer(data: Pick<AmanahOrdnerData, "documents" | "emergencyCard">, has: boolean | null): Pick<AmanahOrdnerData, "documents" | "emergencyCard"> {
+  const current = directiveStatus(data);
+  const status: DocumentStatus | "" = has === null ? "" : has ? (current === "pruefen" ? "pruefen" : "vorhanden") : "fehlt";
+  const documents = has === null ? (data.documents ?? []) : upsertDocument(data.documents ?? [], "patientenverfuegung", { status: status || undefined });
+  return { documents, emergencyCard: { ...data.emergencyCard, hasPatientenverfuegung: has } };
+}
+
+/** Status as text for every output, from the one source (document list, else the card). */
+export function directiveStatusText(data: Pick<AmanahOrdnerData, "documents" | "emergencyCard">): string | null {
+  const status = directiveStatus(data);
+  return status ? DOCUMENT_STATUS_LABELS[status] : null;
+}
+
 /** Who acts in health matters according to the power-of-attorney wishes (read only here, D-09). */
 export function healthRepresentative(data: Pick<AmanahOrdnerData, "powerOfAttorney" | "familyMembers">): string | null {
   const poa = data.powerOfAttorney;
@@ -329,15 +337,15 @@ export function medicalWishesRows(data: MedicalRowSource): [string, string | nul
   const w = medicalStructured(m);
   const doctors = doctorContactNames(w.doctorContacts, data);
   const rows: [string, string | null][] = [
-    ["Grundhaltung zu lebenserhaltenden Maßnahmen", label(LIFE_SUSTAINING_LABELS, w.lifeSustainingGeneral)],
-    ["Künstliche Beatmung", label(VENTILATION_LABELS, w.ventilation)],
-    ["Künstliche Ernährung und Flüssigkeit", label(NUTRITION_LABELS, w.artificialNutrition)],
-    ["Wiederbelebung", label(RESUSCITATION_LABELS, w.resuscitation)],
-    ["Schmerzbehandlung und Sedierung", list(PAIN_SEDATION_LABELS, w.painAndSedation)],
-    ["Organspende", label(ORGAN_DONATION_LABELS, w.organDonation)],
+    [`Grundhaltung zu lebenserhaltenden Maßnahmen ${WISH_SUFFIX}`, label(LIFE_SUSTAINING_LABELS, w.lifeSustainingGeneral)],
+    [`Künstliche Beatmung ${WISH_SUFFIX}`, label(VENTILATION_LABELS, w.ventilation)],
+    [`Künstliche Ernährung und Flüssigkeit ${WISH_SUFFIX}`, label(NUTRITION_LABELS, w.artificialNutrition)],
+    [`Wiederbelebung bei Herz-Kreislauf-Stillstand ${WISH_SUFFIX}`, label(RESUSCITATION_LABELS, w.resuscitation)],
+    [`Schmerzbehandlung und Sedierung ${WISH_SUFFIX}`, list(PAIN_SEDATION_LABELS, w.painAndSedation)],
+    ["Organspende (Wunsch, keine Erklärung zur Organspende)", label(ORGAN_DONATION_LABELS, w.organDonation)],
     ["Vorrang, wenn Organspende und Behandlungswünsche kollidieren", label(ORGAN_PRIORITY_LABELS, w.organDonationPriority)],
     ["Wo ich am liebsten sterben möchte", label(PLACE_OF_DEATH_LABELS, w.placeOfDeath)],
-    ["Weitere Wünsche zur Behandlung", safe(m.medicalWishes)],
+    [`Weitere Wünsche zur Behandlung ${WISH_SUFFIX}`, safe(m.medicalWishes)],
     ["Religiöse Begleitung", list(END_OF_LIFE_RELIGIOUS_LABELS, w.endOfLifeReligious)],
     ["Weitere religiöse Wünsche", safe(m.religiousWishes)],
     ["Imam / Seelsorge", imamName(data)],

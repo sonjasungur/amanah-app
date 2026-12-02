@@ -20,13 +20,14 @@ import {
   MEDICAL_WISHES_NOTE,
   NOT_A_DIRECTIVE,
   NUTRITION_LABELS,
+  NUTRITION_LEGEND,
+  ORGAN_DONATION_NOTE,
+  RESUSCITATION_LEGEND,
   OPTIONS_UNREVIEWED,
   ORGAN_DONATION_LABELS,
   ORGAN_PRIORITY_LABELS,
-  PAIN_EXCLUSIVE_PAIRS,
   PAIN_SEDATION_LABELS,
   PLACE_OF_DEATH_LABELS,
-  RELIGIOUS_EXCLUSIVE_PAIRS,
   RESUSCITATION_LABELS,
   VENTILATION_LABELS,
   directiveDocument,
@@ -35,7 +36,6 @@ import {
   healthRepresentative,
   legacyMedicalEntries,
   medicalStructured,
-  resolvePairs,
 } from "@/lib/vorsorge/medical-wishes";
 import { ResearchHelp } from "@/components/vorsorge/research-help";
 import { CheckboxChoice, RadioChoice } from "@/components/vorsorge/choice-group";
@@ -77,6 +77,55 @@ function TextField({ id, label, help, hint, value, onSave, testId, input = false
   );
 }
 
+/** Fable K-M3: the emergency card shows the status from the one place where it is entered. */
+export function DirectiveStatusReference() {
+  const store = useAmanahStore();
+  const data = pickDataFields(store);
+  const status = directiveStatus(data);
+  const location = directiveDocument(data)?.location?.trim();
+  return (
+    <p className="text-sm" data-testid="directive-status-reference">
+      Patientenverfügung: <strong>{status ? DIRECTIVE_STATUS_LABELS[status] : "noch nicht angegeben"}</strong>
+      {location ? ` (${location})` : ""}. Eingetragen wird an einem Ort:{" "}
+      <Link href="/dashboard/krankheit" className="underline text-primary">
+        Wünsche bei Krankheit
+      </Link>
+      .
+    </p>
+  );
+}
+
+/** Takes the old place over as the place of the Patientenverfügung (one click) and clears the old field. */
+function takeOldPlace() {
+  const s = useAmanahStore.getState();
+  const oldPlace = (s.medicalWishes?.documentLocation ?? "").trim();
+  if (!oldPlace) return;
+  const doc = directiveDocument(s);
+  s.updateSections({
+    documents: upsertDocument(s.documents ?? [], "patientenverfuegung", { location: oldPlace, ...(doc?.status ? {} : { status: "vorhanden" as const }) }),
+    emergencyCard: { ...s.emergencyCard, hasPatientenverfuegung: doc?.status === "fehlt" ? false : doc?.status === "pruefen" ? s.emergencyCard.hasPatientenverfuegung : true },
+    medicalWishes: { ...s.medicalWishes, documentLocation: "" },
+  });
+}
+
+/** Fable K-N3: when the page is opened, an old place that is not yet taken over is pointed out at the top. */
+function OldPlaceHint() {
+  const store = useAmanahStore();
+  const oldPlace = (store.medicalWishes?.documentLocation ?? "").trim();
+  const location = directiveDocument(pickDataFields(store))?.location?.trim() ?? "";
+  if (!oldPlace || location) return null;
+  return (
+    <div className="rounded-xl border border-warning/40 bg-sand/60 p-3 text-sm" data-testid="directive-old-place-hint" role="status">
+      <p>
+        Du hattest früher einen Ort eingetragen: „{oldPlace}“. Er wird im Ausdruck als „Ort von Dokumenten“ gedruckt, nicht als Ort deiner Patientenverfügung. Liegt dort deine Patientenverfügung?
+      </p>
+      <Button size="sm" className="mt-2" onClick={takeOldPlace} data-testid="directive-old-place-hint-take">
+        Ja, als Ort der Patientenverfügung übernehmen
+      </Button>
+    </div>
+  );
+}
+
 /** Status and place of the Patientenverfügung, kept in the document list (D-24), shared with "Wichtige Dokumente". */
 export function DirectiveDocumentFields({ withStatus = true }: { withStatus?: boolean }) {
   const uid = useId();
@@ -86,13 +135,12 @@ export function DirectiveDocumentFields({ withStatus = true }: { withStatus?: bo
   const location = directiveDocument(data)?.location ?? "";
   const oldPlace = (store.medicalWishes?.documentLocation ?? "").trim();
 
-  const saveDoc = (patch: { status?: DocumentStatus | ""; location?: string }, clearOld = false) => {
+  const saveDoc = (patch: { status?: DocumentStatus | ""; location?: string }) => {
     const s = useAmanahStore.getState();
     const { status: nextStatus, ...rest } = patch;
     const docPatch = { ...rest, ...(nextStatus !== undefined ? { status: nextStatus || undefined } : {}) };
     const update: Parameters<typeof store.updateSections>[0] = { documents: upsertDocument(s.documents ?? [], "patientenverfuegung", docPatch) };
     if (nextStatus !== undefined) update.emergencyCard = { ...s.emergencyCard, hasPatientenverfuegung: hasDirectiveFor(nextStatus, s.emergencyCard.hasPatientenverfuegung) };
-    if (clearOld) update.medicalWishes = { ...s.medicalWishes, documentLocation: "" };
     store.updateSections(update);
   };
 
@@ -126,7 +174,7 @@ export function DirectiveDocumentFields({ withStatus = true }: { withStatus?: bo
           <p className="whitespace-pre-line mt-1 break-words">{oldPlace}</p>
           <p className="text-xs text-muted mt-1">Diese Angabe kann aus dem Ausfüll-Assistenten stammen und allgemein „wichtige Dokumente“ meinen. Sie wird deshalb nicht als Ort der Patientenverfügung gedruckt.</p>
           {!location.trim() && (
-            <Button size="sm" variant="ghost" className="mt-1" onClick={() => saveDoc({ location: oldPlace, ...(status ? {} : { status: "vorhanden" as const }) }, true)} data-testid="directive-old-place-take">
+            <Button size="sm" variant="ghost" className="mt-1" onClick={takeOldPlace} data-testid="directive-old-place-take">
               Als Ort der Patientenverfügung übernehmen
             </Button>
           )}
@@ -172,6 +220,8 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
         {MEDICAL_WISHES_NOTE} <span className="text-muted">{OPTIONS_UNREVIEWED}</span>
       </Note>
 
+      {parts === "all" && <OldPlaceHint />}
+
       {parts === "all" && (
         <section className="space-y-4" aria-labelledby={`${uid}-directive`}>
           <h3 id={`${uid}-directive`} className="font-semibold text-base">Patientenverfügung</h3>
@@ -184,18 +234,15 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
         <p className="text-sm text-muted">{NOT_A_DIRECTIVE} Wähle nur, was du schon weißt. „Ich bin unsicher“ ist eine gute Antwort für ein späteres Gespräch.</p>
         <RadioChoice legend="Wenn Ärzte keine Aussicht auf Besserung mehr sehen: Was ist deine Grundhaltung?" help={<ResearchHelp helpKey={H.lifeSustainingGeneral} label="Grundhaltung" />} options={LIFE_SUSTAINING_LABELS} value={w.lifeSustainingGeneral} onChange={(lifeSustainingGeneral) => save({ lifeSustainingGeneral })} testId="medical-life-sustaining" />
         <RadioChoice legend="Künstliche Beatmung" help={<ResearchHelp helpKey={H.ventilation} label="Künstliche Beatmung" />} options={VENTILATION_LABELS} value={w.ventilation} onChange={(ventilation) => save({ ventilation })} testId="medical-ventilation" />
-        <RadioChoice legend="Künstliche Ernährung und Flüssigkeit (Sonde, PEG, Infusion)" help={<ResearchHelp helpKey={H.artificialNutrition} label="Künstliche Ernährung und Flüssigkeit" />} options={NUTRITION_LABELS} value={w.artificialNutrition} onChange={(artificialNutrition) => save({ artificialNutrition })} testId="medical-nutrition" />
-        <RadioChoice legend="Wiederbelebung bei Herz-Kreislauf-Stillstand" help={<ResearchHelp helpKey={H.resuscitation} label="Wiederbelebung" />} options={RESUSCITATION_LABELS} value={w.resuscitation} onChange={(resuscitation) => save({ resuscitation })} testId="medical-resuscitation" />
+        <RadioChoice legend={NUTRITION_LEGEND} help={<ResearchHelp helpKey={H.artificialNutrition} label="Künstliche Ernährung und Flüssigkeit" />} options={NUTRITION_LABELS} value={w.artificialNutrition} onChange={(artificialNutrition) => save({ artificialNutrition })} testId="medical-nutrition" />
+        <RadioChoice legend={RESUSCITATION_LEGEND} help={<ResearchHelp helpKey={H.resuscitation} label="Wiederbelebung" />} options={RESUSCITATION_LABELS} value={w.resuscitation} onChange={(resuscitation) => save({ resuscitation })} testId="medical-resuscitation" />
         <CheckboxChoice
           legend="Schmerzbehandlung und Sedierung"
           help={<ResearchHelp helpKey={H.painAndSedation} label="Schmerzbehandlung und Sedierung" />}
           options={PAIN_SEDATION_LABELS}
           value={w.painAndSedation}
           exclusive={["talk"]}
-          onChange={(next) => {
-            const added = next.find((v) => !w.painAndSedation.includes(v));
-            save({ painAndSedation: resolvePairs(next, PAIN_EXCLUSIVE_PAIRS, added) });
-          }}
+          onChange={(painAndSedation) => save({ painAndSedation })}
           testId="medical-pain"
         />
         <TextField id={`${uid}-medical`} label="Was ist dir bei einer Behandlung sonst noch wichtig? (optional)" help={<ResearchHelp helpKey={H.medicalWishes} label="Weitere Wünsche zur Behandlung" />} hint="In eigenen Worten, z. B. Ängste oder Erfahrungen, die Ärzte und Familie kennen sollten." value={m.medicalWishes} onSave={(v) => setField({ medicalWishes: v })} testId="medical-free" />
@@ -204,6 +251,7 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
       <section className="space-y-5" aria-labelledby={`${uid}-organ`}>
         <h3 id={`${uid}-organ`} className="font-semibold text-base">Organspende und Lebensende</h3>
         <RadioChoice legend="Organspende" help={<ResearchHelp helpKey={H.organDonation} label="Organspende" />} options={ORGAN_DONATION_LABELS} value={w.organDonation} onChange={(organDonation) => save({ organDonation })} testId="medical-organ" />
+        <p className="text-xs text-muted" data-testid="medical-organ-note">{ORGAN_DONATION_NOTE}</p>
         {(w.organDonation === "yes" || w.organDonation === "family_with_imam" || w.organDonationPriority) && (
           <div className="ml-8">
             <RadioChoice legend="Wenn Organspende und deine Wünsche zur Behandlung nicht zusammenpassen: Was soll vorgehen?" options={ORGAN_PRIORITY_LABELS} value={w.organDonationPriority} onChange={(organDonationPriority) => save({ organDonationPriority })} testId="medical-organ-priority" />
@@ -223,10 +271,7 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
           help={<ResearchHelp helpKey={H.religiousWishes} label="Religiöse Wünsche" />}
           options={END_OF_LIFE_RELIGIOUS_LABELS}
           value={w.endOfLifeReligious}
-          onChange={(next) => {
-            const added = next.find((v) => !w.endOfLifeReligious.includes(v));
-            save({ endOfLifeReligious: resolvePairs(next, RELIGIOUS_EXCLUSIVE_PAIRS, added) });
-          }}
+          onChange={(endOfLifeReligious) => save({ endOfLifeReligious })}
           testId="medical-religious"
         />
         <TextField id={`${uid}-religious-free`} label="Weitere religiöse Wünsche (optional)" value={m.religiousWishes} onSave={(v) => setField({ religiousWishes: v })} testId="medical-religious-free" />
@@ -287,7 +332,7 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
                     <button
                       key={q}
                       type="button"
-                      className="rounded-full border border-border px-3 min-h-[36px] text-xs hover:bg-accent-soft"
+                      className="rounded-full border border-border px-3 min-h-[44px] text-xs hover:bg-accent-soft"
                       onClick={() => {
                         const current = useAmanahStore.getState().medicalWishes[key];
                         setField({ [key]: current.trim() ? `${current.trim()}\n${q}` : q });

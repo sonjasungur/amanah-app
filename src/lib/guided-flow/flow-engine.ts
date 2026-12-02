@@ -11,6 +11,8 @@ export function isQuestionAnswered(data: AmanahOrdnerData, question: GuidedQuest
     // Fable 8-M2: no place to ask for when there is no Patientenverfügung.
     return isFieldFilled(directiveDocument(data)?.location) || directiveStatus(data) === "fehlt";
   }
+  // Fable K-M3: the status comes from the document list as well (e.g. entered under "Wichtige Dokumente").
+  if (question.fieldPath === "emergencyCard.hasPatientenverfuegung") return directiveStatus(data) !== "";
   const value = getNestedValue(data, question.fieldPath);
   return isFieldFilled(value);
 }

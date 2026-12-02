@@ -15,7 +15,8 @@ export const emergencyCardFields: FieldConfig[] = [
   { key: "language", label: "Sprache", type: "text" },
   { key: "mosqueImam", help: "moschee-bestatter", label: "Moschee / Imam", type: "text" },
   { key: "preferredFuneralDirector", help: "moschee-bestatter", label: "Gewünschter Bestatter", type: "text" },
-  { key: "hasPatientenverfuegung", help: "patientenverfuegung", label: "Patientenverfügung vorhanden?", type: "boolean" },
+  // Fable K-M3: whether there is a Patientenverfügung is entered once, on "Wünsche bei Krankheit" (document list);
+  // the emergency card shows it (notfallkarte/page.tsx).
   { key: "hasVorsorgevollmacht", help: "vorsorgevollmacht", label: "Vorsorgevollmacht vorhanden?", type: "boolean" },
   { key: "hasJanazahWishes", label: "Janazah-Wünsche vorhanden?", type: "boolean" },
 ];
