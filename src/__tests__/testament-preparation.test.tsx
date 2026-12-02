@@ -135,3 +135,26 @@ describe("preparation page", () => {
     expect(screen.getByTestId("preparation-islamic-model").textContent).not.toContain("fehlen");
   });
 });
+
+describe("Fable RC-L6: the conversation paper checks every free text before output", () => {
+  beforeEach(() => useAmanahStore.setState({ ...structuredClone(defaultAmanahData) }));
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("withholds a secret-like text in wishes, charitable wishes and persons; ordinary text stays", () => {
+    vi.stubEnv("NEXT_PUBLIC_AMANAH_TESTAMENT_PREPARATION", "true");
+    const prep = structuredClone(defaultAmanahData.testamentPreparation);
+    prep.personalWishes.wishes = "Die Uhr für Yusuf. Tresor-PIN 4711";
+    prep.personalWishes.charitableWishes = "Tresor-PIN 4711";
+    prep.personalWishes.executorPerson = "Tresor-PIN 4711";
+    prep.personalWishes.guardianPerson = "Aisha Beispiel";
+    prep.currentStep = PREPARATION_STEPS.length;
+    useAmanahStore.setState({ testamentPreparation: prep });
+    renderPage();
+    const text = screen.getByTestId("preparation-summary").textContent!;
+    expect(text).not.toContain("4711");
+    expect(text).toContain("Nicht ausgegeben");
+    expect(text).toContain("Aisha Beispiel");
+    // stored data unchanged
+    expect(useAmanahStore.getState().testamentPreparation.personalWishes.wishes).toContain("4711");
+  });
+});

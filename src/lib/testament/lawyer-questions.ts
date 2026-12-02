@@ -55,15 +55,14 @@ export function buildLawyerQuestions(data: Pick<AmanahOrdnerData, "testamentPrep
     );
   }
   const nationalities = parseCitizenships(f.citizenships);
-  if (f.habitualResidence === "ausland" || nationalities.multiple || nationalities.foreign) {
+  const international = f.habitualResidence === "ausland" || nationalities.multiple || nationalities.foreign;
+  if (international) {
     q.push({ id: "international", question: "Welches Recht gilt für meinen Nachlass, und kann ich es wählen?" });
   }
-  const treatyCountries = [...new Set([...nationalities.treaty, ...treatyCountriesIn(f.assetsAbroad === "ja" ? f.assetsAbroadCountries : "")])];
-  if (treatyCountries.length > 0) {
-    q.push({
-      id: "treaty",
-      question: `Spielt ein Abkommen mit ${treatyCountries.join(" oder ")} für meinen Nachlass eine Rolle?`,
-    });
+  // Fable RC-L2 / AB-2: asked in general for every foreign connection, without a country list in the client; which
+  // agreements apply is for the law firm (original wording and country logic: ANLAGE-ANWALTSFRAGEN-ORIGINAL.md).
+  if (international || f.assetsAbroad === "ja") {
+    q.push({ id: "treaty", question: "Spielen Abkommen zwischen Staaten für meinen Nachlass eine Rolle?" });
   }
   if (f.assetsAbroad === "ja") q.push({ id: "abroad", question: `Was gilt für mein Vermögen im Ausland${f.assetsAbroadCountries ? ` (${f.assetsAbroadCountries})` : ""}?` });
   if (f.businessInterests === "ja") q.push({ id: "business", question: "Ist für meine Unternehmensbeteiligung etwas zu regeln?" });
@@ -96,16 +95,12 @@ export function buildLawyerQuestions(data: Pick<AmanahOrdnerData, "testamentPrep
 }
 
 const GERMAN = /^(deutsch\w*|deutschland|german\w*|de)$/;
-const TREATY: { name: string; pattern: RegExp }[] = [
-  { name: "der Türkei", pattern: /t(ü|ue|u)rk|^tr$/ },
-  { name: "dem Iran", pattern: /iran|persi/ },
-];
 
 /**
  * Reads the free-text citizenship answer robustly: "deutsch-türkisch", "Deutsch, Türkisch",
  * "deutsch und iranisch", "doppelte Staatsangehörigkeit" — case, hyphen, comma, slash, "und"/"sowie".
  */
-export function parseCitizenships(raw: string): { parts: string[]; multiple: boolean; foreign: boolean; treaty: string[] } {
+export function parseCitizenships(raw: string): { parts: string[]; multiple: boolean; foreign: boolean } {
   const text = (raw ?? "").toLowerCase().trim();
   const parts = text
     .split(/[,;/&+|\n]|\s+-\s+|-|\bund\b|\bsowie\b|\bauch\b|\bor\b|\band\b/)
@@ -113,13 +108,7 @@ export function parseCitizenships(raw: string): { parts: string[]; multiple: boo
     .filter(Boolean);
   const multiple = parts.length > 1 || /doppel|mehrere|zwei staats|mehrfach/.test(text);
   const foreign = parts.some((c) => !GERMAN.test(c) && !/doppel|mehrere|mehrfach|zwei/.test(c));
-  const treaty = TREATY.filter((t) => parts.some((c) => t.pattern.test(c))).map((t) => t.name);
-  return { parts, multiple, foreign, treaty };
-}
-
-function treatyCountriesIn(countries: string): string[] {
-  const text = (countries ?? "").toLowerCase();
-  return TREATY.filter((t) => t.pattern.test(text)).map((t) => t.name);
+  return { parts, multiple, foreign };
 }
 
 function isMinor(birthDate?: string): boolean {

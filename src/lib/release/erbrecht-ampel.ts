@@ -1,6 +1,6 @@
 import "server-only";
 import { isInheritanceHintsEnabled } from "@/lib/flags/inheritance-hints";
-import { STANDARD_BAUSTEINE, anmeldungUndLimit, type AnfrageAbgelehnt, type AnfrageBausteine } from "@/lib/server/gesperrte-anfrage";
+import { STANDARD_BAUSTEINE, anmeldungUndLimit, leseJsonMitGrenze, type AnfrageAbgelehnt, type AnfrageBausteine } from "@/lib/server/gesperrte-anfrage";
 import { FACHGEBIETE } from "./release-list";
 import { ampelTexte, type ErbrechtEintraege } from "./erbrecht-freigabe";
 import type { AmpelErgebnis, InheritanceHintCode, InheritanceTrafficLight } from "./erbrecht-typen";
@@ -88,13 +88,15 @@ export function ampelFreigegeben({ flag = isInheritanceHintsEnabled(), areas = F
 
 export type AmpelAntwort = { status: 403; body: { gesperrt: true } } | { status: 400; body: { fehler: string } } | { status: 200; body: AmpelErgebnis } | AnfrageAbgelehnt;
 
-/** POST /api/testament/ampel: lock (403), login (401), rate limit (429), input (400), then the released texts. */
+/** POST /api/testament/ampel: lock (403), login (401), rate limit (429), size (413), input (400), then the released texts. */
 export async function ampelAnfrage(request: Request, { flag = isInheritanceHintsEnabled(), areas = FACHGEBIETE, eintraege }: AmpelOptionen = {}, bausteine: AnfrageBausteine = STANDARD_BAUSTEINE): Promise<AmpelAntwort> {
   const texte = ampelTexte({ flag, areas, eintraege });
   if (!texte) return { status: 403, body: { gesperrt: true } };
   const zugang = await anmeldungUndLimit(request, "ampel", bausteine);
   if ("status" in zugang) return zugang;
-  const eingabe = parseAmpelEingabe(await request.json().catch(() => null));
+  const body = await leseJsonMitGrenze(request);
+  if ("status" in body) return body;
+  const eingabe = parseAmpelEingabe(body.wert);
   if (!eingabe) return { status: 400, body: { fehler: "Ungültige Eingabe." } };
   const befund = checkInheritance(eingabe);
   return {

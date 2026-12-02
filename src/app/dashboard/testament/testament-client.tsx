@@ -68,6 +68,9 @@ function InheritanceHints() {
     return (
       <Card className="mt-6" data-testid="inheritance-hints-request">
         <CardTitle className="text-base">Erste Hinweise zu deinem Erbprofil</CardTitle>
+        <p className="mt-1 text-sm text-muted" data-testid="inheritance-hints-privacy">
+          Für die Hinweise gehen deine Notizen zur Waṣiyya und zur Sadaqa Jariya sowie vier Ja/Nein-Angaben aus dem Erbprofil zur Auswertung an den Server. Dort werden sie nicht gespeichert.
+        </p>
         <Button type="button" variant="outline" size="sm" className="mt-2" onClick={abrufen} disabled={laedt}>
           Hinweise abrufen
         </Button>

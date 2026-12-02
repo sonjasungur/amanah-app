@@ -65,7 +65,7 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "grandparents", part: "islamicModel", field: "grandparentsAlive", question: "Lebt einer deiner Großeltern?", type: "choice", options: YES_NO_UNSURE },
   { id: "grandchildren", part: "islamicModel", field: "grandchildrenViaDeceasedSon", question: "Hast du Enkel von einem bereits verstorbenen Sohn?", type: "choice", options: YES_NO_UNSURE },
   { id: "halfSiblings", part: "islamicModel", field: "halfSiblings", question: "Hast du Halbgeschwister?", type: "choice", options: YES_NO_UNSURE },
-  { id: "adoptedChildren", part: "islamicModel", field: "adoptedChildren", question: "Hast du adoptierte Kinder?", help: "Wird für das deutsche Recht und die islamische Modellinformation getrennt betrachtet.", type: "choice", options: YES_NO_UNSURE },
+  { id: "adoptedChildren", part: "islamicModel", field: "adoptedChildren", question: "Hast du adoptierte Kinder?", help: "Das klärt eine Fachperson, nicht die App.", type: "choice", options: YES_NO_UNSURE },
   { id: "moreThanOneSpouse", part: "islamicModel", field: "moreThanOneSpouse", question: "Bist du mit mehr als einer Person verheiratet, auch nach ausländischem Recht?", type: "choice", options: YES_NO_UNSURE },
   { id: "otherRelatives", part: "islamicModel", field: "otherRelatives", question: "Leben Kinder deiner Brüder, Brüder deines Vaters oder deren Söhne?", type: "choice", options: YES_NO_UNSURE },
   { id: "expectedChild", part: "islamicModel", field: "expectedChild", question: "Wird in deiner Familie gerade ein Kind erwartet – zum Beispiel weil du oder deine Ehefrau schwanger ist?", help: "Solche Fälle werden nicht gerechnet, sondern fachlich geklärt.", type: "choice", options: YES_NO_UNSURE },

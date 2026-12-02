@@ -3,7 +3,7 @@ import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation
 import { FACHGEBIETE } from "@/lib/release/release-list";
 import { fachgebieteFreigegeben } from "@/lib/release/erbrecht-freigabe";
 import type { FaraidRegelwerkStatus } from "@/lib/release/erbrecht-typen";
-import { ANFRAGE_LIMIT, STANDARD_BAUSTEINE, anmeldungUndLimit, type AnfrageAbgelehnt, type AnfrageBausteine } from "@/lib/server/gesperrte-anfrage";
+import { ANFRAGE_LIMIT, STANDARD_BAUSTEINE, anmeldungUndLimit, leseJsonMitGrenze, type AnfrageAbgelehnt, type AnfrageBausteine } from "@/lib/server/gesperrte-anfrage";
 import { calculateFaraid } from "./calculate";
 import { toString as fractionText } from "./fraction";
 import { SUNNI_NUCLEAR_FAMILY_V1, isRuleSetDisplayable } from "./rulesets";
@@ -91,7 +91,7 @@ export const MODELLRECHNUNG_LIMIT = ANFRAGE_LIMIT;
 
 /**
  * Order (coordinator 02.12.2026, risk 6): the lock (403) before anything else, then login (401), then the rate limit
- * (429), only then the body is read and checked (400) and calculated.
+ * (429), only then the body is read with a size limit (413) and checked (400) and calculated.
  */
 export async function modellrechnungAnfrage(
   request: Request,
@@ -101,6 +101,7 @@ export async function modellrechnungAnfrage(
   if (!erbrechnerFreigegeben(opts)) return { status: 403, body: { gesperrt: true } };
   const zugang = await anmeldungUndLimit(request, "modellrechnung", bausteine);
   if ("status" in zugang) return zugang;
-  const body = await request.json().catch(() => null);
-  return modellrechnungAntwort(body, opts);
+  const body = await leseJsonMitGrenze(request);
+  if ("status" in body) return body;
+  return modellrechnungAntwort(body.wert, opts);
 }

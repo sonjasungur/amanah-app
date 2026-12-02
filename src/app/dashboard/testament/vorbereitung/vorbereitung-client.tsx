@@ -180,7 +180,9 @@ function CountStep({ step }: { step: PreparationStep }) {
 }
 
 function PreparationSummary({ onEdit, regelwerk, hinweise }: { onEdit: () => void; regelwerk: FaraidRegelwerkStatus; hinweise: VorbereitungHinweise }) {
-  const data = pickDataFields(useAmanahStore());
+  // Fable RC-L6: every free text of the conversation paper (wishes, charitable wishes, persons, countries, assets) goes
+  // through the output check, not only the asset annex.
+  const data = sanitizeForOutput(pickDataFields(useAmanahStore()));
   const prep = data.testamentPreparation;
   const questions = buildLawyerQuestions(data);
   const mapping = toFaraidInput(data);
@@ -271,7 +273,7 @@ function PreparationSummary({ onEdit, regelwerk, hinweise }: { onEdit: () => voi
         <h2 id="preparation-assets-heading" className="text-lg font-bold text-primary">Anlage: Vermögensbestandsaufnahme (keine Verfügung)</h2>
         <p className="text-sm font-semibold">Diese Anlage gehört nicht zu deinen Wünschen oben. Sie ist kein Testament und bestimmt nichts darüber, wer etwas erhält.</p>
         <p className="text-xs text-muted">{ASSET_PRINT_NOTICE}</p>
-        <AssetPrintEntries assets={sanitizeForOutput(data).assets} />
+        <AssetPrintEntries assets={data.assets} />
         <Link href="/dashboard/vermoegen" className="no-print text-sm text-primary font-semibold hover:underline inline-flex items-center min-h-[44px]">
           Bestandsaufnahme ändern
         </Link>
@@ -313,7 +315,8 @@ function Modellrechnung({ input }: { input: FaraidCaseInput }) {
   if (!antwort || antwort.status === "meldung") {
     return (
       <div className="mt-2">
-        <Button type="button" variant="outline" size="sm" onClick={abrufen} disabled={laedt} data-testid="faraid-request">
+        <p className="text-sm text-muted" data-testid="faraid-privacy">Für die Modellinformation gehen die Angaben zur Familie (Anzahl und Ja/Nein, keine Namen) zur Berechnung an den Server. Dort werden sie nicht gespeichert.</p>
+        <Button type="button" variant="outline" size="sm" className="mt-1" onClick={abrufen} disabled={laedt} data-testid="faraid-request">
           Modellinformation abrufen
         </Button>
         {antwort && <p className="text-sm text-muted mt-2" role="alert" data-testid="faraid-message">{antwort.text}</p>}

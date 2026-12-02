@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 /**
  * Fixes from the independent review 1 (AP22 Endabnahme, 27.11.2026, PRUEFUNG-UNABHAENGIG-1.md):
  * B2-1 unknown child count / spouse, B2-2 special circumstances, B2-3 joint will when widowed or divorced,
@@ -178,20 +179,20 @@ describe("B2-3: joint will for widowed and divorced people", () => {
   });
 });
 
-describe("B2-4: citizenships are read robustly; Turkey and Iran get the treaty question", () => {
+describe("B2-4: citizenships are read robustly; every foreign connection gets the general treaty question (Fable RC-L2)", () => {
   it.each([
-    ["deutsch-türkisch", true, ["der Türkei"]],
-    ["Deutsch - Türkisch", true, ["der Türkei"]],
-    ["DEUTSCH, IRANISCH", true, ["dem Iran"]],
-    ["deutsch und tuerkisch", true, ["der Türkei"]],
-    ["türkisch", false, ["der Türkei"]],
-    ["iranisch", false, ["dem Iran"]],
-    ["deutsch/marokkanisch", true, []],
-  ])("%s", (raw, multiple, treaty) => {
+    ["deutsch-türkisch", true],
+    ["Deutsch - Türkisch", true],
+    ["DEUTSCH, IRANISCH", true],
+    ["deutsch und tuerkisch", true],
+    ["türkisch", false],
+    ["iranisch", false],
+    ["deutsch/marokkanisch", true],
+  ])("%s", (raw, multiple) => {
     const parsed = parseCitizenships(raw);
     expect(parsed.multiple).toBe(multiple);
     expect(parsed.foreign).toBe(true);
-    expect(parsed.treaty).toEqual(treaty);
+    expect(parsed).not.toHaveProperty("treaty");
   });
 
   it("German only stays national", () => {
@@ -202,18 +203,25 @@ describe("B2-4: citizenships are read robustly; Turkey and Iran get the treaty q
     expect(parseCitizenships("doppelte Staatsangehörigkeit").multiple).toBe(true);
   });
 
-  it("'deutsch-türkisch' raises the international question and the Art. 75 EuErbVO treaty question", () => {
+  it("'deutsch-türkisch' raises the international question and the general treaty question, without a country", () => {
     const q = buildLawyerQuestions(data({}, { citizenships: "deutsch-türkisch", habitualResidence: "deutschland" }));
-    const ids = q.map((x) => x.id);
-    expect(ids).toEqual(expect.arrayContaining(["international", "treaty"]));
+    expect(q.map((x) => x.id)).toEqual(expect.arrayContaining(["international", "treaty"]));
     const treaty = q.find((x) => x.id === "treaty")!;
+    expect(treaty.question).toBe("Spielen Abkommen zwischen Staaten für meinen Nachlass eine Rolle?");
     expect(norm(treaty)).toContain("Art. 75 EuErbVO");
-    expect(treaty.question).toContain("der Türkei");
   });
 
-  it("property in Iran also raises the treaty question", () => {
-    const q = buildLawyerQuestions(data({}, { citizenships: "deutsch", assetsAbroad: "ja", assetsAbroadCountries: "Iran" }));
-    expect(q.find((x) => x.id === "treaty")?.question).toContain("dem Iran");
+  it("property abroad in any country raises the treaty question, also without a foreign citizenship", () => {
+    for (const land of ["Iran", "Marokko", ""]) {
+      const q = buildLawyerQuestions(data({}, { citizenships: "deutsch", assetsAbroad: "ja", assetsAbroadCountries: land }));
+      expect(q.find((x) => x.id === "treaty")?.question, land).not.toMatch(/Iran|Türkei|Marokko/);
+      expect(q.map((x) => x.id), land).toContain("treaty");
+    }
+  });
+
+  it("no country logic in the client module", () => {
+    const src = readFileSync("src/lib/testament/lawyer-questions.ts", "utf8");
+    expect(src).not.toMatch(/Türkei|Iran|TREATY/);
   });
 
   it("plain German citizenship raises neither", () => {
