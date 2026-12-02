@@ -1,0 +1,401 @@
+{
+  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung.",
+  "ersatztext": "Hinweis zur rechtlichen Einordnung folgt nach Prüfung.",
+  "inhalte": [
+    {
+      "id": "ampel.label.green",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Keine Auffälligkeiten erkannt"
+    },
+    {
+      "id": "ampel.label.yellow",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Klärungsbedarf"
+    },
+    {
+      "id": "ampel.label.red",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Möglicher Konflikt mit festen Erbanteilen"
+    },
+    {
+      "id": "ampel.hinweis",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Automatische Stichwort-Hinweise, keine Prüfung. Sie ersetzen weder Gelehrte noch Anwalt/Notar und sind kein Testament."
+    },
+    {
+      "id": "ampel.text.alles",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Alles an eine Person zu geben passt nach islamischen Erbgrundsätzen nicht zu den festen Erbanteilen (Farāʾiḍ)."
+    },
+    {
+      "id": "ampel.text.toechter",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Nach islamischen Erbgrundsätzen haben Töchter feste Erbanteile. Nach deutschem Recht kann zudem ein Pflichtteil bestehen."
+    },
+    {
+      "id": "ampel.text.sadaqa-drittel",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Sadaqa Jariya aus dem Nachlass ist auf maximal ein Drittel (Waṣiyya) begrenzt."
+    },
+    {
+      "id": "ampel.text.stiefkinder",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Stiefkinder sind nicht automatisch Pflicht-Erben. Waṣiyya bis 1/3 kann hier helfen — mit Imam/Notar prüfen."
+    },
+    {
+      "id": "ampel.text.nicht-muslimisch",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Nicht-muslimische Angehörige: Erbschaftsregeln unterscheiden sich. Imam UND Anwalt konsultieren."
+    },
+    {
+      "id": "ampel.text.ausland-firma",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Auslandseigentum oder GmbH-Anteile erfordern spezialisierte rechtliche Beratung."
+    },
+    {
+      "id": "ampel.text.grunddaten",
+      "kanal": "testament-ampel",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Grunddaten erfasst. Für eine verbindliche Einschätzung Gelehrte und Anwalt/Notar hinzuziehen."
+    },
+    {
+      "id": "vorbereitung.prozent-hinweis",
+      "kanal": "testament-vorbereitung",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Prozentangaben: Rechtlich noch nicht eingeordnet. Ein Anteil am Vermögen kann als Einsetzung zum Erben gelten, auch wenn du ihn als Wunsch für eine Person meinst (§ 2087 BGB). Bitte mit Anwalt oder Notar klären, auch worauf sich die Prozente beziehen."
+    },
+    {
+      "id": "vorbereitung.gelehrtenfrage",
+      "kanal": "testament-vorbereitung",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Für das Gespräch mit einer Gelehrten oder einem Gelehrten: Wie sind Wünsche über einem Drittel oder zugunsten von Erben zu bewerten?"
+    },
+    {
+      "id": "schritt.regime",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Ohne Ehevertrag ist es in Deutschland meist die Zugewinngemeinschaft. Der Güterstand beeinflusst, was dein Ehepartner erbt."
+    },
+    {
+      "id": "schritt.citizenship",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Wichtig, weil bei mehreren Staatsangehörigkeiten unterschiedliches Erbrecht in Frage kommen kann. Bitte alle nennen, z. B. „deutsch, türkisch“. Für die Türkei und den Iran können besondere Abkommen gelten."
+    },
+    {
+      "id": "schritt.residence",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Für Erbfälle in der EU zählt meist der Ort, an dem man gewöhnlich lebt."
+    },
+    {
+      "id": "schritt.jointWill",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Zum Beispiel ein „Berliner Testament“. Gemeinsame Testamente können dich binden – auch nach dem Tod des Ehepartners. Das sollte ein Anwalt oder Notar prüfen."
+    },
+    {
+      "id": "schritt.religion",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Das kann islamrechtlich und nach deutschem Recht unterschiedliche Folgen haben."
+    },
+    {
+      "id": "schritt.islamicWish",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist. Diese Frage hilft, das Gespräch mit Anwalt oder Notar vorzubereiten."
+    },
+    {
+      "id": "schritt.gender",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Die Erbanteile des Ehepartners hängen davon ab."
+    },
+    {
+      "id": "schritt.expectedChild",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Ein ungeborenes Kind kann erben. Solche Fälle werden nicht gerechnet, sondern fachlich geklärt."
+    },
+    {
+      "id": "schritt.unclearParentage",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "text": "Islamisches und deutsches Recht behandeln solche Kinder unterschiedlich. Das klärt eine Fachperson, nicht die App."
+    },
+    {
+      "id": "schritt.otherSpecialCircumstances",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "religion"
+      ],
+      "text": "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist. Du musst nichts erklären – ein „Ja“ genügt, damit der Fall fachlich geklärt wird."
+    },
+    {
+      "id": "schritt.guardianPerson",
+      "kanal": "testament-vorbereitung-hilfe",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Eine Person oder ein Ehepaar. Nur als Wunsch für das Gespräch: Wirksam wird eine Benennung erst in einer formgültigen letztwilligen Verfügung."
+    },
+    {
+      "id": "norm.form",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2231, 2232, 2247 BGB"
+    },
+    {
+      "id": "norm.islamic",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Testierfreiheit; Bestimmtheit; § 2065 BGB"
+    },
+    {
+      "id": "norm.pflichtteil",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2303 ff. BGB"
+    },
+    {
+      "id": "norm.regime",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 1371, 1931 BGB"
+    },
+    {
+      "id": "norm.joint",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2265 ff., 2270, 2271 BGB; § 2289 BGB"
+    },
+    {
+      "id": "norm.joint-widowed",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2271 Abs. 2 BGB (Bindungswirkung); §§ 2270, 2289 BGB"
+    },
+    {
+      "id": "norm.joint-divorced",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2268, 2077, 2279 BGB"
+    },
+    {
+      "id": "norm.existing-bindung",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2253 ff., 2271 Abs. 2 BGB"
+    },
+    {
+      "id": "norm.existing",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2253 ff. BGB"
+    },
+    {
+      "id": "norm.international",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "EU-Erbrechtsverordnung Art. 21, 22"
+    },
+    {
+      "id": "norm.abroad",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Nachlassspaltung, Staatsverträge"
+    },
+    {
+      "id": "norm.business",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Gesellschaftsvertrag"
+    },
+    {
+      "id": "norm.religion",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Pflichtteil; ordre public (Art. 35 EuErbVO)"
+    },
+    {
+      "id": "norm.step",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Vermächtnis §§ 2147 ff. BGB"
+    },
+    {
+      "id": "norm.guardian",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 1782, 1783 BGB"
+    },
+    {
+      "id": "norm.executor",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2197 ff. BGB"
+    },
+    {
+      "id": "norm.adopted",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Gesetzliche Erbfolge; Pflichtteil"
+    },
+    {
+      "id": "norm.spouses",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Internationales Familien- und Erbrecht"
+    },
+    {
+      "id": "norm.bequests",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2147 ff., 2065 BGB"
+    },
+    {
+      "id": "norm.bequest-percent",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2087 BGB"
+    },
+    {
+      "id": "norm.bequest-heir",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2150 BGB"
+    },
+    {
+      "id": "norm.charity",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§§ 2147 ff. BGB; Erbschaftsteuer"
+    },
+    {
+      "id": "norm.storage",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "§ 2248 BGB, Zentrales Testamentsregister"
+    },
+    {
+      "id": "norm.treaty",
+      "kanal": "anwaltsfragen-normen",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Art. 75 EuErbVO; deutsch-türkisches Nachlassabkommen (1929); deutsch-iranisches Niederlassungsabkommen (1929)"
+    }
+  ]
+}

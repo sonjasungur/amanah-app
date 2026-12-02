@@ -1,0 +1,38 @@
+import type { InheritanceHintCode, InheritanceTrafficLight } from "@/lib/domain/validation";
+
+/**
+ * Client-safe shapes of what the server delivers after the subject-area release (types only, no texts).
+ * The texts themselves are in src/lib/release/erbrecht-inhalte.json and leave the server only through
+ * src/lib/release/erbrecht-freigabe.ts (server-only).
+ */
+
+/** Keyword traffic light on the inheritance profile: null = locked (flag off or subject areas not released). */
+export interface AmpelTexte {
+  labels: Record<InheritanceTrafficLight, string>;
+  hinweis: string;
+  texte: Record<InheritanceHintCode, string>;
+}
+
+export interface BequestHinweise {
+  /** Released note on percentages, otherwise the neutral replacement text. */
+  prozentHinweis: string;
+  /** Question for the scholars; null unless the rule set and the subject area religion are released. */
+  gelehrtenfrage: string | null;
+}
+
+export interface VorbereitungHinweise extends BequestHinweise {
+  /** Help per step id (released text or the neutral replacement); steps not listed keep their neutral help. */
+  schrittHilfe: Record<string, string>;
+  /** Norm reference per lawyer question (normId ?? id); empty while "recht" is not released. */
+  normen: Record<string, string>;
+  /** Shown once instead of the norm references while they are locked; null when released. */
+  normenErsatz: string | null;
+}
+
+/** Status of the farāʾiḍ rule set as the client may see it (no rule texts). */
+export interface FaraidRegelwerkStatus {
+  id: string;
+  version: string;
+  /** Rule set reviewed, preparation flag on and subject areas religion and recht released (server decision). */
+  freigegeben: boolean;
+}

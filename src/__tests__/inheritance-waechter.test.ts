@@ -7,12 +7,21 @@ import { describe, expect, it } from "vitest";
  * 1. Every runtime file of src/lib/inheritance starts with `import "server-only";` (types.ts has no runtime code).
  * 2. No client file ("use client") reaches src/lib/inheritance through a runtime import – directly or through any
  *    chain of imports inside src/. Type-only imports (`import type …`) are erased and allowed.
- * 3. The same holds for the Erbvergleich module (src/lib/erbvergleich), which builds on the calculator.
+ * 3. The same holds for the Erbvergleich module (src/lib/erbvergleich), which builds on the calculator, and for the
+ *    register of unreviewed inheritance texts and the subject-area release (src/lib/release/erbrecht-*, release list).
  * Next.js additionally refuses a client import of a "server-only" file at build time.
  */
 const ROOT = path.resolve(__dirname, "..", "..");
 const SRC = path.join(ROOT, "src");
-const GESPERRT = [path.join(SRC, "lib", "inheritance"), path.join(SRC, "lib", "erbvergleich")];
+const GESPERRT = [
+  path.join(SRC, "lib", "inheritance"),
+  path.join(SRC, "lib", "erbvergleich"),
+  // Owner 02.12.2026: unreviewed inheritance texts and the release list leave the server only through erbrecht-freigabe.ts.
+  path.join(SRC, "lib", "release", "erbrecht-freigabe.ts"),
+  path.join(SRC, "lib", "release", "erbrecht-inhalte.json"),
+  path.join(SRC, "lib", "release", "release-list.ts"),
+  path.join(SRC, "lib", "release", "islamische-inhalte.json"),
+];
 const rel = (f: string) => path.relative(ROOT, f);
 
 function dateien(dir: string): string[] {
@@ -43,7 +52,7 @@ function aufloesen(von: string, spec: string): string | null {
   if (spec.startsWith("@/")) basis = path.join(SRC, spec.slice(2));
   else if (spec.startsWith(".")) basis = path.resolve(path.dirname(von), spec);
   else return null;
-  for (const k of [basis, `${basis}.ts`, `${basis}.tsx`, path.join(basis, "index.ts"), path.join(basis, "index.tsx")]) {
+  for (const k of [basis, `${basis}.ts`, `${basis}.json`, `${basis}.tsx`, path.join(basis, "index.ts"), path.join(basis, "index.tsx")]) {
     if (existsSync(k) && statSync(k).isFile()) return k;
   }
   return null;
@@ -63,7 +72,7 @@ describe("Farāʾiḍ-Rechner: harte Sperre im Client-Bundle", () => {
     expect(ohne).toEqual([]);
   });
 
-  it("keine Client-Datei erreicht inheritance oder erbvergleich über eine Laufzeit-Importkette", () => {
+  it("keine Client-Datei erreicht inheritance, erbvergleich oder das Erbrecht-Register über eine Laufzeit-Importkette", () => {
     const cache = new Map<string, string[]>();
     const kanten = (f: string) => {
       if (!cache.has(f)) cache.set(f, laufzeitImporte(readFileSync(f, "utf8")).map((s) => aufloesen(f, s)).filter((x): x is string => Boolean(x)));
@@ -99,7 +108,8 @@ describe("Farāʾiḍ-Rechner: harte Sperre im Client-Bundle", () => {
     const client = readFileSync(path.join(SRC, "app", "dashboard", "testament", "vorbereitung", "vorbereitung-client.tsx"), "utf8");
     expect(istClient(seite)).toBe(false);
     expect(istClient(client)).toBe(true);
-    expect(client).not.toMatch(/lib\/inheritance|calculateFaraid|FaraidModelResult/);
+    expect(laufzeitImporte(client).filter((x) => /lib\/(inheritance|release\/erbrecht-freigabe)/.test(x))).toEqual([]);
+    expect(client).not.toMatch(/calculateFaraid|FaraidModelResult/);
   });
 
   it("der Wächter erkennt Laufzeit- und überspringt Typimporte (Selbsttest)", () => {
@@ -108,5 +118,7 @@ describe("Farāʾiḍ-Rechner: harte Sperre im Client-Bundle", () => {
     expect(laufzeitImporte('import { type RuleSet } from "@/lib/inheritance";')).toEqual([]);
     expect(laufzeitImporte("const m = await import(`@/lib/inheritance/calculate`);")).toEqual(["@/lib/inheritance/calculate"]);
     expect(istClient('"use client";\nimport x from "y";')).toBe(true);
+    expect(laufzeitImporte('import daten from "./erbrecht-inhalte.json";')).toEqual(["./erbrecht-inhalte.json"]);
+    expect(gesperrt(path.join(SRC, "lib", "release", "erbrecht-inhalte.json"))).toBe(true);
   });
 });

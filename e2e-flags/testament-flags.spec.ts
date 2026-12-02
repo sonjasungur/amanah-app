@@ -2,8 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Runs only against the isolated build (npm run build:e2e:flags): both locked flags are on.
- * Even then the rule set is unreviewed, so no share may appear.
+ * Even then the rule set is unreviewed, so no share may appear, and the subject areas religion and recht are not
+ * released (src/lib/release/islamische-inhalte.json), so every unreviewed legal or religious hint shows only the
+ * neutral replacement text (Owner 02.12.2026).
  */
+const ERSATZ = "Hinweis zur rechtlichen Einordnung folgt nach Prüfung.";
 const ANSWERS = {
   inheritanceProfile: { married: true, spouseAlive: true, sons: 1, daughters: 1, siblings: false, stepchildren: false, fosterChildren: false, nonMuslimRelatives: false, desiredWasiyyah: "alles an meinen Sohn" },
   assets: [{ id: "a1", type: "bank", description: "Girokonto Testbank", locationHint: "Ordner im Flur", approximateValue: "12345", notes: "Geheime Notiz" }],
@@ -20,6 +23,12 @@ const ANSWERS = {
       halfSiblings: "nein",
       adoptedChildren: "nein",
       moreThanOneSpouse: "nein",
+      // Asked since AP22 B2-2; without them the summary lists missing answers instead of the locked model.
+      hasChildren: "ja",
+      expectedChild: "nein",
+      unclearParentage: "nein",
+      missingRelative: "nein",
+      otherSpecialCircumstances: "nein",
     },
   },
 };
@@ -70,7 +79,7 @@ test.describe("testament preparation with the development flag on", () => {
     await expect(page.getByTestId("bequest-percent-note")).toHaveCount(0);
 
     await editor.getByLabel("Was?").selectOption("percent");
-    await expect(page.getByTestId("bequest-percent-note")).toContainText("§ 2087 BGB");
+    await expect(page.getByTestId("bequest-percent-note")).toHaveText(ERSATZ);
     await editor.getByLabel("Anteil in Prozent").fill("10");
     await editor.getByLabel("Für wen?").fill("Moschee Test");
     await page.getByTestId("bequest-add").click();
@@ -103,8 +112,9 @@ test.describe("testament preparation with the development flag on", () => {
     const summary = page.getByTestId("preparation-summary");
     await expect(summary).toContainText("Gesprächsunterlage – kein Testament");
     await expect(page.getByTestId("bequest-summary")).toContainText("Unverbindliche Wünsche zur fachlichen Prüfung");
-    await expect(page.getByTestId("bequest-percent-note")).toContainText("§ 2087 BGB");
-    await expect(page.getByTestId("preparation-lawyer-questions")).toContainText("§ 2087 BGB");
+    await expect(page.getByTestId("bequest-percent-note")).toHaveText(ERSATZ);
+    await expect(page.getByTestId("preparation-lawyer-questions")).not.toContainText("BGB");
+    await expect(page.getByTestId("lawyer-norms-locked")).toContainText(ERSATZ);
 
     await expect(page.getByTestId("faraid-locked")).toContainText("gesperrt");
     await expect(page.getByTestId("faraid-model-result")).toHaveCount(0);
@@ -129,10 +139,21 @@ test.describe("testament preparation with the development flag on", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
   });
 
-  test("the traffic light appears only with its own flag and still calls itself no check", async ({ page }) => {
+  test("the traffic light stays off with its flag alone: the subject areas are not released", async ({ page }) => {
     await page.goto("/dashboard/testament");
-    await expect(page.getByText(/Erste Hinweise:/)).toBeVisible();
-    await expect(page.getByText(/Automatische Stichwort-Hinweise, keine Prüfung/)).toBeVisible();
-    await expect(page.getByTestId("inheritance-conversation-points")).toHaveCount(0);
+    await expect(page.getByTestId("inheritance-conversation-points")).toBeVisible();
+    await expect(page.getByText(/Erste Hinweise:/)).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("Möglicher Konflikt mit festen Erbanteilen");
+  });
+
+  test("step help with a legal statement shows the neutral replacement", async ({ page }) => {
+    await openStep(page, "residence");
+    await expect(page.getByTestId("preparation-step-help")).toHaveText(ERSATZ);
+  });
+
+  test("the model calculation route stays locked", async ({ request }) => {
+    const res = await request.post("/api/testament/modellrechnung", { data: { deceasedGender: "male" } });
+    expect(res.status()).toBe(403);
+    expect(await res.json()).toEqual({ gesperrt: true });
   });
 });

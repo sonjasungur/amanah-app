@@ -12,11 +12,22 @@ import { BequestEditor, BequestSummary } from "@/components/testament/bequest-ed
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { bequestFromDraft, bequestToDraft, parseGermanNumber, percentTotal, sanitizeBequests, validateBequestDraft, type BequestDraft } from "@/lib/testament/bequests";
 import { PREPARATION_STEPS } from "@/lib/testament/steps";
-import { SUNNI_NUCLEAR_FAMILY_V1, isRuleSetDisplayable } from "@/lib/inheritance";
+import { SUNNI_NUCLEAR_FAMILY_V1 } from "@/lib/inheritance";
 import PdfPage from "@/app/dashboard/pdf/page";
 import VermoegenPage from "@/app/dashboard/vermoegen/page";
 import { featureForRoute } from "@/lib/billing/plan-matrix";
 import { I18nProvider } from "@/lib/i18n/context";
+import { FREIGEGEBEN, norm } from "./helpers/erbrecht-freigabe";
+import { ERBRECHT_ERSATZTEXT, vorbereitungHinweise } from "@/lib/release/erbrecht-freigabe";
+import { erbrechnerFreigegeben } from "@/lib/inheritance/modellrechnung";
+import type { RuleSet } from "@/lib/inheritance";
+
+/** Hints as the server delivers them (page.tsx): rule-set gate plus subject-area release. */
+function hinweise(ruleSet: RuleSet = SUNNI_NUCLEAR_FAMILY_V1, areas: unknown = FREIGEGEBEN) {
+  const v = vorbereitungHinweise({ regelwerkFreigegeben: erbrechnerFreigegeben({ ruleSet, featureEnabled: true, areas }), areas });
+  return { prozentHinweis: v.prozentHinweis, gelehrtenfrage: v.gelehrtenfrage };
+}
+const PROZENT = hinweise().prozentHinweis;
 
 const asset = (over: Partial<AssetEntry> = {}): AssetEntry => ({ id: "a1", type: "bank", description: "Girokonto", locationHint: "Ordner", ...over });
 
@@ -142,7 +153,7 @@ describe("structured bequest wishes", () => {
   it("adds through the form, shows errors, sums percent and warns only about the arithmetic", () => {
     function Host() {
       const [items, setItems] = useState<BequestWish[]>([wish({ value: 95 })]);
-      return <BequestEditor bequests={items} onChange={setItems} />;
+      return <BequestEditor bequests={items} onChange={setItems} prozentHinweis={PROZENT} />;
     }
     render(<Host />);
     fireEvent.click(screen.getByTestId("bequest-add"));
@@ -166,9 +177,9 @@ describe("structured bequest wishes", () => {
     expect(buildLawyerQuestions(base).map((q) => q.id)).not.toContain("bequests");
     base.testamentPreparation.personalWishes.bequests = [wish({ alsoHeir: "unsicher" }), wish({ id: "b2", kind: "amount", value: 500, beneficiaryKind: "organisation" })];
     const byId = Object.fromEntries(buildLawyerQuestions(base).map((q) => [q.id, q]));
-    expect(byId.bequests.reference).toContain("§§ 2147 ff.");
-    expect(byId["bequest-percent"].reference).toBe("§ 2087 BGB");
-    expect(byId["bequest-heir"].reference).toBe("§ 2150 BGB");
+    expect(norm(byId.bequests)).toContain("§§ 2147 ff.");
+    expect(norm(byId["bequest-percent"])).toBe("§ 2087 BGB");
+    expect(norm(byId["bequest-heir"])).toBe("§ 2150 BGB");
     expect(byId.charity).toBeTruthy();
     for (const q of Object.values(byId)) expect(q.question.endsWith("?")).toBe(true);
   });
@@ -192,7 +203,7 @@ describe("editing a wish", () => {
     const [items, setItems] = useState(initial);
     return (
       <>
-        <BequestEditor bequests={items} onChange={setItems} />
+        <BequestEditor bequests={items} onChange={setItems} prozentHinweis={PROZENT} />
         <output data-testid="stored">{JSON.stringify(items)}</output>
       </>
     );
@@ -243,7 +254,7 @@ describe("editing a wish", () => {
 
 describe("wording of the wishes", () => {
   it("says they are non-binding and promises no validity", () => {
-    render(<BequestEditor bequests={[]} onChange={() => {}} />);
+    render(<BequestEditor bequests={[]} onChange={() => {}} prozentHinweis={PROZENT} />);
     const text = screen.getByTestId("bequest-non-binding").textContent!;
     expect(text).toContain("Unverbindliche Wünsche zur fachlichen Prüfung");
     expect(text).toContain("Damit wird nichts vermacht");
@@ -251,16 +262,25 @@ describe("wording of the wishes", () => {
   });
 
   it("explains § 2087 BGB as soon as a percentage is involved, also in the summary", () => {
-    render(<BequestEditor bequests={[]} onChange={() => {}} />);
+    render(<BequestEditor bequests={[]} onChange={() => {}} prozentHinweis={PROZENT} />);
     expect(screen.queryByTestId("bequest-percent-note")).toBeNull();
     fireEvent.change(screen.getByLabelText("Was?"), { target: { value: "percent" } });
     expect(screen.getByTestId("bequest-percent-note").textContent).toContain("§ 2087 BGB");
-    render(<BequestSummary bequests={[wish()]} faraidFreigegeben={isRuleSetDisplayable(SUNNI_NUCLEAR_FAMILY_V1, true)} />);
+    render(<BequestSummary bequests={[wish()]} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1)} />);
     expect(screen.getByTestId("bequest-summary").textContent).toContain("§ 2087 BGB");
   });
 
+  it("shows only the neutral replacement while the subject area recht is not released (fail-closed)", () => {
+    for (const areas of [undefined, null, {}, { religion: true, medizin: true, recht: false }, { recht: "true" }]) {
+      const { unmount } = render(<BequestSummary bequests={[wish()]} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1, areas ?? null)} />);
+      expect(screen.getByTestId("bequest-percent-note").textContent).toBe(ERBRECHT_ERSATZTEXT);
+      expect(screen.getByTestId("bequest-summary").textContent).not.toContain("§ 2087");
+      unmount();
+    }
+  });
+
   it("gives no percentage hint for amounts or items", () => {
-    render(<BequestSummary bequests={[wish({ kind: "amount", value: 100 })]} faraidFreigegeben={isRuleSetDisplayable(SUNNI_NUCLEAR_FAMILY_V1, true)} />);
+    render(<BequestSummary bequests={[wish({ kind: "amount", value: 100 })]} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1)} />);
     expect(screen.queryByTestId("bequest-percent-note")).toBeNull();
   });
 });
@@ -270,27 +290,32 @@ describe("the one-third question stays behind the scholar gate", () => {
   const reviewed = { ...SUNNI_NUCLEAR_FAMILY_V1, reviewStatus: "scholar_reviewed" as const, reviewedBy: "Prüfgremium Test", reviewedAt: "2030-01-01" };
 
   it("is absent with the shipped rule set, even with the flag on", () => {
-    render(<BequestSummary bequests={over} faraidFreigegeben={isRuleSetDisplayable(SUNNI_NUCLEAR_FAMILY_V1, true)} />);
+    render(<BequestSummary bequests={over} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1)} />);
     expect(screen.getByTestId("bequest-summary").textContent).toContain("Unverbindliche Wünsche zur fachlichen Prüfung");
     expect(screen.getByTestId("bequest-summary").textContent).not.toMatch(/Drittel/);
     expect(screen.queryByTestId("bequest-scholar-questions")).toBeNull();
   });
 
+  it("is absent with a reviewed rule set while the subject area religion is not released", () => {
+    render(<BequestSummary bequests={over} {...hinweise(reviewed, { religion: false, medizin: true, recht: true })} />);
+    expect(screen.queryByTestId("bequest-scholar-questions")).toBeNull();
+  });
+
   it("is absent without a named review", () => {
-    render(<BequestSummary bequests={over} faraidFreigegeben={isRuleSetDisplayable({ ...reviewed, reviewedBy: " " }, true)} />);
+    render(<BequestSummary bequests={over} {...hinweise({ ...reviewed, reviewedBy: " " })} />);
     expect(screen.queryByTestId("bequest-scholar-questions")).toBeNull();
   });
 
   it("appears as a question once the gates are open, and only when relevant", () => {
-    const { unmount } = render(<BequestSummary bequests={over} faraidFreigegeben={isRuleSetDisplayable(reviewed, true)} />);
+    const { unmount } = render(<BequestSummary bequests={over} {...hinweise(reviewed)} />);
     expect(screen.getByTestId("bequest-scholar-questions").textContent!.endsWith("?")).toBe(true);
     unmount();
-    render(<BequestSummary bequests={[wish({ value: 20 })]} faraidFreigegeben={isRuleSetDisplayable(reviewed, true)} />);
+    render(<BequestSummary bequests={[wish({ value: 20 })]} {...hinweise(reviewed)} />);
     expect(screen.queryByTestId("bequest-scholar-questions")).toBeNull();
   });
 
   it("renders nothing without wishes", () => {
-    const { container } = render(<BequestSummary bequests={[]} faraidFreigegeben={isRuleSetDisplayable(reviewed, true)} />);
+    const { container } = render(<BequestSummary bequests={[]} {...hinweise(reviewed)} />);
     expect(container.innerHTML).toBe("");
   });
 });

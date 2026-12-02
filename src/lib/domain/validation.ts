@@ -165,24 +165,18 @@ export function validateImportData(data: AmanahOrdnerData): ValidationResult {
 
 export type InheritanceTrafficLight = "green" | "yellow" | "red";
 
+/**
+ * Codes of the keyword hints. The texts (legal and religious statements, not reviewed) are not in the client code:
+ * they live in src/lib/release/erbrecht-inhalte.json (ampel.text.<code>, ampel.label.<status>) and are delivered by
+ * the server only after the subject-area release (Owner 02.12.2026, Fachgebiete religion and recht).
+ */
+export type InheritanceHintCode = "alles" | "toechter" | "sadaqa-drittel" | "stiefkinder" | "nicht-muslimisch" | "ausland-firma" | "grunddaten";
+
 export interface InheritanceCheckResult {
   status: InheritanceTrafficLight;
-  warnings: string[];
-  recommendations: string[];
+  warnings: InheritanceHintCode[];
+  recommendations: InheritanceHintCode[];
 }
-
-/**
- * The check only scans a few keywords. Labels must never read as approval:
- * "green" means "nothing flagged", not "legally or religiously in order".
- */
-export const INHERITANCE_HINT_LABELS: Record<InheritanceTrafficLight, string> = {
-  green: "Keine Auffälligkeiten erkannt",
-  yellow: "Klärungsbedarf",
-  red: "Möglicher Konflikt mit festen Erbanteilen",
-};
-
-export const INHERITANCE_HINT_NOTICE =
-  "Automatische Stichwort-Hinweise, keine Prüfung. Sie ersetzen weder Gelehrte noch Anwalt/Notar und sind kein Testament.";
 
 export const INHERITANCE_POINTS_NOTICE =
   "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
@@ -201,44 +195,44 @@ export function inheritanceConversationPoints(profile: InheritanceProfile): stri
 }
 
 export function checkInheritance(profile: InheritanceProfile): InheritanceCheckResult {
-  const warnings: string[] = [];
-  const recommendations: string[] = [];
+  const warnings: InheritanceHintCode[] = [];
+  const recommendations: InheritanceHintCode[] = [];
   let status: InheritanceCheckResult["status"] = "green";
 
   const wasiyyah = profile.desiredWasiyyah.toLowerCase();
 
   if (/\balles\b/.test(wasiyyah) || wasiyyah.includes("100%")) {
-    warnings.push("Alles an eine Person zu geben passt nach islamischen Erbgrundsätzen nicht zu den festen Erbanteilen (Farāʾiḍ).");
+    warnings.push("alles");
     status = "red";
   }
 
   if (/\btöchter|\btochter/.test(wasiyyah) && wasiyyah.includes("ausschlie")) {
-    warnings.push("Nach islamischen Erbgrundsätzen haben Töchter feste Erbanteile. Nach deutschem Recht kann zudem ein Pflichtteil bestehen.");
+    warnings.push("toechter");
     status = "red";
   }
 
   if (profile.desiredSadaqaJariya && parseFloat(profile.desiredSadaqaJariya.replace(/[^0-9.]/g, "")) > 33) {
-    warnings.push("Sadaqa Jariya aus dem Nachlass ist auf maximal ein Drittel (Waṣiyya) begrenzt.");
+    warnings.push("sadaqa-drittel");
     if (status !== "red") status = "yellow";
   }
 
   if (profile.stepchildren && !profile.desiredWasiyyah) {
-    recommendations.push("Stiefkinder sind nicht automatisch Pflicht-Erben. Waṣiyya bis 1/3 kann hier helfen — mit Imam/Notar prüfen.");
+    recommendations.push("stiefkinder");
     if (status === "green") status = "yellow";
   }
 
   if (profile.nonMuslimRelatives) {
-    recommendations.push("Nicht-muslimische Angehörige: Erbschaftsregeln unterscheiden sich. Imam UND Anwalt konsultieren.");
+    recommendations.push("nicht-muslimisch");
     if (status === "green") status = "yellow";
   }
 
   if (profile.foreignProperty || profile.companyGmbH) {
-    recommendations.push("Auslandseigentum oder GmbH-Anteile erfordern spezialisierte rechtliche Beratung.");
+    recommendations.push("ausland-firma");
     if (status === "green") status = "yellow";
   }
 
   if (warnings.length === 0 && recommendations.length === 0) {
-    recommendations.push("Grunddaten erfasst. Für eine verbindliche Einschätzung Gelehrte und Anwalt/Notar hinzuziehen.");
+    recommendations.push("grunddaten");
   }
 
   return { status, warnings, recommendations };

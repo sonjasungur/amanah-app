@@ -8,6 +8,10 @@ export interface PreparationStep {
   part: PreparationPart;
   field: string;
   question: string;
+  /**
+   * Neutral help only. Help with a legal or religious statement lives in src/lib/release/erbrecht-inhalte.json
+   * (schritt.<id>) and is delivered by the server after the subject-area release (Owner 02.12.2026).
+   */
   help?: string;
   type: "choice" | "text" | "textarea" | "bequests";
   options?: { value: string; label: string }[];
@@ -29,26 +33,26 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "marital", part: "legalFacts", field: "maritalStatus", question: "Wie ist dein Familienstand?", type: "choice", options: [
     { value: "ledig", label: "Ledig" }, { value: "verheiratet", label: "Verheiratet" }, { value: "geschieden", label: "Geschieden" }, { value: "verwitwet", label: "Verwitwet" },
   ] },
-  { id: "regime", part: "legalFacts", field: "propertyRegime", question: "Welcher Güterstand gilt in deiner Ehe?", help: "Ohne Ehevertrag ist es in Deutschland meist die Zugewinngemeinschaft. Der Güterstand beeinflusst, was dein Ehepartner erbt.", type: "choice", options: [
+  { id: "regime", part: "legalFacts", field: "propertyRegime", question: "Welcher Güterstand gilt in deiner Ehe?", type: "choice", options: [
     { value: "zugewinn", label: "Zugewinngemeinschaft (kein Ehevertrag)" }, { value: "guetertrennung", label: "Gütertrennung" }, { value: "guetergemeinschaft", label: "Gütergemeinschaft" }, { value: "unbekannt", label: "Weiß ich nicht" },
   ] },
-  { id: "citizenship", part: "legalFacts", field: "citizenships", question: "Welche Staatsangehörigkeit(en) hast du?", help: "Wichtig, weil bei mehreren Staatsangehörigkeiten unterschiedliches Erbrecht in Frage kommen kann. Bitte alle nennen, z. B. „deutsch, türkisch“. Für die Türkei und den Iran können besondere Abkommen gelten.", type: "text" },
-  { id: "residence", part: "legalFacts", field: "habitualResidence", question: "Wo lebst du überwiegend?", help: "Für Erbfälle in der EU zählt meist der Ort, an dem man gewöhnlich lebt.", type: "choice", options: [
+  { id: "citizenship", part: "legalFacts", field: "citizenships", question: "Welche Staatsangehörigkeit(en) hast du?", type: "text" },
+  { id: "residence", part: "legalFacts", field: "habitualResidence", question: "Wo lebst du überwiegend?", type: "choice", options: [
     { value: "deutschland", label: "In Deutschland" }, { value: "ausland", label: "Im Ausland" },
   ] },
   { id: "existingWill", part: "legalFacts", field: "existingWill", question: "Hast du schon ein Testament?", type: "choice", options: YES_NO_UNSURE },
-  { id: "jointWill", part: "legalFacts", field: "jointWillWithSpouse", question: "Gibt es ein gemeinsames Testament oder einen Erbvertrag mit deinem Ehepartner oder früheren Ehepartner?", help: "Zum Beispiel ein „Berliner Testament“. Gemeinsame Testamente können dich binden – auch nach dem Tod des Ehepartners. Das sollte ein Anwalt oder Notar prüfen.", type: "choice", options: YES_NO_UNSURE },
+  { id: "jointWill", part: "legalFacts", field: "jointWillWithSpouse", question: "Gibt es ein gemeinsames Testament oder einen Erbvertrag mit deinem Ehepartner oder früheren Ehepartner?", type: "choice", options: YES_NO_UNSURE },
   { id: "realEstate", part: "legalFacts", field: "realEstateGermany", question: "Besitzt du Immobilien in Deutschland?", type: "choice", options: YES_NO_UNSURE },
   { id: "abroad", part: "legalFacts", field: "assetsAbroad", question: "Hast du Vermögen oder Immobilien im Ausland?", type: "choice", options: YES_NO_UNSURE },
   { id: "abroadCountries", part: "legalFacts", field: "assetsAbroadCountries", question: "In welchen Ländern?", type: "text" },
   { id: "business", part: "legalFacts", field: "businessInterests", question: "Bist du an einem Unternehmen beteiligt?", type: "choice", options: YES_NO_UNSURE },
-  { id: "religion", part: "legalFacts", field: "differentReligionRelatives", question: "Gibt es nahe Angehörige mit anderer Religion?", help: "Das kann islamrechtlich und nach deutschem Recht unterschiedliche Folgen haben.", type: "choice", options: YES_NO_UNSURE },
+  { id: "religion", part: "legalFacts", field: "differentReligionRelatives", question: "Gibt es nahe Angehörige mit anderer Religion?", type: "choice", options: YES_NO_UNSURE },
   { id: "minorChildren", part: "legalFacts", field: "minorChildren", question: "Hast du minderjährige Kinder?", type: "choice", options: YES_NO_UNSURE },
-  { id: "islamicWish", part: "islamicModel", field: "wantsIslamicDistribution", question: "Möchtest du, dass dein Nachlass nach islamischen Erbgrundsätzen verteilt wird?", help: "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist. Diese Frage hilft, das Gespräch mit Anwalt oder Notar vorzubereiten.", type: "choice", options: YES_NO_UNSURE },
+  { id: "islamicWish", part: "islamicModel", field: "wantsIslamicDistribution", question: "Möchtest du, dass dein Nachlass nach islamischen Erbgrundsätzen verteilt wird?", type: "choice", options: YES_NO_UNSURE },
   { id: "school", part: "islamicModel", field: "preferredSchool", question: "Folgst du einer Rechtsschule?", type: "choice", options: [
     { value: "hanafi", label: "Hanafitisch" }, { value: "maliki", label: "Malikitisch" }, { value: "shafii", label: "Schafiitisch" }, { value: "hanbali", label: "Hanbalitisch" }, { value: "unsicher", label: "Weiß ich nicht" },
   ] },
-  { id: "gender", part: "islamicModel", field: "ownGender", question: "Bist du …", help: "Die Erbanteile des Ehepartners hängen davon ab.", type: "choice", options: [
+  { id: "gender", part: "islamicModel", field: "ownGender", question: "Bist du …", type: "choice", options: [
     { value: "female", label: "eine Frau" }, { value: "male", label: "ein Mann" },
   ] },
   { id: "hasChildren", part: "islamicModel", field: "hasChildren", question: "Hast du lebende Kinder (Söhne oder Töchter)?", help: "Die Anzahl der Söhne und Töchter trägst du im Erbprofil ein. Ohne klare Antwort wird nichts gerechnet.", type: "choice", options: YES_NO_UNSURE },
@@ -60,16 +64,16 @@ export const PREPARATION_STEPS: PreparationStep[] = [
   { id: "adoptedChildren", part: "islamicModel", field: "adoptedChildren", question: "Hast du adoptierte Kinder?", help: "Wird für das deutsche Recht und die islamische Modellinformation getrennt betrachtet.", type: "choice", options: YES_NO_UNSURE },
   { id: "moreThanOneSpouse", part: "islamicModel", field: "moreThanOneSpouse", question: "Bist du mit mehr als einer Person verheiratet, auch nach ausländischem Recht?", type: "choice", options: YES_NO_UNSURE },
   { id: "otherRelatives", part: "islamicModel", field: "otherRelatives", question: "Leben Kinder deiner Brüder, Brüder deines Vaters oder deren Söhne?", type: "choice", options: YES_NO_UNSURE },
-  { id: "expectedChild", part: "islamicModel", field: "expectedChild", question: "Wird in deiner Familie gerade ein Kind erwartet, das erben könnte – zum Beispiel weil du oder deine Ehefrau schwanger ist?", help: "Ein ungeborenes Kind kann erben. Solche Fälle werden nicht gerechnet, sondern fachlich geklärt.", type: "choice", options: YES_NO_UNSURE },
-  { id: "unclearParentage", part: "islamicModel", field: "unclearParentage", question: "Gibt es ein Kind, das außerhalb einer Ehe geboren wurde, oder ist bei einem Kind die Abstammung nicht geklärt?", help: "Islamisches und deutsches Recht behandeln solche Kinder unterschiedlich. Das klärt eine Fachperson, nicht die App.", type: "choice", options: YES_NO_UNSURE },
+  { id: "expectedChild", part: "islamicModel", field: "expectedChild", question: "Wird in deiner Familie gerade ein Kind erwartet, das erben könnte – zum Beispiel weil du oder deine Ehefrau schwanger ist?", type: "choice", options: YES_NO_UNSURE },
+  { id: "unclearParentage", part: "islamicModel", field: "unclearParentage", question: "Gibt es ein Kind, das außerhalb einer Ehe geboren wurde, oder ist bei einem Kind die Abstammung nicht geklärt?", type: "choice", options: YES_NO_UNSURE },
   { id: "missingRelative", part: "islamicModel", field: "missingRelative", question: "Gilt ein naher Angehöriger als verschollen, oder ist sein Aufenthalt seit langer Zeit unbekannt?", type: "choice", options: YES_NO_UNSURE },
-  { id: "otherSpecialCircumstances", part: "islamicModel", field: "otherSpecialCircumstances", question: "Gibt es sonst besondere Umstände, die das Erbe betreffen könnten?", help: "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist. Du musst nichts erklären – ein „Ja“ genügt, damit der Fall fachlich geklärt wird.", type: "choice", options: YES_NO_UNSURE },
+  { id: "otherSpecialCircumstances", part: "islamicModel", field: "otherSpecialCircumstances", question: "Gibt es sonst besondere Umstände, die das Erbe betreffen könnten?", type: "choice", options: YES_NO_UNSURE },
   { id: "wishes", part: "personalWishes", field: "wishes", question: "Was ist dir für deinen Nachlass persönlich wichtig?", help: "Zum Beispiel bestimmte Gegenstände für bestimmte Personen.", type: "textarea" },
   { id: "charity", part: "personalWishes", field: "charitableWishes", question: "Möchtest du etwas für wohltätige Zwecke bestimmen?", type: "textarea" },
   { id: "bequests", part: "personalWishes", field: "bequests", question: "Möchtest du bestimmten Personen oder Einrichtungen etwas zukommen lassen?", help: "Nur als Wunsch für das Gespräch. Damit wird nichts vermacht. Ob und wie es sich umsetzen lässt, klären Anwalt oder Notar.", type: "bequests" },
   { id: "executorWish", part: "personalWishes", field: "executorWish", question: "Wünschst du dir jemanden, der die Abwicklung deines Nachlasses übernimmt (Testamentsvollstreckung)?", help: "Nur als Frage für das Gespräch. Eingesetzt wird damit niemand.", type: "choice", options: YES_NO_UNSURE },
   { id: "executorPerson", part: "personalWishes", field: "executorPerson", question: "Wen wünschst du dir dafür?", type: "text" },
-  { id: "guardianPerson", part: "personalWishes", field: "guardianPerson", question: "Wen wünschst du dir als Vormund für deine minderjährigen Kinder?", help: "Eine Person oder ein Ehepaar. Nur als Wunsch für das Gespräch: Wirksam wird eine Benennung erst in einer formgültigen letztwilligen Verfügung.", type: "text" },
+  { id: "guardianPerson", part: "personalWishes", field: "guardianPerson", question: "Wen wünschst du dir als Vormund für deine minderjährigen Kinder?", type: "text" },
   { id: "guardianExcluded", part: "personalWishes", field: "guardianExcluded", question: "Gibt es jemanden, der nicht Vormund werden soll?", type: "text" },
 ];
 

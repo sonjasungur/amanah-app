@@ -66,7 +66,7 @@ describe("Inheritance Check", () => {
       desiredWasiyyah: "Tochter ausschließen und alles an Sohn",
     });
     expect(result.status).toBe("red");
-    expect(result.warnings.length).toBeGreaterThan(0);
+    expect(result.warnings).toEqual(["alles", "toechter"]);
   });
 
   it("returns green for basic profile", () => {

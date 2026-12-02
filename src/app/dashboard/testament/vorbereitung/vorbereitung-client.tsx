@@ -1,7 +1,7 @@
 "use client";
 
 import { moduleText } from "@/lib/content/module-texts";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock, Printer } from "lucide-react";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
@@ -14,17 +14,13 @@ import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation
 import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeStepValue } from "@/lib/testament/steps";
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
-
+import type { FaraidCaseInput } from "@/lib/inheritance/types";
 /**
- * Status of the farāʾiḍ rule set, computed on the server (page.tsx). The calculation itself never runs in the browser
- * and its rule texts are not part of the client bundle (Fable Strang C, A1: hard lock of the inheritance calculator).
+ * Rule-set status and hints are decided on the server (page.tsx). The calculation never runs in the browser, its rule
+ * texts and the unreviewed legal and religious hints are not part of the client bundle (Fable Strang C A1; Owner
+ * 02.12.2026, subject-area release lock).
  */
-export interface FaraidRegelwerkStatus {
-  id: string;
-  version: string;
-  /** Reviewed and switched on. Even then the model result must come from a server route (not built yet). */
-  freigegeben: boolean;
-}
+import type { FaraidRegelwerkStatus, VorbereitungHinweise } from "@/lib/release/erbrecht-typen";
 import { BequestEditor, BequestSummary } from "@/components/testament/bequest-editor";
 import { AssetPrintEntries, ASSET_PRINT_NOTICE } from "@/components/print/asset-print-view";
 
@@ -43,7 +39,9 @@ function LockedNotice() {
   );
 }
 
-export function TestamentVorbereitung({ regelwerk }: { regelwerk: FaraidRegelwerkStatus }) {
+export type { FaraidRegelwerkStatus, VorbereitungHinweise };
+
+export function TestamentVorbereitung({ regelwerk, hinweise }: { regelwerk: FaraidRegelwerkStatus; hinweise: VorbereitungHinweise }) {
   const store = useAmanahStore();
   const prep = store.testamentPreparation;
   const steps = useMemo(() => PREPARATION_STEPS.filter((s) => isStepRelevant(prep, s)), [prep]);
@@ -52,6 +50,7 @@ export function TestamentVorbereitung({ regelwerk }: { regelwerk: FaraidRegelwer
 
   const index = Math.min(prep.currentStep, steps.length);
   const step = steps[index];
+  const help = step ? (hinweise.schrittHilfe[step.id] ?? step.help) : undefined;
   const save = (next: typeof prep) => store.updateField("testamentPreparation", next);
   const go = (to: number) => save({ ...prep, currentStep: Math.max(0, Math.min(to, steps.length)) });
 
@@ -74,7 +73,7 @@ export function TestamentVorbereitung({ regelwerk }: { regelwerk: FaraidRegelwer
       {step ? (
         <Card data-testid={`preparation-step-${step.id}`}>
           <CardTitle className="text-lg">{step.question}</CardTitle>
-          {step.help && <p className="text-sm text-muted mt-1">{step.help}</p>}
+          {help && <p className="text-sm text-muted mt-1" data-testid="preparation-step-help">{help}</p>}
           <div className="mt-4 space-y-2">
             {step.type === "choice" &&
               step.options!.map((o) => (
@@ -91,6 +90,7 @@ export function TestamentVorbereitung({ regelwerk }: { regelwerk: FaraidRegelwer
             {step.type === "bequests" && (
               <BequestEditor
                 bequests={prep.personalWishes.bequests}
+                prozentHinweis={hinweise.prozentHinweis}
                 onChange={(bequests) => save({ ...prep, personalWishes: { ...prep.personalWishes, bequests } })}
               />
             )}
@@ -111,13 +111,13 @@ export function TestamentVorbereitung({ regelwerk }: { regelwerk: FaraidRegelwer
           </div>
         </Card>
       ) : (
-        <PreparationSummary onEdit={() => go(0)} regelwerk={regelwerk} />
+        <PreparationSummary onEdit={() => go(0)} regelwerk={regelwerk} hinweise={hinweise} />
       )}
     </div>
   );
 }
 
-function PreparationSummary({ onEdit, regelwerk }: { onEdit: () => void; regelwerk: FaraidRegelwerkStatus }) {
+function PreparationSummary({ onEdit, regelwerk, hinweise }: { onEdit: () => void; regelwerk: FaraidRegelwerkStatus; hinweise: VorbereitungHinweise }) {
   const data = pickDataFields(useAmanahStore());
   const prep = data.testamentPreparation;
   const questions = buildLawyerQuestions(data);
@@ -134,7 +134,7 @@ function PreparationSummary({ onEdit, regelwerk }: { onEdit: () => void; regelwe
         <CardTitle className="text-base">1. Persönliche Wünsche</CardTitle>
         <p className="text-sm whitespace-pre-wrap">{prep.personalWishes.wishes || "—"}</p>
         <p className="text-sm whitespace-pre-wrap mt-2">Wohltätig: {prep.personalWishes.charitableWishes || "—"}</p>
-        <BequestSummary bequests={prep.personalWishes.bequests} faraidFreigegeben={regelwerk.freigegeben} />
+        <BequestSummary bequests={prep.personalWishes.bequests} prozentHinweis={hinweise.prozentHinweis} gelehrtenfrage={hinweise.gelehrtenfrage} />
         {prep.personalWishes.executorPerson && <p className="text-sm mt-2">Wunsch Testamentsvollstreckung: {prep.personalWishes.executorPerson}</p>}
         {prep.personalWishes.guardianPerson && <p className="text-sm mt-2">Wunsch Vormund: {prep.personalWishes.guardianPerson}</p>}
         {prep.personalWishes.guardianExcluded && <p className="text-sm mt-2">Nicht als Vormund: {prep.personalWishes.guardianExcluded}</p>}
@@ -148,13 +148,14 @@ function PreparationSummary({ onEdit, regelwerk }: { onEdit: () => void; regelwe
         ) : (
           <>
         {"missing" in mapping && <p className="text-sm text-muted mt-2">Für eine Modellrechnung fehlen: {mapping.missing.join(", ")}.</p>}
-        {"input" in mapping && (
-          <p className="text-sm text-muted mt-2" data-testid="faraid-locked">
-            {regelwerk.freigegeben
-              ? "Die Modellrechnung wird nach der Freigabe über eine geprüfte Serverschnittstelle angebunden und ist hier noch nicht verfügbar."
-              : `Die Modellrechnung ist gesperrt, bis das Regelwerk von qualifizierten Gelehrten geprüft ist (Regelwerk ${regelwerk.id} ${regelwerk.version}, Status: ungeprüft).`}
-          </p>
-        )}
+        {"input" in mapping &&
+          (regelwerk.freigegeben ? (
+            <Modellrechnung input={mapping.input} />
+          ) : (
+            <p className="text-sm text-muted mt-2" data-testid="faraid-locked">
+              {`Die Modellrechnung ist gesperrt, bis das Regelwerk von qualifizierten Gelehrten geprüft und fachlich freigegeben ist (Regelwerk ${regelwerk.id} ${regelwerk.version}).`}
+            </p>
+          ))}
           </>
         )}
       </Card>
@@ -177,10 +178,11 @@ function PreparationSummary({ onEdit, regelwerk }: { onEdit: () => void; regelwe
           {questions.map((q) => (
             <li key={q.id}>
               {q.question}
-              {q.reference && <span className="text-muted"> ({q.reference})</span>}
+              {hinweise.normen[q.normId ?? q.id] && <span className="text-muted"> ({hinweise.normen[q.normId ?? q.id]})</span>}
             </li>
           ))}
         </ul>
+        {hinweise.normenErsatz && <p className="text-xs text-muted mt-2" data-testid="lawyer-norms-locked">Normhinweise: {hinweise.normenErsatz}</p>}
       </Card>
 
       <Card>
@@ -205,6 +207,67 @@ function PreparationSummary({ onEdit, regelwerk }: { onEdit: () => void; regelwe
           <Printer size={14} className="mr-1" aria-hidden /> Gesprächsunterlage drucken
         </Button>
       </div>
+    </div>
+  );
+}
+
+type ModellAntwort =
+  | { status: "calculated"; anteile: { label: string; anzahl: number; gesamt: string; jePerson: string }[]; schritte: string[]; regelwerk: { id: string; version: string; reviewedBy?: string; reviewedAt?: string } }
+  | { status: "blocked"; gruende: string[] }
+  | { status: "gesperrt" }
+  | { status: "fehler" };
+
+/**
+ * Only rendered when the server has released the rule set. The result (shares and rule texts) comes from
+ * POST /api/testament/modellrechnung; the server checks the release again on every request (fail-closed).
+ */
+function Modellrechnung({ input }: { input: FaraidCaseInput }) {
+  const [antwort, setAntwort] = useState<ModellAntwort | null>(null);
+  const [laedt, setLaedt] = useState(false);
+  const abrufen = async () => {
+    setLaedt(true);
+    try {
+      const r = await fetch("/api/testament/modellrechnung", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+      setAntwort(r.status === 403 ? { status: "gesperrt" } : r.ok ? ((await r.json()) as ModellAntwort) : { status: "fehler" });
+    } catch {
+      setAntwort({ status: "fehler" });
+    } finally {
+      setLaedt(false);
+    }
+  };
+  if (!antwort) {
+    return (
+      <Button type="button" variant="outline" size="sm" className="mt-2" onClick={abrufen} disabled={laedt} data-testid="faraid-request">
+        Modellinformation abrufen
+      </Button>
+    );
+  }
+  if (antwort.status === "gesperrt") return <p className="text-sm text-muted mt-2" data-testid="faraid-locked">Die Modellrechnung ist derzeit gesperrt.</p>;
+  if (antwort.status === "fehler") return <p className="text-sm text-muted mt-2" role="alert">Die Modellinformation konnte nicht geladen werden.</p>;
+  if (antwort.status === "blocked") {
+    return (
+      <ul className="text-sm text-muted mt-2 list-disc pl-5" data-testid="faraid-blocked">
+        {antwort.gruende.map((g) => <li key={g}>{g}</li>)}
+      </ul>
+    );
+  }
+  return (
+    <div className="mt-3" data-testid="faraid-model-result">
+      <dl className="text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
+        {antwort.anteile.map((a) => (
+          <div key={a.label} className="contents">
+            <dt className="text-muted">{a.label}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</dt>
+            <dd>{a.gesamt}{a.anzahl > 1 ? ` (je ${a.jePerson})` : ""}</dd>
+          </div>
+        ))}
+      </dl>
+      <details className="text-xs text-muted mt-2">
+        <summary className="cursor-pointer">So rechnet das Modell</summary>
+        <ul className="list-disc pl-5 mt-1 space-y-1">{antwort.schritte.map((s) => <li key={s}>{s}</li>)}</ul>
+      </details>
+      <p className="text-xs text-muted mt-2">
+        Modellinformation nach dem Regelwerk {antwort.regelwerk.id} {antwort.regelwerk.version}, geprüft von {antwort.regelwerk.reviewedBy} am {antwort.regelwerk.reviewedAt}. Kein Testament und keine Rechtsauskunft.
+      </p>
     </div>
   );
 }

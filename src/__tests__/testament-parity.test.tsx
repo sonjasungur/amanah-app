@@ -10,6 +10,7 @@ import { SUNNI_NUCLEAR_FAMILY_V1, calculateFaraid } from "@/lib/inheritance";
 import { FaraidModelResult } from "@/components/testament/faraid-model-result";
 import { AssetOverview } from "@/components/testament/asset-overview";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
+import { norm, schrittHilfe } from "./helpers/erbrecht-freigabe";
 
 function data(islamic: Partial<TestamentPreparation["islamicModel"]> = {}, facts: Partial<TestamentPreparation["legalFacts"]> = {}, wishes: Partial<TestamentPreparation["personalWishes"]> = {}, profile = {}) {
   const base = structuredClone(defaultAmanahData);
@@ -84,15 +85,15 @@ describe("executor and guardian remain questions, not appointments", () => {
   it("adds questions for the lawyer without a statement about the result", () => {
     const q = buildLawyerQuestions(data({ adoptedChildren: "ja", moreThanOneSpouse: "ja" }, { minorChildren: "ja" }, { executorWish: "unsicher" }));
     const byId = Object.fromEntries(q.map((x) => [x.id, x]));
-    expect(byId.guardian.reference).toBe("§§ 1782, 1783 BGB");
-    expect(byId.executor.reference).toBe("§§ 2197 ff. BGB");
+    expect(norm(byId.guardian)).toBe("§§ 1782, 1783 BGB");
+    expect(norm(byId.executor)).toBe("§§ 2197 ff. BGB");
     expect(byId.adopted).toBeTruthy();
     expect(byId.spouses).toBeTruthy();
     for (const x of q) expect(x.question.endsWith("?")).toBe(true);
   });
 
   it("guardian help names one person or a married couple and says it appoints nobody", () => {
-    const help = PREPARATION_STEPS.find((s) => s.id === "guardianPerson")!.help!;
+    const help = schrittHilfe("guardianPerson")!;
     expect(help).toContain("Eine Person oder ein Ehepaar");
     expect(help).toContain("formgültigen letztwilligen Verfügung");
   });
