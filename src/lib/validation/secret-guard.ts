@@ -380,7 +380,7 @@ const KEYWORD_RE = new RegExp(
   `(?<![\\p{L}_])(${[...KEYWORDS.map(([k]) => k)]
     .sort((a, b) => b.length - a.length)
     .map((k) => k.replace(/[-\s]/g, "[-\\s]{0,2}"))
-    .join("|")})(?![\\p{L}_]|-\\p{L})`,
+    .join("|")})(?![\\p{L}_]|-\\p{L}+(?:[^\\p{L}\\d]|$))`,
   "giu",
 );
 
@@ -396,7 +396,11 @@ const LOOK_AHEAD = 200;
 // "PIN - 4711", "PIN-4711" (Fable U1), "PIN (4711)", "PIN \"4711\"", "PIN No. 4711", "PIN, 4711",
 // "PIN: - 4711", "Passwort - Sonne123" (Fable N33): dashes, a comma, an opening bracket or quote
 // before the value are separators.
-const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|no\.?|nummer|is|est)\s*)?(?:([:=])\s*)?(?:[-‐‑–—,](?!\p{L})\s*)?["'„“”‚‘’«»‹›(\[]?\s*/iu;
+// Fable N37: "PIN; 4711", "PIN → 4711", "PIN ist die 4711", "Kennwort-Sonne123" (a hyphen word with a digit).
+const LEAD = /^\.?\s*(?:(?:ist|lautet|nr\.?|no\.?|nummer|is|est)(?:\s+(?:die|der|das|meine?))?\s*)?(?:([:=])(?!>)\s*)?(?:(?:->|=>|→|[-‐‑–—,;])\s*)?["'„“”‚‘’«»‹›(\[]?\s*/iu;
+/** Fable N36: a year or a count followed by a word is no value ("PIN, 2019 geändert", "Passwort - 12 Zeichen lang"). */
+const NOT_A_VALUE_AFTER = /^\s+(?:\p{Ll}|Zeichen|Stellen|Ziffern|Buchstaben|Jahre?n?|Mal)/u;
+const YEAR_OR_COUNT = /^(?:(?:19|20)\d\d|\d{1,2})$/;
 const DIGITS_VALUE = new RegExp(`^\\d(?:${SEP_CLASS}{0,4}\\d){2,24}`, "u");
 
 function keywordHits(text: string, hits: SecretHit[]) {
@@ -422,6 +426,7 @@ function keywordHits(text: string, hits: SecretHit[]) {
         continue;
       }
       if (AMOUNT_AFTER.test(rest.slice(digits[0].length, digits[0].length + 12))) continue; // "Pin 300 Euro"
+      if (YEAR_OR_COUNT.test(digits[0]) && NOT_A_VALUE_AFTER.test(rest.slice(digits[0].length, digits[0].length + 20))) continue;
       const count = digits[0].replace(/\D/g, "").length;
       // "Tan" is also a first name ("Mein Sohn Tan 2001 geboren"): only "TAN", "TAN:"/"tan:" or 6+ digits.
       if (rule.strict && !hasColon && m[1] !== m[1].toUpperCase() && count < 6) continue;
@@ -438,6 +443,7 @@ function keywordHits(text: string, hits: SecretHit[]) {
     const token = rest.match(/^\S{2,80}/);
     if (!token) continue;
     const value = token[0].replace(/[.,;!?)\]"'“”‘’«»]+$/, "");
+    if (YEAR_OR_COUNT.test(value) && NOT_A_VALUE_AFTER.test(rest.slice(token[0].length, token[0].length + 20))) continue;
     // Two characters only with a digit ("Master-Passwort: x9").
     if (value.length < 2 || (value.length === 2 && !/\d/.test(value)) || HINT_WORDS.test(value)) continue;
     const strong = /\d/.test(value) || /[^\p{L}\-]/u.test(value);

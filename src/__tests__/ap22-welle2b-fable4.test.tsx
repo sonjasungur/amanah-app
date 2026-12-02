@@ -520,3 +520,17 @@ describe("Fable review 6: N33", () => {
     expect(missed, "generated variants not recognised").toBe(0);
   });
 });
+
+describe("Fable review 7: N36, N37", () => {
+  it.each(["PIN, 2019 geändert", "PIN (2019 geändert)", "PIN - 2019 geändert", "Passwort - 12 Zeichen lang", "Kennwort: 12 Stellen"])("N36: a year or a count followed by a word is no value (%s)", (text) => {
+    expect(looksSecret(text)).toBe(false);
+  });
+
+  it.each(["PIN; 4711", "PIN → 4711", "PIN -> 4711", "PIN => 4711", "PIN ist die 4711", "Kennwort-Sonne123"])("N37: written as %s: sicher", (text) => {
+    expect(hasSicher(text)).toBe(true);
+  });
+
+  it("hyphen words without a digit stay harmless", () => {
+    for (const t of ["Passwort-Manager liegt im Safe", "TAN-Liste 123456 Seiten", "PIN-Code liegt bei der Bank"]) expect(hasSicher(t), "harmless").toBe(false);
+  });
+});
