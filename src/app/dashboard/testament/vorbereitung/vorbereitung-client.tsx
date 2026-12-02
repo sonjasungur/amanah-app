@@ -15,6 +15,7 @@ import { PART_LABELS, PREPARATION_STEPS, isStepRelevant, readStepValue, writeSte
 import { buildLawyerQuestions } from "@/lib/testament/lawyer-questions";
 import { toFaraidInput } from "@/lib/testament/faraid-mapping";
 import type { FaraidCaseInput } from "@/lib/inheritance/types";
+import { abrufMeldung } from "@/lib/release/abruf-meldung";
 /**
  * Rule-set status and hints are decided on the server (page.tsx). The calculation never runs in the browser, its rule
  * texts and the unreviewed legal and religious hints are not part of the client bundle (Fable Strang C A1; Owner
@@ -50,7 +51,8 @@ export function TestamentVorbereitung({ regelwerk, hinweise }: { regelwerk: Fara
 
   const index = Math.min(prep.currentStep, steps.length);
   const step = steps[index];
-  const help = step ? (hinweise.schrittHilfe[step.id] ?? step.help) : undefined;
+  // AB-3: the usage hint is always shown; the legal or religious statement comes from the server (released or replacement).
+  const aussage = step ? hinweise.schrittAussage[step.id] : undefined;
   const save = (next: typeof prep) => store.updateField("testamentPreparation", next);
   const go = (to: number) => save({ ...prep, currentStep: Math.max(0, Math.min(to, steps.length)) });
 
@@ -73,7 +75,8 @@ export function TestamentVorbereitung({ regelwerk, hinweise }: { regelwerk: Fara
       {step ? (
         <Card data-testid={`preparation-step-${step.id}`}>
           <CardTitle className="text-lg">{step.question}</CardTitle>
-          {help && <p className="text-sm text-muted mt-1" data-testid="preparation-step-help">{help}</p>}
+          {step.help && <p className="text-sm text-muted mt-1" data-testid="preparation-step-help">{step.help}</p>}
+          {aussage && <p className="text-sm text-muted mt-1" data-testid="preparation-step-aussage">{aussage}</p>}
           <div className="mt-4 space-y-2">
             {step.type === "choice" &&
               step.options!.map((o) => (
@@ -174,6 +177,7 @@ function PreparationSummary({ onEdit, regelwerk, hinweise }: { onEdit: () => voi
 
       <Card data-testid="preparation-lawyer-questions">
         <CardTitle className="text-base">4. Fragen an Anwalt oder Notar</CardTitle>
+        <p className="text-sm text-muted mb-2" data-testid="lawyer-questions-note">Diese Fragen enthalten keine rechtliche Einschätzung. Was gilt, klärt die Kanzlei.</p>
         <ul className="list-disc pl-5 text-sm space-y-1">
           {questions.map((q) => (
             <li key={q.id}>
@@ -214,8 +218,7 @@ function PreparationSummary({ onEdit, regelwerk, hinweise }: { onEdit: () => voi
 type ModellAntwort =
   | { status: "calculated"; anteile: { label: string; anzahl: number; gesamt: string; jePerson: string }[]; schritte: string[]; regelwerk: { id: string; version: string; reviewedBy?: string; reviewedAt?: string } }
   | { status: "blocked"; gruende: string[] }
-  | { status: "gesperrt" }
-  | { status: "fehler" };
+  | { status: "meldung"; text: string };
 
 /**
  * Only rendered when the server has released the rule set. The result (shares and rule texts) comes from
@@ -228,22 +231,23 @@ function Modellrechnung({ input }: { input: FaraidCaseInput }) {
     setLaedt(true);
     try {
       const r = await fetch("/api/testament/modellrechnung", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
-      setAntwort(r.status === 403 ? { status: "gesperrt" } : r.ok ? ((await r.json()) as ModellAntwort) : { status: "fehler" });
+      setAntwort(r.ok ? ((await r.json()) as ModellAntwort) : { status: "meldung", text: abrufMeldung(r.status) });
     } catch {
-      setAntwort({ status: "fehler" });
+      setAntwort({ status: "meldung", text: abrufMeldung(0) });
     } finally {
       setLaedt(false);
     }
   };
-  if (!antwort) {
+  if (!antwort || antwort.status === "meldung") {
     return (
-      <Button type="button" variant="outline" size="sm" className="mt-2" onClick={abrufen} disabled={laedt} data-testid="faraid-request">
-        Modellinformation abrufen
-      </Button>
+      <div className="mt-2">
+        <Button type="button" variant="outline" size="sm" onClick={abrufen} disabled={laedt} data-testid="faraid-request">
+          Modellinformation abrufen
+        </Button>
+        {antwort && <p className="text-sm text-muted mt-2" role="alert" data-testid="faraid-message">{antwort.text}</p>}
+      </div>
     );
   }
-  if (antwort.status === "gesperrt") return <p className="text-sm text-muted mt-2" data-testid="faraid-locked">Die Modellrechnung ist derzeit gesperrt.</p>;
-  if (antwort.status === "fehler") return <p className="text-sm text-muted mt-2" role="alert">Die Modellinformation konnte nicht geladen werden.</p>;
   if (antwort.status === "blocked") {
     return (
       <ul className="text-sm text-muted mt-2 list-disc pl-5" data-testid="faraid-blocked">

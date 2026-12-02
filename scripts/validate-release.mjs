@@ -113,6 +113,14 @@ if (mode === "public-release") {
   }
 }
 
+{
+  // Owner 02.12.2026 (AB-7): per-text releases of the inheritance register, the same check as in deploy-preflight.sh.
+  const { spawnSync } = await import("node:child_process");
+  const res = spawnSync("node", [join(root, "scripts/validate-erbrecht-release.mjs"), join(root, "src/lib/release/erbrecht-inhalte.json"), join(root, "src/lib/release/islamische-inhalte.json")], { encoding: "utf8" });
+  if (res.status === 0) ok(res.stdout.trim());
+  else fail(`Erbrecht-Register: ${(res.stderr || res.stdout).trim()}`);
+}
+
 if (mode === "public-pilot" || mode === "public-release") {
   requireEnv("NEXT_PUBLIC_SITE_URL");
   if (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.startsWith("https://")) {

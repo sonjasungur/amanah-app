@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { modellrechnungAnfrage } from "@/lib/inheritance/modellrechnung";
+import { antwortHeader } from "@/lib/server/gesperrte-anfrage";
 
 /** Flag and release are read per request; nothing is cached. */
 export const dynamic = "force-dynamic";
@@ -12,7 +13,5 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: Request) {
   const antwort = await modellrechnungAnfrage(request);
-  const headers: Record<string, string> = { "Cache-Control": "no-store" };
-  if (antwort.status === 429 && antwort.retryAfterMs) headers["Retry-After"] = String(Math.ceil(antwort.retryAfterMs / 1000));
-  return NextResponse.json(antwort.body, { status: antwort.status, headers });
+  return NextResponse.json(antwort.body, { status: antwort.status, headers: antwortHeader(antwort) });
 }

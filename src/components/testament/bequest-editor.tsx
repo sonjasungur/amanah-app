@@ -13,12 +13,20 @@ const ALSO_HEIR: Record<Exclude<YesNoUnsure, "">, string> = { ja: "Ja", nein: "N
 
 export const BEQUEST_NON_BINDING = "Unverbindliche Wünsche zur fachlichen Prüfung. Damit wird nichts vermacht, und über die rechtliche Wirksamkeit sagt das nichts aus.";
 
+/** Usage hint on percentages, always shown (AB-3). */
+export const BEQUEST_PERCENT_HINT = "Prozentangaben: Worauf sich die Prozente beziehen, klärt die Kanzlei.";
+
 /**
- * The note on percentages is a legal statement (Doku 36, B1, not reviewed). Its text is delivered by the server:
- * released (subject area recht) or the neutral replacement (src/lib/release/erbrecht-inhalte.json, Owner 02.12.2026).
+ * The legal statement on percentages (Doku 36, B1, not reviewed) is delivered by the server: released (subject area
+ * recht and its own release) or the neutral replacement (src/lib/release/erbrecht-inhalte.json, Owner 02.12.2026).
  */
 function PercentNote({ text }: { text: string }) {
-  return <p className="text-sm text-muted mt-2" data-testid="bequest-percent-note">{text}</p>;
+  return (
+    <div className="text-sm text-muted mt-2">
+      <p data-testid="bequest-percent-note">{BEQUEST_PERCENT_HINT}</p>
+      <p data-testid="bequest-percent-aussage">{text}</p>
+    </div>
+  );
 }
 
 function PercentTotal({ bequests }: { bequests: BequestWish[] }) {

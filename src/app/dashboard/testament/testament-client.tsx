@@ -3,9 +3,11 @@
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { ModulePage } from "@/components/modules/module-page";
 import { inheritanceFields } from "@/lib/modules/fields";
-import { checkInheritance } from "@/lib/utils/progress";
+import { useState } from "react";
 import { INHERITANCE_POINTS_NOTICE, inheritanceConversationPoints } from "@/lib/domain/validation";
-import type { AmpelTexte } from "@/lib/release/erbrecht-typen";
+import type { AmpelErgebnis } from "@/lib/release/erbrecht-typen";
+import { abrufMeldung } from "@/lib/release/abruf-meldung";
+import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { AlertTriangle, CheckCircle, Info } from "lucide-react";
 import Link from "next/link";
@@ -13,64 +15,77 @@ import { cn } from "@/lib/utils/cn";
 import { RelatedKnowledge } from "@/components/islamic-knowledge/related-knowledge";
 
 /**
- * Keyword traffic light: its labels and texts are unreviewed legal and religious statements. The server delivers them
- * only with the product flag and the release of the subject areas religion and recht (page.tsx,
- * src/lib/release/erbrecht-freigabe.ts); otherwise ampel is null and the neutral questions are shown.
+ * Keyword traffic light (AB-5): rules, codes and texts stay on the server. Only when the flag and every text are
+ * released (page.tsx) the person can ask for the hints; the six profile fields go to POST /api/testament/ampel, the
+ * answer holds the released texts. Until then the neutral conversation points are shown.
  */
 const statusConfig = {
-  green: {
-    bg: "bg-success/10 border-success/30",
-    text: "text-success",
-    icon: CheckCircle,
-  },
-  yellow: {
-    bg: "bg-warning/10 border-warning/30",
-    text: "text-warning",
-    icon: Info,
-  },
-  red: {
-    bg: "bg-danger/10 border-danger/30",
-    text: "text-danger",
-    icon: AlertTriangle,
-  },
+  green: { bg: "bg-success/10 border-success/30", text: "text-success", icon: CheckCircle },
+  yellow: { bg: "bg-warning/10 border-warning/30", text: "text-warning", icon: Info },
+  red: { bg: "bg-danger/10 border-danger/30", text: "text-danger", icon: AlertTriangle },
 };
 
-function InheritanceHints({ ampel }: { ampel: AmpelTexte }) {
-  const store = useAmanahStore();
-  const result = checkInheritance(store.inheritanceProfile);
-  const config = statusConfig[result.status];
-  const StatusIcon = config.icon;
+function InheritanceHints() {
+  const p = useAmanahStore((s) => s.inheritanceProfile);
+  const [ergebnis, setErgebnis] = useState<AmpelErgebnis | null>(null);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const [laedt, setLaedt] = useState(false);
+  const abrufen = async () => {
+    setLaedt(true);
+    setMeldung(null);
+    try {
+      const body = { desiredWasiyyah: p.desiredWasiyyah, desiredSadaqaJariya: p.desiredSadaqaJariya, stepchildren: p.stepchildren, nonMuslimRelatives: p.nonMuslimRelatives, foreignProperty: p.foreignProperty, companyGmbH: p.companyGmbH };
+      const r = await fetch("/api/testament/ampel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (r.ok) setErgebnis((await r.json()) as AmpelErgebnis);
+      else setMeldung(abrufMeldung(r.status));
+    } catch {
+      setMeldung(abrufMeldung(0));
+    } finally {
+      setLaedt(false);
+    }
+  };
 
+  if (!ergebnis) {
+    return (
+      <Card className="mt-6" data-testid="inheritance-hints-request">
+        <CardTitle className="text-base">Erste Hinweise zu deinem Erbprofil</CardTitle>
+        <Button type="button" variant="outline" size="sm" className="mt-2" onClick={abrufen} disabled={laedt}>
+          Hinweise abrufen
+        </Button>
+        {meldung && <p role="alert" className="mt-2 text-sm text-warning" data-testid="inheritance-hints-message">{meldung}</p>}
+      </Card>
+    );
+  }
+  const config = statusConfig[ergebnis.status];
+  const StatusIcon = config.icon;
   return (
-    <Card className={cn("mt-6 border-2", config.bg)}>
+    <Card className={cn("mt-6 border-2", config.bg)} data-testid="inheritance-hints">
       <CardTitle className={cn("flex items-center gap-2", config.text)}>
         <StatusIcon size={22} />
-        Erste Hinweise: {ampel.labels[result.status]}
+        Erste Hinweise: {ergebnis.label}
       </CardTitle>
-      <p className="mt-2 text-sm text-muted">{ampel.hinweis}</p>
-
-      {result.warnings.length > 0 && (
+      <p className="mt-2 text-sm text-muted">{ergebnis.hinweis}</p>
+      {ergebnis.warnungen.length > 0 && (
         <div className="mt-4">
           <p className="text-sm font-medium text-danger mb-2">Warnungen</p>
           <ul className="space-y-2">
-            {result.warnings.map((w, i) => (
-              <li key={i} className="text-sm flex items-start gap-2">
+            {ergebnis.warnungen.map((w) => (
+              <li key={w} className="text-sm flex items-start gap-2">
                 <AlertTriangle size={16} className="text-danger shrink-0 mt-0.5" />
-                {ampel.texte[w]}
+                {w}
               </li>
             ))}
           </ul>
         </div>
       )}
-
-      {result.recommendations.length > 0 && (
+      {ergebnis.empfehlungen.length > 0 && (
         <div className="mt-4">
           <p className="text-sm font-medium text-primary mb-2">Empfehlungen</p>
           <ul className="space-y-2">
-            {result.recommendations.map((r, i) => (
-              <li key={i} className="text-sm flex items-start gap-2 text-muted">
+            {ergebnis.empfehlungen.map((r) => (
+              <li key={r} className="text-sm flex items-start gap-2 text-muted">
                 <Info size={16} className="text-primary shrink-0 mt-0.5" />
-                {ampel.texte[r]}
+                {r}
               </li>
             ))}
           </ul>
@@ -97,7 +112,7 @@ function ConversationPoints() {
   );
 }
 
-export function TestamentErbe({ ampel }: { ampel: AmpelTexte | null }) {
+export function TestamentErbe({ ampelFreigegeben }: { ampelFreigegeben: boolean }) {
   return (
     <ModulePage
       title="Testament & Erbe"
@@ -113,7 +128,8 @@ export function TestamentErbe({ ampel }: { ampel: AmpelTexte | null }) {
           Zur Vermögensübersicht
         </Link>
       </Card>
-      {ampel ? <InheritanceHints ampel={ampel} /> : <ConversationPoints />}
+      <ConversationPoints />
+      {ampelFreigegeben && <InheritanceHints />}
       <Card className="mt-6">
         <CardTitle className="text-base">Testament vorbereiten</CardTitle>
         <p className="text-sm text-muted">

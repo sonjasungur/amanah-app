@@ -32,7 +32,7 @@ export type {
   ModuleConfig,
 } from "@/lib/domain/types";
 
-export type { InheritanceTrafficLight, InheritanceCheckResult } from "@/lib/domain/validation";
+export type { InheritanceTrafficLight } from "@/lib/release/erbrecht-typen";
 
 export type { AmanahExportBundle } from "@/lib/domain/schema";
 

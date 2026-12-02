@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
 import {
   RULE_SET_REVIEW_CASES,
   SUNNI_NUCLEAR_FAMILY_V1,
@@ -12,7 +11,7 @@ import {
   toString as fractionText,
   type FaraidCaseInput,
 } from "@/lib/inheritance";
-import { FaraidModelResult } from "@/components/testament/faraid-model-result";
+import { modellrechnungAntwort } from "@/lib/inheritance/modellrechnung";
 
 const base: FaraidCaseInput = {
   deceasedGender: "male",
@@ -143,13 +142,10 @@ describe("the display gate needs a named review", () => {
     expect(SUNNI_NUCLEAR_FAMILY_V1.reviewedBy).toBeUndefined();
   });
 
-  it("shows per-person shares and the calculation steps once open", () => {
-    const r = calculateFaraid({ ...base, wives: 1, sons: 2 });
-    if (r.status !== "calculated") throw new Error("expected calculated");
-    render(<FaraidModelResult model={{ ...r, ruleSet: reviewed }} featureEnabled />);
-    const text = screen.getByTestId("faraid-model-result").textContent!;
-    expect(text).toContain("7/8 (je 7/16)");
-    expect(screen.getByTestId("faraid-model-steps").textContent).toContain("Rest an Kinder");
-    expect(text).toContain("nach Bestattungskosten, Schulden und Vermächtnissen");
+  it("shows per-person shares and the calculation steps once open (server answer, AB-10)", () => {
+    const r = modellrechnungAntwort({ ...base, wives: 1, sons: 2 }, { ruleSet: reviewed, featureEnabled: true, areas: { religion: true, medizin: false, recht: true } });
+    if (r.status !== 200 || r.body.status !== "calculated") throw new Error("expected calculated");
+    expect(r.body.anteile.find((x) => x.label === "Söhne")).toMatchObject({ gesamt: "7/8", jePerson: "7/16" });
+    expect(r.body.schritte.join(" ")).toContain("Rest an Kinder");
   });
 });

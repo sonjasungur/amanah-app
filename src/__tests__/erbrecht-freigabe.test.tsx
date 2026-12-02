@@ -1,4 +1,6 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -15,6 +17,9 @@ import { FACHGEBIETE } from "@/lib/release/release-list";
 import { MODELLRECHNUNG_LIMIT, erbrechnerFreigegeben, faraidRegelwerkStatus, modellrechnungAnfrage, modellrechnungAntwort, type AnfrageBausteine } from "@/lib/inheritance/modellrechnung";
 import { SUNNI_NUCLEAR_FAMILY_V1, type FaraidCaseInput } from "@/lib/inheritance";
 import { POST } from "@/app/api/testament/modellrechnung/route";
+import { POST as AMPEL_POST } from "@/app/api/testament/ampel/route";
+import { ampelAnfrage, ampelFreigegeben, checkInheritance, parseAmpelEingabe } from "@/lib/release/erbrecht-ampel";
+import { abrufMeldung } from "@/lib/release/abruf-meldung";
 import { TestamentVorbereitung } from "@/app/dashboard/testament/vorbereitung/vorbereitung-client";
 import { translations } from "@/lib/i18n/translations";
 import { enforceAiSafety } from "@/lib/ai/safety";
@@ -104,6 +109,7 @@ describe("Freigabe je Text mit Inhalts-Hash (Härtung Risiko 5)", () => {
     ["falscher Hash", { ...eintrag("norm.pflichtteil"), hash: "0".repeat(32) }],
     ["Hash eines geänderten Textes", eintrag("norm.pflichtteil", "§§ 2303 ff. BGB (geändert)")],
     ["Hash eines anderen Eintrags", { ...eintrag("norm.form") }],
+    ["Hash mit anderen Fachgebieten (AB-6)", eintrag("norm.pflichtteil", undefined, ["religion", "recht"])],
     ["ohne Bericht", { ...eintrag("norm.pflichtteil"), bericht: " " }],
     ["ohne Datum", { ...eintrag("norm.pflichtteil"), datum: null }],
     ["aktiv als Text", { ...eintrag("norm.pflichtteil"), aktiv: "true" }],
@@ -180,6 +186,26 @@ function dateien(dir: string): string[] {
   });
 }
 
+describe("Registervollständigkeit, strukturell (AB-4)", () => {
+  it("jeder Text der Testament-/Erbrechtskanäle kommt aus dem Register oder steht in der Liste neutraler Texte", async () => {
+    const { unklassifiziert, kanalDateien } = await import("../../scripts/testing/erbrecht-texte.mjs");
+    expect(kanalDateien().length).toBeGreaterThan(10);
+    expect(unklassifiziert(), "neuer Text: ins Register (fachliche Aussage) oder nach Prüfung in die Neutral-Liste").toEqual([]);
+  });
+
+  it("die Liste neutraler Texte enthält keinen Registertext", () => {
+    const liste = JSON.parse(readFileSync(path.join(SRC, "__tests__", "fixtures", "erbrecht-texte-neutral.json"), "utf8")).texte as Record<string, string[]>;
+    const alle = Object.values(liste).flat();
+    for (const x of ERBRECHT_INHALTE) expect(alle.some((t) => t.includes(x.text)), x.id).toBe(false);
+  });
+
+  it("der Extraktor erkennt neue Texte in Literalen, Vorlagen und JSX (Selbsttest)", async () => {
+    const { extrahiereTexte } = await import("../../scripts/testing/erbrecht-texte.mjs");
+    const code = 'const a = "Ein neuer Satz."; const b = `Für ${x} gilt etwas.`; const c = <p className="text-sm mt-2">Neuer Hinweis hier</p>; // Kommentar mit Satz';
+    expect(extrahiereTexte(code).sort()).toEqual(["Ein neuer Satz.", "Für ${} gilt etwas.", "Neuer Hinweis hier"]);
+  });
+});
+
 describe("Wächter: Ausgabekanäle", () => {
   const REGISTER = path.join(SRC, "lib", "release", "erbrecht-inhalte.json");
 
@@ -207,10 +233,6 @@ describe("Wächter: Ausgabekanäle", () => {
   ];
   const AUSSAGE = /Drittel|1\/3|Pflichtteil|Pflicht-Erb|Erbanteil|Erbteil|Farāʾiḍ|Erbhindernis|§|\bBGB\b|EuErbVO|Erbrechtsverordnung|ordre public|Zugewinn|kann erben|\berbt\b|erben nicht|feste[n]? Anteil|Erbgrundsätz|Erbfolge/i;
   const NEUTRAL: { datei: string; beginn: string; grund: string }[] = [
-    { datei: "src/lib/testament/lawyer-questions.ts", beginn: "Welche Pflichtteilsansprüche könnten", grund: "Frage an Anwalt/Notar, keine Aussage" },
-    { datei: "src/lib/testament/lawyer-questions.ts", beginn: "Wie wirkt sich unser Güterstand auf den Erbteil", grund: "Frage an Anwalt/Notar, keine Aussage" },
-    { datei: "src/lib/testament/lawyer-questions.ts", beginn: "Gilt für mich ein Staatsvertrag mit", grund: "Frage an Anwalt/Notar (Formulierung: Bericht, Restrisiko)" },
-    { datei: "src/lib/testament/steps.ts", beginn: "Zugewinngemeinschaft (kein Ehevertrag)", grund: "Antwortoption, keine Aussage" },
     { datei: "src/lib/testament/steps.ts", beginn: "Möchtest du, dass dein Nachlass nach islamischen Erbgrundsätzen", grund: "Frage an die Person" },
     { datei: "src/lib/ai/safety.ts", beginn: "${BLOCKED_REDIRECT}\\n\\nErbanteile werden hier nicht berechnet", grund: "Ablehnung ohne Aussage" },
   ];
@@ -253,10 +275,12 @@ describe("Wächter: Ausgabekanäle", () => {
 
   it("Testament-Vorbereitung: Hilfetexte mit Aussage stehen nicht in steps.ts, sondern kommen vom Server", () => {
     const h = vorbereitungHinweise({ regelwerkFreigegeben: false });
-    for (const id of Object.keys(h.schrittHilfe)) {
+    for (const id of Object.keys(h.schrittAussage)) {
       expect(PREPARATION_STEPS.find((s) => s.id === id), id).toBeTruthy();
-      expect(PREPARATION_STEPS.find((s) => s.id === id)!.help, id).toBeUndefined();
-      expect(h.schrittHilfe[id]).toBe(ERBRECHT_ERSATZTEXT);
+      // AB-3: a usage hint may stay in the step, the statement itself never.
+      const aussage = ERBRECHT_INHALTE.find((x) => x.id === `schritt.${id}`)!.text;
+      expect(PREPARATION_STEPS.find((s) => s.id === id)!.help ?? "", id).not.toContain(aussage);
+      expect(h.schrittAussage[id]).toBe(ERBRECHT_ERSATZTEXT);
     }
     expect(h.normen).toEqual({});
     expect(h.normenErsatz).toBe(ERBRECHT_ERSATZTEXT);
@@ -365,5 +389,127 @@ describe("Erbrechner: Serverschnittstelle, nach ordnungsgemäßer Freigabe aktiv
     expect(screen.getByTestId("preparation-lawyer-questions").textContent).toContain("§§");
     expect(screen.queryByTestId("lawyer-norms-locked")).toBeNull();
     vi.unstubAllGlobals();
+  });
+});
+
+describe("Ampel auf dem Server (AB-5) und Meldungen (AB-9)", () => {
+  const EINGABE = { desiredWasiyyah: "alles an meinen Sohn", desiredSadaqaJariya: "40", stepchildren: false, nonMuslimRelatives: null, foreignProperty: null, companyGmbH: null };
+  const anfrage = (body: unknown = EINGABE) => new Request("http://localhost/api/testament/ampel", { method: "POST", body: JSON.stringify(body) });
+  const frei = { flag: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN };
+
+  it("Befund: Schwelle und Stichwortregeln liegen nur noch serverseitig (nicht in validation.ts)", () => {
+    const v = readFileSync(path.join(SRC, "lib", "domain", "validation.ts"), "utf8");
+    expect(v).not.toMatch(/checkInheritance\(|> 33|sadaqa-drittel|ausschlie/);
+    expect(checkInheritance(EINGABE)).toEqual({ status: "red", warnings: ["alles", "sadaqa-drittel"], recommendations: [] });
+  });
+
+  it("gesperrt ohne Schalter, ohne Fachgebiet oder ohne Texteintrag; die Route antwortet 403", async () => {
+    expect(ampelFreigegeben()).toBe(false);
+    expect(ampelFreigegeben({ flag: true, areas: FREIGEGEBEN })).toBe(false);
+    expect(ampelFreigegeben({ flag: false, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN })).toBe(false);
+    expect(ampelFreigegeben(frei)).toBe(true);
+    const res = await AMPEL_POST(anfrage());
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ gesperrt: true });
+  });
+
+  it("Reihenfolge: Sperre (403) vor Login (401) vor Rate-Limit (429) vor Eingabe (400)", async () => {
+    const aufrufe: string[] = [];
+    const b = (nutzer: string | null, erlaubt = true): AnfrageBausteine => ({
+      nutzer: async () => (aufrufe.push("nutzer"), nutzer),
+      rateLimit: (k) => (aufrufe.push(k), { allowed: erlaubt }),
+    });
+    expect((await ampelAnfrage(anfrage(), { flag: true, areas: FREIGEGEBEN }, b("u1"))).status).toBe(403);
+    expect(aufrufe).toEqual([]);
+    expect((await ampelAnfrage(anfrage(), frei, b(null))).status).toBe(401);
+    expect((await ampelAnfrage(anfrage(), frei, b("u1", false))).status).toBe(429);
+    expect(aufrufe).toEqual(["nutzer", "nutzer", "ampel:u1"]);
+    expect((await ampelAnfrage(anfrage({ ...EINGABE, extra: 1 }), frei, b("u1"))).status).toBe(400);
+    const ok = await ampelAnfrage(anfrage(), frei, b("u1"));
+    expect(ok).toMatchObject({ status: 200, body: { status: "red", label: "Möglicher Konflikt mit festen Erbanteilen" } });
+    if (ok.status === 200) expect(ok.body.warnungen.join(" ")).toContain("Drittel");
+  });
+
+  it("strenge Eingabeprüfung", () => {
+    expect(parseAmpelEingabe(EINGABE)).not.toBeNull();
+    expect(parseAmpelEingabe({ ...EINGABE, stepchildren: "ja" })).toBeNull();
+    expect(parseAmpelEingabe({ ...EINGABE, desiredWasiyyah: "x".repeat(2001) })).toBeNull();
+    expect(parseAmpelEingabe([])).toBeNull();
+  });
+
+  it("verständliche Meldungen bei 401, 403, 429 und Fehlern", () => {
+    expect(abrufMeldung(401)).toContain("melde dich an");
+    expect(abrufMeldung(403)).toContain("gesperrt");
+    expect(abrufMeldung(429)).toContain("warte eine Minute");
+    expect(abrufMeldung(500)).toContain("später erneut");
+  });
+
+  it("die Modellrechnung zeigt bei 429 die Meldung und lässt einen neuen Versuch zu", async () => {
+    vi.stubEnv("NEXT_PUBLIC_AMANAH_TESTAMENT_PREPARATION", "true");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ fehler: "x" }), { status: 429 })));
+    const data = structuredClone(defaultAmanahData);
+    data.inheritanceProfile = { ...data.inheritanceProfile, married: true, spouseAlive: true, sons: 1, daughters: 1, parentsAlive: false, siblings: false, stepchildren: false, fosterChildren: false };
+    Object.assign(data.testamentPreparation.islamicModel, {
+      wantsIslamicDistribution: "ja", ownGender: "male", hasChildren: "ja", fatherAlive: "nein", motherAlive: "nein", grandparentsAlive: "nein",
+      grandchildrenViaDeceasedSon: "nein", halfSiblings: "nein", adoptedChildren: "nein", moreThanOneSpouse: "nein", otherRelatives: "nein",
+      expectedChild: "nein", unclearParentage: "nein", missingRelative: "nein", otherSpecialCircumstances: "nein",
+    });
+    data.testamentPreparation.legalFacts.maritalStatus = "verheiratet";
+    data.testamentPreparation.legalFacts.differentReligionRelatives = "nein";
+    data.testamentPreparation.currentStep = PREPARATION_STEPS.length;
+    useAmanahStore.setState({ ...data });
+    const opts = { ruleSet: REVIEWED, featureEnabled: true, areas: FREIGEGEBEN };
+    render(<I18nProvider><TestamentVorbereitung regelwerk={faraidRegelwerkStatus(opts)} hinweise={vorbereitungHinweise({ regelwerkFreigegeben: true })} /></I18nProvider>);
+    fireEvent.click(screen.getByTestId("faraid-request"));
+    await waitFor(() => expect(screen.getByTestId("faraid-message").textContent).toContain("warte eine Minute"));
+    expect(screen.getByTestId("faraid-request")).toBeTruthy();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+});
+
+describe("Prüfskript je Text (AB-7)", () => {
+  const SKRIPT = path.join(ROOT, "scripts", "validate-erbrecht-release.mjs");
+  const register = JSON.parse(readFileSync(path.join(SRC, "lib", "release", "erbrecht-inhalte.json"), "utf8"));
+  const lauf = (inhalte: unknown[], fachgebiete: Record<string, boolean>) => {
+    const dir = mkdtempSync(path.join(tmpdir(), "erbrecht-"));
+    writeFileSync(path.join(dir, "r.json"), JSON.stringify({ ...register, inhalte }));
+    writeFileSync(path.join(dir, "l.json"), JSON.stringify({ fachgebiete, inhalte: [] }));
+    return spawnSync("node", [SKRIPT, path.join(dir, "r.json"), path.join(dir, "l.json")], { encoding: "utf8" });
+  };
+  const form = register.inhalte.find((x: { id: string }) => x.id === "norm.form");
+
+  it("das ausgelieferte Register ist ohne Befund (kein Eintrag aktiv)", () => {
+    const r = spawnSync("node", [SKRIPT], { cwd: ROOT, encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain("0 aktiv freigegeben");
+  });
+
+  it("positiv: aktiver Eintrag mit passendem Hash und freigegebenem Fachgebiet", () => {
+    const r = lauf([{ ...form, freigabe: eintrag("norm.form") }], { religion: false, medizin: false, recht: true });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain("1 aktiv freigegeben");
+  });
+
+  it.each([
+    ["falscher Hash", { ...eintrag("norm.form"), hash: "0".repeat(32) }, { recht: true }],
+    ["geänderte Fachgebiete", eintrag("norm.form", undefined, ["religion", "recht"]), { recht: true, religion: true }],
+    ["Fachgebiet nicht freigegeben", eintrag("norm.form"), { recht: false }],
+    ["ohne Bericht", { ...eintrag("norm.form"), bericht: null }, { recht: true }],
+    ["Prüfung ausstehend", { ...eintrag("norm.form"), pruefung: "ausstehend" }, { recht: true }],
+  ])("negativ: %s → Befund, Exit 1", (_name, freigabe, fachgebiete) => {
+    const r = lauf([{ ...form, freigabe }], fachgebiete as Record<string, boolean>);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("norm.form");
+  });
+
+  it("Struktur: falsches Fachgebiet oder fehlender Eintrag", () => {
+    expect(lauf([{ ...form, fachgebiete: ["medizin"] }], {}).status).toBe(1);
+    expect(lauf([{ ...form, freigabe: undefined }], {}).status).toBe(1);
+  });
+
+  it("ist in validate-release.mjs und deploy-preflight.sh eingebunden", () => {
+    expect(readFileSync(path.join(ROOT, "scripts", "validate-release.mjs"), "utf8")).toContain("scripts/validate-erbrecht-release.mjs");
+    expect(readFileSync(path.join(ROOT, "scripts", "deploy-preflight.sh"), "utf8")).toContain("node scripts/validate-erbrecht-release.mjs");
   });
 });

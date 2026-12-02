@@ -163,20 +163,11 @@ export function validateImportData(data: AmanahOrdnerData): ValidationResult {
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export type InheritanceTrafficLight = "green" | "yellow" | "red";
-
 /**
- * Codes of the keyword hints. The texts (legal and religious statements, not reviewed) are not in the client code:
- * they live in src/lib/release/erbrecht-inhalte.json (ampel.text.<code>, ampel.label.<status>) and are delivered by
- * the server only after the subject-area release (Owner 02.12.2026, Fachgebiete religion and recht).
+ * The keyword traffic light (formerly checkInheritance) is not part of the client code any more (AB-5, 02.12.2026):
+ * its threshold (one third) and keyword rules are religious and legal statements. It runs on the server
+ * (src/lib/release/erbrecht-ampel.ts, POST /api/testament/ampel) and only after the release.
  */
-export type InheritanceHintCode = "alles" | "toechter" | "sadaqa-drittel" | "stiefkinder" | "nicht-muslimisch" | "ausland-firma" | "grunddaten";
-
-export interface InheritanceCheckResult {
-  status: InheritanceTrafficLight;
-  warnings: InheritanceHintCode[];
-  recommendations: InheritanceHintCode[];
-}
 
 export const INHERITANCE_POINTS_NOTICE =
   "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
@@ -192,48 +183,4 @@ export function inheritanceConversationPoints(profile: InheritanceProfile): stri
   if (profile.foreignProperty) points.push("Du hast Auslandseigentum angegeben: Welches Recht gilt dafür?");
   if (profile.companyGmbH) points.push("Du hast eine Firma oder GmbH angegeben: Was ist für die Nachfolge zu regeln?");
   return points;
-}
-
-export function checkInheritance(profile: InheritanceProfile): InheritanceCheckResult {
-  const warnings: InheritanceHintCode[] = [];
-  const recommendations: InheritanceHintCode[] = [];
-  let status: InheritanceCheckResult["status"] = "green";
-
-  const wasiyyah = profile.desiredWasiyyah.toLowerCase();
-
-  if (/\balles\b/.test(wasiyyah) || wasiyyah.includes("100%")) {
-    warnings.push("alles");
-    status = "red";
-  }
-
-  if (/\btöchter|\btochter/.test(wasiyyah) && wasiyyah.includes("ausschlie")) {
-    warnings.push("toechter");
-    status = "red";
-  }
-
-  if (profile.desiredSadaqaJariya && parseFloat(profile.desiredSadaqaJariya.replace(/[^0-9.]/g, "")) > 33) {
-    warnings.push("sadaqa-drittel");
-    if (status !== "red") status = "yellow";
-  }
-
-  if (profile.stepchildren && !profile.desiredWasiyyah) {
-    recommendations.push("stiefkinder");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.nonMuslimRelatives) {
-    recommendations.push("nicht-muslimisch");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.foreignProperty || profile.companyGmbH) {
-    recommendations.push("ausland-firma");
-    if (status === "green") status = "yellow";
-  }
-
-  if (warnings.length === 0 && recommendations.length === 0) {
-    recommendations.push("grunddaten");
-  }
-
-  return { status, warnings, recommendations };
 }

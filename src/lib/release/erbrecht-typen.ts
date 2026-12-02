@@ -1,4 +1,6 @@
-import type { InheritanceHintCode, InheritanceTrafficLight } from "@/lib/domain/validation";
+export type InheritanceTrafficLight = "green" | "yellow" | "red";
+/** Codes of the keyword hints (texts: register ampel.text.<code>; logic: src/lib/release/erbrecht-ampel.ts). */
+export type InheritanceHintCode = "alles" | "toechter" | "sadaqa-drittel" | "stiefkinder" | "nicht-muslimisch" | "ausland-firma" | "grunddaten";
 
 /**
  * Client-safe shapes of what the server delivers after the subject-area release (types only, no texts).
@@ -6,7 +8,7 @@ import type { InheritanceHintCode, InheritanceTrafficLight } from "@/lib/domain/
  * src/lib/release/erbrecht-freigabe.ts (server-only).
  */
 
-/** Keyword traffic light on the inheritance profile: null = locked (flag off or subject areas not released). */
+/** Texts of the keyword traffic light (server side only; the client receives AmpelErgebnis). */
 export interface AmpelTexte {
   labels: Record<InheritanceTrafficLight, string>;
   hinweis: string;
@@ -22,7 +24,7 @@ export interface BequestHinweise {
 
 export interface VorbereitungHinweise extends BequestHinweise {
   /** Help per step id (released text or the neutral replacement); steps not listed keep their neutral help. */
-  schrittHilfe: Record<string, string>;
+  schrittAussage: Record<string, string>;
   /** Released norm references per lawyer question (normId ?? id), each with its own release; others are left out. */
   normen: Record<string, string>;
   /** Shown once while at least one norm reference is locked; null when all are released. */
@@ -35,4 +37,13 @@ export interface FaraidRegelwerkStatus {
   version: string;
   /** Rule set reviewed, preparation flag on and subject areas religion and recht released (server decision). */
   freigegeben: boolean;
+}
+
+/** What POST /api/testament/ampel answers after the release: status and the released texts, no rules. */
+export interface AmpelErgebnis {
+  status: InheritanceTrafficLight;
+  label: string;
+  hinweis: string;
+  warnungen: string[];
+  empfehlungen: string[];
 }

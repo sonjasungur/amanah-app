@@ -61,6 +61,12 @@ if [[ -f "$ENV_FILE" ]]; then
     else
       fail "production env validation failed"
     fi
+    # Owner 02.12.2026 (AB-7): per-text releases of the inheritance register (hash, subject areas, reports).
+    if node scripts/validate-erbrecht-release.mjs; then
+      pass "inheritance register release check passed"
+    else
+      fail "inheritance register release check failed"
+    fi
   else
     echo "⚠ node not installed — using bash env checks"
     [[ -n "${DATABASE_URL:-}" ]] && pass "DATABASE_URL set" || fail "DATABASE_URL missing"

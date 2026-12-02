@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung. Härtung 02.12.2026 (Risiko 5): Zusätzlich braucht jeder Text eine eigene Freigabe (freigabe: aktiv=true, pruefung=freigegeben, hash = contentHash({id, text}) aus release-list.ts, bericht und datum gesetzt) – nur der Owner trägt sie nach bestandener Prüfung ein. Ändert sich der Text, ist die Freigabe hinfällig. Fachgebiet allein gibt nichts frei.",
+  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung. Härtung 02.12.2026 (Risiko 5): Zusätzlich braucht jeder Text eine eigene Freigabe (freigabe: aktiv=true, pruefung=freigegeben, hash = contentHash({id, text, fachgebiete}) aus release-list.ts, geprüft von scripts/validate-erbrecht-release.mjs, bericht und datum gesetzt) – nur der Owner trägt sie nach bestandener Prüfung ein. Ändert sich der Text, ist die Freigabe hinfällig. Fachgebiet allein gibt nichts frei. AB-3 (02.12.2026): Bedienhinweise stehen im Code und sind immer sichtbar; hier nur die fachlichen Aussagen.",
   "ersatztext": "Hinweis zur rechtlichen Einordnung folgt nach Prüfung.",
   "inhalte": [
     {
@@ -181,7 +181,7 @@
       "fachgebiete": [
         "recht"
       ],
-      "text": "Prozentangaben: Rechtlich noch nicht eingeordnet. Ein Anteil am Vermögen kann als Einsetzung zum Erben gelten, auch wenn du ihn als Wunsch für eine Person meinst (§ 2087 BGB). Bitte mit Anwalt oder Notar klären, auch worauf sich die Prozente beziehen.",
+      "text": "Rechtlich noch nicht eingeordnet. Ein Anteil am Vermögen kann als Einsetzung zum Erben gelten, auch wenn du ihn als Wunsch für eine Person meinst (§ 2087 BGB).",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -226,7 +226,7 @@
       "fachgebiete": [
         "recht"
       ],
-      "text": "Wichtig, weil bei mehreren Staatsangehörigkeiten unterschiedliches Erbrecht in Frage kommen kann. Bitte alle nennen, z. B. „deutsch, türkisch“. Für die Türkei und den Iran können besondere Abkommen gelten.",
+      "text": "Wichtig, weil bei mehreren Staatsangehörigkeiten unterschiedliches Erbrecht in Frage kommen kann. Für die Türkei und den Iran können besondere Abkommen gelten.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -256,7 +256,7 @@
       "fachgebiete": [
         "recht"
       ],
-      "text": "Zum Beispiel ein „Berliner Testament“. Gemeinsame Testamente können dich binden – auch nach dem Tod des Ehepartners. Das sollte ein Anwalt oder Notar prüfen.",
+      "text": "Gemeinsame Testamente können dich binden – auch nach dem Tod des Ehepartners.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -287,7 +287,7 @@
       "fachgebiete": [
         "recht"
       ],
-      "text": "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist. Diese Frage hilft, das Gespräch mit Anwalt oder Notar vorzubereiten.",
+      "text": "Das wird nur wirksam, wenn es in einem formgültigen Testament konkret geregelt ist.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -318,7 +318,7 @@
         "religion",
         "recht"
       ],
-      "text": "Ein ungeborenes Kind kann erben. Solche Fälle werden nicht gerechnet, sondern fachlich geklärt.",
+      "text": "Ein ungeborenes Kind kann erben.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -334,7 +334,7 @@
         "religion",
         "recht"
       ],
-      "text": "Islamisches und deutsches Recht behandeln solche Kinder unterschiedlich. Das klärt eine Fachperson, nicht die App.",
+      "text": "Islamisches und deutsches Recht behandeln solche Kinder unterschiedlich.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -349,7 +349,7 @@
       "fachgebiete": [
         "religion"
       ],
-      "text": "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist. Du musst nichts erklären – ein „Ja“ genügt, damit der Fall fachlich geklärt wird.",
+      "text": "Zum Beispiel: ein Kind, dessen Geschlecht nicht eindeutig bestimmt ist; ein Angehöriger, von dem dir ernsthafte Gewalt droht; oder nahe Angehörige, mit denen du häufig gemeinsam reist, sodass ein gleichzeitiger Tod möglich ist.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -364,7 +364,7 @@
       "fachgebiete": [
         "recht"
       ],
-      "text": "Eine Person oder ein Ehepaar. Nur als Wunsch für das Gespräch: Wirksam wird eine Benennung erst in einer formgültigen letztwilligen Verfügung.",
+      "text": "Wirksam wird eine Benennung erst in einer formgültigen letztwilligen Verfügung.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",

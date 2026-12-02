@@ -1,8 +1,7 @@
 import "server-only";
 import daten from "./erbrecht-inhalte.json";
 import { FACHGEBIETE, contentHash, type Fachgebiet } from "./release-list";
-import type { InheritanceHintCode, InheritanceTrafficLight } from "@/lib/domain/validation";
-import type { AmpelTexte, VorbereitungHinweise } from "./erbrecht-typen";
+import type { AmpelTexte, InheritanceHintCode, InheritanceTrafficLight, VorbereitungHinweise } from "./erbrecht-typen";
 
 /**
  * Subject-area release lock for unreviewed inheritance content (Owner 02.12.2026, Strang D).
@@ -14,7 +13,7 @@ import type { AmpelTexte, VorbereitungHinweise } from "./erbrecht-typen";
  * Fail-closed: a missing or malformed release, an unknown subject area or an unknown text id never releases.
  * Hardening 02.12.2026 (risk 5): the subject area alone is not enough. Each text also needs its own release record,
  * the same pattern as isReleased in fast/c: active, checked, with both report and date, and bound to the content hash
- * contentHash({ id, text }). A changed text voids its release. Shipped: no record active.
+ * contentHash({ id, text, fachgebiete }). A changed text or subject-area mark voids its release. Shipped: none active.
  */
 
 /** Per-text release, set by the owner only after the check (subject area recht: law firm; religion: source check). */
@@ -43,9 +42,12 @@ export const ERBRECHT_INHALTE: readonly ErbrechtInhalt[] = daten.inhalte as unkn
 const NACH_ID = new Map(ERBRECHT_INHALTE.map((x) => [x.id, x]));
 const REGISTER_EINTRAEGE: ErbrechtEintraege = Object.fromEntries(ERBRECHT_INHALTE.map((x) => [x.id, x.freigabe]));
 
-/** The hash a release record must carry: over exactly what is delivered (id and text). */
-export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text">): string {
-  return contentHash({ id: x.id, text: x.text });
+/**
+ * The hash a release record must carry: over what is delivered (id, text) and its subject areas (AB-6), so a changed
+ * text or a changed subject-area mark voids the release. scripts/validate-erbrecht-release.mjs computes the same.
+ */
+export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text" | "fachgebiete">): string {
+  return contentHash({ id: x.id, text: x.text, fachgebiete: [...x.fachgebiete] });
 }
 
 function eintragGueltig(x: ErbrechtInhalt, eintraege: ErbrechtEintraege): boolean {
@@ -108,11 +110,11 @@ export function ampelTexte({ flag, areas = FACHGEBIETE, eintraege = REGISTER_EIN
  * neutral line says so.
  */
 export function vorbereitungHinweise({ regelwerkFreigegeben, areas = FACHGEBIETE, eintraege = REGISTER_EINTRAEGE }: { regelwerkFreigegeben: boolean; areas?: unknown; eintraege?: ErbrechtEintraege }): VorbereitungHinweise {
-  const schrittHilfe: Record<string, string> = {};
+  const schrittAussage: Record<string, string> = {};
   const normen: Record<string, string> = {};
   let normGesperrt = false;
   for (const x of ERBRECHT_INHALTE) {
-    if (x.id.startsWith("schritt.")) schrittHilfe[x.id.slice(8)] = erbrechtText(x.id, areas, eintraege);
+    if (x.id.startsWith("schritt.")) schrittAussage[x.id.slice(8)] = erbrechtText(x.id, areas, eintraege);
     if (x.id.startsWith("norm.")) {
       const text = erbrechtTextOderNull(x.id, areas, eintraege);
       if (text) normen[x.id.slice(5)] = text;
@@ -120,7 +122,7 @@ export function vorbereitungHinweise({ regelwerkFreigegeben, areas = FACHGEBIETE
     }
   }
   return {
-    schrittHilfe,
+    schrittAussage,
     normen,
     normenErsatz: normGesperrt ? ERBRECHT_ERSATZTEXT : null,
     prozentHinweis: erbrechtText("vorbereitung.prozent-hinweis", areas, eintraege),

@@ -20,13 +20,24 @@ const RECHNER = [
   "R2-063",
   "sunni-nuclear-family",
   "calculateFaraid",
+  // AB-5: codes of the keyword traffic light (server only)
+  "sadaqa-drittel",
 ];
 const suchen = [
   ...register.inhalte.filter((x) => x.text.length >= 20).map((x) => ({ id: x.id, text: x.text })),
   ...RECHNER.map((text) => ({ id: "rechner", text })),
 ];
-// Bundlers may escape non-ASCII characters (\uXXXX) and quotes; search for both spellings.
-const escaped = (t) => t.replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+/**
+ * Bundlers escape characters in string literals (\xNN, \uNNNN, \u{N…}, \", \n, \/). The file content is decoded
+ * before the search (AB-10), so an escaped copy of a text is found as well.
+ */
+const decode = (code) =>
+  code
+    .replace(/\\u\{([0-9a-fA-F]+)\}/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\(["'`\/])/g, "$1")
+    .replace(/\\n/g, "\n");
 
 function dateien(d) {
   return readdirSync(d).flatMap((n) => {
@@ -38,8 +49,9 @@ function dateien(d) {
 const alle = dateien(dir);
 const treffer = [];
 for (const f of alle) {
-  const code = readFileSync(f, "utf8");
-  for (const s of suchen) if (code.includes(s.text) || code.includes(escaped(s.text))) treffer.push(`${f}: ${s.id}: ${s.text.slice(0, 60)}`);
+  const roh = readFileSync(f, "utf8");
+  const code = decode(roh);
+  for (const s of suchen) if (roh.includes(s.text) || code.includes(s.text)) treffer.push(`${f}: ${s.id}: ${s.text.slice(0, 60)}`);
 }
 console.log(`${alle.length} Dateien in ${dir}, ${suchen.length} Suchtexte, ${treffer.length} Treffer`);
 for (const t of treffer) console.log(t);

@@ -265,7 +265,7 @@ describe("wording of the wishes", () => {
     render(<BequestEditor bequests={[]} onChange={() => {}} prozentHinweis={PROZENT} />);
     expect(screen.queryByTestId("bequest-percent-note")).toBeNull();
     fireEvent.change(screen.getByLabelText("Was?"), { target: { value: "percent" } });
-    expect(screen.getByTestId("bequest-percent-note").textContent).toContain("§ 2087 BGB");
+    expect(screen.getByTestId("bequest-percent-aussage").textContent).toContain("§ 2087 BGB");
     render(<BequestSummary bequests={[wish()]} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1)} />);
     expect(screen.getByTestId("bequest-summary").textContent).toContain("§ 2087 BGB");
   });
@@ -273,7 +273,8 @@ describe("wording of the wishes", () => {
   it("shows only the neutral replacement while the subject area recht is not released (fail-closed)", () => {
     for (const areas of [undefined, null, {}, { religion: true, medizin: true, recht: false }, { recht: "true" }]) {
       const { unmount } = render(<BequestSummary bequests={[wish()]} {...hinweise(SUNNI_NUCLEAR_FAMILY_V1, areas ?? null)} />);
-      expect(screen.getByTestId("bequest-percent-note").textContent).toBe(ERBRECHT_ERSATZTEXT);
+      expect(screen.getByTestId("bequest-percent-aussage").textContent).toBe(ERBRECHT_ERSATZTEXT);
+      expect(screen.getByTestId("bequest-percent-note").textContent).toContain("klärt die Kanzlei");
       expect(screen.getByTestId("bequest-summary").textContent).not.toContain("§ 2087");
       unmount();
     }

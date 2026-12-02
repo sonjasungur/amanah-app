@@ -73,7 +73,7 @@ describe("preparation page", () => {
     renderPage();
     const answer = (label: string) => fireEvent.click(screen.getAllByRole("button", { name: label })[0]);
     answer("Verheiratet");
-    answer("Zugewinngemeinschaft (kein Ehevertrag)");
+    answer("Zugewinngemeinschaft");
     fireEvent.click(screen.getByTestId("preparation-next")); // citizenship (text)
     answer("In Deutschland");
     answer("Nein"); // existing will

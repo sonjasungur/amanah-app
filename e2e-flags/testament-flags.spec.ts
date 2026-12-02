@@ -79,7 +79,8 @@ test.describe("testament preparation with the development flag on", () => {
     await expect(page.getByTestId("bequest-percent-note")).toHaveCount(0);
 
     await editor.getByLabel("Was?").selectOption("percent");
-    await expect(page.getByTestId("bequest-percent-note")).toHaveText(ERSATZ);
+    await expect(page.getByTestId("bequest-percent-aussage")).toHaveText(ERSATZ);
+    await expect(page.getByTestId("bequest-percent-note")).toContainText("klärt die Kanzlei");
     await editor.getByLabel("Anteil in Prozent").fill("10");
     await editor.getByLabel("Für wen?").fill("Moschee Test");
     await page.getByTestId("bequest-add").click();
@@ -112,7 +113,8 @@ test.describe("testament preparation with the development flag on", () => {
     const summary = page.getByTestId("preparation-summary");
     await expect(summary).toContainText("Gesprächsunterlage – kein Testament");
     await expect(page.getByTestId("bequest-summary")).toContainText("Unverbindliche Wünsche zur fachlichen Prüfung");
-    await expect(page.getByTestId("bequest-percent-note")).toHaveText(ERSATZ);
+    await expect(page.getByTestId("bequest-percent-aussage")).toHaveText(ERSATZ);
+    await expect(page.getByTestId("bequest-percent-note")).toContainText("klärt die Kanzlei");
     await expect(page.getByTestId("preparation-lawyer-questions")).not.toContainText("BGB");
     await expect(page.getByTestId("lawyer-norms-locked")).toContainText(ERSATZ);
 
@@ -146,9 +148,47 @@ test.describe("testament preparation with the development flag on", () => {
     await expect(page.locator("body")).not.toContainText("Möglicher Konflikt mit festen Erbanteilen");
   });
 
-  test("step help with a legal statement shows the neutral replacement", async ({ page }) => {
-    await openStep(page, "residence");
-    await expect(page.getByTestId("preparation-step-help")).toHaveText(ERSATZ);
+  test("usage hints stay visible, legal statements show the replacement, and the steps stay usable (AB-3)", async ({ page }) => {
+    await openStep(page, "citizenship");
+    await expect(page.getByTestId("preparation-step-help")).toHaveText("Bitte alle nennen, z. B. „deutsch, türkisch“.");
+    await expect(page.getByTestId("preparation-step-aussage")).toHaveText(ERSATZ);
+    await page.getByLabel("Welche Staatsangehörigkeit(en) hast du?").fill("deutsch, türkisch");
+    await page.getByTestId("preparation-next").click();
+    await expect(page.getByTestId("preparation-step-residence")).toBeVisible();
+    await expect(page.getByTestId("preparation-step-aussage")).toHaveText(ERSATZ);
+    await page.getByRole("button", { name: "In Deutschland" }).click();
+    await expect(page.getByTestId("preparation-step-existingWill")).toBeVisible();
+    // Saved: after a reload the questionnaire resumes at the same step, and going back shows the answer.
+    await page.reload();
+    await expect(page.getByTestId("preparation-step-existingWill")).toBeVisible();
+    await expect(async () => {
+      if (!(await page.getByTestId("preparation-step-citizenship").isVisible())) await page.getByRole("button", { name: "Zurück" }).click({ timeout: 1000 });
+      await expect(page.getByTestId("preparation-step-citizenship")).toBeVisible({ timeout: 100 });
+    }).toPass({ intervals: [50], timeout: 15_000 });
+    await expect(page.getByLabel("Welche Staatsangehörigkeit(en) hast du?")).toHaveValue("deutsch, türkisch");
+
+    await openStep(page, "jointWill");
+    await expect(page.getByTestId("preparation-step-help")).toContainText("klärt die Kanzlei");
+    await expect(page.getByTestId("preparation-step-aussage")).toHaveText(ERSATZ);
+    await expect(page.locator("body")).not.toContainText("können dich binden");
+  });
+
+  test("the inheritance profile form stays usable without the traffic light (AB-3)", async ({ page }) => {
+    await page.goto("/dashboard/testament");
+    const note = page.getByLabel(/Notizen zur Waṣiyya/);
+    await expect(async () => {
+      await note.fill("Ein Drittel für die Moschee");
+      await expect(page.getByTestId("inheritance-conversation-points")).toContainText("Notizen zur Waṣiyya");
+    }).toPass({ timeout: 15_000 });
+    await page.reload();
+    await expect(page.getByLabel(/Notizen zur Waṣiyya/)).toHaveValue("Ein Drittel für die Moschee");
+    await expect(page.getByTestId("inheritance-hints-request")).toHaveCount(0);
+  });
+
+  test("the traffic light route stays locked", async ({ request }) => {
+    const res = await request.post("/api/testament/ampel", { data: {} });
+    expect(res.status()).toBe(403);
+    expect(await res.json()).toEqual({ gesperrt: true });
   });
 
   test("the model calculation route stays locked", async ({ request }) => {

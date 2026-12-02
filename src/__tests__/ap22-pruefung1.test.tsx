@@ -16,7 +16,7 @@ import { calculateFaraid, getBlockingReasons } from "@/lib/inheritance";
 import { validateProductionEnv } from "@/lib/server/production-config";
 import { explainLaw } from "@/lib/knowledge/law-explanations";
 import { OpenDetailsOnHash } from "@/components/knowledge/zentrum/open-details-on-hash";
-import { norm, schrittHilfe } from "./helpers/erbrecht-freigabe";
+import { norm, schrittAussage } from "./helpers/erbrecht-freigabe";
 
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/janazah", useRouter: () => ({ replace }) }));
@@ -119,9 +119,10 @@ describe("B2-2: special circumstances are asked and block the model", () => {
       expect(isStepRelevant(data().testamentPreparation, step)).toBe(true);
     }
     const other = PREPARATION_STEPS.find((s) => s.id === "otherSpecialCircumstances")!;
-    expect(schrittHilfe(other.id)).toContain("gleichzeitiger Tod");
-    expect(schrittHilfe(other.id)).toContain("Geschlecht nicht eindeutig");
-    expect(other.help).toBeUndefined();
+    expect(schrittAussage(other.id)).toContain("gleichzeitiger Tod");
+    expect(schrittAussage(other.id)).toContain("Geschlecht nicht eindeutig");
+    expect(other.help).toContain("ein „Ja“ genügt");
+    expect(other.help).not.toContain("gleichzeitiger Tod");
   });
 
   it.each(ids)("'ja' for %s blocks as special circumstances", (id) => {
@@ -160,7 +161,8 @@ describe("B2-3: joint will for widowed and divorced people", () => {
     const q = buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "ja", existingWill: "ja" }));
     const byId = Object.fromEntries(q.map((x) => [x.id, x]));
     expect(norm(byId["joint-widowed"])).toContain("§ 2271 Abs. 2 BGB");
-    expect(byId.existing.question).not.toContain("wie widerrufe ich");
+    expect(byId.existing.question).not.toContain("aufheben");
+    expect(byId.existing.normId).toBe("existing-bindung");
     expect(norm(byId.existing)).toContain("2271 Abs. 2");
   });
 
@@ -172,7 +174,7 @@ describe("B2-3: joint will for widowed and divorced people", () => {
   it("no joint will: no binding question", () => {
     const ids = buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).map((x) => x.id);
     expect(ids).not.toContain("joint-widowed");
-    expect(buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).find((x) => x.id === "existing")?.question).toContain("widerrufe");
+    expect(buildLawyerQuestions(data({}, { maritalStatus: "verwitwet", jointWillWithSpouse: "nein", existingWill: "ja" })).find((x) => x.id === "existing")?.question).toContain("aufheben");
   });
 });
 

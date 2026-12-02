@@ -3,8 +3,7 @@ import { isTestamentPreparationEnabled } from "@/lib/flags/testament-preparation
 import { FACHGEBIETE } from "@/lib/release/release-list";
 import { fachgebieteFreigegeben } from "@/lib/release/erbrecht-freigabe";
 import type { FaraidRegelwerkStatus } from "@/lib/release/erbrecht-typen";
-import { getAuthenticatedUserId } from "@/lib/server/auth-utils";
-import { checkRateLimit } from "@/lib/ai/rate-limit";
+import { ANFRAGE_LIMIT, STANDARD_BAUSTEINE, anmeldungUndLimit, type AnfrageAbgelehnt, type AnfrageBausteine } from "@/lib/server/gesperrte-anfrage";
 import { calculateFaraid } from "./calculate";
 import { toString as fractionText } from "./fraction";
 import { SUNNI_NUCLEAR_FAMILY_V1, isRuleSetDisplayable } from "./rulesets";
@@ -85,25 +84,10 @@ export function modellrechnungAntwort(body: unknown, opts: ErbrechnerOptionen = 
   };
 }
 
-export type ModellrechnungAnfrageAntwort =
-  | ModellrechnungAntwort
-  | { status: 401; body: { fehler: string } }
-  | { status: 429; body: { fehler: string }; retryAfterMs?: number };
-
-export interface AnfrageBausteine {
-  /** Session check as in the other dashboard APIs (cookie session, same origin). */
-  nutzer: (request: Request) => Promise<string | null>;
-  /** The existing in-memory limiter (src/lib/ai/rate-limit.ts). */
-  rateLimit: (key: string) => { allowed: boolean; retryAfterMs?: number };
-}
-
-/** 20 calculations per user and minute. */
-export const MODELLRECHNUNG_LIMIT = { max: 20, windowMs: 60_000 } as const;
-
-const STANDARD_BAUSTEINE: AnfrageBausteine = {
-  nutzer: getAuthenticatedUserId,
-  rateLimit: (key) => checkRateLimit(key, MODELLRECHNUNG_LIMIT.max, MODELLRECHNUNG_LIMIT.windowMs),
-};
+export type ModellrechnungAnfrageAntwort = ModellrechnungAntwort | AnfrageAbgelehnt;
+export type { AnfrageBausteine };
+/** Kept for the tests: 20 calculations per user and minute. */
+export const MODELLRECHNUNG_LIMIT = ANFRAGE_LIMIT;
 
 /**
  * Order (coordinator 02.12.2026, risk 6): the lock (403) before anything else, then login (401), then the rate limit
@@ -115,10 +99,8 @@ export async function modellrechnungAnfrage(
   bausteine: AnfrageBausteine = STANDARD_BAUSTEINE,
 ): Promise<ModellrechnungAnfrageAntwort> {
   if (!erbrechnerFreigegeben(opts)) return { status: 403, body: { gesperrt: true } };
-  const userId = await bausteine.nutzer(request);
-  if (!userId) return { status: 401, body: { fehler: "Nicht angemeldet." } };
-  const rate = bausteine.rateLimit(`modellrechnung:${userId}`);
-  if (!rate.allowed) return { status: 429, body: { fehler: "Zu viele Anfragen. Bitte kurz warten." }, retryAfterMs: rate.retryAfterMs };
+  const zugang = await anmeldungUndLimit(request, "modellrechnung", bausteine);
+  if ("status" in zugang) return zugang;
   const body = await request.json().catch(() => null);
   return modellrechnungAntwort(body, opts);
 }
