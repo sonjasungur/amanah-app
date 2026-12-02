@@ -247,8 +247,9 @@ export async function ensureDatabaseCurrent(exit: (code: number) => never = proc
   try {
     current = Number((await prisma.$queryRawUnsafe<{ g: bigint | number }[]>(CURRENT_GENERATION_SQL))[0]?.g ?? 0);
   } catch {
-    // Database unreachable: nothing can be served from it anyway; no restore assumed (no password reset, NP2-M1).
-    return true;
+    // Database not answering (outage, or connections cut by a restore): nothing is served until it answers and the
+    // generation has been checked (fail closed). No restore is assumed — no password reset (NP2-M1).
+    return false;
   }
   if (current >= verifiedGeneration()) {
     g.__amanahGenerationCheckedAt = Date.now();

@@ -148,8 +148,8 @@ docker run --rm --network "$P-net" -e DATABASE_URL="postgresql://probe:$PGPW@pos
 out="$(AMANAH_LEDGER_INIT=yes ops init 2>&1)"
 echo "$out" | grep -q '"initialised":true' && echo "$out" | grep -q '"reference":true' \
   && ok "ledger-ops init in the release image: genesis, signed anchor, external reference" || bad "init: $out"
-in_volume 'stat -c "%U %a %n" /l/deletions.jsonl /h/head.json /m/watermark.json' > "$W/owners"
-grep -vq "^nextjs 600" "$W/owners" && bad "ledger file owner/mode: $(tr '\n' ';' < "$W/owners")" || ok "ledger files owned by the app user, mode 600 (written in the one-off container)"
+in_volume 'stat -c "%u %a %n" /l/deletions.jsonl /h/head.json /m/watermark.json' > "$W/owners"
+grep -vq "^1001 600" "$W/owners" && bad "ledger file owner/mode: $(tr '\n' ';' < "$W/owners")" || ok "ledger files owned by the app user (uid 1001), mode 600 (written in the one-off container)"
 start_ok && ok "app started (gate opened after the reconciliation), /api/health 200" || bad "app start"
 
 # ---------- 2. synthetic accounts, backups, deletions through the app ----------
