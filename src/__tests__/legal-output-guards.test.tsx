@@ -12,7 +12,7 @@ import PdfPage from "@/app/dashboard/pdf/page";
 import TestamentPage from "@/app/dashboard/testament/page";
 import { TestamentErbe } from "@/app/dashboard/testament/testament-client";
 import { ampelTexte } from "@/lib/release/erbrecht-freigabe";
-import { FREIGEGEBEN } from "./helpers/erbrecht-freigabe";
+import { EINTRAEGE_FREIGEGEBEN, FREIGEGEBEN } from "./helpers/erbrecht-freigabe";
 import { I18nProvider } from "@/lib/i18n/context";
 
 const profile = (over: Partial<typeof defaultAmanahData.inheritanceProfile> = {}) => ({ ...defaultAmanahData.inheritanceProfile, ...over });
@@ -52,7 +52,7 @@ describe("inheritance hints: the verdict is locked", () => {
 
   it("with the flag and the simulated release the verdict returns, marked as no check", () => {
     useAmanahStore.setState({ inheritanceProfile: profile({ desiredWasiyyah: "alles an meinen Sohn" }) });
-    render(<I18nProvider><TestamentErbe ampel={ampelTexte({ flag: true, areas: FREIGEGEBEN })} /></I18nProvider>);
+    render(<I18nProvider><TestamentErbe ampel={ampelTexte({ flag: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN })} /></I18nProvider>);
     expect(document.body.textContent).toContain("Erste Hinweise: Möglicher Konflikt");
     expect(document.body.textContent).toContain("keine Prüfung");
     expect(document.body.textContent).toContain("passt nach islamischen Erbgrundsätzen nicht");

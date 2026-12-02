@@ -23,9 +23,9 @@ export interface BequestHinweise {
 export interface VorbereitungHinweise extends BequestHinweise {
   /** Help per step id (released text or the neutral replacement); steps not listed keep their neutral help. */
   schrittHilfe: Record<string, string>;
-  /** Norm reference per lawyer question (normId ?? id); empty while "recht" is not released. */
+  /** Released norm references per lawyer question (normId ?? id), each with its own release; others are left out. */
   normen: Record<string, string>;
-  /** Shown once instead of the norm references while they are locked; null when released. */
+  /** Shown once while at least one norm reference is locked; null when all are released. */
   normenErsatz: string | null;
 }
 

@@ -17,14 +17,14 @@ import PdfPage from "@/app/dashboard/pdf/page";
 import VermoegenPage from "@/app/dashboard/vermoegen/page";
 import { featureForRoute } from "@/lib/billing/plan-matrix";
 import { I18nProvider } from "@/lib/i18n/context";
-import { FREIGEGEBEN, norm } from "./helpers/erbrecht-freigabe";
+import { EINTRAEGE_FREIGEGEBEN, FREIGEGEBEN, norm } from "./helpers/erbrecht-freigabe";
 import { ERBRECHT_ERSATZTEXT, vorbereitungHinweise } from "@/lib/release/erbrecht-freigabe";
 import { erbrechnerFreigegeben } from "@/lib/inheritance/modellrechnung";
 import type { RuleSet } from "@/lib/inheritance";
 
 /** Hints as the server delivers them (page.tsx): rule-set gate plus subject-area release. */
 function hinweise(ruleSet: RuleSet = SUNNI_NUCLEAR_FAMILY_V1, areas: unknown = FREIGEGEBEN) {
-  const v = vorbereitungHinweise({ regelwerkFreigegeben: erbrechnerFreigegeben({ ruleSet, featureEnabled: true, areas }), areas });
+  const v = vorbereitungHinweise({ regelwerkFreigegeben: erbrechnerFreigegeben({ ruleSet, featureEnabled: true, areas }), areas, eintraege: EINTRAEGE_FREIGEGEBEN });
   return { prozentHinweis: v.prozentHinweis, gelehrtenfrage: v.gelehrtenfrage };
 }
 const PROZENT = hinweise().prozentHinweis;

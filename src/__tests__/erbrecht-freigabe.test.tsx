@@ -12,7 +12,7 @@ import {
   vorbereitungHinweise,
 } from "@/lib/release/erbrecht-freigabe";
 import { FACHGEBIETE } from "@/lib/release/release-list";
-import { erbrechnerFreigegeben, faraidRegelwerkStatus, modellrechnungAntwort } from "@/lib/inheritance/modellrechnung";
+import { MODELLRECHNUNG_LIMIT, erbrechnerFreigegeben, faraidRegelwerkStatus, modellrechnungAnfrage, modellrechnungAntwort, type AnfrageBausteine } from "@/lib/inheritance/modellrechnung";
 import { SUNNI_NUCLEAR_FAMILY_V1, type FaraidCaseInput } from "@/lib/inheritance";
 import { POST } from "@/app/api/testament/modellrechnung/route";
 import { TestamentVorbereitung } from "@/app/dashboard/testament/vorbereitung/vorbereitung-client";
@@ -22,7 +22,7 @@ import { defaultAmanahData } from "@/lib/domain/defaults";
 import { PREPARATION_STEPS } from "@/lib/testament/steps";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { I18nProvider } from "@/lib/i18n/context";
-import { FREIGEGEBEN } from "./helpers/erbrecht-freigabe";
+import { EINTRAEGE_FREIGEGEBEN, FREIGEGEBEN, eintrag } from "./helpers/erbrecht-freigabe";
 
 /**
  * Owner 02.12.2026 (Strang D): subject-area release lock for unreviewed inheritance content, enforced on the server,
@@ -79,9 +79,58 @@ describe("Fachgebietsfreigabe: fail-closed", () => {
   });
 
   it("korrekt freigegeben: jedes Fachgebiet eines Textes freigegeben → der Text geht aus", () => {
-    for (const x of ERBRECHT_INHALTE) expect(erbrechtText(x.id, FREIGEGEBEN)).toBe(x.text);
-    expect(erbrechtTextOderNull("norm.pflichtteil", { religion: false, medizin: false, recht: true })).toBe("§§ 2303 ff. BGB");
-    expect(erbrechtTextOderNull("schritt.gender", { religion: true, medizin: false, recht: false })).toContain("Erbanteile");
+    for (const x of ERBRECHT_INHALTE) expect(erbrechtText(x.id, FREIGEGEBEN, EINTRAEGE_FREIGEGEBEN)).toBe(x.text);
+    expect(erbrechtTextOderNull("norm.pflichtteil", { religion: false, medizin: false, recht: true }, EINTRAEGE_FREIGEGEBEN)).toBe("§§ 2303 ff. BGB");
+    expect(erbrechtTextOderNull("schritt.gender", { religion: true, medizin: false, recht: false }, EINTRAEGE_FREIGEGEBEN)).toContain("Erbanteile");
+  });
+});
+
+describe("Freigabe je Text mit Inhalts-Hash (Härtung Risiko 5)", () => {
+  it("ausgeliefert: kein Eintrag aktiv, kein Hash – das Fachgebiet allein gibt keinen Text frei", () => {
+    for (const x of ERBRECHT_INHALTE) {
+      expect(x.freigabe, x.id).toEqual({ aktiv: false, pruefung: "ausstehend", hash: null, bericht: null, datum: null });
+      expect(erbrechtTextOderNull(x.id, { religion: true, medizin: true, recht: true }), x.id).toBeNull();
+    }
+    expect(ampelTexte({ flag: true, areas: FREIGEGEBEN })).toBeNull();
+    const h = vorbereitungHinweise({ regelwerkFreigegeben: true, areas: FREIGEGEBEN });
+    expect(h.normen).toEqual({});
+    expect(h.gelehrtenfrage).toBeNull();
+    expect(h.prozentHinweis).toBe(ERBRECHT_ERSATZTEXT);
+  });
+
+  it.each([
+    ["inaktiv", { ...eintrag("norm.pflichtteil"), aktiv: false }],
+    ["Prüfung ausstehend", { ...eintrag("norm.pflichtteil"), pruefung: "ausstehend" }],
+    ["falscher Hash", { ...eintrag("norm.pflichtteil"), hash: "0".repeat(32) }],
+    ["Hash eines geänderten Textes", eintrag("norm.pflichtteil", "§§ 2303 ff. BGB (geändert)")],
+    ["Hash eines anderen Eintrags", { ...eintrag("norm.form") }],
+    ["ohne Bericht", { ...eintrag("norm.pflichtteil"), bericht: " " }],
+    ["ohne Datum", { ...eintrag("norm.pflichtteil"), datum: null }],
+    ["aktiv als Text", { ...eintrag("norm.pflichtteil"), aktiv: "true" }],
+    ["kein Objekt", "freigegeben"],
+  ])("ungültiger Eintrag (%s) gibt nichts frei, auch mit freigegebenem Fachgebiet", (_name, f) => {
+    expect(erbrechtTextOderNull("norm.pflichtteil", FREIGEGEBEN, { "norm.pflichtteil": f })).toBeNull();
+  });
+
+  it("recht gibt nicht pauschal alle Normzuordnungen frei: nur die einzeln freigegebene geht aus", () => {
+    const h = vorbereitungHinweise({ regelwerkFreigegeben: false, areas: FREIGEGEBEN, eintraege: { "norm.form": eintrag("norm.form") } });
+    expect(h.normen).toEqual({ form: "§§ 2231, 2232, 2247 BGB" });
+    expect(h.normenErsatz).toBe(ERBRECHT_ERSATZTEXT);
+    const alle = vorbereitungHinweise({ regelwerkFreigegeben: false, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN });
+    expect(Object.keys(alle.normen)).toHaveLength(24);
+    expect(alle.normenErsatz).toBeNull();
+  });
+
+  it("Eintrag freigegeben, Fachgebiet nicht: gesperrt (beide Bedingungen nötig)", () => {
+    expect(erbrechtTextOderNull("norm.form", { religion: true, medizin: false, recht: false }, { "norm.form": eintrag("norm.form") })).toBeNull();
+    expect(erbrechtTextOderNull("norm.form", { religion: false, medizin: false, recht: true }, { "norm.form": eintrag("norm.form") })).toBe("§§ 2231, 2232, 2247 BGB");
+  });
+
+  it("die Ampel braucht jeden ihrer Texte einzeln freigegeben", () => {
+    const ohneEinen = { ...EINTRAEGE_FREIGEGEBEN, "ampel.text.grunddaten": { ...eintrag("ampel.text.grunddaten"), aktiv: false } };
+    expect(ampelTexte({ flag: true, areas: FREIGEGEBEN, eintraege: ohneEinen })).toBeNull();
+    expect(ampelTexte({ flag: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN })).not.toBeNull();
+    expect(ampelTexte({ flag: false, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN })).toBeNull();
   });
 });
 
@@ -241,6 +290,37 @@ describe("Erbrechner: Serverschnittstelle, nach ordnungsgemäßer Freigabe aktiv
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
+  it("Reihenfolge der Route: Sperre (403) vor Login (401) vor Rate-Limit (429) vor Eingabe (400)", async () => {
+    const frei = { ruleSet: REVIEWED, featureEnabled: true, areas: FREIGEGEBEN };
+    const anfrage = (body: unknown = INPUT) => new Request("http://localhost/api/testament/modellrechnung", { method: "POST", body: JSON.stringify(body) });
+    const aufrufe: string[] = [];
+    const bausteine = (nutzer: string | null, erlaubt = true): AnfrageBausteine => ({
+      nutzer: async () => (aufrufe.push("nutzer"), nutzer),
+      rateLimit: (key) => (aufrufe.push(`limit:${key}`), { allowed: erlaubt, retryAfterMs: 1500 }),
+    });
+    // locked: neither the session nor the limiter is consulted
+    expect((await modellrechnungAnfrage(anfrage(), {}, bausteine("u1"))).status).toBe(403);
+    expect(aufrufe).toEqual([]);
+    expect(await modellrechnungAnfrage(anfrage(), frei, bausteine(null))).toEqual({ status: 401, body: { fehler: "Nicht angemeldet." } });
+    expect(aufrufe).toEqual(["nutzer"]);
+    expect(await modellrechnungAnfrage(anfrage("kaputt"), frei, bausteine("u1", false))).toMatchObject({ status: 429, retryAfterMs: 1500 });
+    expect(aufrufe).toEqual(["nutzer", "nutzer", "limit:modellrechnung:u1"]);
+    expect((await modellrechnungAnfrage(anfrage("kaputt"), frei, bausteine("u1"))).status).toBe(400);
+    expect(await modellrechnungAnfrage(anfrage(), frei, bausteine("u1"))).toMatchObject({ status: 200, body: { status: "calculated" } });
+  });
+
+  it("das vorhandene Rate-Limit greift nach 20 Rechnungen pro Nutzer und Minute", async () => {
+    const { resetRateLimits } = await import("@/lib/ai/rate-limit");
+    resetRateLimits();
+    const { checkRateLimit } = await import("@/lib/ai/rate-limit");
+    const frei = { ruleSet: REVIEWED, featureEnabled: true, areas: FREIGEGEBEN };
+    const b: AnfrageBausteine = { nutzer: async () => "u-limit", rateLimit: (k) => checkRateLimit(k, MODELLRECHNUNG_LIMIT.max, MODELLRECHNUNG_LIMIT.windowMs) };
+    const anfrage = () => new Request("http://localhost/x", { method: "POST", body: JSON.stringify(INPUT) });
+    for (let i = 0; i < MODELLRECHNUNG_LIMIT.max; i++) expect((await modellrechnungAnfrage(anfrage(), frei, b)).status).toBe(200);
+    expect((await modellrechnungAnfrage(anfrage(), frei, b)).status).toBe(429);
+    resetRateLimits();
+  });
+
   it("simulierte Freigabe (geprüftes Regelwerk + Schalter + religion und recht): Ergebnis vom Server", () => {
     const opts = { ruleSet: REVIEWED, featureEnabled: true, areas: FREIGEGEBEN };
     expect(erbrechnerFreigegeben(opts)).toBe(true);
@@ -274,7 +354,7 @@ describe("Erbrechner: Serverschnittstelle, nach ordnungsgemäßer Freigabe aktiv
     useAmanahStore.setState({ ...data });
     render(
       <I18nProvider>
-        <TestamentVorbereitung regelwerk={faraidRegelwerkStatus(opts)} hinweise={vorbereitungHinweise({ regelwerkFreigegeben: true, areas: FREIGEGEBEN })} />
+        <TestamentVorbereitung regelwerk={faraidRegelwerkStatus(opts)} hinweise={vorbereitungHinweise({ regelwerkFreigegeben: true, areas: FREIGEGEBEN, eintraege: EINTRAEGE_FREIGEGEBEN })} />
       </I18nProvider>,
     );
     const knopf = screen.queryByTestId("faraid-request");

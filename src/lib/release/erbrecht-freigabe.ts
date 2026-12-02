@@ -1,6 +1,6 @@
 import "server-only";
 import daten from "./erbrecht-inhalte.json";
-import { FACHGEBIETE, type Fachgebiet } from "./release-list";
+import { FACHGEBIETE, contentHash, type Fachgebiet } from "./release-list";
 import type { InheritanceHintCode, InheritanceTrafficLight } from "@/lib/domain/validation";
 import type { AmpelTexte, VorbereitungHinweise } from "./erbrecht-typen";
 
@@ -12,19 +12,49 @@ import type { AmpelTexte, VorbereitungHinweise } from "./erbrecht-typen";
  * released in the release list of Strang C (src/lib/release/islamische-inhalte.json, fachgebiete; religion =
  * Islamic source check, recht = law firm release, kept separate). Otherwise the neutral replacement text or nothing.
  * Fail-closed: a missing or malformed release, an unknown subject area or an unknown text id never releases.
+ * Hardening 02.12.2026 (risk 5): the subject area alone is not enough. Each text also needs its own release record,
+ * the same pattern as isReleased in fast/c: active, checked, with both report and date, and bound to the content hash
+ * contentHash({ id, text }). A changed text voids its release. Shipped: no record active.
  */
+
+/** Per-text release, set by the owner only after the check (subject area recht: law firm; religion: source check). */
+export interface ErbrechtFreigabe {
+  aktiv: boolean;
+  pruefung: "ausstehend" | "freigegeben";
+  hash: string | null;
+  bericht: string | null;
+  datum: string | null;
+}
 
 export interface ErbrechtInhalt {
   id: string;
   kanal: string;
   fachgebiete: Fachgebiet[];
   text: string;
+  freigabe: ErbrechtFreigabe;
 }
+
+/** Release records per text id; the default is the register itself. Tests may pass simulated records. */
+export type ErbrechtEintraege = Readonly<Record<string, unknown>>;
 
 const ALLE: readonly Fachgebiet[] = ["religion", "medizin", "recht"];
 export const ERBRECHT_ERSATZTEXT: string = daten.ersatztext;
 export const ERBRECHT_INHALTE: readonly ErbrechtInhalt[] = daten.inhalte as unknown as ErbrechtInhalt[];
 const NACH_ID = new Map(ERBRECHT_INHALTE.map((x) => [x.id, x]));
+const REGISTER_EINTRAEGE: ErbrechtEintraege = Object.fromEntries(ERBRECHT_INHALTE.map((x) => [x.id, x.freigabe]));
+
+/** The hash a release record must carry: over exactly what is delivered (id and text). */
+export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text">): string {
+  return contentHash({ id: x.id, text: x.text });
+}
+
+function eintragGueltig(x: ErbrechtInhalt, eintraege: ErbrechtEintraege): boolean {
+  const f = eintraege[x.id];
+  if (!f || typeof f !== "object") return false;
+  const r = f as Record<string, unknown>;
+  const gesetzt = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+  return r.aktiv === true && r.pruefung === "freigegeben" && r.hash === erbrechtInhaltHash(x) && gesetzt(r.bericht) && gesetzt(r.datum);
+}
 
 /**
  * True only if `areas` is an object in which every named subject area is exactly `true`.
@@ -37,19 +67,20 @@ export function fachgebieteFreigegeben(gebiete: readonly unknown[] | null | unde
   return liste.every((g) => (areas as Record<string, unknown>)[g as string] === true);
 }
 
-export function erbrechtInhaltFreigegeben(id: string, areas: unknown = FACHGEBIETE): boolean {
+/** Subject areas released AND the text's own record active with the matching content hash. */
+export function erbrechtInhaltFreigegeben(id: string, areas: unknown = FACHGEBIETE, eintraege: ErbrechtEintraege = REGISTER_EINTRAEGE): boolean {
   const inhalt = NACH_ID.get(id);
-  return Boolean(inhalt && fachgebieteFreigegeben(inhalt.fachgebiete, areas));
+  return Boolean(inhalt && fachgebieteFreigegeben(inhalt.fachgebiete, areas) && eintragGueltig(inhalt, eintraege));
 }
 
-/** The released text, or null (unknown id or subject area not released). */
-export function erbrechtTextOderNull(id: string, areas: unknown = FACHGEBIETE): string | null {
-  return erbrechtInhaltFreigegeben(id, areas) ? NACH_ID.get(id)!.text : null;
+/** The released text, or null (unknown id, subject area or text not released). */
+export function erbrechtTextOderNull(id: string, areas: unknown = FACHGEBIETE, eintraege: ErbrechtEintraege = REGISTER_EINTRAEGE): string | null {
+  return erbrechtInhaltFreigegeben(id, areas, eintraege) ? NACH_ID.get(id)!.text : null;
 }
 
 /** The released text, or the neutral replacement text. */
-export function erbrechtText(id: string, areas: unknown = FACHGEBIETE): string {
-  return erbrechtTextOderNull(id, areas) ?? ERBRECHT_ERSATZTEXT;
+export function erbrechtText(id: string, areas: unknown = FACHGEBIETE, eintraege: ErbrechtEintraege = REGISTER_EINTRAEGE): string {
+  return erbrechtTextOderNull(id, areas, eintraege) ?? ERBRECHT_ERSATZTEXT;
 }
 
 const LABELS: InheritanceTrafficLight[] = ["green", "yellow", "red"];
@@ -59,10 +90,10 @@ const CODES: InheritanceHintCode[] = ["alles", "toechter", "sadaqa-drittel", "st
  * Texts of the keyword traffic light on /dashboard/testament. It needs the product flag (lawyer approval, Doku 36 A9)
  * and the release of every subject area of all its texts; otherwise null and the page shows the neutral questions.
  */
-export function ampelTexte({ flag, areas = FACHGEBIETE }: { flag: boolean; areas?: unknown }): AmpelTexte | null {
+export function ampelTexte({ flag, areas = FACHGEBIETE, eintraege = REGISTER_EINTRAEGE }: { flag: boolean; areas?: unknown; eintraege?: ErbrechtEintraege }): AmpelTexte | null {
   if (!flag) return null;
   const ids = ["ampel.hinweis", ...LABELS.map((l) => `ampel.label.${l}`), ...CODES.map((c) => `ampel.text.${c}`)];
-  if (!ids.every((id) => erbrechtInhaltFreigegeben(id, areas))) return null;
+  if (!ids.every((id) => erbrechtInhaltFreigegeben(id, areas, eintraege))) return null;
   const t = (id: string) => NACH_ID.get(id)!.text;
   return {
     hinweis: t("ampel.hinweis"),
@@ -71,24 +102,28 @@ export function ampelTexte({ flag, areas = FACHGEBIETE }: { flag: boolean; areas
   };
 }
 
-/** Texts of the testament preparation: step help, note on percentages, scholar question, norm references. */
-export function vorbereitungHinweise({ regelwerkFreigegeben, areas = FACHGEBIETE }: { regelwerkFreigegeben: boolean; areas?: unknown }): VorbereitungHinweise {
+/**
+ * Texts of the testament preparation: step help, note on percentages, scholar question, norm references.
+ * Each norm reference is released on its own (subject area recht + its own record); missing ones are left out and one
+ * neutral line says so.
+ */
+export function vorbereitungHinweise({ regelwerkFreigegeben, areas = FACHGEBIETE, eintraege = REGISTER_EINTRAEGE }: { regelwerkFreigegeben: boolean; areas?: unknown; eintraege?: ErbrechtEintraege }): VorbereitungHinweise {
   const schrittHilfe: Record<string, string> = {};
   const normen: Record<string, string> = {};
   let normGesperrt = false;
   for (const x of ERBRECHT_INHALTE) {
-    if (x.id.startsWith("schritt.")) schrittHilfe[x.id.slice(8)] = erbrechtText(x.id, areas);
+    if (x.id.startsWith("schritt.")) schrittHilfe[x.id.slice(8)] = erbrechtText(x.id, areas, eintraege);
     if (x.id.startsWith("norm.")) {
-      const text = erbrechtTextOderNull(x.id, areas);
+      const text = erbrechtTextOderNull(x.id, areas, eintraege);
       if (text) normen[x.id.slice(5)] = text;
       else normGesperrt = true;
     }
   }
   return {
     schrittHilfe,
-    normen: normGesperrt ? {} : normen,
+    normen,
     normenErsatz: normGesperrt ? ERBRECHT_ERSATZTEXT : null,
-    prozentHinweis: erbrechtText("vorbereitung.prozent-hinweis", areas),
-    gelehrtenfrage: regelwerkFreigegeben ? erbrechtTextOderNull("vorbereitung.gelehrtenfrage", areas) : null,
+    prozentHinweis: erbrechtText("vorbereitung.prozent-hinweis", areas, eintraege),
+    gelehrtenfrage: regelwerkFreigegeben ? erbrechtTextOderNull("vorbereitung.gelehrtenfrage", areas, eintraege) : null,
   };
 }
