@@ -175,6 +175,8 @@ describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated P
   it("watchdog: a manual restore under the running application is noticed within one look, gate closed, deleted again (NP2-M2)", async () => {
     vi.resetModules();
     const gate = await import("@/lib/server/deletion-gate");
+    const { openLedgerGate } = await import("@/lib/server/ledger-readiness");
+    openLedgerGate(); // as after the start-up reconciliation
     gate.resetWatchForTests();
     expect(await gate.watchDatabaseState()).toBe("ok"); // remembers the current state
     manualRestore();
