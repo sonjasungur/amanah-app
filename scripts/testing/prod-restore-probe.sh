@@ -24,7 +24,9 @@ export COMPOSE_PROJECT_NAME="$P"
 COMPOSE="$ROOT/deploy/production/docker-compose.release.yml:$W/override.yml"
 ENV_FILE="$W/.env.production"
 files=(-f "$ROOT/deploy/production/docker-compose.release.yml" -f "$W/override.yml")
-dc() { docker compose "${files[@]}" --env-file "$ENV_FILE" "$@"; }
+# Clean environment (first run 02.12.2026: the shell's OPENAI_API_KEY reached the app through compose interpolation,
+# and the app correctly refused to start, T-2).
+dc() { env -i PATH="$PATH" HOME="$HOME" COMPOSE_PROJECT_NAME="$P" docker compose "${files[@]}" --env-file "$ENV_FILE" "$@"; }
 ops() { COMPOSE="$COMPOSE" ENV_FILE="$ENV_FILE" "$ROOT/deploy/production/ledger-ops.sh" "$@"; }
 SMTP="$P-smtp"
 cleanup() {

@@ -22,5 +22,8 @@ for v in AMANAH_LEDGER_INIT AMANAH_LEDGER_REPAIR AMANAH_LEDGER_ACCEPT_LOSS; do
 done
 # COMPOSE may list several files separated by ":" (e.g. release file plus an override); COMPOSE_PROJECT_NAME is honoured.
 files=(); IFS=: read -ra parts <<< "$COMPOSE"; for f in "${parts[@]}"; do files+=(-f "$f"); done
-exec docker compose "${files[@]}" --env-file "$ENV_FILE" run --rm --no-deps -T "${extra[@]}" --entrypoint node "$SERVICE" \
+# Clean environment: compose interpolation would otherwise prefer variables of the operator's shell over the env file
+# (found in the local probe 02.12.2026: an OPENAI_API_KEY of the shell reached the app container).
+exec env -i PATH="$PATH" HOME="${HOME:-/root}" ${COMPOSE_PROJECT_NAME:+COMPOSE_PROJECT_NAME="$COMPOSE_PROJECT_NAME"} \
+  docker compose "${files[@]}" --env-file "$ENV_FILE" run --rm --no-deps -T "${extra[@]}" --entrypoint node "$SERVICE" \
   scripts/deletion-ledger.mjs "$@"

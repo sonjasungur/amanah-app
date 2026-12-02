@@ -13,7 +13,8 @@ ENV_FILE="${ENV_FILE:-/opt/amanah-prod/.env.production}"
 BACKUP_FILE="${1:-}"
 [[ -n "$BACKUP_FILE" && -f "$BACKUP_FILE" ]] || { echo "FAIL backup file not found" >&2; exit 1; }
 files=(); IFS=: read -ra parts <<< "$COMPOSE"; for f in "${parts[@]}"; do files+=(-f "$f"); done
-dc() { docker compose "${files[@]}" --env-file "$ENV_FILE" "$@"; }
+# Clean environment for compose: only the env file counts, never variables of the operator's shell.
+dc() { env -i PATH="$PATH" HOME="${HOME:-/root}" ${COMPOSE_PROJECT_NAME:+COMPOSE_PROJECT_NAME="$COMPOSE_PROJECT_NAME"} docker compose "${files[@]}" --env-file "$ENV_FILE" "$@"; }
 ops() { COMPOSE="$COMPOSE" ENV_FILE="$ENV_FILE" "$HERE/ledger-ops.sh" "$@"; }
 val() { grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- | sed -e 's/^["'"'"']//' -e 's/["'"'"']$//'; }
 DB_USER="$(val POSTGRES_USER)"; DB_USER="${DB_USER:-amanah}"
