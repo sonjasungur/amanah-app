@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isEditorialPreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { allResearchFieldHelp } from "@/lib/help/registry";
 import { AREA_NOTE, HELP_FIELD_INFO, REVIEW_LABEL, type FieldHelpEntry, type HelpFieldId } from "@/lib/help/types";
+import { HELP_FIELD_REDAKTION } from "@/lib/help/field-ids-redaktion";
 
 /** Decided per request: the preview switch is read at runtime (staging), never baked in at build time. */
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ function Row({ title, children }: { title: string; children?: React.ReactNode })
 
 function HelpText({ entry }: { entry: FieldHelpEntry }) {
   const info = HELP_FIELD_INFO[entry.id as HelpFieldId];
+  const redaktion = HELP_FIELD_REDAKTION[entry.id as HelpFieldId] ?? {};
   return (
     <details className="rounded-xl border border-border bg-card p-4" data-testid="help-text-entry">
       <summary className="cursor-pointer">
@@ -36,8 +38,8 @@ function HelpText({ entry }: { entry: FieldHelpEntry }) {
         </span>
       </summary>
       <dl className="mt-3 space-y-2 text-sm">
-        {info.labelBisher && <Row title="Bisherige Beschriftung">{info.labelBisher}</Row>}
-        <Row title="Empfehlung der Recherche zum Feld">{info.empfehlung}</Row>
+        {redaktion.labelBisher && <Row title="Bisherige Beschriftung">{redaktion.labelBisher}</Row>}
+        <Row title="Empfehlung der Recherche zum Feld">{redaktion.empfehlung}</Row>
         <Row title="Begriff">{entry.begriff}</Row>
         <Row title="Islamische Vorgabe">{entry.vorgabe}</Row>
         <Row title="Auffassungen">{entry.auffassungen}</Row>
