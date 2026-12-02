@@ -211,9 +211,7 @@ export function getReviewReasons(data: AmanahOrdnerData, area: VorsorgeArea, now
   if (area.id === "dokumente") {
     const marked = data.documents.filter((d) => d.status === "pruefen").length;
     if (marked > 0) reasons.push(marked === 1 ? "1 Dokument ist als „prüfen“ markiert." : `${marked} Dokumente sind als „prüfen“ markiert.`);
-    if (data.emergencyCard.hasPatientenverfuegung === true && docStatus(data, "patientenverfuegung") === "fehlt") {
-      reasons.push("Patientenverfügung: Auf der Notfallkarte steht „vorhanden“, in der Dokumentenliste „fehlt noch“.");
-    }
+    // Fable K2-N4: the Patientenverfügung status has one source (document list); no card answer to compare.
     if (data.emergencyCard.hasVorsorgevollmacht === true && docStatus(data, "vorsorgevollmacht") === "fehlt") {
       reasons.push("Vorsorgevollmacht: Auf der Notfallkarte steht „vorhanden“, in der Dokumentenliste „fehlt noch“.");
     }

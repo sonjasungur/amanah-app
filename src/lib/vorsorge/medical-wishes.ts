@@ -42,6 +42,8 @@ export const MEDICAL_WISHES_NOTE =
 export const DOCTOR_CONTACT_NOTE = "Diese Angabe ist keine Vollmacht und keine Entbindung von der Schweigepflicht.";
 /** Fable K-M1: printed next to every treatment wish, above all in part 1 of the emergency package. */
 export const WISH_SUFFIX = "(Wunsch, keine Patientenverfügung)";
+/** Fable K2-N5: own words have no situation of their own; the field asks for it. */
+export const FREE_TEXT_SITUATION_HINT = "Bitte die Lage mitbeschreiben, für die der Wunsch gilt (z. B. „wenn Ärzte keine Aussicht auf Besserung mehr sehen“). In eigenen Worten, z. B. auch Ängste oder Erfahrungen, die Ärzte und Familie kennen sollten.";
 export const MEDICAL_PACKAGE_NOTE = "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.";
 export const ORGAN_DONATION_NOTE = "Das ist keine Erklärung zur Organspende.";
 /** Fable K-M1: the situation belongs to the question and to the printed line. */
@@ -76,8 +78,8 @@ export const NUTRITION_LABELS: Record<NutritionChoice, string> = {
 
 export const RESUSCITATION_LABELS: Record<ResuscitationChoice, string> = {
   yes: "Ja, Wiederbelebung soll in jeder Lage versucht werden.",
-  unexpected_only: "Ja bei unerwarteten Ereignissen (z. B. bei einer Operation), nicht wenn Ärzte keine Aussicht auf Besserung mehr sehen.",
-  no: "Keine Wiederbelebung, wenn Ärzte keine Aussicht auf Besserung mehr sehen.",
+  // Fable K2-N1: one option for "yes when unexpected, no without prospect" (the former "no" said the same).
+  unexpected_only: "Ja bei unerwarteten Ereignissen (z. B. bei einer Operation); keine Wiederbelebung, wenn Ärzte keine Aussicht auf Besserung mehr sehen.",
   talk: "Ich bin unsicher / möchte das besprechen.",
   no_answer: "Keine Angabe",
 };
@@ -206,7 +208,8 @@ export function normalizeMedicalStructured(raw: unknown): MedicalWishesStructure
     lifeSustainingGeneral: pick(raw.lifeSustainingGeneral, keys(LIFE_SUSTAINING_LABELS)),
     ventilation: pick(raw.ventilation, keys(VENTILATION_LABELS)),
     artificialNutrition: pick(raw.artificialNutrition, keys(NUTRITION_LABELS)),
-    resuscitation: pick(raw.resuscitation, keys(RESUSCITATION_LABELS)),
+    // Fable K2-N1: the former option "no" had the same meaning as "unexpected_only" and is read as it.
+    resuscitation: pick(raw.resuscitation === "no" ? "unexpected_only" : raw.resuscitation, keys(RESUSCITATION_LABELS)),
     painAndSedation: pain,
     organDonation: pick(raw.organDonation, keys(ORGAN_DONATION_LABELS)),
     organDonationPriority: pick(raw.organDonationPriority, keys(ORGAN_PRIORITY_LABELS)),

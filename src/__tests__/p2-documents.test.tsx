@@ -57,9 +57,14 @@ describe("P2.2 empty and contradictory entries", () => {
 
   it("marks contradictions between emergency card and document list", () => {
     const d = empty();
-    d.emergencyCard = { ...d.emergencyCard, name: "A", hasPatientenverfuegung: true };
-    d.documents = [{ id: "x", type: "patientenverfuegung", title: "Patientenverfügung", location: "", status: "fehlt" }];
-    expect(buildNotfallkarte(d).warnings[0]).toContain("Patientenverfügung");
+    // Fable K2-N4: only the Vorsorgevollmacht is still asked on the card; the Patientenverfügung has one source.
+    d.emergencyCard = { ...d.emergencyCard, name: "A", hasPatientenverfuegung: true, hasVorsorgevollmacht: true };
+    d.documents = [
+      { id: "x", type: "patientenverfuegung", title: "Patientenverfügung", location: "", status: "fehlt" },
+      { id: "y", type: "vorsorgevollmacht", title: "Vorsorgevollmacht", location: "", status: "fehlt" },
+    ];
+    expect(buildNotfallkarte(d).warnings.join(" ")).toContain("Vorsorgevollmacht");
+    expect(buildNotfallkarte(d).warnings.join(" ")).not.toContain("Patientenverfügung");
   });
 
   it("shows 0 children only once the family part was filled in", () => {

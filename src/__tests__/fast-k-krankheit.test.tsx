@@ -108,7 +108,8 @@ describe("Altdaten: verlustfreie Übernahme", () => {
       extra: "x",
     })!;
     expect(w.ventilation).toBe("");
-    expect(w.resuscitation).toBe("no");
+    // K2-N1: the former "no" meant the same as "unexpected_only" and is read as it.
+    expect(w.resuscitation).toBe("unexpected_only");
     expect(w.painAndSedation).toEqual(["strong_relief"]);
     expect(w.endOfLifeReligious).toEqual(["qibla", "all_relatives_welcome"]);
     expect(w.doctorContacts).toEqual([{ id: "p1", name: "Amina" }]);
@@ -382,12 +383,12 @@ describe("Seite Krankheit: Bedienung", () => {
 describe("Nachprüfung Fable Abschnitt 7 (K-M1 bis K-N7)", () => {
   it("K-M1: resuscitation and nutrition name the situation; every treatment line says 'Wunsch, keine Patientenverfügung'; organ donation has its fixed sentence", () => {
     expect(RESUSCITATION_LEGEND).toContain("In welcher Lage");
-    expect(RESUSCITATION_LABELS.no).toContain("wenn Ärzte keine Aussicht auf Besserung mehr sehen");
+    expect(RESUSCITATION_LABELS.unexpected_only).toContain("wenn Ärzte keine Aussicht auf Besserung mehr sehen");
     expect(NUTRITION_LABELS.no_with_care).toContain("wenn Ärzte keine Aussicht auf Besserung mehr sehen");
     const d = fresh();
-    d.medicalWishes.wishes = { ...medicalStructured(d.medicalWishes), resuscitation: "no", artificialNutrition: "no_with_care", organDonation: "no" };
+    d.medicalWishes.wishes = { ...medicalStructured(d.medicalWishes), resuscitation: "unexpected_only", artificialNutrition: "no_with_care", organDonation: "no" };
     const rows = medicalWishesRows(d).filter(([, v]) => v !== null);
-    expect(rows.find(([l]) => l.startsWith("Wiederbelebung"))).toEqual([`Wiederbelebung bei Herz-Kreislauf-Stillstand ${WISH_SUFFIX}`, RESUSCITATION_LABELS.no]);
+    expect(rows.find(([l]) => l.startsWith("Wiederbelebung"))).toEqual([`Wiederbelebung bei Herz-Kreislauf-Stillstand ${WISH_SUFFIX}`, RESUSCITATION_LABELS.unexpected_only]);
     expect(rows.find(([l]) => l.startsWith("Künstliche Ernährung"))![0]).toContain(WISH_SUFFIX);
     expect(rows.find(([l]) => l.startsWith("Organspende"))![0]).toContain("keine Erklärung zur Organspende");
     const part1 = buildPackage(d, new Set(["gesundheit"]), new Set(["gesundheit"])).notfall[0].rows;
@@ -449,5 +450,50 @@ describe("Nachprüfung Fable Abschnitt 7 (K-M1 bis K-N7)", () => {
     const { default: Card } = await import("@/app/dashboard/notfallkarte/page");
     render(<I18nProvider><Card /></I18nProvider>);
     expect(screen.getByTestId("directive-status-reference").textContent).toContain("Ja, unterschrieben");
+  });
+});
+
+describe("Nachprüfung 2 (K2-N1 bis K2-N5)", () => {
+  it("K2-N1: one resuscitation option per meaning; a stored 'no' is kept as the same wish", () => {
+    const labels = Object.values(RESUSCITATION_LABELS);
+    expect(labels.filter((l) => l.includes("keine Aussicht auf Besserung"))).toHaveLength(1);
+    const d = migrateRawData(JSON.parse(JSON.stringify({ ...fresh(), medicalWishes: { ...fresh().medicalWishes, wishes: { version: 1, resuscitation: "no" } } })));
+    expect(medicalStructured(d.medicalWishes).resuscitation).toBe("unexpected_only");
+  });
+
+  it("K2-N2: the note stands before the treatment lines in part 1", () => {
+    const d = fresh();
+    d.medicalWishes.wishes = { ...medicalStructured(d.medicalWishes), ventilation: "talk" };
+    const labels = buildPackage(d, new Set(["gesundheit"]), new Set(["gesundheit"])).notfall[0].rows.map((r) => r.label);
+    expect(labels.indexOf("Hinweis")).toBeGreaterThanOrEqual(0);
+    expect(labels.indexOf("Hinweis")).toBeLessThan(labels.findIndex((l) => l.startsWith("Künstliche Beatmung")));
+  });
+
+  it("K2-N3: real places with 'nicht', 'kein' or 'nein' in them are kept; whole negations are not", () => {
+    for (const value of ["Im Schrank, nicht im Keller", "Beim Notar Dr. Keiner"]) {
+      const r = applyConfirmedUpdates(fresh(), [{ fieldPath: DIRECTIVE_LOCATION_PATH, label: "", value, confidence: "high", moduleId: "krankheit" }]);
+      expect(r.applied, value).toEqual([DIRECTIVE_LOCATION_PATH]);
+      expect(r.data.documents[0].location).toBe(value);
+    }
+    for (const value of ["Nein", "Keine Patientenverfügung", "Nein, habe ich nicht", "nicht vorhanden"]) {
+      const r = applyConfirmedUpdates(fresh(), [{ fieldPath: DIRECTIVE_LOCATION_PATH, label: "", value, confidence: "high", moduleId: "krankheit" }]);
+      expect(r.applied, value).toEqual([]);
+    }
+  });
+
+  it("K2-N4: no warning about an emergency-card answer that can no longer be entered", () => {
+    const d = fresh();
+    d.emergencyCard.hasPatientenverfuegung = true;
+    d.documents = [{ id: "d1", type: "patientenverfuegung", title: "Patientenverfügung", status: "fehlt", location: "" }];
+    expect(JSON.stringify(buildGesamt(d))).not.toContain("Notfallkarte sagt");
+    const rows = buildPackage(d, new Set(["vollmacht"]), new Set()).notfall[0].rows.filter((r) => r.label === "Patientenverfügung");
+    expect(rows).toEqual([{ label: "Patientenverfügung", value: "Fehlt noch" }]);
+  });
+
+  it("K2-N5: the own-words field asks for the situation", async () => {
+    await loadUi(fresh());
+    const { default: Page } = await import("@/app/dashboard/krankheit/page");
+    render(<Page />);
+    expect(document.body.textContent).toContain("Bitte die Lage mitbeschreiben");
   });
 });

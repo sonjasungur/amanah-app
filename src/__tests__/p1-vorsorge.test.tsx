@@ -59,8 +59,12 @@ describe("P1 areas and status", () => {
 
   it("flags a contradiction between emergency card and document list for review", () => {
     const d = complete();
-    d.documents = d.documents.map((doc) => (doc.type === "patientenverfuegung" ? { ...doc, status: "fehlt" as const } : doc));
-    expect(getAreaState(d, getArea("dokumente"), NOW).reviewReasons.join(" ")).toContain("Patientenverfügung");
+    // Fable K2-N4: the Patientenverfügung has one source now; the card still asks for the Vorsorgevollmacht.
+    d.emergencyCard = { ...d.emergencyCard, hasVorsorgevollmacht: true };
+    d.documents = d.documents.map((doc) => (doc.type === "patientenverfuegung" || doc.type === "vorsorgevollmacht" ? { ...doc, status: "fehlt" as const } : doc));
+    const reasons = getAreaState(d, getArea("dokumente"), NOW).reviewReasons.join(" ");
+    expect(reasons).toContain("Vorsorgevollmacht");
+    expect(reasons).not.toContain("Patientenverfügung");
   });
 
   it("asks to look again after a year without change", () => {

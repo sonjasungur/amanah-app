@@ -121,10 +121,10 @@ function sectionFor(data: AmanahOrdnerData, id: PackageItemId): PackageRow[] {
         ["Krankheiten", card.illnesses],
         ["Medikamente", card.medications],
         ["Allergien", card.allergies],
+        // Fable K-M1 / K2-N2: part 1 is read in an emergency; the note stands before the wishes.
+        ["Hinweis", hasMedicalWishes(data) ? MEDICAL_PACKAGE_NOTE : ""],
         // AP22 EA-08: structured wishes, own words and old texts, as in the PDF (keine Patientenverfügung).
         ...medicalWishesRows(data).map(([label, value]) => [label, value ?? ""] as [string, string]),
-        // Fable K-M1: part 1 is read in an emergency; the wishes are marked as no Patientenverfügung.
-        ["Hinweis", hasMedicalWishes(data) ? MEDICAL_PACKAGE_NOTE : ""],
       ]);
     case "janazah": {
       const j = data.janazahWishes;

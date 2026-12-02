@@ -21,6 +21,7 @@ import {
   NOT_A_DIRECTIVE,
   NUTRITION_LABELS,
   NUTRITION_LEGEND,
+  FREE_TEXT_SITUATION_HINT,
   ORGAN_DONATION_NOTE,
   RESUSCITATION_LEGEND,
   OPTIONS_UNREVIEWED,
@@ -245,7 +246,7 @@ export function MedicalWishesEditor({ parts = "all" }: { parts?: "all" | "core" 
           onChange={(painAndSedation) => save({ painAndSedation })}
           testId="medical-pain"
         />
-        <TextField id={`${uid}-medical`} label="Was ist dir bei einer Behandlung sonst noch wichtig? (optional)" help={<ResearchHelp helpKey={H.medicalWishes} label="Weitere Wünsche zur Behandlung" />} hint="In eigenen Worten, z. B. Ängste oder Erfahrungen, die Ärzte und Familie kennen sollten." value={m.medicalWishes} onSave={(v) => setField({ medicalWishes: v })} testId="medical-free" />
+        <TextField id={`${uid}-medical`} label="Was ist dir bei einer Behandlung sonst noch wichtig? (optional)" help={<ResearchHelp helpKey={H.medicalWishes} label="Weitere Wünsche zur Behandlung" />} hint={FREE_TEXT_SITUATION_HINT} value={m.medicalWishes} onSave={(v) => setField({ medicalWishes: v })} testId="medical-free" />
       </section>
 
       <section className="space-y-5" aria-labelledby={`${uid}-organ`}>

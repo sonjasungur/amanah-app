@@ -42,10 +42,11 @@ function setNestedValue(obj: AmanahOrdnerData, path: string, value: unknown): Am
 }
 
 /**
- * An answer that says there is no Patientenverfügung, or that the place is unknown, is not a place.
- * Fable K-N2: a negation anywhere in the answer counts ("ich habe keine", "weiß nicht").
+ * An answer that as a whole says there is no Patientenverfügung, or that the place is unknown, is not a place.
+ * Fable K2-N3: only the whole answer counts, so real places such as "Im Schrank, nicht im Keller" or
+ * "Beim Notar Dr. Keiner" are kept.
  */
-const NO_DIRECTIVE = /(^|[^\p{L}])(nein|kein(e|en|er)?|nicht|nichts|unbekannt|keine ahnung|k\. ?a\.)(?=$|[^\p{L}])/iu;
+const NO_DIRECTIVE = /^(?:(?:nein|ne|nö)[,.!]?\s*)?(?:(?:ich\s+)?(?:habe?|hab)\s+(?:ich\s+)?(?:noch\s+)?(?:keine?|nichts?)(?:\s+(?:patientenverfügung|verfügung))?|(?:noch\s+)?(?:keine?|nichts?)(?:\s+(?:patientenverfügung|verfügung|vorhanden|da))?|(?:gibt\s+es|gibt's|existiert)\s+(?:noch\s+)?(?:nicht|keine?)|(?:noch\s+)?nicht\s+vorhanden|(?:ich\s+)?wei(?:ß|ss)\s+(?:es\s+)?nicht|keine\s+ahnung|unbekannt|nein|ne|nö|k\.\s?a\.)(?:[,.]?\s*(?:habe?|hab)\s+ich\s+(?:noch\s+)?(?:nicht|keine?))?[\s.!]*$/iu;
 
 export function applyConfirmedUpdates(
   data: AmanahOrdnerData,

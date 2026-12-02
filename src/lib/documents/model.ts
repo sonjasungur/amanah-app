@@ -256,9 +256,9 @@ function documentPlace(data: AmanahOrdnerData, type: (typeof DOCUMENT_CHECKLIST)
 
 function emergencyWarnings(data: AmanahOrdnerData): string[] {
   const w: string[] = [...dateWarnings(data)];
-  const pv = data.documents.find((d) => d.type === "patientenverfuegung")?.status;
   const vv = data.documents.find((d) => d.type === "vorsorgevollmacht")?.status;
-  if (data.emergencyCard.hasPatientenverfuegung === true && pv === "fehlt") w.push("Patientenverfügung: Notfallkarte sagt „vorhanden“, Dokumentenliste sagt „fehlt noch“.");
+  // Fable K2-N4: the Patientenverfügung status has one source (document list, medical-wishes.ts directiveStatus);
+  // the emergency card no longer asks for it, so there is nothing to contradict.
   if (data.emergencyCard.hasVorsorgevollmacht === true && vv === "fehlt") w.push("Vorsorgevollmacht: Notfallkarte sagt „vorhanden“, Dokumentenliste sagt „fehlt noch“.");
   return w;
 }

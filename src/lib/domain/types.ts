@@ -48,7 +48,7 @@ export interface EmergencyCard {
 export type LifeSustainingChoice = "all_sensible" | "no_prolonging" | "talk_first" | "unsure" | "no_answer";
 export type VentilationChoice = "yes" | "bridge_only" | "no" | "talk" | "no_answer";
 export type NutritionChoice = "yes" | "relief_only" | "no_with_care" | "talk" | "no_answer";
-export type ResuscitationChoice = "yes" | "unexpected_only" | "no" | "talk" | "no_answer";
+export type ResuscitationChoice = "yes" | "unexpected_only" | "talk" | "no_answer";
 export type PainSedationChoice = "strong_relief" | "stay_awake" | "sedation_if_needed" | "time_before_sedation" | "talk_side_effects" | "talk";
 export type OrganDonationChoice = "yes" | "no" | "family_with_imam" | "undecided";
 export type OrganDonationPriority = "donation" | "directive" | "unknown";
