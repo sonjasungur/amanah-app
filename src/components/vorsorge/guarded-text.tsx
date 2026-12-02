@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { ART_LABELS, BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret, removeSicher, type SecretHit } from "@/lib/validation/secret-guard";
+import { ART_LABELS, BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret, removeSicher, withoutStartedSecret, type SecretHit } from "@/lib/validation/secret-guard";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 
@@ -58,6 +58,8 @@ function useGuard(value: string, onSave: (v: string) => void) {
   // the stored value it started from; a change elsewhere replaces it.
   const [draft, setDraft] = useState<{ base: string; text: string } | null>(null);
   const [refused, setRefused] = useState<{ base: string; text: string } | null>(null);
+  // Fable V1: the stored text lost a saved beginning of the refused number.
+  const [trimmed, setTrimmed] = useState(false);
   const shown = draft && draft.base === value ? draft.text : value;
   const assessment = assessSecret(shown);
   const blocked = Boolean(refused && refused.base === value && refused.text === shown && assessment.level === "block");
@@ -75,10 +77,14 @@ function useGuard(value: string, onSave: (v: string) => void) {
   /** A refused text stays in the field; a state saved during this session goes back to its start. */
   const refuse = (text: string, current: string, save: (v: string) => void): string => {
     const s = session.current;
-    const base = s?.interim && current !== s.start ? s.start : current;
+    const reverted = s?.interim && current !== s.start ? s.start : current;
+    // Fable V1: also without a session (saved on leaving the field before, then completed): a beginning
+    // of the refused number in the stored text is cut out, the rest stays.
+    const base = withoutStartedSecret(reverted, text);
+    if (base !== reverted) setTrimmed(true);
     if (base !== current) {
       save(base);
-      s!.interim = false;
+      if (s) s.interim = false;
     }
     setDraft({ base, text });
     setRefused({ base, text });
@@ -142,6 +148,7 @@ function useGuard(value: string, onSave: (v: string) => void) {
   const save = (text: string) => {
     setDraft(null);
     setRefused(null);
+    setTrimmed(false);
     session.current = null;
     onSave(text);
   };
@@ -155,7 +162,7 @@ function useGuard(value: string, onSave: (v: string) => void) {
   };
   /** Owner order: offer to save without the marked part ("[entfernt]"), never drop the rest silently. */
   const saveWithoutMarked = () => save(removeSicher(shown));
-  return { shown, assessment, change, commit, blocked, pending, saveWithoutMarked };
+  return { shown, assessment, change, commit, blocked, pending, saveWithoutMarked, trimmed };
 }
 
 /** The text with the found parts marked and named (shown only in this field's message). */
@@ -190,6 +197,11 @@ function Message({ g, id }: { g: ReturnType<typeof useGuard>; id?: string }) {
       <p className="font-semibold" data-testid="guarded-text-blocked">
         {assessment.message} {blocked || pending ? BLOCKED_MESSAGE : "Gespeicherter älterer Eintrag; er wird nicht gedruckt. Bitte entfernen."}
       </p>
+      {(blocked || pending) && g.trimmed && (
+        <p className="text-xs mt-0.5" data-testid="guarded-text-trimmed">
+          Nummernanfang entfernt: Der zuvor gespeicherte Anfang dieser Nummer wurde aus dem gespeicherten Text genommen. Der vollständige Text steht nur hier im Feld.
+        </p>
+      )}
       <Marked text={shown} hits={assessment.hits} />
       <Button type="button" size="sm" variant="outline" className="mt-1" onMouseDown={(e) => e.preventDefault()} onClick={g.saveWithoutMarked} data-testid="guarded-text-save-without">
         Ohne markierten Teil speichern

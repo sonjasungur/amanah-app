@@ -543,6 +543,32 @@ export function removeSicher(text: string): string {
   return out;
 }
 
+/**
+ * Fable V1: a refused text whose "sicher" hit begins inside the stored text (the beginning of a number
+ * was saved before, e.g. on leaving the field). The stored text without exactly that beginning: the
+ * part of the stored text from the start of the hit that matches the refused text, if it holds a
+ * digit. An old stored secret (a "sicher" hit in the stored text) is left as it is.
+ */
+export function withoutStartedSecret(stored: string, text: string): string {
+  if (!stored) return stored;
+  let common = 0;
+  while (common < stored.length && common < text.length && stored[common] === text[common]) common++;
+  const old = detectSecrets(stored).filter((h) => h.klasse === "sicher");
+  const cuts: [number, number][] = [];
+  for (const h of detectSecrets(text)) {
+    if (h.klasse !== "sicher" || h.start >= stored.length || h.start > common) continue;
+    let k = 0;
+    while (h.start + k < stored.length && h.start + k < h.ende && stored[h.start + k] === text[h.start + k]) k++;
+    const end = h.start + k;
+    if (!/\d/.test(stored.slice(h.start, end))) continue;
+    if (old.some((o) => o.start < end && o.ende > h.start)) continue;
+    cuts.push([h.start, end]);
+  }
+  let out = stored;
+  for (let i = cuts.length - 1; i >= 0; i--) out = out.slice(0, cuts[i][0]) + out.slice(cuts[i][1]);
+  return out;
+}
+
 /** Names of the kinds found, for messages (never the value). */
 export function hitLabels(hits: readonly SecretHit[]): string {
   return [...new Set(hits.map((h) => ART_LABELS[h.art]))].join(", ");

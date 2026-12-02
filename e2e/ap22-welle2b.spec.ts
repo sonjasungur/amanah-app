@@ -118,3 +118,39 @@ test("Fable N2/M3/N9: secrets are not saved; estate print switch; central people
   await page.goto("/dashboard/sadaqa-jariya");
   await expect(page.getByTestId("sadaqa-verifier")).toBeVisible();
 });
+
+test("Fable V1: a real tab switch in the middle of a number leaves no beginning stored", async ({ page, context }) => {
+  await seed(page);
+  await page.goto("/dashboard/ghusl-kafan");
+  await page.waitForLoadState("networkidle");
+  const notes = page.getByTestId("ghusl-notes");
+  const notesValue = async () => (await stored(page)).ghuslKafan?.wishes?.ghuslNotes ?? "";
+  const states: string[] = [];
+  await page.exposeFunction("recordState", (s: string) => void states.push(s));
+  await page.evaluate(() => {
+    const w = window as unknown as { recordState: (s: string) => void };
+    document.addEventListener("visibilitychange", () => w.recordState(`visibility:${document.visibilityState}`));
+    window.addEventListener("blur", () => w.recordState("window:blur"));
+  });
+
+  await notes.click();
+  await notes.pressSequentially("Karte 4111 1111 1111 111");
+  // Real switch: the field loses focus, a second tab comes to the front, then back.
+  await notes.blur();
+  const other = await context.newPage();
+  await other.goto("about:blank");
+  await other.bringToFront();
+  await expect.poll(notesValue).toBe("Karte 4111 1111 1111 111");
+  await page.bringToFront();
+  await other.close();
+
+  await notes.click();
+  await notes.press("End");
+  await notes.pressSequentially("1");
+  await notes.blur();
+  await expect(page.getByTestId("guarded-text-blocked")).toContainText("Nicht gespeichert");
+  await expect(page.getByTestId("guarded-text-trimmed")).toContainText("Nummernanfang entfernt");
+  await expect(notes).toHaveValue("Karte 4111 1111 1111 1111");
+  await expect.poll(notesValue).toBe("Karte ");
+  test.info().annotations.push({ type: "events", description: states.join(", ") || "none" });
+});

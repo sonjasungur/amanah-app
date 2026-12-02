@@ -16,6 +16,7 @@ import { ApiStorageProvider } from "@/lib/storage/api-storage-provider";
 import { SaveFailedError } from "@/lib/storage/types";
 import { findingLabel, sicherFindings, withoutMarked } from "@/lib/validation/secret-scan";
 import { GuardedTextarea, LEAVE_WITH_REFUSED_MESSAGE } from "@/components/vorsorge/guarded-text";
+import { withoutStartedSecret } from "@/lib/validation/secret-guard";
 import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/einstellungen", useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }) }));
@@ -266,5 +267,69 @@ describe("Fable review 6, N32: a backup with old values in date fields", () => {
     await importBackup("12.03.85");
     fireEvent.click(screen.getByTestId("import-without-marked"));
     expect(useAmanahStore.getState().emergencyCard.birthDate).toBe("");
+  });
+});
+
+describe("Fable review 6, V1: a saved beginning of a number is cut out, whatever the order of events", () => {
+  function Stored({ initial, log }: { initial: string; log: string[] }) {
+    const [value, setValue] = useState(initial);
+    return (
+      <GuardedTextarea
+        value={value}
+        onSave={(v) => {
+          log.push(v);
+          setValue(v);
+        }}
+        testId="f"
+      />
+    );
+  }
+  const last = (log: string[], initial: string) => (log.length ? log[log.length - 1] : initial);
+  /** What a browser does on a tab or window switch: blur on the field first, then visibilitychange. */
+  const switchTab = (el: HTMLElement) => {
+    fireEvent.blur(el);
+    setHidden(true);
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    setHidden(false);
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    fireEvent.focus(el);
+  };
+
+  it.each([
+    ["Tresor PIN 47", "Tresor PIN 4711", "Tresor "],
+    ["Karte 4111 1111 1111 111", "Karte 4111 1111 1111 1111", "Karte "],
+    ["Tresor PIN 47 im Keller", "Tresor PIN 4711 im Keller", "Tresor  im Keller"],
+  ])("case %#: blur → visibilitychange → completed → the stored text loses exactly the beginning", (partial, full, expected) => {
+    const log: string[] = [];
+    render(<Stored initial="" log={log} />);
+    const el = screen.getByTestId("f") as HTMLTextAreaElement;
+    fireEvent.change(el, { target: { value: partial } });
+    switchTab(el);
+    expect(last(log, ""), "beginning saved on blur").toBe(partial);
+    fireEvent.change(el, { target: { value: full } });
+    fireEvent.blur(el);
+    expect(last(log, "")).toBe(expected);
+    expect((screen.getByTestId("f") as HTMLTextAreaElement).value).toBe(full);
+    expect(screen.getByTestId("guarded-text-blocked").textContent).toContain("Nicht gespeichert");
+    expect(screen.getByTestId("guarded-text-trimmed").textContent).toContain("Nummernanfang entfernt");
+  });
+
+  it("also when the completion is refused on the next tab switch, not on blur", () => {
+    const log: string[] = [];
+    render(<Stored initial="" log={log} />);
+    const el = screen.getByTestId("f") as HTMLTextAreaElement;
+    fireEvent.change(el, { target: { value: "Karte 4111 1111 1111 111" } });
+    switchTab(el);
+    fireEvent.change(el, { target: { value: "Karte 4111 1111 1111 1111" } });
+    setHidden(true);
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    expect(last(log, "")).toBe("Karte ");
+    expect(log.some((v) => v.includes("4111 1111 1111 1111"))).toBe(false);
+  });
+
+  it("an old stored secret is not changed; a harmless stored word stays", () => {
+    expect(withoutStartedSecret("PIN 4711", "PIN 4711 bitte")).toBe("PIN 4711");
+    expect(withoutStartedSecret("PIN liegt im Tresor", "PIN 4711 liegt im Tresor")).toBe("PIN liegt im Tresor");
+    expect(withoutStartedSecret("Bitte anrufen", "Bitte anrufen, PIN 4711")).toBe("Bitte anrufen");
   });
 });
