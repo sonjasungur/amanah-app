@@ -35,6 +35,9 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx prisma generate
 RUN npm run build
+# Owner 02.12.2026 (Strang D, Fable RC-M1): the image is not built if a locked inheritance text, a calculator string or
+# the rule-set id (except the header with freigegeben:false) reaches the browser bundle or a prerendered page.
+RUN node scripts/check-erbrecht-bundle.mjs .next
 
 FROM base AS runner
 ENV NODE_ENV=production

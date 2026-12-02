@@ -1,58 +1,120 @@
 #!/usr/bin/env node
 /**
- * Owner 02.12.2026 (Strang D): searches the browser artifacts of a build for unreviewed inheritance content.
- * Checks every text of src/lib/release/erbrecht-inhalte.json (20 characters or more; shorter labels are ordinary
- * words) and the step texts of the farāʾiḍ calculator. Exit 1 on any hit.
- * Usage: node scripts/check-erbrecht-bundle.mjs [.next/static]
+ * Owner 02.12.2026 (Strang D), extended after the Fable check of RC1 (RC-M1, RC-L7): searches the artifacts of a
+ * Next.js build that reach the browser for unreviewed inheritance content.
+ *
+ * Searched, per build directory <dist> (default .next):
+ *  - <dist>/static: the browser bundle (.js, .css, .json, .txt, .html, .map);
+ *  - <dist>/server/app: the prerendered pages only (.html, .rsc, .body, .meta and *.segments), not the server code.
+ * With --dir <directory> a directory is searched as a whole (all the file types above, .js included).
+ * Search texts:
+ *  - every text of src/lib/release/erbrecht-inhalte.json, whatever its length. Texts shorter than 30 characters
+ *    (norm citations such as "§ 2087 BGB", labels such as "Klärungsbedarf") are searched as whole words only (no
+ *    letter or digit directly before or after), so "§ 2087 BGB" does not hit "§ 20870 BGB";
+ *  - the step texts and ids of the farāʾiḍ calculator and of the keyword traffic light.
+ * The rule-set header that the preparation page receives on purpose, regelwerk {id, version, freigegeben:false}
+ * (no rule text), is the only allowed occurrence of the rule-set id; with freigegeben:true it counts as a hit.
+ * Contents are decoded first: JS escapes (\xNN, \uNNNN, \u{…}, \", \n, \/), HTML entities (named, &#…; and &#x…;),
+ * React text separators (<!-- -->), Unicode NFC.
+ *
+ * Usage: node scripts/check-erbrecht-bundle.mjs [<dist> …]
+ *        node scripts/check-erbrecht-bundle.mjs --dir <directory>
+ * Exit 1 on any hit, 2 if a directory is missing. Runs in the image build (Dockerfile, after npm run build);
+ * scripts/deploy-preflight.sh requires that step.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const dir = process.argv[2] ?? ".next/static";
-const register = JSON.parse(readFileSync("src/lib/release/erbrecht-inhalte.json", "utf8"));
-const RECHNER = [
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REGISTER = path.join(ROOT, "src/lib/release/erbrecht-inhalte.json");
+
+/** Calculator and traffic-light strings that must never reach the browser. */
+export const RECHNER = [
   "Ehefrau(en) mit Kindern",
   "Ehefrau(en) ohne Kinder",
   "Ehemann ohne Kinder",
+  "Ehemann mit Kindern",
   "Mutter mit Kindern",
   "Vater mit Kindern",
   "ʿAwl",
   "R2-063",
   "sunni-nuclear-family",
   "calculateFaraid",
-  // AB-5: codes of the keyword traffic light (server only)
   "sadaqa-drittel",
 ];
-const suchen = [
-  ...register.inhalte.filter((x) => x.text.length >= 20).map((x) => ({ id: x.id, text: x.text })),
-  ...RECHNER.map((text) => ({ id: "rechner", text })),
-];
-/**
- * Bundlers escape characters in string literals (\xNN, \uNNNN, \u{N…}, \", \n, \/). The file content is decoded
- * before the search (AB-10), so an escaped copy of a text is found as well.
- */
-const decode = (code) =>
-  code
+
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", shy: "", sect: "§", szlig: "ß", auml: "ä", ouml: "ö", uuml: "ü", Auml: "Ä", Ouml: "Ö", Uuml: "Ü", ndash: "–", mdash: "—", bdquo: "„", ldquo: "“", rdquo: "”", hellip: "…" };
+
+export function decode(code) {
+  return code
     .replace(/\\u\{([0-9a-fA-F]+)\}/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/\\(["'`\/])/g, "$1")
-    .replace(/\\n/g, "\n");
+    .replace(/\\(["'`/\\])/g, "$1")
+    .replace(/\\n/g, "\n")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#([0-9]+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&([a-zA-Z]+);/g, (m, n) => (n in ENTITIES ? ENTITIES[n] : m))
+    .replace(/<!-- -->/g, "")
+    .normalize("NFC");
+}
 
-function dateien(d) {
+/** The allowed rule-set header (only with freigegeben:false); removed before the search. */
+const REGELWERK_KOPF = /regelwerk\W{0,6}\{\W{0,6}id\W{0,6}:\W{0,6}sunni-nuclear-family\W{0,6},\W{0,6}version\W{0,6}:\W{0,6}[0-9.]+\W{0,6},\W{0,6}freigegeben\W{0,6}:\W{0,6}false\W{0,6}\}/g;
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export function suchtexte(registerPfad = REGISTER) {
+  const register = JSON.parse(readFileSync(registerPfad, "utf8"));
+  return [...register.inhalte.map((x) => ({ id: x.id, text: x.text.normalize("NFC") })), ...RECHNER.map((text) => ({ id: "rechner", text }))].map((s) => ({
+    ...s,
+    wort: s.text.length < 30 ? new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(s.text)}(?![\\p{L}\\p{N}])`, "u") : null,
+  }));
+}
+
+export function treffer(inhalt, texte) {
+  const code = decode(inhalt).replace(REGELWERK_KOPF, "");
+  return texte.filter((s) => (s.wort ? s.wort.test(code) : code.includes(s.text)));
+}
+
+const STATIC = /\.(js|mjs|cjs|css|json|txt|html|map)$/;
+const VORGERENDERT = /\.(html|rsc|body|meta)$/;
+function dateien(d, art) {
   return readdirSync(d).flatMap((n) => {
     const p = path.join(d, n);
-    return statSync(p).isDirectory() ? dateien(p) : /\.(js|html|txt|json|css|map|rsc|segments)$/.test(n) ? [p] : [];
+    if (statSync(p).isDirectory()) return dateien(p, art);
+    if (art === "static") return STATIC.test(n) ? [p] : [];
+    if (art === "app") return VORGERENDERT.test(n) || p.includes(".segments") ? [p] : [];
+    return STATIC.test(n) || VORGERENDERT.test(n) || p.includes(".segments") ? [p] : [];
   });
 }
 
-const alle = dateien(dir);
-const treffer = [];
-for (const f of alle) {
-  const roh = readFileSync(f, "utf8");
-  const code = decode(roh);
-  for (const s of suchen) if (roh.includes(s.text) || code.includes(s.text)) treffer.push(`${f}: ${s.id}: ${s.text.slice(0, 60)}`);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const ziele = [];
+  if (args[0] === "--dir") {
+    if (!args[1]) {
+      console.error("--dir braucht ein Verzeichnis");
+      process.exit(2);
+    }
+    ziele.push([args[1], "alles"]);
+  } else {
+    for (const dist of args.length ? args : [".next"]) ziele.push([path.join(dist, "static"), "static"], [path.join(dist, "server", "app"), "app"]);
+  }
+  const texte = suchtexte();
+  let gesamt = 0;
+  for (const [ziel, art] of ziele) {
+    if (!existsSync(ziel)) {
+      console.error(`Verzeichnis fehlt: ${ziel}`);
+      process.exit(2);
+    }
+    const liste = dateien(ziel, art);
+    const funde = [];
+    for (const f of liste) for (const s of treffer(readFileSync(f, "utf8"), texte)) funde.push(`${f}: ${s.id}: ${s.text.slice(0, 60)}`);
+    console.log(`${ziel} (${art}): ${liste.length} Dateien, ${texte.length} Suchtexte, ${funde.length} Treffer`);
+    for (const t of funde) console.log(`  ${t}`);
+    gesamt += funde.length;
+  }
+  process.exit(gesamt ? 1 : 0);
 }
-console.log(`${alle.length} Dateien in ${dir}, ${suchen.length} Suchtexte, ${treffer.length} Treffer`);
-for (const t of treffer) console.log(t);
-process.exit(treffer.length ? 1 : 0);
