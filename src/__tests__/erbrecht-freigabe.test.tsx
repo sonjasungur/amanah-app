@@ -164,7 +164,7 @@ describe("Register der gesperrten Inhalte", () => {
 
   it("deckt alle Kanäle des Inventars ab", () => {
     const kanaele = new Set(ERBRECHT_INHALTE.map((x) => x.kanal));
-    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe"]);
+    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "bestattung-hinweise", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe"]);
     const normen = buildAllNormIds();
     for (const id of normen) expect(ERBRECHT_INHALTE.some((x) => x.id === `norm.${id}`), id).toBe(true);
   });
@@ -601,7 +601,7 @@ describe("Bundle-Prüfskript (RC-M1, RC-L7)", () => {
   it("läuft im Image-Build nach npm run build, und die Preflight verlangt das", () => {
     const docker = readFileSync(path.join(ROOT, "Dockerfile"), "utf8");
     expect(docker.indexOf("RUN node scripts/check-erbrecht-bundle.mjs .next")).toBeGreaterThan(docker.indexOf("RUN npm run build"));
-    expect(readFileSync(path.join(ROOT, "scripts", "deploy-preflight.sh"), "utf8")).toContain('grep -q "node scripts/check-erbrecht-bundle.mjs .next" Dockerfile');
+    expect(readFileSync(path.join(ROOT, "scripts", "deploy-preflight.sh"), "utf8")).toContain("grep -qE '^RUN node scripts/check-erbrecht-bundle\\.mjs \\.next([[:space:]]|$)' Dockerfile");
   });
 });
 

@@ -51,10 +51,49 @@ export const KANAELE = [
   // RC-M3 (Owner 02.12.2026): client parts around the B contents (neutral stand-ins, labels); the contents themselves
   // are in the registers and come only from the server.
   "src/components/vorsorge/rule-info.tsx",
-  "src/components/vorsorge/burial-decision-editor.tsx#BurialChecklist",
+  // RC-N3: the whole burial form, not only the checklist.
+  "src/components/vorsorge/burial-decision-editor.tsx",
   "src/components/vorsorge/digital-letter.tsx",
   "src/lib/burial/checklists.ts",
+  // RC-N5: text modules that channels import.
+  "src/lib/modules/config.ts",
+  "src/lib/vorsorge/medical-wishes.ts",
+  "src/lib/vorsorge/documents.ts",
+  "src/lib/vorsorge/labels.ts",
+  "src/components/print/asset-print-view.tsx",
+  "src/components/vorsorge/legacy-entries.tsx",
+  "src/components/vorsorge/contact-choice.tsx",
 ];
+
+/**
+ * RC-N5: modules with texts that a channel imports directly and that are NOT checked, each with its reason. A new
+ * import of a text module that stands neither here nor in KANAELE fails the test. "offen" = not classified yet.
+ */
+export const NICHT_KANAL = {
+  "src/lib/inheritance/calculate.ts": "server-only, Rechner; Freigabe nur als Ganzes mit dem Regelwerk",
+  "src/lib/inheritance/fraction.ts": "server-only, Bruchrechnung des Rechners",
+  "src/lib/inheritance/rulesets.ts": "server-only, Regelwerk; Freigabe nur als Ganzes",
+  "src/components/ui/button.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
+  "src/components/ui/input.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
+  "src/components/ui/progress.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
+  "src/lib/store/use-amanah-store.ts": "offen: Speicher, nicht eingestuft",
+  "src/components/modules/module-page.tsx": "offen: Modulrahmen, nicht eingestuft",
+  "src/components/islamic-knowledge/related-knowledge.tsx": "offen: Verweise ins Wissenszentrum (Strang C, Freigabe je Text)",
+  "src/lib/documents/model.ts": "offen: Druckmodell aller Dokumente, nicht eingestuft",
+  "src/components/documents/document-view.tsx": "offen: Druckansicht, nicht eingestuft",
+  "src/lib/vorsorge/burial-decision.ts": "offen: Bestattung (Strang B), nicht eingestuft",
+  "src/components/vorsorge/choice-group.tsx": "offen: Bedienelement, nicht eingestuft",
+  "src/components/vorsorge/guarded-text.tsx": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
+  "src/lib/vorsorge/digital-legacy.ts": "offen: digitaler Nachlass (Strang B), nicht eingestuft",
+  "src/lib/vorsorge/digital-letters.ts": "offen: Briefmechanik (Strang B), nicht eingestuft; die Vorlagen selbst stehen im Register",
+  "src/lib/validation/secret-like.ts": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
+  "src/lib/validation/secret-guard.ts": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
+  "src/lib/vorsorge/ghusl-kafan-wishes.ts": "offen: Ghusl/Kafan-Wünsche (Strang B), nicht eingestuft; die Regeltexte stehen im Register",
+  "src/lib/modules/janazah-sections.ts": "offen: Janazah-Abschnitte, nicht eingestuft",
+  "src/lib/server/auth-utils.ts": "offen: Servermeldung, nicht eingestuft",
+  "src/lib/utils/date-input.ts": "offen: Datumsmeldungen, nicht eingestuft",
+  "src/lib/vorsorge/power-of-attorney.ts": "offen: Vollmacht (Strang B), nicht eingestuft",
+};
 
 function dateien(p) {
   const abs = path.join(ROOT, p);
@@ -74,7 +113,12 @@ export function kanalDateien() {
 }
 const schluessel = ([f, name]) => (name ? `${f}#${name}` : f);
 
-/** Attributes and properties whose string values are technical, not text for people. */
+/**
+ * Attributes and properties whose string values are technical, not text for people. RC-N5: only values without white
+ * space count as technical there (a sentence under "value" or "name" is checked), except for the list-valued ones.
+ */
+const LISTENWERTE = new Set(["className", "d", "viewBox", "sizes", "rel", "aria-labelledby", "aria-describedby", "aria-controls", "data-testid", "testId"]);
+const nurTechnisch = (name, wert) => LISTENWERTE.has(name) || !/\s/.test(wert.trim());
 const TECHNISCHE_ATTRIBUTE = new Set(["className", "data-testid", "testId", "id", "key", "href", "type", "role", "htmlFor", "name", "variant", "size", "inputMode", "autoComplete", "rel", "target", "method", "src", "as", "lang", "dir", "mode", "pattern", "step", "min", "max", "form", "aria-hidden", "aria-live", "aria-current", "aria-describedby", "aria-labelledby", "aria-controls", "aria-invalid", "aria-expanded", "data-state", "loading", "sizes", "fill", "stroke", "viewBox", "d"]);
 const TECHNISCHE_SCHLUESSEL = new Set(["value", "id", "field", "part", "type", "kind", "key", "href", "testId", "icon", "variant", "size", "status", "art", "kanal", "path", "route", "url", "section", "area", "subtopicId", "className", "modulePath", "moduleId", "fieldId", "helpId", "headers", "method", "cache"]);
 /** Properties and attributes that carry text for people even as a single lower-case word. */
@@ -83,15 +127,19 @@ const SICHTBAR = new Set(["label", "question", "helpText", "title", "text", "des
 const nameVon = (n) => (n && (ts.isIdentifier(n) || ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isPrivateIdentifier(n)) ? n.text : n && ts.isJsxNamespacedName?.(n) ? `${n.namespace.text}:${n.name.text}` : undefined);
 
 /** Technical by its place in the tree (imports, types, class names, comparisons, keys, technical properties). */
-function technisch(node) {
+function technisch(node, wert) {
   const p = node.parent;
   if (!p) return false;
   if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p) || ts.isExternalModuleReference(p) || ts.isLiteralTypeNode(p) || ts.isImportTypeNode?.(p)) return true;
   if (ts.isCallExpression(p) && (p.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(p.expression) && ["require", "cn", "clsx"].includes(p.expression.text)))) return true;
-  if (ts.isJsxAttribute(p)) return TECHNISCHE_ATTRIBUTE.has(nameVon(p.name) ?? "");
-  if (ts.isJsxExpression(p) && p.parent && ts.isJsxAttribute(p.parent)) return TECHNISCHE_ATTRIBUTE.has(nameVon(p.parent.name) ?? "");
+  const attribut = (name) => TECHNISCHE_ATTRIBUTE.has(name) && nurTechnisch(name, wert);
+  if (ts.isJsxAttribute(p)) return attribut(nameVon(p.name) ?? "");
+  if (ts.isJsxExpression(p) && p.parent && ts.isJsxAttribute(p.parent)) return attribut(nameVon(p.parent.name) ?? "");
   if (ts.isPropertyAssignment(p) && p.name === node) return true; // object key
-  if (ts.isPropertyAssignment(p) && p.initializer === node) return TECHNISCHE_SCHLUESSEL.has(nameVon(p.name) ?? "") && !SICHTBAR.has(nameVon(p.name) ?? "");
+  if (ts.isPropertyAssignment(p) && p.initializer === node) {
+    const name = nameVon(p.name) ?? "";
+    return TECHNISCHE_SCHLUESSEL.has(name) && !SICHTBAR.has(name) && nurTechnisch(name, wert);
+  }
   if (ts.isElementAccessExpression(p) && p.argumentExpression === node) return true;
   if (ts.isBinaryExpression(p) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken, ts.SyntaxKind.InKeyword].includes(p.operatorToken.kind)) return true;
   if (ts.isCaseClause(p)) return true;
@@ -119,18 +167,43 @@ function vorlage(node) {
   return node.head.text + node.templateSpans.map((s) => "${}" + s.literal.text).join("");
 }
 
+/** Names a top-level statement declares. */
+const deklariert = (st) => (ts.isVariableStatement(st) ? st.declarationList.declarations.map((d) => nameVon(d.name)) : [st.name?.text]).filter(Boolean);
+
+/** The declaration `nur` and every top-level declaration of the same file it refers to, directly or indirectly (RC-N5). */
+function mitVerweisen(quelle, nur) {
+  const nachName = new Map(quelle.statements.filter((st) => !ts.isImportDeclaration(st)).flatMap((st) => deklariert(st).map((n) => [n, st])));
+  const gewaehlt = new Set();
+  const offen = [nur];
+  while (offen.length) {
+    const st = nachName.get(offen.pop());
+    if (!st || gewaehlt.has(st)) continue;
+    gewaehlt.add(st);
+    const lauf = (n) => {
+      if (ts.isIdentifier(n) && nachName.has(n.text)) offen.push(n.text);
+      ts.forEachChild(n, lauf);
+    };
+    lauf(st);
+  }
+  return quelle.statements.filter((st) => gewaehlt.has(st));
+}
+
 /**
- * User-facing texts of a source file (or of one top-level declaration). Anything with a letter of any script counts,
+ * User-facing texts of a source file (or of one top-level declaration and what it refers to). Anything with a letter of
+ * any script, a section sign or a fraction counts,
  * except where the tree says it is technical; a single lower-case token counts only in a visible place.
+ * @param {string} code
+ * @param {{ datei?: string, nur?: string | null }} [optionen]
  */
 export function extrahiereTexte(code, { datei = "x.tsx", nur = null } = {}) {
   const quelle = ts.createSourceFile(datei, code, ts.ScriptTarget.Latest, true, datei.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const out = new Set();
   const nimm = (roh, node, jsx = false) => {
     const t = roh.replace(/\s+/g, " ").trim();
-    if (!t || !/\p{L}/u.test(t)) return;
-    if (!jsx && technisch(node)) return;
-    if (!jsx && (BEZEICHNER(t) || KLASSEN(t))) return;
+    if (!t || !/[\p{L}§]|(?<![\w/.-])\d{1,2}\/\d{1,2}(?![\w/.-])/u.test(t)) return;
+    if (!jsx && technisch(node, t)) return;
+    // RC-N5: in a visible place the class-list rule never drops a text of several words.
+    if (!jsx && (BEZEICHNER(t) || (KLASSEN(t) && !(sichtbarerOrt(node) && /\s/.test(t))))) return;
     // Paths, file names and test ids built from templates ("/api/x?${}", "${}-restricted", "${}.txt").
     const ohne = t.replace(/\$\{\}/g, "");
     if (!jsx && t.includes("${}") && (TOKEN.test(ohne) || /^\/[^\s]*$/.test(ohne))) return;
@@ -143,13 +216,41 @@ export function extrahiereTexte(code, { datei = "x.tsx", nur = null } = {}) {
     else if (ts.isJsxText(node)) nimm(node.text, node, true);
     ts.forEachChild(node, besuche);
   };
-  if (nur) {
-    for (const st of quelle.statements) {
-      if (ts.isVariableStatement(st) && st.declarationList.declarations.some((d) => nameVon(d.name) === nur)) besuche(st);
-      else if ((ts.isFunctionDeclaration(st) || ts.isInterfaceDeclaration(st) || ts.isTypeAliasDeclaration(st)) && st.name?.text === nur) besuche(st);
-    }
-  } else besuche(quelle);
+  if (nur) mitVerweisen(quelle, nur).forEach(besuche);
+  else besuche(quelle);
   return [...out].sort();
+}
+
+function importZiel(von, spec) {
+  const basis = spec.startsWith("@/") ? path.join("src", spec.slice(2)) : spec.startsWith(".") ? path.join(path.dirname(von), spec) : null;
+  if (!basis) return null;
+  return [basis, `${basis}.ts`, `${basis}.tsx`, path.join(basis, "index.ts"), path.join(basis, "index.tsx")].find((k) => /\.tsx?$/.test(k) && existsSync(path.join(ROOT, k)) && statSync(path.join(ROOT, k)).isFile()) ?? null;
+}
+
+/** Runtime imports of a source file (type-only imports leave no code behind). */
+function laufzeitImporte(code, datei) {
+  const quelle = ts.createSourceFile(datei, code, ts.ScriptTarget.Latest, true, datei.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  return quelle.statements.flatMap((st) => {
+    if (!(ts.isImportDeclaration(st) || ts.isExportDeclaration(st)) || !st.moduleSpecifier) return [];
+    const c = st.importClause;
+    const namen = c?.namedBindings;
+    if (st.isTypeOnly || c?.isTypeOnly || (c && !c.name && namen && ts.isNamedImports(namen) && namen.elements.every((e) => e.isTypeOnly))) return [];
+    return [st.moduleSpecifier.text];
+  });
+}
+
+/** RC-N5: modules with texts that a channel imports directly and that are not channels themselves: file -> importers. */
+export function importeOhneKanal() {
+  const kanaele = new Set(kanalDateien().map(([f]) => f));
+  const out = {};
+  for (const f of kanaele) {
+    for (const spec of laufzeitImporte(readFileSync(path.join(ROOT, f), "utf8"), f)) {
+      const ziel = importZiel(f, spec);
+      if (!ziel || kanaele.has(ziel) || !extrahiereTexte(readFileSync(path.join(ROOT, ziel), "utf8"), { datei: ziel }).length) continue;
+      (out[ziel] ??= []).push(f);
+    }
+  }
+  return out;
 }
 
 export function aktuelleTexte() {
@@ -166,15 +267,19 @@ export function pruefe(texteJeKanal, liste) {
   return funde;
 }
 
+/** The fixture: neutral texts ("texte") and texts a person still has to decide on ("zurEntscheidung"). */
+const fixture = () => (existsSync(LISTE) ? JSON.parse(readFileSync(LISTE, "utf8")) : {});
+
 export function unklassifiziert() {
-  const liste = existsSync(LISTE) ? JSON.parse(readFileSync(LISTE, "utf8")).texte : {};
-  return pruefe(aktuelleTexte(), liste);
+  const { texte = {}, zurEntscheidung = {} } = fixture();
+  const bekannt = Object.fromEntries([...new Set([...Object.keys(texte), ...Object.keys(zurEntscheidung)])].map((k) => [k, [...(texte[k] ?? []), ...(zurEntscheidung[k] ?? [])]]));
+  return pruefe(aktuelleTexte(), bekannt);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes("--schreiben")) {
-    const alt = existsSync(LISTE) ? JSON.parse(readFileSync(LISTE, "utf8")).texte : {};
-    const neu = aktuelleTexte();
+    const { texte: alt = {}, zurEntscheidung = {} } = fixture();
+    const neu = Object.fromEntries(Object.entries(aktuelleTexte()).map(([k, v]) => [k, v.filter((t) => !(zurEntscheidung[k] ?? []).includes(t))]));
     const flach = (x) => new Set(Object.entries(x).flatMap(([k, v]) => v.map((t) => `${k}: ${t}`)));
     const [a, n] = [flach(alt), flach(neu)];
     for (const t of n) if (!a.has(t)) console.log(`+ ${t}`);
@@ -182,6 +287,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const daten = {
       _hinweis:
         "AB-4 (Owner 02.12.2026), Extraktor gehärtet nach Fable RC-M2: als neutral eingestufte Texte der Testament- und Erbrechtskanäle (Fragen, Bedienhinweise, Beschriftungen, Meldungen; keine fachliche Aussage). Eingestuft von Strang D (Agent); Stand d8e8bc8 von Fable bestätigt (278 Texte), Erweiterung RC1-Fix zur Bestätigung. Jede Änderung braucht eine Durchsicht des Diffs (node scripts/testing/erbrecht-texte.mjs --schreiben zeigt ihn); bei Zweifel ins Register (src/lib/release/erbrecht-inhalte.json), nicht hierher.",
+      zurEntscheidung,
       texte: neu,
     };
     writeFileSync(LISTE, JSON.stringify(daten, null, 2) + "\n");
