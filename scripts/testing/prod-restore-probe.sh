@@ -191,8 +191,8 @@ wait_health && ! exists probe-gone && exists probe-keep && ! exists probe-later 
 manual_restore "$NEW" && exists probe-gone && ok "manual psql restore by hand brought the deleted account back (as an attacker would)"
 c1="$(health)"
 for _ in $(seq 1 30); do [ "$(health)" = 200 ] && break; sleep 1; done
-docker logs "$P-app" 2>&1 | grep -q "database set back under the running application" && ! exists probe-gone \
-  && ok "restore lock: first request after the restore answered $c1, gate closed until the reconciliation, account deleted again" || bad "restore lock (first answer $c1)"
+[ "$c1" = 503 ] && docker logs "$P-app" 2>&1 | grep -q "database set back under the running application" && ! exists probe-gone \
+  && ok "restore lock: first request after the restore answered $c1, gate closed until the reconciliation, account deleted again" || { bad "restore lock (first answer $c1)"; docker logs --tail 40 "$P-app" 2>&1 | sed 's/^/     app: /'; }
 
 # ---------- 6. short database outage without restore: no false password replacement ----------
 psqlq -c "UPDATE users SET password_hash='$H' WHERE id='probe-outage'"
@@ -229,7 +229,7 @@ dc stop app >/dev/null 2>&1; save_ledger; SNAP="$(backup)"; cp "$W/save/ledger.t
 start_ok
 st="$(delete_account probe-keep@test.invalid)"; [ "$st" = 200 ] || bad "deletion before snapshot rollback HTTP $st"
 dc stop app >/dev/null 2>&1
-cp "$W/save/snapshot.tar" "$W/save/ledger.tar"; load_ledger; manual_restore "$SNAP"
+rm -f "$W/save/ledger.tar"; cp "$W/save/snapshot.tar" "$W/save/ledger.tar"; load_ledger; manual_restore "$SNAP"
 refused_with ledger_stale && ok "snapshot rollback of database + ledger + head + watermark: start refused (ledger_stale) by the external reference" || bad "snapshot rollback"
 # operator path back: the newest ledger is lost on this server; the reference keeps the start blocked (fail closed)
 COMPOSE="$COMPOSE" ENV_FILE="$ENV_FILE" RESTORE_CONFIRM=RESTORE "$ROOT/deploy/production/restore-with-deletions-prod.sh" "$SNAP" >/dev/null 2>&1 \

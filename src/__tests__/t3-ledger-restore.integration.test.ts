@@ -177,14 +177,13 @@ describe.runIf(URL && CONTAINER)("deletion ledger: real restore in an isolated P
     const gate = await import("@/lib/server/deletion-gate");
     const { openLedgerGate } = await import("@/lib/server/ledger-readiness");
     openLedgerGate(); // as after the start-up reconciliation
-    gate.resetWatchForTests();
     expect(await gate.watchDatabaseState()).toBe("ok"); // remembers the current state
     manualRestore();
     expect(await exists(goneId)).toBe(true);
     const errors: string[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((m: string) => void errors.push(m));
     const exit = vi.fn() as unknown as (code: number) => never;
-    expect(await gate.watchDatabaseState(exit)).toBe("reconciled");
+    expect(await gate.ensureDatabaseCurrent(exit)).toBe(false); // the very next request, no cache window
     spy.mockRestore();
     expect(errors.join("\n")).toContain("database set back under the running application");
     expect(exit).not.toHaveBeenCalled();

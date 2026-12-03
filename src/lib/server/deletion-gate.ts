@@ -230,18 +230,16 @@ export function failureCodeOf(error: unknown): string {
  * Restore lock (owner order 01.12.2026, Fable NP2-M2): compares the database generation with the highest generation
  * this process has written or verified. A lower value means the database was set back under the running
  * application: the gate closes at once (503 for every request, background jobs pause) and only a successful full
- * reconciliation against the external reference opens it again. Used per request (with a 2-second cache) by the
- * proxy and every minute by the watchdog.
+ * reconciliation against the external reference opens it again. Used for every request by the proxy and every minute
+ * by the watchdog. No cache: a cached answer served restored data for up to two seconds (restore probe 03.12.2026).
  */
-const CHECK_TTL_MS = 2000;
-
-export async function ensureDatabaseCurrent(exit: (code: number) => never = process.exit, ttlMs = CHECK_TTL_MS): Promise<boolean> {
+export async function ensureDatabaseCurrent(exit: (code: number) => never = process.exit): Promise<boolean> {
   const { closeLedgerGate, isLedgerGateOpen, openLedgerGate } = await import("./ledger-readiness");
   if (!isDeletionLedgerEnabled()) return true;
   if (!isLedgerGateOpen()) return false;
   if (!isPostgresStorage()) return true;
-  const g = globalThis as unknown as { __amanahGenerationCheckedAt?: number };
-  if (Date.now() - (g.__amanahGenerationCheckedAt ?? 0) < ttlMs) return true;
+  // Taken before the query: a generation verified while the query is under way must not look like a restore.
+  const expected = verifiedGeneration();
   const { prisma } = await import("./prisma");
   let current: number;
   try {
@@ -251,25 +249,18 @@ export async function ensureDatabaseCurrent(exit: (code: number) => never = proc
     // generation has been checked (fail closed). No restore is assumed — no password reset (NP2-M1).
     return false;
   }
-  if (current >= verifiedGeneration()) {
-    g.__amanahGenerationCheckedAt = Date.now();
-    return true;
-  }
+  if (current >= expected) return true;
+  // Another request noticed it first and is reconciling: one reconciliation only.
+  if (!isLedgerGateOpen()) return false;
   closeLedgerGate();
   console.error("[deletion-ledger] ALARM database set back under the running application: gate closed, reconciling");
   await reconcileDeletionLedger(exit);
-  g.__amanahGenerationCheckedAt = Date.now();
   openLedgerGate();
   return false;
 }
 
 export async function watchDatabaseState(exit: (code: number) => never = process.exit): Promise<"ok" | "reconciled"> {
-  return (await ensureDatabaseCurrent(exit, 0)) ? "ok" : "reconciled";
-}
-
-export function resetWatchForTests(): void {
-  const g = globalThis as unknown as { __amanahGenerationCheckedAt?: number; __amanahVerifiedGeneration?: number };
-  g.__amanahGenerationCheckedAt = 0;
+  return (await ensureDatabaseCurrent(exit)) ? "ok" : "reconciled";
 }
 
 export const LEDGER_RECONCILE_INTERVAL_MS = 15 * 60 * 1000;
