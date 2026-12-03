@@ -5,7 +5,7 @@ import { useState } from "react";
 /**
  * AP22 EA-03.2: clickable mock-up of the future partner platform (concept ap19/partnerbereich-konzept.html,
  * ARCHITEKTUR-PARTNERPLATTFORM.md). Static: every profile is fictitious, no form is sent, nothing is stored, the
- * postcode is not processed. Notaries: no list and no profiles, only the official notary search (§ 14 Abs. 4 BNotO).
+ * postcode is not processed. Notaries: no list and no profiles, only the official notary search.
  */
 
 type Group = "bestatter" | "anwalt" | "notar";
@@ -19,8 +19,8 @@ const GROUPS: { id: Group; label: string }[] = [
 
 const RULES: Record<Group, string[]> = {
   bestatter: ["Ergebnisliste nur nach Entfernung sortiert", "Bezahlte Platzierung nur sichtbar als „Anzeige“", "Keine Provision je Bestattung"],
-  anwalt: ["Keine Empfehlung durch Wasiyya", "Keine Gebühr je Anfrage oder Mandat (§ 49b Abs. 3 BRAO)", "Zulassung und Fachanwaltstitel werden geprüft"],
-  notar: ["Keine Notarliste, keine Partnernotare, keine Termine (§ 14 Abs. 4 BNotO)", "Freie Notarwahl über die amtliche Notarsuche", "Keine Einnahmen von Notaren"],
+  anwalt: ["Keine Empfehlung durch Wasiyya", "Keine Gebühr je Anfrage oder Mandat", "Zulassung und Fachanwaltstitel werden geprüft"],
+  notar: ["Keine Notarliste, keine Partnernotare, keine Termine", "Freie Notarwahl über die amtliche Notarsuche", "Keine Einnahmen von Notaren"],
 };
 
 /** Fictitious examples only: no real firm names, no phone numbers, no addresses. */
