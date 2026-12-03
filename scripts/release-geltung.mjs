@@ -22,6 +22,16 @@ const ohne = (o, felder) => Object.fromEntries(Object.entries(o).filter(([k]) =>
 const CHECKLISTE_TEXT = ["id", "titel", "bedingung", "dokument", "behoerde", "bezugsquelle", "verantwortlich", "hinweis", "quelle_link"];
 const VORLAGE_TEXT = ["id", "titel", "betreff", "text", "schritte", "anlagen", "versandweg", "hinweise", "quelle"];
 
+/**
+ * Statements taken out of the client code (register ids hinweis.*): where they stood. They have no source file and no
+ * delivery path; showing one again needs a code change, a scope entry here and a new release.
+ */
+export const HINWEIS_GELTUNG = {
+  "hinweis.bestattung-bundesland": { anzeige: ["bestattung:feld-bundesland"] },
+  "hinweis.behandlungswuensche-verbindlich": { anzeige: ["behandlungswuensche:formular", "dokument:notfallinfo-gesundheit"] },
+  "hinweis.behandlungswuensche-paket": { anzeige: ["notfallpaket:teil-gesundheit"] },
+};
+
 /** Register id -> scope for every checklist entry and letter template of the source files. */
 export function bGeltungen(root = ROOT) {
   const lies = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"));
@@ -29,6 +39,7 @@ export function bGeltungen(root = ROOT) {
   const briefe = lies("src/lib/digital-letters/schreibvorlagen-digital.json");
   const kopf = { status: briefe.hinweis, rule: briefe.grundregel, briefkopf: { absender: briefe.briefkopf.absender, empfaenger: briefe.briefkopf.empfaenger } };
   return new Map([
+    ...Object.entries(HINWEIS_GELTUNG).map(([id, g]) => [id, stabil(g)]),
     ...listen.eintraege.map((e) => [`checkliste.${e.id}`, stabil({ ...ohne(e, CHECKLISTE_TEXT), aufbau: contentHash(stabil(e)) })]),
     ...briefe.vorlagen.map((t) => [`vorlage.${t.id}`, stabil({ ...ohne(t, VORLAGE_TEXT), kopf, aufbau: contentHash(stabil(t)) })]),
   ]);

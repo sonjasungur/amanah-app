@@ -37,14 +37,15 @@ import { applyExclusive, normalizePersonRefs, personRefNames } from "@/lib/vorso
  */
 
 export const NOT_A_DIRECTIVE = "Das ist keine Patientenverfügung.";
+/** Usage hint only: the former legal sentence is locked in the register (hinweis.behandlungswuensche-verbindlich). */
 export const MEDICAL_WISHES_NOTE =
-  "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Damit ein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung; sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.";
+  "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Sprich über eine Patientenverfügung mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.";
 export const DOCTOR_CONTACT_NOTE = "Diese Angabe ist keine Vollmacht und keine Entbindung von der Schweigepflicht.";
 /** Fable K-M1: printed next to every treatment wish, above all in part 1 of the emergency package. */
 export const WISH_SUFFIX = "(Wunsch, keine Patientenverfügung)";
 /** Fable K2-N5: own words have no situation of their own; the field asks for it. */
 export const FREE_TEXT_SITUATION_HINT = "Bitte die Lage mitbeschreiben, für die der Wunsch gilt (z. B. „wenn Ärzte keine Aussicht auf Besserung mehr sehen“). In eigenen Worten, z. B. auch Ängste oder Erfahrungen, die Ärzte und Familie kennen sollten.";
-export const MEDICAL_PACKAGE_NOTE = "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.";
+export const MEDICAL_PACKAGE_NOTE = "Die Wünsche zur Behandlung sind keine Patientenverfügung.";
 export const ORGAN_DONATION_NOTE = "Das ist keine Erklärung zur Organspende.";
 /** Fable K-M1: the situation belongs to the question and to the printed line. */
 export const RESUSCITATION_LEGEND = "Wiederbelebung bei Herz-Kreislauf-Stillstand: In welcher Lage wünschst du sie?";

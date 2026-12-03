@@ -147,7 +147,7 @@ describe("Register der gesperrten Inhalte", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const x of ERBRECHT_INHALTE) {
       expect(x.fachgebiete.length, x.id).toBeGreaterThan(0);
-      const b = x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
+      const b = ["bestattung-checklisten", "digitaler-nachlass-vorlagen", "vorsorge-hinweise"].includes(x.kanal);
       for (const f of x.fachgebiete) expect(b ? ["religion", "medizin", "recht"] : ["religion", "recht"], x.id).toContain(f);
       expect(x.text.trim().length, x.id).toBeGreaterThan(0);
     }
@@ -164,7 +164,7 @@ describe("Register der gesperrten Inhalte", () => {
 
   it("deckt alle Kanäle des Inventars ab", () => {
     const kanaele = new Set(ERBRECHT_INHALTE.map((x) => x.kanal));
-    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "bestattung-hinweise", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe"]);
+    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "bestattung-hinweise", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe", "vorsorge-hinweise"]);
     const normen = buildAllNormIds();
     for (const id of normen) expect(ERBRECHT_INHALTE.some((x) => x.id === `norm.${id}`), id).toBe(true);
   });

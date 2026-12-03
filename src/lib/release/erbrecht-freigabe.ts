@@ -56,8 +56,8 @@ export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text" | "fach
   return contentHash({ id: x.id, text: x.text, fachgebiete: [...x.fachgebiete], ...(x.geltung ? { geltung: stabil(x.geltung) } : {}) });
 }
 
-/** B checklists and letter templates need a scope in their register entry (RC-N1). */
-const brauchtGeltung = (x: Pick<ErbrechtInhalt, "id" | "kanal">) => /^(checkliste|vorlage)\./.test(x.id) || x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
+/** B checklists, letter templates and statements taken out of the client (hinweis.*) need a scope (RC-N1). */
+const brauchtGeltung = (x: Pick<ErbrechtInhalt, "id" | "kanal">) => /^(checkliste|vorlage|hinweis)\./.test(x.id) || x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
 const hatGeltung = (g: unknown) => Boolean(g && typeof g === "object" && !Array.isArray(g) && Object.keys(g).length > 0);
 
 function eintragGueltig(x: ErbrechtInhalt, eintraege: ErbrechtEintraege): boolean {

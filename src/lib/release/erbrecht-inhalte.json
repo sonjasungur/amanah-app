@@ -3229,6 +3229,54 @@
         "recht"
       ],
       "text": "Die Regeln hängen vom Bundesland ab, in dem jemand stirbt bzw. bestattet wird. Meist ist das der Wohnort.",
+      "geltung": {
+        "anzeige": [
+          "bestattung:feld-bundesland"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "hinweis.behandlungswuensche-verbindlich",
+      "kanal": "vorsorge-hinweise",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "text": "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Damit ein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung; sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+      "geltung": {
+        "anzeige": [
+          "behandlungswuensche:formular",
+          "dokument:notfallinfo-gesundheit"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "hinweis.behandlungswuensche-paket",
+      "kanal": "vorsorge-hinweise",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "text": "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.",
+      "geltung": {
+        "anzeige": [
+          "notfallpaket:teil-gesundheit"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",

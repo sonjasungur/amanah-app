@@ -1,11 +1,6 @@
 {
   "_hinweis": "AB-4 (Owner 02.12.2026), Extraktor gehärtet nach Fable RC-M2: als neutral eingestufte Texte der Testament- und Erbrechtskanäle (Fragen, Bedienhinweise, Beschriftungen, Meldungen; keine fachliche Aussage). Eingestuft von Strang D (Agent); Stand d8e8bc8 von Fable bestätigt (278 Texte), Erweiterung RC1-Fix zur Bestätigung. Jede Änderung braucht eine Durchsicht des Diffs (node scripts/testing/erbrecht-texte.mjs --schreiben zeigt ihn); bei Zweifel ins Register (src/lib/release/erbrecht-inhalte.json), nicht hierher.",
-  "zurEntscheidung": {
-    "src/lib/vorsorge/medical-wishes.ts": [
-      "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.",
-      "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Damit ein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung; sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten."
-    ]
-  },
+  "zurEntscheidung": {},
   "texte": {
     "src/app/dashboard/testament/page.tsx": [],
     "src/app/dashboard/testament/testament-client.tsx": [
@@ -741,7 +736,9 @@
       "Das ist keine Patientenverfügung.",
       "Die Auswahl ist noch nicht fachlich geprüft.",
       "Die Organspende",
+      "Die Wünsche zur Behandlung sind keine Patientenverfügung.",
       "Diese Angabe ist keine Vollmacht und keine Entbindung von der Schweigepflicht.",
+      "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Sprich über eine Patientenverfügung mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
       "Eine Angehörige bzw. ein Angehöriger soll bei Untersuchungen dabei sein",
       "Gebet so lange wie möglich ermöglichen (Hilfe bei Waschung oder Tayammum, Gebetsrichtung)",
       "Grundhaltung zu lebenserhaltenden Maßnahmen ${}",

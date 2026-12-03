@@ -21,7 +21,7 @@ const fachgebiete = JSON.parse(readFileSync(listePfad, "utf8")).fachgebiete ?? {
 
 const hash = (x) => contentHash({ id: x.id, text: x.text, fachgebiete: [...x.fachgebiete], ...(x.geltung ? { geltung: stabil(x.geltung) } : {}) });
 const QUELLE = bGeltungen();
-const brauchtGeltung = (x) => /^(checkliste|vorlage)\./.test(x.id ?? "") || x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
+const brauchtGeltung = (x) => /^(checkliste|vorlage|hinweis)\./.test(x.id ?? "") || x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
 const gesetzt = (v) => typeof v === "string" && v.trim().length > 0;
 const befunde = [];
 const ids = new Set();
@@ -37,7 +37,7 @@ for (const x of register.inhalte ?? []) {
   }
   if (brauchtGeltung(x)) {
     if (!x.geltung || typeof x.geltung !== "object" || Array.isArray(x.geltung) || Object.keys(x.geltung).length === 0) befunde.push(`${x.id}: geltung (Geltungsbereich) fehlt`);
-    else if (!QUELLE.has(x.id)) befunde.push(`${x.id}: kein Eintrag in den Quelldateien (geltung nicht prüfbar)`);
+    else if (!QUELLE.has(x.id)) befunde.push(`${x.id}: kein Eintrag in den Quelldateien bzw. in HINWEIS_GELTUNG (geltung nicht prüfbar)`);
     else if (JSON.stringify(stabil(x.geltung)) !== JSON.stringify(QUELLE.get(x.id))) befunde.push(`${x.id}: geltung weicht von der Quelle ab (Geltungsbereich geändert – neue Freigabe nötig)`);
   }
   const f = x.freigabe;

@@ -13,6 +13,7 @@ import { CHECKLIST_INCOMPLETE, filterChecklist, type ChecklistEntry, type Checkl
 import type { LetterTemplate, LetterTemplateSet } from "@/lib/vorsorge/digital-letters";
 import { checklistEntryDetail } from "@/lib/vorsorge/burial-decision";
 import { clearUnreviewedCache } from "@/lib/vorsorge/unreviewed";
+import { MEDICAL_PACKAGE_NOTE, MEDICAL_WISHES_NOTE } from "@/lib/vorsorge/medical-wishes";
 import { BurialChecklist } from "@/components/vorsorge/burial-decision-editor";
 import { RuleInfo } from "@/components/vorsorge/rule-info";
 import { ALLE_FACHGEBIETE, bFreigabe, regelEintraegeFreigegeben } from "./helpers/b-freigabe";
@@ -114,7 +115,7 @@ describe("RC-N1: die Freigabe deckt den Geltungsbereich ab", () => {
   it("ausgeliefertes Register: jeder B-Eintrag trägt genau den Geltungsbereich der Quelle (App und Prüfskript gleich), nichts aktiv", async () => {
     const { bGeltungen } = await import("../../scripts/release-geltung.mjs");
     const skript = bGeltungen() as Map<string, unknown>;
-    expect(skript.size).toBe(77);
+    expect([...skript.keys()].filter((k) => /^(checkliste|vorlage)\./.test(k))).toHaveLength(77);
     for (const e of CHECKLIST_ENTRIES) {
       expect(registerEintrag(b.checklisteId(e)).geltung, e.id).toEqual(b.checklisteGeltung(e));
       expect(skript.get(b.checklisteId(e)), e.id).toEqual(b.checklisteGeltung(e));
@@ -326,16 +327,41 @@ describe("RC-N5: Extraktor", () => {
     expect(Object.keys(importeOhneKanal()).filter((f) => !(f in (NICHT_KANAL as object)))).toEqual([]);
     for (const k of ["src/lib/vorsorge/medical-wishes.ts", "src/lib/modules/config.ts", "src/lib/vorsorge/documents.ts", "src/lib/vorsorge/labels.ts", "src/components/print/asset-print-view.tsx"]) expect(KANAELE).toContain(k);
   });
-  it("offen zur Entscheidung sind genau die zwei Rechtssätze der Behandlungswünsche", () => {
-    const f = json("src/__tests__/fixtures/erbrecht-texte-neutral.json");
-    expect(Object.keys(f.zurEntscheidung)).toEqual(["src/lib/vorsorge/medical-wishes.ts"]);
-    expect(f.zurEntscheidung["src/lib/vorsorge/medical-wishes.ts"]).toHaveLength(2);
-    expect(f.texte["src/lib/vorsorge/medical-wishes.ts"].join(" ")).not.toMatch(/Rechtlich gilt|verbindlich wird/);
+  it("nichts steht mehr zur Entscheidung offen", () => {
+    expect(json("src/__tests__/fixtures/erbrecht-texte-neutral.json").zurEntscheidung).toEqual({});
   });
 });
 
 describe("Nebenbefund: keine Normzitate im Client der Partnervorschau", () => {
   it("weder BRAO noch BNotO noch Paragrafenzeichen", () => {
     expect(lies("src/components/partner/partner-platform-preview.tsx")).not.toMatch(/BRAO|BNotO|§/);
+  });
+});
+
+describe("Koordinator-Restpunkt 1: Rechtssätze der Behandlungswünsche gesperrt", () => {
+  const alt = {
+    "hinweis.behandlungswuensche-verbindlich": "Du hältst hier deine Wünsche fest. Das ist keine Patientenverfügung. Damit ein Wunsch verbindlich wird, brauchst du eine schriftliche Patientenverfügung; sprich dafür mit deiner Ärztin oder deinem Arzt und lass dich bei Bedarf rechtlich beraten.",
+    "hinweis.behandlungswuensche-paket": "Die Wünsche zur Behandlung sind keine Patientenverfügung. Rechtlich gilt nur eine schriftliche Patientenverfügung.",
+  };
+  it("Originalwortlaut gesperrt im Register (recht und medizin, mit Geltungsbereich)", async () => {
+    const { HINWEIS_GELTUNG } = await import("../../scripts/release-geltung.mjs");
+    for (const [id, text] of Object.entries(alt)) {
+      const x = ERBRECHT_INHALTE.find((y) => y.id === id)!;
+      expect(x.text).toBe(text);
+      expect(x.fachgebiete).toEqual(["medizin", "recht"]);
+      expect(x.geltung).toEqual((HINWEIS_GELTUNG as Record<string, unknown>)[id]);
+      expect(x.freigabe.aktiv).toBe(false);
+      // fail-closed: without scope nothing is released
+      const ohne = { ...x, geltung: undefined };
+      expect(inhaltFreigegeben(ohne, ALLE_FACHGEBIETE, { [id]: { ...(EINTRAEGE_FREIGEGEBEN[id] as object), hash: erbrechtInhaltHash(ohne) } })).toBe(false);
+    }
+  });
+  it("Client: nur Funktionsbeschreibung und Bedienhinweis, auch in Druck und Notfallpaket (gleiche Konstanten)", () => {
+    expect(MEDICAL_PACKAGE_NOTE).toBe("Die Wünsche zur Behandlung sind keine Patientenverfügung.");
+    expect(MEDICAL_WISHES_NOTE).toContain("Das ist keine Patientenverfügung.");
+    expect(`${MEDICAL_WISHES_NOTE} ${MEDICAL_PACKAGE_NOTE}`).not.toMatch(/verbindlich|Rechtlich gilt|schriftlich/);
+    for (const f of ["src/lib/vorsorge/medical-wishes.ts", "src/lib/documents/model.ts", "src/lib/vorsorge/emergency-package.ts"]) {
+      expect(lies(f), f).not.toMatch(/Damit ein Wunsch verbindlich wird|Rechtlich gilt nur/);
+    }
   });
 });
