@@ -535,6 +535,15 @@ body {
   .doc-wallet { break-before: page; padding: 12mm 15mm; }
 }
 
+/* The Janazah document carries nine chapters including the older entries and the derived hints. On paper
+   only the spacing is tighter, so that it stays on three pages; no content and no type size of the
+   entries changes. */
+@media print {
+  .amanah-doc[data-doc-id="janazah"] .doc-section { margin: 5mm 0 0; }
+  .amanah-doc[data-doc-id="janazah"] .doc-section h2 { row-gap: 0.5mm; margin-bottom: 2mm; padding-top: 2mm; font-size: 16pt; }
+  .amanah-doc[data-doc-id="janazah"] .doc-rows { row-gap: 2mm; }
+}
+
 /* Printing one document: everything that is not the document or one of its ancestors stays off paper. */
 @media print {
   body[data-print-doc] *:not(:has(.doc-print-root)):not(.doc-print-root):not(.doc-print-root *),
