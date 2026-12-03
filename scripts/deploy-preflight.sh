@@ -22,7 +22,7 @@ echo "======================="
 # Owner 02.12.2026 (Strang D, Fable RC-M1): the bundle check of locked inheritance content runs on the real release
 # artifact inside the image build (Dockerfile). The preflight requires that step and, if a build directory is given
 # (AMANAH_BUILD_DIR, e.g. a copied .next from the image), runs the check against it as well.
-if grep -q "node scripts/check-erbrecht-bundle.mjs .next" Dockerfile 2>/dev/null; then
+if grep -qE '^RUN node scripts/check-erbrecht-bundle\.mjs \.next([[:space:]]|$)' Dockerfile 2>/dev/null; then
   pass "Dockerfile runs the inheritance bundle check after the build"
 else
   fail "Dockerfile does not run scripts/check-erbrecht-bundle.mjs after npm run build"
