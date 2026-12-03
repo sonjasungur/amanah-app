@@ -1,5 +1,6 @@
 import "server-only";
 import daten from "./erbrecht-inhalte.json";
+import { mindestErfuellt } from "./mindest-fachgebiete";
 import { FACHGEBIETE, contentHash, stabil, type Fachgebiet } from "./release-list";
 import type { AmpelTexte, InheritanceHintCode, InheritanceTrafficLight, VorbereitungHinweise } from "./erbrecht-typen";
 
@@ -14,6 +15,8 @@ import type { AmpelTexte, InheritanceHintCode, InheritanceTrafficLight, Vorberei
  * Hardening 02.12.2026 (risk 5): the subject area alone is not enough. Each text also needs its own release record,
  * the same pattern as isReleased in fast/c: active, checked, with both report and date, and bound to the content hash
  * contentHash({ id, text, fachgebiete }). A changed text or subject-area mark voids its release. Shipped: none active.
+ * Fable RC-N9: the subject-area mark has a lower bound outside this register (mindest-fachgebiete.ts); a new record
+ * cannot drop an area, and an id without a fixed minimum is never released.
  */
 
 /** Per-text release, set by the owner only after the check (subject area recht: law firm; religion: source check). */
@@ -62,6 +65,7 @@ const hatGeltung = (g: unknown) => Boolean(g && typeof g === "object" && !Array.
 
 function eintragGueltig(x: ErbrechtInhalt, eintraege: ErbrechtEintraege): boolean {
   if (brauchtGeltung(x) && !hatGeltung(x.geltung)) return false;
+  if (!mindestErfuellt("erbrecht", x.id, x.text, x.fachgebiete)) return false;
   const f = eintraege[x.id];
   if (!f || typeof f !== "object") return false;
   const r = f as Record<string, unknown>;

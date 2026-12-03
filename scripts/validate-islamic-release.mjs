@@ -11,6 +11,8 @@
  * - rule texts (art "regeltext", RC-N2): the hash must equal contentHash({ id, text, status, fachgebiete, geltung }) of
  *   the list entry (same as regelHash in src/lib/release/b-inhalte.ts), so changed wording, status, subject areas or
  *   place void the release;
+ * - rule texts, active or not (RC-N9): at least the minimum subject areas fixed outside the list
+ *   (scripts/release-mindest.mjs); an id without a fixed minimum is a finding;
  * - hard blocks (src/lib/release/sperren.json): no blocked article is active.
  * That the hash matches the delivered content is checked by the test suite (release-integrity in fast-c-wissen) and
  * again at runtime (a mismatch is never delivered).
@@ -20,6 +22,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { contentHash } from "./release-geltung.mjs";
+import { mindestBefunde } from "./release-mindest.mjs";
 
 const root = join(import.meta.dirname, "..");
 const arg = (name, fallback) => {
@@ -123,6 +126,10 @@ for (const [area, on] of Object.entries(areasOn)) {
   if (on === true && !documented(AREA_ENTRY[area])) findings.push(`Fachgebiet ${area} eingeschaltet, Owner-Eintrag ${AREA_ENTRY[area]} fehlt in freigaben.json`);
 }
 const active = (list.inhalte ?? []).filter((r) => r.aktiv === true);
+// RC-N9: rule texts, active or not, carry at least the minimum subject areas fixed outside the list.
+for (const r of list.inhalte ?? []) {
+  if (r.art === "regeltext") findings.push(...mindestBefunde("regeltext", r.id, r.text, r.fachgebiete?.length ? r.fachgebiete : ALL).map((b) => `regeltext ${b}`));
+}
 for (const r of active) {
   const who = `${r.art} ${r.id}`;
   if (r.pruefung !== "redaktionell_quellengeprueft") findings.push(`${who}: Prüfstand nicht redaktionell_quellengeprueft`);

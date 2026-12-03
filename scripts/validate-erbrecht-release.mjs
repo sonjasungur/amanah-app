@@ -4,6 +4,8 @@
  * (src/lib/release/erbrecht-inhalte.json) before a release or deployment.
  * - structure: unique ids, subject areas only religion/medizin/recht (never empty; medizin for B checklists, RC-M3),
  *   a freigabe record per text
+ * - RC-N9: every entry, active or not, carries at least the minimum subject areas fixed outside the register
+ *   (scripts/release-mindest.mjs); an id without a fixed minimum is a finding
  * - RC-N1: every B checklist entry and letter template carries its scope ("geltung"), equal to the scope computed from
  *   the source files (scripts/release-geltung.mjs); a missing or deviating scope is a finding
  * - every active record: pruefung "freigegeben", bericht and datum set, hash equal to
@@ -13,6 +15,7 @@
  */
 import { readFileSync } from "node:fs";
 import { bGeltungen, contentHash, stabil } from "./release-geltung.mjs";
+import { mindestBefunde } from "./release-mindest.mjs";
 
 const registerPfad = process.argv[2] ?? "src/lib/release/erbrecht-inhalte.json";
 const listePfad = process.argv[3] ?? "src/lib/release/islamische-inhalte.json";
@@ -35,6 +38,7 @@ for (const x of register.inhalte ?? []) {
   if (!Array.isArray(x.fachgebiete) || x.fachgebiete.length === 0 || x.fachgebiete.some((f) => !["religion", "medizin", "recht"].includes(f))) {
     befunde.push(`${x.id}: fachgebiete müssen religion, medizin und/oder recht sein`);
   }
+  befunde.push(...mindestBefunde("erbrecht", x.id, x.text, x.fachgebiete));
   if (brauchtGeltung(x)) {
     if (!x.geltung || typeof x.geltung !== "object" || Array.isArray(x.geltung) || Object.keys(x.geltung).length === 0) befunde.push(`${x.id}: geltung (Geltungsbereich) fehlt`);
     else if (!QUELLE.has(x.id)) befunde.push(`${x.id}: kein Eintrag in den Quelldateien bzw. in HINWEIS_GELTUNG (geltung nicht prüfbar)`);

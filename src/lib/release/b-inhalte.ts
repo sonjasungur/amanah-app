@@ -1,6 +1,7 @@
 import "server-only";
 import { isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { FACHGEBIETE, RELEASE_ENTRIES, contentHash, isReleased, stabil, type Fachgebiet, type ReleaseEntry } from "./release-list";
+import { mindestErfuellt } from "./mindest-fachgebiete";
 import { ERBRECHT_INHALTE, inhaltFreigegeben, type ErbrechtEintraege, type ErbrechtInhalt } from "./erbrecht-freigabe";
 import { OPTION_NOTES, PRAYER_PLACE_SOURCE, RULE_SETS, type RuleText } from "@/lib/vorsorge/rule-texts";
 import { LETTER_TEMPLATE_SET } from "@/lib/vorsorge/digital-letter-templates";
@@ -94,6 +95,8 @@ export function regelFreigegeben(r: RuleText, { areas = FACHGEBIETE, entries = R
   const e = entries.find((x) => x.art === "regeltext" && x.id === r.id) as (ReleaseEntry & { text?: string; geltung?: string }) | undefined;
   const ort = regelOrt(r);
   if (!e || e.text !== r.text || !ort || e.geltung !== ort) return false;
+  // RC-N9: an entry without marks needs all three areas (isReleased); a marked one must contain the minimum.
+  if (!mindestErfuellt("regeltext", r.id, r.text, e.fachgebiete?.length ? e.fachgebiete : ["religion", "medizin", "recht"])) return false;
   return isReleased("regeltext", r.id, e.version, regelHash(r, e.fachgebiete ?? [], ort), entries, areas as never);
 }
 
