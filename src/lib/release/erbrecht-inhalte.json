@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung. Härtung 02.12.2026 (Risiko 5): Zusätzlich braucht jeder Text eine eigene Freigabe (freigabe: aktiv=true, pruefung=freigegeben, hash = contentHash({id, text, fachgebiete}) aus release-list.ts, geprüft von scripts/validate-erbrecht-release.mjs, bericht und datum gesetzt) – nur der Owner trägt sie nach bestandener Prüfung ein. Ändert sich der Text, ist die Freigabe hinfällig. Fachgebiet allein gibt nichts frei. AB-3 (02.12.2026): Bedienhinweise stehen im Code und sind immer sichtbar; hier nur die fachlichen Aussagen. Integration RC1 (02.12.2026): Aussagen aus fast/b übernommen (schritt.gender mit Quellenangabe, schritt.religion.quelle Hadith; Wortlaut aus fast/b unverändert). Mehrere Teile je Schritt: schritt.<id>.<teil>. RC-M3 (Owner 02.12.2026): zusätzlich die fachlichen Inhalte aus Strang B, jeweils wortgleich: Schreibvorlagen digitaler Nachlass (vorlage.<id>, alle Textfelder je Zeile) und Bestattungs-/Bestattungsrechts-Checklisten (checkliste.<id>); Fachgebiet recht, dazu medizin bzw. religion, wo der Text sie berührt (Stichwörter aus stichwoerter.json, breiter statt enger). Ausgabe nur mit Vorschau-Schalter UND Freigabe je Text (src/lib/release/b-inhalte.ts). Die Regelkästen (religion) stehen in islamische-inhalte.json (art regeltext).",
+  "_hinweis": "Fachgebietsgebundene Freigabesperre für ungeprüfte erbrechtliche Inhalte (Owner-Auftrag 02.12.2026, Strang D). Jeder Text hier geht nur aus, wenn jedes genannte Fachgebiet in src/lib/release/islamische-inhalte.json (fachgebiete, Strang C) freigegeben ist; sonst der Ersatztext bzw. nichts. Serverseitig durchgesetzt (src/lib/release/erbrecht-freigabe.ts, server-only); kein Client darf diese Datei importieren (Wächter src/__tests__/erbrecht-freigabe.test.ts). Fachgebiete: religion = islamische Quellenprüfung, recht = Kanzleifreigabe; getrennt. Die Texte sind unverändert aus dem Code übernommen, keine inhaltliche Neubewertung. Härtung 02.12.2026 (Risiko 5): Zusätzlich braucht jeder Text eine eigene Freigabe (freigabe: aktiv=true, pruefung=freigegeben, hash = contentHash({id, text, fachgebiete}) aus release-list.ts, geprüft von scripts/validate-erbrecht-release.mjs, bericht und datum gesetzt) – nur der Owner trägt sie nach bestandener Prüfung ein. Ändert sich der Text, ist die Freigabe hinfällig. Fachgebiet allein gibt nichts frei. AB-3 (02.12.2026): Bedienhinweise stehen im Code und sind immer sichtbar; hier nur die fachlichen Aussagen. Integration RC1 (02.12.2026): Aussagen aus fast/b übernommen (schritt.gender mit Quellenangabe, schritt.religion.quelle Hadith; Wortlaut aus fast/b unverändert). Mehrere Teile je Schritt: schritt.<id>.<teil>. RC-M3 (Owner 02.12.2026): zusätzlich die fachlichen Inhalte aus Strang B, jeweils wortgleich: Schreibvorlagen digitaler Nachlass (vorlage.<id>, alle Textfelder je Zeile) und Bestattungs-/Bestattungsrechts-Checklisten (checkliste.<id>); Fachgebiet recht, dazu medizin bzw. religion, wo der Text sie berührt (Stichwörter aus stichwoerter.json, breiter statt enger). Ausgabe nur mit Vorschau-Schalter UND Freigabe je Text (src/lib/release/b-inhalte.ts). Die Regelkästen (religion) stehen in islamische-inhalte.json (art regeltext). Nachprüfung 1 (RC-N1): Checklisten-Einträge und Schreibvorlagen tragen zusätzlich \"geltung\" (alle Quellfelder, die bestimmen, wem, wo und wie der Text gezeigt wird); sie ist Teil des Hashs, ohne sie wird nichts freigegeben.",
   "ersatztext": "Hinweis zur rechtlichen Einordnung folgt nach Prüfung.",
   "inhalte": [
     {
@@ -755,6 +755,38 @@
         "recht"
       ],
       "text": "Kündigung wegen Todesfall (Vertrag/Abo allgemein)\nKündigung wegen Todesfalls – {{verstorbene_person.name}}, Vertrags-/Kundennummer {{vertragsnummer}}\nSehr geehrte Damen und Herren,\n\nam {{todestag}} ist Ihr Kunde/Ihre Kundin {{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, zuletzt wohnhaft {{verstorbene_person.anschrift}}, verstorben.\n\nAls {{absender.rolle}} kündige ich den Vertrag {{konto_bezeichnung}} (Vertrags-/Kundennummer {{vertragsnummer}}) zum nächstmöglichen Zeitpunkt. Ich bitte Sie, eine vorzeitige Beendigung ab dem Todestag zu prüfen.\n\nBitte bestätigen Sie mir die Kündigung und das Vertragsende schriftlich, stellen Sie Abbuchungen ab dem Vertragsende ein und erstatten Sie zu viel gezahlte Beträge. Für die Erstattung teile ich Ihnen die Bankverbindung nach Ihrer Bestätigung gesondert mit.\n\nBitte senden Sie Ihre Antwort an: {{absender.name}}, {{absender.anschrift}}, {{absender.email}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nKopie Sterbeurkunde\nNachweis der Berechtigung (Erbschein, eröffnetes Testament mit Eröffnungsprotokoll oder Vollmacht über den Tod hinaus) – nur falls verlangt\nBrief (Einschreiben)\nKündigungsbutton/Kundenportal bei online geschlossenen Verträgen (§ 312k BGB)\nBitte prüfen, ergänzen und selbst versenden. Keine automatische Kündigung.\nEin gesetzliches Sonderkündigungsrecht im Todesfall besteht in der Regel nicht; vorzeitige Beendigung ist Kulanz oder Vertragsregel.\nBei möglicher Erbausschlagung (§ 1944 BGB, sechs Wochen) vorher rechtlich beraten lassen.\nhttps://www.gesetze-im-internet.de/bgb/__1922.html\nhttps://www.gesetze-im-internet.de/bgb/__312k.html\nhttps://www.gesetze-im-internet.de/bgb/__1944.html",
+      "geltung": {
+        "art": "brief",
+        "aufbau": "622f04fb398ac1b96765b9df95a3cbbb",
+        "kategorie": [
+          "subscription",
+          "other"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "verstorbene_person.anschrift",
+          "todestag",
+          "anbieter.name",
+          "anbieter.anschrift",
+          "konto_bezeichnung",
+          "vertragsnummer",
+          "absender.name",
+          "absender.anschrift",
+          "absender.email",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -770,6 +802,36 @@
         "recht"
       ],
       "text": "Mobilfunk / Festnetz / Internet – Kündigung oder Übernahme im Todesfall\nTodesfall – Kündigung Anschluss {{rufnummer}}, Kundennummer {{kundennummer}}\nSehr geehrte Damen und Herren,\n\n{{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, ist am {{todestag}} verstorben. Er/Sie war Inhaber/in des Anschlusses {{rufnummer}} (Kundennummer {{kundennummer}}) unter der Anschrift {{verstorbene_person.anschrift}}.\n\nAls {{absender.rolle}} kündige ich alle Verträge unter dieser Kundennummer zum nächstmöglichen Zeitpunkt und bitte um Prüfung einer vorzeitigen Beendigung wegen des Todesfalls. Eine Übernahme des Vertrags oder der Rufnummer ist nicht gewünscht. [Alternativ: Ich möchte die Rufnummer {{rufnummer}} übernehmen – bitte senden Sie mir die Unterlagen zur Vertragsübernahme.]\n\nBitte teilen Sie mir mit, ob Leihgeräte (z. B. Router, Receiver) zurückzusenden sind und ob Ratenzahlungen für Endgeräte offen sind.\n\nBitte bestätigen Sie Kündigung und Vertragsende schriftlich an {{absender.name}}, {{absender.anschrift}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nKopie Sterbeurkunde\nggf. Nachweis der Erbausschlagung (O2 fragt danach)\nggf. Erbnachweis\nO2: Online-Formular mit Upload (alternativ PDF-Formular)\nTelekom: Formulare Mobilfunk/Festnetz\nVodafone: Übernahme per Formular; Kündigung über Kündigungsseite\nsonst Brief (Einschreiben)\nBitte prüfen, ergänzen und selbst versenden. Keine automatische Kündigung.\n§ 60 TKG gilt nur für Umzug, nicht für den Todesfall; ein gesetzliches Sonderkündigungsrecht im Todesfall wurde nicht gefunden.\nNach Ablauf der Mindestlaufzeit Kündigung mit Monatsfrist (§ 56 Abs. 3 TKG).\nhttps://www.gesetze-im-internet.de/tkg_2021/__56.html\nhttps://www.gesetze-im-internet.de/tkg_2021/__60.html\nhttps://www.o2online.de/service/vorgehen-vertrag-todesfall\nhttps://www.vodafone.de/hilfe/hilfe-zur-vertragsuebernahme.html\nhttps://www.telekom.de/hilfe/vertrag-rechnung/kuendigung/kuendigung-im-todesfall",
+      "geltung": {
+        "art": "brief_oder_formular",
+        "aufbau": "77e6312ec83d120733ce46075e6191e2",
+        "kategorie": [
+          "telecom"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "verstorbene_person.anschrift",
+          "todestag",
+          "anbieter.name",
+          "anbieter.anschrift",
+          "rufnummer",
+          "kundennummer",
+          "absender.name",
+          "absender.anschrift",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -787,6 +849,35 @@
         "recht"
       ],
       "text": "Versicherung – Meldung des Todesfalls\nMeldung eines Todesfalls – Versicherungsschein {{versicherungsscheinnummer}}\nSehr geehrte Damen und Herren,\n\nhiermit zeige ich an, dass {{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, am {{todestag}} verstorben ist. Er/Sie war versicherte Person bzw. Versicherungsnehmer/in des Vertrags {{versicherungsscheinnummer}}.\n\nIch schreibe Ihnen als {{absender.rolle}}. Bitte teilen Sie mir mit:\n1. ob aus dem Vertrag eine Leistung im Todesfall fällig wird und welche Unterlagen Sie dafür benötigen,\n2. wer nach Ihren Unterlagen bezugsberechtigt ist bzw. an wen Sie leisten,\n3. ob der Vertrag endet oder von den Erben gekündigt oder fortgeführt werden muss (z. B. Hausrat, Haftpflicht, Kfz).\n\nLaufende Beitragseinzüge ab dem Todestag bitte ich zu prüfen.\n\nAntwort bitte an {{absender.name}}, {{absender.anschrift}}, {{absender.email}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nKopie Sterbeurkunde\nggf. Kopie Versicherungsschein\nweitere Unterlagen nur auf Anforderung (z. B. ärztliche Todesbescheinigung, Erbnachweis)\nBrief\nKundenportal des Versicherers\nBitte prüfen, ergänzen und selbst versenden. Keine automatische Kündigung.\nAnzeige unverzüglich (§ 30 VVG); vertragliche Fristen in den Versicherungsbedingungen prüfen.\nBezugsberechtigte erwerben den Anspruch mit dem Tod (§ 159 VVG, § 331 BGB).\nReligiöse Fragen zur Lebensversicherung an Imam/Fachgelehrte.\nhttps://www.gesetze-im-internet.de/vvg_2008/__30.html\nhttps://www.gesetze-im-internet.de/vvg_2008/__159.html\nhttps://www.gesetze-im-internet.de/bgb/__331.html",
+      "geltung": {
+        "art": "brief",
+        "aufbau": "59783bda8b03e19835c7ae61878d4884",
+        "kategorie": [
+          "insurance"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "todestag",
+          "anbieter.name",
+          "anbieter.anschrift",
+          "versicherungsscheinnummer",
+          "absender.name",
+          "absender.anschrift",
+          "absender.email",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -802,6 +893,34 @@
         "recht"
       ],
       "text": "Bank – Mitteilung des Todesfalls und Bitte um Kontenübersicht\nTodesfall Ihres Kunden/Ihrer Kundin {{verstorbene_person.name}} – Bitte um Kontenübersicht\nSehr geehrte Damen und Herren,\n\nIhr Kunde/Ihre Kundin {{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, zuletzt wohnhaft {{verstorbene_person.anschrift}}, ist am {{todestag}} verstorben.\n\nAls {{absender.rolle}} bitte ich Sie,\n1. mir eine Übersicht aller Konten, Depots, Schließfächer, Karten und Kredite des/der Verstorbenen mit dem Stand am Todestag zu übersenden,\n2. mir mitzuteilen, welche Daueraufträge und Lastschriften bestehen und welche Vollmachten eingetragen sind,\n3. Karten und Online-Banking-Zugänge der verstorbenen Person zu sperren.\n\nDaueraufträge und Lastschriften bitte ich nur nach Absprache mit den Erben zu ändern; Bestattungskosten und laufende Pflichtzahlungen (z. B. Miete) können notwendig sein.\n\nDen Erbnachweis füge ich bei bzw. reiche ich nach. Antwort bitte an {{absender.name}}, {{absender.anschrift}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nKopie Sterbeurkunde\nErbnachweis: Erbschein ODER eröffnetes (notarielles oder eigenhändiges) Testament mit Eröffnungsprotokoll ODER Vollmacht über den Tod hinaus\nAusweiskopie der absendenden Person\nBrief\npersönlich in der Filiale\nBitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts automatisch.\nEin Erbschein darf nicht pauschal verlangt werden, wenn andere eindeutige Nachweise vorliegen (BGH XI ZR 401/12; XI ZR 440/15 – nur sekundär belegt).\nPayPal: abweichendes Verfahren über die Hilfeseite (Sterbeurkunde, ggf. beglaubigte Testamentskopie).\nhttps://www.vzbv.de/urteile/bgh-sparkassen-klausel-ueber-erbnachweise-unzulaessig\nhttps://www.test.de/Bankkonten-von-Verstorbenen-Erbschein-muss-nicht-sein-5061188-0/\nhttps://www.paypal.com/ch/cshelp/article/wie-schlie%C3%9Fe-ich-das-paypal-konto-einer-verstorbenen-person-help220",
+      "geltung": {
+        "art": "brief",
+        "aufbau": "cb46c33ce72e0fa354edea583a1b799f",
+        "kategorie": [
+          "bank_payment"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "verstorbene_person.anschrift",
+          "todestag",
+          "anbieter.name",
+          "anbieter.anschrift",
+          "absender.name",
+          "absender.anschrift",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -817,6 +936,34 @@
         "recht"
       ],
       "text": "Soziale Netzwerke – Gedenkzustand oder Löschung (Online-Formular)\n\n{{verstorbene_person.name}} (Profil: {{konto_bezeichnung}}) ist am {{todestag}} verstorben. Ich bin {{absender.rolle}} und beantrage [den Gedenkzustand / die Entfernung des Kontos]. Eine Kopie der Sterbeurkunde füge ich bei. Kontakt: {{absender.email}}.\nWunsch aus dem Eintrag anzeigen (Gedenkzustand, Löschung, Daten sichern).\nOffizielle Hilfeseite des Anbieters öffnen und das Formular dort ausfüllen; obigen Text in das Freitextfeld übernehmen.\nSterbeurkunde als Scan bereithalten; für Löschung zusätzlich Nachweis der Angehörigen- oder Vertreterstellung.\nBestätigungsmail aufbewahren.\nScan Sterbeurkunde oder anderer Todesnachweis (z. B. Traueranzeige) für Gedenkzustand\nfür Löschung: Nachweis Angehörigen- oder Vertreterstellung (z. B. Geburtsurkunde, Erbnachweis)\nnur Online-Formular des Anbieters – kein Brief\nhttps://www.facebook.com/help/1506822589577997\nhttps://help.instagram.com/264154560391256\nhttps://help.x.com/en/rules-and-policies/contact-x-about-media-on-a-deceased-family-members-account\nhttps://www.linkedin.com/help/linkedin/ask/ts-rdmlp\nBitte selbst ausfüllen und absenden. Wasiyya sendet nichts automatisch.\nZugang zum Konto wird von Meta, X und LinkedIn in der Regel nicht gewährt. Ein Anspruch der Erben auf Zugang ist für Facebook vom BGH anerkannt (III ZR 183/17, III ZB 30/20), muss aber ggf. anwaltlich durchgesetzt werden.\nAnbieterangaben nur sekundär belegt – Formular-Links vor Veröffentlichung manuell prüfen.\nhttps://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2018/2018115.html\nhttps://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2020/2020119.html",
+      "geltung": {
+        "anbieter_links": {
+          "facebook": "https://www.facebook.com/help/1506822589577997",
+          "instagram": "https://help.instagram.com/264154560391256",
+          "linkedin": "https://www.linkedin.com/help/linkedin/ask/ts-rdmlp",
+          "x": "https://help.x.com/en/rules-and-policies/contact-x-about-media-on-a-deceased-family-members-account"
+        },
+        "art": "hinweis_formular",
+        "aufbau": "9eaaeaba06c3bd7d2666d3612d47760e",
+        "kategorie": [
+          "social"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "konto_bezeichnung",
+          "todestag",
+          "absender.rolle",
+          "absender.email"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -832,6 +979,33 @@
         "recht"
       ],
       "text": "E-Mail-Anbieter – Zugang, Löschung oder Kündigung\nDigitales Erbe – Konto {{email_adresse_konto}} von {{verstorbene_person.name}}\nSehr geehrte Damen und Herren,\n\nder Inhaber/die Inhaberin des E-Mail-Kontos {{email_adresse_konto}}, {{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, ist am {{todestag}} verstorben.\n\nAls {{absender.rolle}} beantrage ich [Zugang zum Konto für die Erben, um Inhalte zu sichern / die Löschung des Kontos / die Kündigung des kostenpflichtigen Tarifs zum nächstmöglichen Zeitpunkt].\n\nDie erforderlichen Nachweise füge ich bei. Bitte teilen Sie mir mit, falls weitere Unterlagen nötig sind, und bestätigen Sie die Bearbeitung an {{absender.email}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nKündigung kostenpflichtiger Tarif: Kopie Sterbeurkunde\nZugang/Löschung GMX/WEB.DE: Kopie Erbschein ODER notarielles Testament/Erbvertrag mit Eröffnungsprotokoll, jeweils mit unterschriebener Zustimmung und Ausweiskopie aller Erben\nMicrosoft (Deutschland): Sterbeurkunde, Ausweiskopie der verstorbenen Person, Erbschein oder gerichtliches Dokument, eigener Ausweis oder unterschriebene Vollmacht\nGMX/WEB.DE: Kontaktformular Thema „Digitales Erbe“ bzw. Kündigungsformular „Außerordentliche Kündigung → Sonstiges“\nGoogle/Apple: Online-Antrag\nMicrosoft: Kundensupport\nBitte prüfen, ergänzen und selbst versenden. Keine automatische Kündigung oder Löschung.\nFreemail-Konten werden bei Inaktivität gesperrt/gelöscht (Microsoft: Outlook/OneDrive nach 1 Jahr gesperrt). Wichtige Inhalte früh sichern.\nhttps://hilfe.gmx.net/account/verwalten/trauerfall.html\nhttps://hilfe.web.de/account/verwalten/trauerfall.html\nhttps://support.microsoft.com/de-de/topic/ebbd2860-917e-4b39-9913-212362da6b2f\nhttps://support.google.com/accounts/troubleshooter/6357590?hl=de\nhttps://support.apple.com/de-de/102431",
+      "geltung": {
+        "art": "brief_oder_formular",
+        "aufbau": "c0bf89bcc730d1a7b7a2e78f6b22ef4c",
+        "kategorie": [
+          "email"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "todestag",
+          "email_adresse_konto",
+          "anbieter.name",
+          "absender.name",
+          "absender.email",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -847,6 +1021,33 @@
         "recht"
       ],
       "text": "Streaming / Abo – Kündigung wegen Todesfall\nKündigung wegen Todesfalls – Konto {{email_adresse_konto}}\nSehr geehrte Damen und Herren,\n\nder Kontoinhaber/die Kontoinhaberin {{verstorbene_person.name}} ist am {{todestag}} verstorben. Das Konto ist registriert auf {{email_adresse_konto}}.\n\nAls {{absender.rolle}} kündige ich das Abonnement {{konto_bezeichnung}} zum nächstmöglichen Zeitpunkt und bitte, keine weiteren Beträge einzuziehen. Bitte bestätigen Sie die Kündigung an {{absender.email}}.\n\nMit freundlichen Grüßen\n{{absender.name}}\n{{ort}}, {{datum}}\nin der Regel keine\nNetflix: E-Mail/Telefon des Kontos und vollständige Zahlungsinformationen bereithalten\nSterbeurkunde nur auf Anforderung\nmit Zugang: Kündigung im Konto bzw. Kündigungsbutton\nohne Zugang: Kontaktformular des Anbieters\nbei Abrechnung über App-Store, Mobilfunkanbieter oder Amazon: dort kündigen\nBitte prüfen, ergänzen und selbst versenden. Keine automatische Kündigung.\nAbmelden oder App löschen kündigt nicht.\nNotfalls Lastschrift oder Karte über die Bank stoppen.\nhttps://help.netflix.com/de/node/110165\nhttps://support.microsoft.com/de-de/topic/ebbd2860-917e-4b39-9913-212362da6b2f",
+      "geltung": {
+        "art": "brief_oder_formular",
+        "aufbau": "1f6b78214941f07fcfe0413f220e70fd",
+        "kategorie": [
+          "subscription"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "todestag",
+          "email_adresse_konto",
+          "konto_bezeichnung",
+          "anbieter.name",
+          "absender.name",
+          "absender.email",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -862,6 +1063,34 @@
         "recht"
       ],
       "text": "Verein / Mitgliedschaft – Mitteilung des Todesfalls\nMitteilung Todesfall – Mitglied {{verstorbene_person.name}}, Mitgliedsnummer {{mitgliedsnummer}}\nSehr geehrte Damen und Herren,\n\nwir teilen Ihnen mit, dass Ihr Mitglied {{verstorbene_person.name}}, geboren am {{verstorbene_person.geburtsdatum}}, am {{todestag}} verstorben ist.\n\nWir bitten Sie, die Mitgliedschaft mit dem Todestag zu beenden, Beitragseinzüge einzustellen und zu viel gezahlte Beiträge zu erstatten. Bitte bestätigen Sie die Beendigung an {{absender.name}}, {{absender.anschrift}}.\n\nMit freundlichen Grüßen\n{{absender.name}} ({{absender.rolle}})\n{{ort}}, {{datum}}\nKopie Sterbeurkunde (falls verlangt)\nBrief\nE-Mail an die Geschäftsstelle\nBitte prüfen, ergänzen und selbst versenden.\nVereinsmitgliedschaft ist nicht vererblich (§ 38 BGB); die Satzung kann Abweichendes regeln.\nFür Fitnessstudio oder Mitgliedschaften mit Vertragscharakter Vorlage kuendigung-todesfall-allgemein nutzen.\nhttps://www.gesetze-im-internet.de/bgb/__38.html",
+      "geltung": {
+        "art": "brief",
+        "aufbau": "ad13f48ab272be3c4311049e91cc5f32",
+        "kategorie": [
+          "other"
+        ],
+        "kopf": {
+          "briefkopf": {
+            "absender": "{{absender.name}}\n{{absender.anschrift}}\n{{absender.email}} · {{absender.telefon}}",
+            "empfaenger": "{{anbieter.name}}\n{{anbieter.anschrift}}"
+          },
+          "rule": "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch.",
+          "status": "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung, keine Rechtsberatung. Stand 27.11.2026."
+        },
+        "platzhalter": [
+          "verstorbene_person.name",
+          "verstorbene_person.geburtsdatum",
+          "todestag",
+          "mitgliedsnummer",
+          "anbieter.name",
+          "anbieter.anschrift",
+          "absender.name",
+          "absender.anschrift",
+          "absender.rolle",
+          "ort",
+          "datum"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -878,6 +1107,31 @@
         "recht"
       ],
       "text": "Ärztliche Leichenschau und Todesbescheinigung\n\nTodesbescheinigung (je Land auch Leichenschauschein/Totenschein)\nÄrztin/Arzt\nHausarzt, Notarzt, ärztlicher Bereitschaftsdienst, Klinik\nAngehörige veranlassen; Arzt stellt aus\nPflicht nach jedem Landesgesetz; Bezeichnung und Form je Land verschieden. Kosten nach GOÄ Nr. 100/101 (Punktwert nicht geprüft).\nhttps://www.aerzteblatt.de/192155",
+      "geltung": {
+        "aufbau": "01f219c04f0643255591d031913794ce",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -893,6 +1147,31 @@
         "recht"
       ],
       "text": "Sterbefall beim Standesamt anzeigen\n\nAnzeige des Sterbefalls (§§ 28–30 PStG)\nStandesamt des Sterbeorts\nStandesamt\nAnzeigepflichtige nach § 29 PStG bzw. Einrichtung nach § 30 PStG; üblich: Bestatter mit Vollmacht (nicht amtlich belegt)\nSpätestens am dritten auf den Tod folgenden Werktag (§ 28 PStG).\nhttps://www.gesetze-im-internet.de/pstg/__28.html",
+      "geltung": {
+        "aufbau": "e26963668a2ca8ac4a1f8fcce9af2ef3",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -908,6 +1187,31 @@
         "recht"
       ],
       "text": "Geburtsurkunde bereitlegen\n\nGeburtsurkunde\nStandesamt des Geburtsorts\nFamilienunterlagen; sonst Standesamt des Geburtsorts\nAngehörige\nEntfällt, wenn sich die Geburtsdaten aus der Ehe-/Lebenspartnerschaftsurkunde ergeben (§ 38 PStV). Ausländische Urkunden: ggf. Übersetzung/Legalisation – offen, beim Standesamt erfragen.\nhttps://www.gesetze-im-internet.de/pstv/__38.html",
+      "geltung": {
+        "aufbau": "92e17181bd6bdb1a5996b1dd0441100c",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -923,6 +1227,31 @@
         "recht"
       ],
       "text": "Ehe- bzw. Lebenspartnerschaftsurkunde bereitlegen\nnur bei bestehender oder früherer Ehe/Lebenspartnerschaft\nEhe-/Lebenspartnerschaftsurkunde der letzten Ehe, ggf. Nachweis der Auflösung\nStandesamt der Eheschließung; Familiengericht (Scheidung)\nFamilienunterlagen\nAngehörige\nNur wenn verheiratet/verpartnert oder es gewesen (§ 38 PStV).\nhttps://www.gesetze-im-internet.de/pstv/__38.html",
+      "geltung": {
+        "aufbau": "f7407bc1a65be5be70d97f769ef47feb",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -938,6 +1267,31 @@
         "recht"
       ],
       "text": "Wohnsitznachweis und Ausweis bereitlegen\n\nNachweis des letzten Wohnsitzes; Personalausweis/Reisepass\nMeldebehörde; Pass-/Ausweisbehörde\nUnterlagen der verstorbenen Person\nAngehörige, Bestatter\nWohnsitznachweis nach § 38 PStV. Ausweis wird dort nicht ausdrücklich genannt; ob verlangt: beim Standesamt erfragen.\nhttps://www.gesetze-im-internet.de/pstv/__38.html",
+      "geltung": {
+        "aufbau": "567b63a1af5d6f0966a86f582acf147a",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -953,6 +1307,31 @@
         "recht"
       ],
       "text": "Sterbeurkunde erhalten\n\nSterbeurkunde; auf Wunsch internationale (mehrsprachige) Sterbeurkunde nach CIEC-Übereinkommen Nr. 16\nStandesamt des Sterbeorts\nStandesamt\nBestatter oder Angehörige\nGebühren je Gemeinde – offen. Mehrere Ausfertigungen für Banken, Versicherungen, Konsulat einplanen (Anzahl nicht amtlich belegt).\nhttps://ciec1.org/en/convention/convention-no-16-on-the-issue-of-multilingual-extracts-from-civil-status-records/",
+      "geltung": {
+        "aufbau": "3ea9288c6e00f7fd25f91bdd4be12774",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -968,6 +1347,31 @@
         "recht"
       ],
       "text": "Freigabe der Staatsanwaltschaft\nnur bei nicht natürlichem oder ungeklärtem Tod bzw. unklarer Identität\nFreigabebescheinigung der Staatsanwaltschaft\nStaatsanwaltschaft\n–\nBehörden; Bestatter fragt nach\nBelegt für Leichenpass (HB) und Überführung (BW). Für die Inlandsbestattung je Land nicht einzeln geprüft – offen.\nhttps://www.service.bremen.de/dienstleistungen/internationalen-leichenpass-beantragen-183588",
+      "geltung": {
+        "aufbau": "39b63121311fadf4a9f8c3f8c980a836",
+        "beleg": "amtlich_geoeffnet",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -984,6 +1388,31 @@
         "recht"
       ],
       "text": "Grabstätte und Friedhofssatzung klären\n\nGrabnutzungsrecht; ggf. Antrag Grabfeld/Tuchbestattung nach Satzung\nFriedhofsträger (Gemeinde, Kirche, sonstiger Träger)\nFriedhofsverwaltung\nAngehörige mit Bestatter oder Moscheegemeinde\nOb es ein islamisches Grabfeld gibt, Ruhezeiten und Gebühren regelt die Satzung des einzelnen Friedhofs – offen, bei der Friedhofsverwaltung erfragen.\nhttps://gesetze.berlin.de/bsbe/document/jlr-NNLBE00004A94",
+      "geltung": {
+        "aufbau": "0b6a3ac3f058ee4083b769e9b4a6fb54",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BW",
+          "BY",
+          "BE",
+          "BB",
+          "HB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -999,6 +1428,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsverwaltung / Ortspolizeibehörde – offen\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens: im Gesetz nicht gefunden. Spätestens 96 Std. (wenn nicht in Leichenhalle), § 37 Abs. 1. Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.landesrecht-bw.de/bsbw/document/jlr-NNLBW00007CA1",
+      "geltung": {
+        "aufbau": "c8f371ef54de6f50d0336e1d30418f25",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BW"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1014,6 +1453,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsverwaltung / Ortspolizeibehörde – offen\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht; Tuch erlaubt, wenn die Religionszugehörigkeit es vorsieht und keine Gesundheitsgefahr (§ 39 Abs. 1). Transport im geschlossenen Sarg. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.landesrecht-bw.de/bsbw/document/jlr-NNLBW00007CA1",
+      "geltung": {
+        "aufbau": "560f7f7cd04e43da606fad69da4c5458",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BW"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1029,6 +1478,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger (Tuch); Gemeinde (frühere Bestattung)\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., früher auf Antrag bei der Gemeinde (§ 18 BestV). Spätestens 8 Tage ohne Sa/So/Feiertage (§ 19 BestV). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.gesetze-bayern.de/Content/Document/BayBestV/true",
+      "geltung": {
+        "aufbau": "b9375e55a10c57e784480ccfd2929802",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BY"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1044,6 +1503,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger (Tuch); Gemeinde (frühere Bestattung)\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nVollholzsarg; Tuch auf Zulassung des Friedhofsträgers aus religiösen Gründen, nicht bei infektiösen Leichen (§ 30 BestV). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.gesetze-bayern.de/Content/Document/BayBestV/true",
+      "geltung": {
+        "aufbau": "f6073fe03e4e53d51754f26abd0cd61f",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BY"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1059,6 +1528,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nAllgemeine Mindest-/Höchstfrist im Gesetz nicht gefunden; Überführung in Leichenhalle binnen 36 Std. (§ 9 Abs. 1). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://gesetze.berlin.de/bsbe/document/jlr-NNLBE00004A94",
+      "geltung": {
+        "aufbau": "54efe92f805b3416d2ef7b365128b85d",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BE"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1074,6 +1553,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht (§ 10); Tuch aus religiösen Gründen auf vom Friedhofsträger bestimmten Grabfeldern (§ 18 Abs. 2). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://gesetze.berlin.de/bsbe/document/jlr-NNLBE00004A94",
+      "geltung": {
+        "aufbau": "959f0ddf2d08990e775126aea20d0e6b",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BE"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1089,6 +1578,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nUntere Gesundheitsbehörde (Fristausnahme); Friedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., Ausnahmen u. a. aus religiösen Gründen durch untere Gesundheitsbehörde (§ 22 Abs. 1). Spätestens 10 Tage (§ 19 Abs. 3). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://bravors.brandenburg.de/gesetze/bbgbestg",
+      "geltung": {
+        "aufbau": "8b1421ec0a232d28c2e998a17993a25a",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BB"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1104,6 +1603,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nUntere Gesundheitsbehörde (Fristausnahme); Friedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht für Erdbestattung im Gesetz nicht gefunden; Einsargung zur Beförderung (§ 18 Abs. 2). Satzung prüfen – offen. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://bravors.brandenburg.de/gesetze/bbgbestg",
+      "geltung": {
+        "aufbau": "430f4ad334ab427436a67e3f537fab53",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "BB"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1119,6 +1628,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger; Behörde nach LeichenwesenG\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nIn der Regel frühestens 48 Std., Ausnahmen durch Behörde (§ 16 Abs. 1 LeichenwesenG). Allgemeine Höchstfrist nicht gefunden. Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.transparenz.bremen.de/metainformationen/gesetz-ueber-das-friedhofs-und-bestattungswesen-in-der-freien-hansestadt-bremen-vom-16-oktober-1990-299029?template=20_gp_ifg_meta_detail_d",
+      "geltung": {
+        "aufbau": "cc4e190989cb5281fc187d9b0b52f987",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HB"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1134,6 +1653,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger; Behörde nach LeichenwesenG\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht (§ 4 Abs. 2); Ausnahme durch Friedhofsträger aus religiösem Grund (§ 4 Abs. 4). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.transparenz.bremen.de/metainformationen/gesetz-ueber-das-friedhofs-und-bestattungswesen-in-der-freien-hansestadt-bremen-vom-16-oktober-1990-299029?template=20_gp_ifg_meta_detail_d",
+      "geltung": {
+        "aufbau": "41a85eefb5d8a361af7aa71e3b252620",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HB"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1149,6 +1678,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nMindestfrist nicht gefunden. Anzeige an Behörde, wenn binnen 10 Tagen keine Bestattung veranlasst (§ 10 Abs. 1). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.landesrecht-hamburg.de/bsha/document/jlr-NNLHH00006C0B",
+      "geltung": {
+        "aufbau": "aa79ad069b899fa6a49e2e0fd57d7ca1",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1164,6 +1703,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nErdbestattung in Sarg oder Leichentuch zulässig (§ 12 Abs. 1); Beförderung im Sarg (§ 8 Abs. 1). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.landesrecht-hamburg.de/bsha/document/jlr-NNLHH00006C0B",
+      "geltung": {
+        "aufbau": "0e14237c0778c4775ff647ad29cfdc15",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1179,6 +1728,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nGemeindevorstand\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., spätestens 10 Tage (§ 16 Abs. 1). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.rv.hessenrecht.hessen.de/bshe/document/jlr-NNLHE000050C1",
+      "geltung": {
+        "aufbau": "daee65983048e7d8519309b207216f04",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HE"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1194,6 +1753,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nGemeindevorstand\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSarg für Aufbewahrung/Beförderung (§ 15); ohne Sarg auf Gestattung des Gemeindevorstands nach Anhörung des Gesundheitsamts aus religiösen Gründen (§ 18 Abs. 2). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.rv.hessenrecht.hessen.de/bshe/document/jlr-NNLHE000050C1",
+      "geltung": {
+        "aufbau": "f41fdb17aacfb8b1c22c19b44418a6c1",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "HE"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1209,6 +1778,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nGesundheitsamt (Fristen); Friedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 24 Std., soll innerhalb 10 Tagen; Ausnahmen durch Gesundheitsamt (§ 11 Abs. 2). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007941",
+      "geltung": {
+        "aufbau": "8d6527230786009f818a6ce6004f4ae1",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "MV"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1224,6 +1803,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nGesundheitsamt (Fristen); Friedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nBeisetzung ohne Sarg, wenn es dem Willen des Verstorbenen entspricht (§ 10 Abs. 3); Einsargung zur Beförderung (§ 8 Abs. 2). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007941",
+      "geltung": {
+        "aufbau": "ff46d0f013482c10f6d9b06b94d93095",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "MV"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1239,6 +1828,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nUntere Gesundheitsbehörde\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., Ausnahmen aus wichtigem Grund (§ 9 Abs. 1); soll innerhalb 8 Tagen (§ 9 Abs. 2). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://voris.wolterskluwer-online.de/browse/document/1844a478-3f1b-3638-a476-c36200712f7e",
+      "geltung": {
+        "aufbau": "6cf020da4c94a51d9bdf57ff6c32f174",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "NI"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1254,6 +1853,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nUntere Gesundheitsbehörde\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht; Ausnahme durch untere Gesundheitsbehörde aus wichtigem Grund (§ 11 Abs. 1). Ob Religion als wichtiger Grund gilt: offen. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://voris.wolterskluwer-online.de/browse/document/1844a478-3f1b-3638-a476-c36200712f7e",
+      "geltung": {
+        "aufbau": "81b221fd572045584b298059a330281d",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "NI"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1269,6 +1878,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 24 Std. (§ 13 Abs. 2), spätestens 10 Tage (§ 13 Abs. 3). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://recht.nrw.de/lrgv/gesetz/19022022-gesetz-ueber-das-friedhofs-und-bestattungswesen-bestattungsgesetz-bestg-nrw/",
+      "geltung": {
+        "aufbau": "89a7e8d7c082a5b99f0820b08e9fa732",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "NW"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1284,6 +1903,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht im Gesetz nicht gefunden; Satzung/Verordnung prüfen – offen. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://recht.nrw.de/lrgv/gesetz/19022022-gesetz-ueber-das-friedhofs-und-bestattungswesen-bestattungsgesetz-bestg-nrw/",
+      "geltung": {
+        "aufbau": "f69636ead1a4dafd259e6e21406a8f97",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "NW"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1299,6 +1928,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger; Behörde nach § 23 (offen)\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., spätestens 14 Tage (§ 23 Abs. 1); früher auf Antrag aus begründeten religiösen Gründen (§ 23 Abs. 2). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://landesrecht.rlp.de/bsrp/document/jlr-NNLRP00005B64",
+      "geltung": {
+        "aufbau": "6ec4c3c6301e10c2c5420680bd7efce9",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "RP"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1314,6 +1953,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger; Behörde nach § 23 (offen)\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSarg oder Leichentuch (§ 11 Abs. 7, § 12); aus nicht religiösen Gründen nur nach schriftlicher Verfügung; Transport im Sarg. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://landesrecht.rlp.de/bsrp/document/jlr-NNLRP00005B64",
+      "geltung": {
+        "aufbau": "7ced81ef3ac03a55969766b390597025",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "RP"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1329,6 +1978,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger (Satzung)\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std. (§ 29 Abs. 1), spätestens 10 Tage (§ 29 Abs. 2); früher u. a. aus religiösen Gründen (§ 29 Abs. 4 Nr. 2). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://recht.saarland.de/bssl/document/jlr-NNLSL0000A0DB",
+      "geltung": {
+        "aufbau": "c6837a7b1d6c60f06682ec493c5ebba3",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SL"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1344,6 +2003,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger (Satzung)\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nHolzsarg; sarglos nur, wenn die Friedhofssatzung es vorsieht (§ 31). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://recht.saarland.de/bssl/document/jlr-NNLSL0000A0DB",
+      "geltung": {
+        "aufbau": "dfe5c35806af297f3ba896bc86e3b4d7",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SL"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1359,6 +2028,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nGesundheitsamt (Fristen)\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., spätestens 8 Tage ohne Sa/So/Feiertage (§ 19 Abs. 1); Gesundheitsamt kann Fristen ändern (§ 19 Abs. 3). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.revosax.sachsen.de/vorschrift/4526",
+      "geltung": {
+        "aufbau": "a95fb94c8b0722307b228ec256e609ef",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SN"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1374,6 +2053,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nGesundheitsamt (Fristen)\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht (§ 16); Ausnahme für Tuch im Gesetz nicht gefunden – offen. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.revosax.sachsen.de/vorschrift/4526",
+      "geltung": {
+        "aufbau": "31f25773ae4670da53529595b7fc0955",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SN"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1389,6 +2078,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nKommune; Friedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nMindestfrist nicht gefunden; soll innerhalb 10 Tagen (§ 17 Abs. 2). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST000040F3",
+      "geltung": {
+        "aufbau": "fccbfe04c429cbb7e9db1125d6f34c31",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "ST"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1405,6 +2104,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nKommune; Friedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSarg oder Tuch, wenn dem erklärten/mutmaßlichen Willen entsprechend und Friedhofsträger nicht widerspricht (§ 15 Abs. 2). Zweite Leichenschau vor jeder Bestattung (§ 15 Abs. 3). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST000040F3",
+      "geltung": {
+        "aufbau": "7269bb95cf8908b6d67a0d080843a500",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "ST"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1420,6 +2129,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nFriedhofsträger\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., soll innerhalb 9 Tagen (§ 16 Abs. 1). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00002BB7",
+      "geltung": {
+        "aufbau": "b556f68354b3eeee56f119dda013ca0d",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1435,6 +2154,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nFriedhofsträger\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSarg; kommunaler Friedhof muss Bestattung ohne Sarg auf Willen zulassen, ggf. auf anderem Friedhof in zumutbarer Entfernung (§ 15 Abs. 1, § 26 Abs. 4). Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00002BB7",
+      "geltung": {
+        "aufbau": "156040c7509de5c0edcee01ea218ab02",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "SH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1450,6 +2179,16 @@
         "recht"
       ],
       "text": "Bestattungsfristen in diesem Land beachten\n\nkeines (Fristregel)\nOrdnungsbehörde / untere Gesundheitsbehörde\nFriedhofsverwaltung, Gesundheitsamt\nBestatter\nFrühestens 48 Std., Ausnahmen durch untere Gesundheitsbehörde (§ 20 Abs. 1); spätestens 10 Tage (§ 17 Abs. 3). Stand Normtext 18.11.2026 laut Artikel p26-e-bestattungsrecht; juristisch zu prüfen.\nhttps://landesrecht.thueringen.de/bsth/document/jlr-NNLTH0000390A",
+      "geltung": {
+        "aufbau": "272681f97c629de02a418148ec25c311",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1465,6 +2204,16 @@
         "recht"
       ],
       "text": "Sarg oder Tuchbestattung – Regel in diesem Land\nnur wenn eine Bestattung ohne Sarg gewünscht ist\nggf. Antrag/Zulassung Tuchbestattung bzw. schriftliche Willensbekundung\nOrdnungsbehörde / untere Gesundheitsbehörde\nFriedhofsverwaltung\nAngehörige mit Bestatter/Moscheegemeinde\nSargpflicht; Ausnahme aus wichtigem Grund durch Ordnungsbehörde (§ 23 Abs. 1). Ob Religion als wichtiger Grund gilt: offen. Friedhofssatzung zusätzlich prüfen. Stand 18.11.2026 laut Artikel; juristisch zu prüfen.\nhttps://landesrecht.thueringen.de/bsth/document/jlr-NNLTH0000390A",
+      "geltung": {
+        "aufbau": "8b348a1c4c2f5ed53636080932a2ff16",
+        "beleg": "amtlich_aus_artikel",
+        "bundesland": [
+          "TH"
+        ],
+        "gilt_fuer": "deutschland",
+        "stand": "2026-11-27",
+        "verifiziert": false
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1480,6 +2229,38 @@
         "recht"
       ],
       "text": "Internationaler Leichenpass (Abgang Bayern)\n\nInternationaler Leichenpass (Berliner Abkommen 1937)\nGemeinde, in deren Gebiet die Beförderung beginnt (§ 10 Abs. 1 BestV)\nGemeinde am Abgangsort\nBestatter\nNötig, wenn Ziel- oder Durchfahrtland ihn verlangt (§ 9 BestV, Suchauszug). Konsulatslisten verlangen ihn u. a. für TR, BA, AL. Gebühr offen.\nhttps://www.gesetze-bayern.de/Content/Document/BayBestV-10",
+      "geltung": {
+        "abgangs_bundesland": [
+          "BY"
+        ],
+        "aufbau": "a5e2e6d4208f1b85cae57e6794b4efb3",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1496,6 +2277,38 @@
         "recht"
       ],
       "text": "Internationaler Leichenpass (Abgang Bremen)\n\nInternationaler Leichenpass + Überführungszeugnis\nGesundheitsamt des Sterbeorts; Antrag im Institut für Rechtsmedizin (§ 13 Abs. 4 LeichenwesenG)\nInstitut für Rechtsmedizin Bremen\nBestatter oder Angehörige\nUnterlagen: formloser Antrag, Einsargungsbescheinigung des Bestatters (IALB), Todesbescheinigung mit vertraulichem Abschnitt, Sterbeurkunde, ggf. Freigabe Staatsanwaltschaft. Gebühr 29,50 € (16,00 € + 13,50 €).\nhttps://www.service.bremen.de/dienstleistungen/internationalen-leichenpass-beantragen-183588",
+      "geltung": {
+        "abgangs_bundesland": [
+          "HB"
+        ],
+        "aufbau": "cd2c02936d1686920cf8a2dd92ec0266",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1512,6 +2325,38 @@
         "recht"
       ],
       "text": "Internationaler Leichenpass (Abgang Baden-Württemberg)\n\nLeichenpass (§ 44 BestattG BW)\nStadt/Gemeinde (Beispiel Stadt Heidelberg laut service-bw); landesweite Zuständigkeit offen\nStadt- bzw. Gemeindeverwaltung\nBestatter\nMitzuführen: Durchschrift der Todesbescheinigung mit Standesamtsvermerk, bei nicht natürlichem Tod Freigabe StA/Richter. Regeln von Ziel- und Durchfahrtländern beachten. Gebühr offen.\nhttps://www.heidelberg.de/-/Lebenslagen/ueberfuehrung-ins-ausland/leb5000538",
+      "geltung": {
+        "abgangs_bundesland": [
+          "BW"
+        ],
+        "aufbau": "e1dacf4eabd4be5ef698b5fbc4758685",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1527,6 +2372,50 @@
         "recht"
       ],
       "text": "Internationaler Leichenpass (übrige Länder)\n\nInternationaler Leichenpass\noffen – je Landesrecht (Ordnungsamt, Gesundheitsamt oder Gemeinde)\nBehörde am Sterbe-/Abgangsort\nBestatter\nZuständigkeit und Gebühr in diesen Ländern nicht recherchiert – beim Bestatter erfragen.\nhttps://www.auswaertiges-amt.de/blob/248440/9eec4ac243b61c8dbf2e8702fdb0a089/statusliste-en-data.pdf",
+      "geltung": {
+        "abgangs_bundesland": [
+          "BE",
+          "BB",
+          "HH",
+          "HE",
+          "MV",
+          "NI",
+          "NW",
+          "RP",
+          "SL",
+          "SN",
+          "ST",
+          "SH",
+          "TH"
+        ],
+        "aufbau": "ece66bd6fb8451dc1735fa96ddf8fad9",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1542,6 +2431,32 @@
         "recht"
       ],
       "text": "Urkunden für das Zielland beglaubigen lassen\n\nLegalisation (Vorbeglaubigung, ggf. Endbeglaubigung BfAA, dann Vertretung)\nZuständige Landesbehörde bzw. Landgerichtspräsident; BfAA (für AF, SY, IQ, IR, SN); Vertretung des Ziellands\nBehörden; Vertretung\nBestatter oder Angehörige\nApostille gilt für diese Länder im Verhältnis zu Deutschland nicht (kein Vertragsstaat oder deutscher Einspruch).\nhttps://www.auswaertiges-amt.de/de/service/konsularinfo/internationaler-urkundenverkehr",
+      "geltung": {
+        "aufbau": "1e15bcda3a15f6b68cc1919dd01c2f7c",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "MA",
+          "XK",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1557,6 +2472,23 @@
         "recht"
       ],
       "text": "Apostille, falls verlangt\n\nApostille auf deutscher Urkunde\nZuständige deutsche Apostillebehörde (je Land/Urkundenart)\nBehörde\nBestatter oder Angehörige\nOb das Konsulat sie für die Überführung verlangt: offen – beim Konsulat/Bestatter erfragen. TR und BA sind CIEC-16-Staaten (internationale Sterbeurkunde).\nhttps://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "geltung": {
+        "aufbau": "85c3b522a403c7feba69887ad8e0439e",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "BA",
+          "AL"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1572,6 +2504,21 @@
         "recht"
       ],
       "text": "Türkei: Cenaze nakil belgesi\n\nCenaze nakil belgesi (Überführungsbescheinigung) + Freigabe StA, Leichenpass, Pass und Nüfus cüzdanı im Original, Informationsformular des Bestatters, Adressen in TR/DE, ggf. Name/Adresse Ehepartner\nTürkisches Generalkonsulat (14 in DE, je nach Wohn-/Sterbeort)\nGeneralkonsulat\nBestatter\nQuelle: Leitfaden GK Essen von 2009 (veraltet). Berliner Abkommen 1937 gilt DE–TR. Kostenlose Überführung durch Staat/THY nicht belegt – offen.\nhttps://essen-bk.mfa.gov.tr/Content/assets/consulate/images/localCache/1/3761d2fc-bc1c-40fe-b3be-34b8b71d4f47.pdf",
+      "geltung": {
+        "aufbau": "afa48974e7bcde7e1851e6524fc684bf",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1588,6 +2535,21 @@
         "recht"
       ],
       "text": "Türkei: Sterbefall beim Konsulat melden\n\nInternationale Sterbeurkunde (Formular C), Pass, Nüfus cüzdanı, Todesbescheinigung, Leichenpass\nTürkisches Generalkonsulat\nGeneralkonsulat\nAngehörige oder Bestatter\nLaut Leitfaden 2009 gebührenfrei. Aktualität offen.\nhttps://essen-bk.mfa.gov.tr/Content/assets/consulate/images/localCache/1/3761d2fc-bc1c-40fe-b3be-34b8b71d4f47.pdf",
+      "geltung": {
+        "aufbau": "7d62ae5fa5b825ba54bbfe41ff88bd48",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1603,6 +2565,21 @@
         "recht"
       ],
       "text": "Marokko: Einreisegenehmigung für den Leichnam\n\nEinreisegenehmigung (Außenministerium Rabat, Antrag über Konsulat) + Sterbeurkunde, CNIE-/Passkopie, Bescheinigung luftdichte Versargung (Bestatter), Gesundheitszeugnis keine ansteckende Krankheit, Ausreisegenehmigung der örtlichen Behörde\nBotschaft Berlin; GK Düsseldorf (NW); GK Frankfurt (HE, BW, BY, RP, SL)\nKonsulat\nBestatter mit Angehörigen\nAlle Unterlagen 2-fach mit dem Sarg. Empfänger am Grenzübergang benennen. Pass/CNIE wird beim Konsulat entwertet. Legalisation/Übersetzung und Gebühr: offen.\nhttps://www.consulat.ma/en/authorisation-transfer-body-remains-inhumation-morocco",
+      "geltung": {
+        "aufbau": "25f1266e4e29228829eae09ccc36d77f",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "MA"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1618,6 +2595,21 @@
         "recht"
       ],
       "text": "Marokko: Kostenübernahme bei Bedürftigkeit\nnur bei Bedürftigkeit und fehlender Versicherung\nAntrag auf Übernahme der Überführungskosten\nMinisterium für Auslandsmarokkaner (über Konsulat)\nKonsulat\nAngehörige\nNur wenn unversichert und Familie bedürftig; weitere Voraussetzungen laut Seite.\nhttps://www.consulat.ma/en/request-moroccan-authorities-pay-cost-repatriating-cases-families-need",
+      "geltung": {
+        "aufbau": "155209bfb0e813949072308a29a591fa",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "MA"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1634,6 +2626,21 @@
         "recht"
       ],
       "text": "Bosnien-Herzegowina: Überführungserlaubnis\n\nÜberführungserlaubnis + Antrag, Sterbeurkunde (Original), ärztliche Bescheinigung keine ansteckende Krankheit, Leichenpass, Bestätigung Grabstelle in BiH, Passkopie bzw. Ersatznachweise, Zahlungsnachweis\nBotschaft Berlin; GK München; GK Frankfurt; GK Stuttgart (je nach Land)\nBotschaft/Generalkonsulat\nBestatter oder Angehörige\nGebühr 26,00 €. Bei Nicht-Staatsbürgern, ansteckender Krankheit oder Exhumierung vorherige Genehmigung der Entität (FBiH, RS, Brčko).\nhttps://botschaftbh.de/konsularische-dienste/uberfugungserlaubnis/",
+      "geltung": {
+        "aufbau": "73b3299b086974c2f045cc26712ec430",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "BA"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1650,6 +2657,19 @@
         "recht"
       ],
       "text": "Bosnien-Herzegowina: Angaben zum Straßentransport\nnur wenn Genehmigung der Föderation nötig ist\nAntragsformular der Föderation BiH mit Fahrzeug, Kennzeichen, Fahrer, Grenzübergang\nZuständige Stelle der Föderation BiH (über Vertretung)\nVertretung\nBestatter\nFormular über GK Chicago belegt; ob für DE identisch: offen. Ärztliche Befunde nicht in lateinischer Schrift/Englisch/Deutsch: beglaubigte Übersetzung.\nhttps://cgbhchicago.com/wp-content/uploads/2022/11/Obrazac-Saglasnost-za-prenos-ostataka-Federacija-BiH.pdf",
+      "geltung": {
+        "aufbau": "5c3e5fb78622658b3b4191a6c3a90193",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "strasse"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "BA"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1665,6 +2685,21 @@
         "recht"
       ],
       "text": "Kosovo: konsularische Unterlagen\n\noffen\nBotschaft Berlin bzw. Generalkonsulate (Düsseldorf, Hamburg, München, Frankfurt, Stuttgart)\nKonsulat\noffen – beim Konsulat/Bestatter erfragen\nKeine amtliche Liste gefunden. Apostille gilt im Verhältnis DE–XK nicht.\nhttps://www.auswaertiges-amt.de/de/vertretungenkosovo/207446",
+      "geltung": {
+        "aufbau": "f7f3e05a71a82bc36e844f22406922d1",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "XK"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1681,6 +2716,21 @@
         "recht"
       ],
       "text": "Albanien: Bescheinigung für die Leichenbeförderung\n\nVërtetim për kalimin e kufomës + Pass (bzw. Ersatz), Leichenpass, Todesbescheinigung, schriftlicher Antrag; optional Sterbeurkunde zur Legalisation\nBotschaft der Republik Albanien, Berlin (bundesweit)\nBotschaft\nBestatter oder nahe Angehörige\nAusstellung am Tag des Eingangs. Botschaft übernimmt weder Transport noch Kosten. Gebühr und Apostille-Pflicht offen.\nhttps://ambasadat.gov.al/germany/de/?p=176",
+      "geltung": {
+        "aufbau": "c67eb93a4947d684ecf74b63b6e48c6a",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "AL"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1696,6 +2746,21 @@
         "recht"
       ],
       "text": "Ägypten: konsularische Unterlagen\n\noffen; Legalisation der Sterbeurkunde mit beeidigter Übersetzung (AR/EN/FR)\nBotschaft Berlin; GK Frankfurt; GK Hamburg\nKonsulat\noffen – beim Konsulat/Bestatter erfragen\nLegalisation: 78 € je Urkunde + 78 € je Übersetzung, nur bar. Ägypten ist Vertragsstaat Berlin 1937. Überführungsliste nicht veröffentlicht.\nhttps://egyptian-embassy.de/index.php/konsulat/legalisierungen",
+      "geltung": {
+        "aufbau": "8c9d692643eaf85ef69b784808bc1286",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "EG"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1711,6 +2776,21 @@
         "recht"
       ],
       "text": "Tunesien: laissez-passer mortuaire\n\nLaissez-passer mortuaire; weitere Unterlagen offen\nTunesische Vertretung (Botschaft Berlin, GK Düsseldorf, Konsulate Hamburg/München); Sozialattachés OTE\nKonsulat\noffen – beim Konsulat/Bestatter erfragen\nNur die Existenz des Dokuments ist amtlich belegt (OTE-Flyer). Apostille gilt nicht.\nhttps://ote.nat.tn/wp-content/uploads/2021/12/Flyer-OTE-Attaches-sociaux.pdf",
+      "geltung": {
+        "aufbau": "2805fa1b6467afa102a1f3ba83f122e4",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1727,6 +2807,21 @@
         "recht"
       ],
       "text": "Algerien: Autorisation de transfert de corps\n\nKonsularische Überführungsgenehmigung; Unterlagenliste für DE offen (Orientierung: Liste GK London)\nBotschaft Berlin; GK Frankfurt\nKonsulat\noffen – beim Konsulat/Bestatter erfragen\nListe GK London (nicht DE): Sterbeurkunde, Infektionsfreiheit, Einbalsamierung, Bestatterbescheinigung, Bescheinigung islamische Waschung/Herrichtung, Ausweise inkl. Konsularkarte, ggf. Geburtsurkunde. Staatliche Kostenübernahme nur für Bedürftige (Finanzgesetz 2021, Art. 165).\nhttps://cglondon.mfa.gov.dz/social-legal-affairs/transfer-of-remains-of-deceased-citizens",
+      "geltung": {
+        "aufbau": "0194dd723448d121d8e3349fa0942b47",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "DZ"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1742,6 +2837,21 @@
         "recht"
       ],
       "text": "Pakistan: NOC für die Überführung\n\nNo Objection Certificate (NOC); Liste für DE offen; legalisierte Sterbeurkunde\nBotschaft Berlin; GK Frankfurt (HE, RP, BW, BY, TH, SL, NW)\nKonsulat\noffen – beim Konsulat/Bestatter erfragen\nLegalisation Sterbeurkunde GK Frankfurt 17 € nach Beglaubigung durch Landgericht. Kostenlose Beförderung PIA ab DE: offen.\nhttps://www.pakmissionfrankfurt.de/attestation-of-documents",
+      "geltung": {
+        "aufbau": "ebbd80b99f8e433244b0023c7dee67f7",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "PK"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1757,6 +2867,21 @@
         "recht"
       ],
       "text": "Afghanistan: Unterstützungsschreiben der Vertretung\n\nUnterstützungsschreiben; laut Suchauszug: Passkopie, Sterberegistrierung, Bescheinigung Gesundheitsamt (keine Gesundheitsgefahr), Einbalsamierungsbescheinigung\nAfghanische Botschaft Berlin / GK Bonn / GK München – Status ungeklärt\nVertretung\noffen – beim Konsulat/Bestatter erfragen\nVollständige Liste und tatsächliche Leistungsfähigkeit der Vertretungen offen. Endbeglaubigung BfAA nötig. AA-Reisewarnung.\nhttps://www.afghanembassy.de/index.php/en/consular-services/transferring-of-deceased-to-afghanistan",
+      "geltung": {
+        "aufbau": "76dbd2c3cf3c58025a3f1a66207dd233",
+        "beleg": "suchauszug",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "AF"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1772,6 +2897,21 @@
         "recht"
       ],
       "text": "Syrien: Protokoll zur Überführung des Leichnams\n\nSterbeurkunde (beglaubigt, bei Vertretung registriert), Bescheinigung Todesursache, Protokoll Sargversiegelung, beglaubigter rechtsmedizinischer Bericht, beglaubigte Bescheinigung Infektionsfreiheit, Einbalsamierungsbescheinigung, alles ins Arabische übersetzt\nSyrische Botschaft Berlin; GK Bonn; Honorarkonsulat Bremen\nVertretung (persönlich mit Termin)\nAngehörige mit Bestatter\nEndbeglaubigung BfAA. Gebühr nicht beziffert. Ob die Vertretungen in DE die Leistung anbieten: offen.\nhttps://mofaex.gov.sy/en/services/محضر-نقل-الجثمان",
+      "geltung": {
+        "aufbau": "4afd8da991c523055b56fca652ba9d6f",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "SY"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1787,6 +2927,21 @@
         "recht"
       ],
       "text": "Irak: Genehmigung der Einreise des Leichnams\n\nVon der Vertretung beglaubigte Sterbeurkunde; Zustimmung Konsularabteilung/Gesundheitsministerium; Versiegelung des Sargs durch Konsul (rotes Wachs); Schreiben an Gesundheitsbehörden am Ankunftsort\nIrakische Botschaft Berlin; GK Frankfurt\nVertretung\nBestatter mit Angehörigen\nQuelle undatiert (© 2019), Aktualität offen. Nicht-irakische Herkunft: Zustimmung Gesundheitsministerium + 3.200 USD. Endbeglaubigung BfAA. Region Kurdistan: offen.\nhttps://mofa.gov.iq/?p=508",
+      "geltung": {
+        "aufbau": "0af7fde1b2f5e920783ddd4896f00641",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "IQ"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1803,6 +2958,21 @@
         "recht"
       ],
       "text": "Iran: konsularische Unterlagen\n\noffen (Orientierung GK Mumbai: Antragsformular, Sterbeurkunde, Shenasnameh, Pass, nationaler Ausweis)\nBotschaft der Islamischen Republik Iran, Berlin (bundesweit)\nBotschaft\noffen – beim Konsulat/Bestatter erfragen\nGeneralkonsulate in DE geschlossen (Sekundärquelle). Endbeglaubigung BfAA. AA-Reisewarnung.\nhttps://www.auswaertiges-amt.de/de/reiseundsicherheit/vertretungen-anderer-staaten/vertretungeniran-202404",
+      "geltung": {
+        "aufbau": "c36a4beef8a31977ab2c718941e43bb6",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "IR"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1818,6 +2988,21 @@
         "recht"
       ],
       "text": "Libanon: konsularische Unterlagen\n\noffen (Orientierung Botschaft Washington: Sterbeurkunde, Beförderungsgenehmigung, Infektionsfreiheit, Einbalsamierung, Sargverschluss, Pass, libanesischer Ausweis, Registrierungsformular)\nLibanesische Botschaft Berlin (bundesweit); Honorarkonsulat Frankfurt (HE)\nBotschaft\noffen – beim Konsulat/Bestatter erfragen\nGebührenbefreiung ab 01.03.2026 nur für Washington amtlich belegt; für Berlin offen.\nhttps://www.lebanonembassyus.org/?p=467",
+      "geltung": {
+        "aufbau": "5a5f905948ed1d648fd5b9c20ccfab8f",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "LB"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1833,6 +3018,21 @@
         "recht"
       ],
       "text": "Senegal: konsularische Unterlagen\n\noffen; Legalisation mit Endbeglaubigung BfAA\nBotschaft der Republik Senegal, Berlin\nBotschaft\noffen – beim Konsulat/Bestatter erfragen\nKonsularseite nennt nur allgemeine Legalisation (kostenlos). Rückführungsversicherung 'Sutura Diaspora' nur in Presse – offen.\nhttps://botschaft-senegal.de/services-consulaires/",
+      "geltung": {
+        "aufbau": "5443feadd50cfba50907e293301307be",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1849,6 +3049,24 @@
         "recht"
       ],
       "text": "Bescheinigung über Infektionsfreiheit\n\nÄrztliche/amtliche Bescheinigung: keine ansteckende Krankheit\nÄrztin/Arzt bzw. Gesundheitsamt (je Zielland)\nArzt, Gesundheitsamt\nBestatter\nFür weitere Zielländer nicht amtlich belegt – offen. AF nur Suchauszug.\nhttps://www.consulat.ma/en/authorisation-transfer-body-remains-inhumation-morocco",
+      "geltung": {
+        "aufbau": "f4ae48d8f718b0f704bf6d8a439c7c18",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "MA",
+          "BA",
+          "SY",
+          "AF"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1864,6 +3082,23 @@
         "recht"
       ],
       "text": "Einsargung / luftdichter Sargverschluss\n\nBescheinigung über luftdichte Versargung bzw. Versiegelungsprotokoll\nBestatter; Irak: Konsul versiegelt\nBestatter\nBestatter\nZinksargpflicht für übrige Zielländer nicht belegt – offen.\nhttps://www.consulat.ma/en/authorisation-transfer-body-remains-inhumation-morocco",
+      "geltung": {
+        "aufbau": "87258c37b1562dc8f2e817788d09a495",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "MA",
+          "SY",
+          "IQ"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1879,6 +3114,22 @@
         "recht"
       ],
       "text": "Einbalsamierungsbescheinigung\n\nEinbalsamierungsbescheinigung\nBestatter/Thanatopraktiker\nBestatter\nBestatter\nFür weitere Zielländer nicht amtlich belegt – offen. AF nur Suchauszug.\nhttps://mofaex.gov.sy/en/services/محضر-نقل-الجثمان",
+      "geltung": {
+        "aufbau": "16e2125e61c78b365d52a202ec5d8584",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft",
+          "strasse",
+          "unbekannt"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "SY",
+          "AF"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1894,6 +3145,33 @@
         "recht"
       ],
       "text": "Straßentransport: Regeln der Durchfahrtländer\n\nggf. Leichenpass bzw. Transitdokumente der Durchfahrtländer\nBehörden der Durchfahrtländer\nBestatter\nBestatter\nHeidelberg (BW): 'Beachten Sie auch die gesetzlichen Regeln Ihres Ziellandes sowie der Länder, durch die Sie fahren.' Einzelne Transitregeln nicht recherchiert – offen.\nhttps://www.heidelberg.de/-/Lebenslagen/ueberfuehrung-ins-ausland/leb5000538",
+      "geltung": {
+        "aufbau": "168c8416dde507e0958ac95d646694ab",
+        "beleg": "amtlich_geoeffnet",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "strasse"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",
@@ -1909,6 +3187,48 @@
         "recht"
       ],
       "text": "Lufttransport: Vorgaben der Fluggesellschaft\n\nLuftfracht- und Airline-Vorgaben\nFluggesellschaft\nBestatter\nBestatter\nNicht recherchiert – offen, beim Bestatter erfragen.\nhttps://www.auswaertiges-amt.de/de/service/konsularinfo/internationaler-urkundenverkehr",
+      "geltung": {
+        "aufbau": "fc9768caffc0b9be9c23e786d2ea456a",
+        "beleg": "offen",
+        "gilt_fuer": "ueberfuehrung",
+        "stand": "2026-11-27",
+        "transportart": [
+          "luft"
+        ],
+        "verifiziert": false,
+        "zielland": [
+          "TR",
+          "MA",
+          "BA",
+          "XK",
+          "AL",
+          "EG",
+          "TN",
+          "DZ",
+          "PK",
+          "AF",
+          "SY",
+          "IQ",
+          "IR",
+          "LB",
+          "SN"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "hinweis.bestattung-bundesland",
+      "kanal": "bestattung-hinweise",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Die Regeln hängen vom Bundesland ab, in dem jemand stirbt bzw. bestattet wird. Meist ist das der Wohnort.",
       "freigabe": {
         "aktiv": false,
         "pruefung": "ausstehend",

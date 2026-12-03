@@ -83,6 +83,22 @@ export const CHECKLIST_STATUS = "UNGEPRÜFT – Entwurf, Stand 27.11.2026";
 export const CHECKLIST_NOTICE =
   "Ungeprüfter Entwurf zur Orientierung, keine Rechtsberatung. Welche Unterlagen wirklich nötig sind, sagen Bestatter, Standesamt und Konsulat. Wasiyya beantragt nichts und führt nichts selbst durch.";
 
+/** RC-N6: marks of a list whose entries are all released (the server sends freigegeben:true). */
+export const CHECKLIST_STATUS_RELEASED = "Freigegeben nach fachlicher Prüfung";
+export const CHECKLIST_NOTICE_RELEASED =
+  "Zur Orientierung, keine Rechtsberatung. Welche Unterlagen wirklich nötig sind, sagen Bestatter, Standesamt und Konsulat. Wasiyya beantragt nichts und führt nichts selbst durch.";
+export const CHECKLIST_INCOMPLETE = "Diese Liste ist unvollständig: Noch nicht alle Unterlagen sind freigegeben.";
+
+export const checklistHeader = (released: boolean | undefined): string =>
+  released ? `${CHECKLIST_STATUS_RELEASED}. ${CHECKLIST_NOTICE_RELEASED}` : `${CHECKLIST_STATUS}. ${CHECKLIST_NOTICE}`;
+
+/** The mark of one entry: released entries carry no "unreviewed" mark; the source quality stays visible. */
+export function checklistEntryMark(e: Pick<ChecklistEntry, "verifiziert" | "beleg">, released: boolean | undefined): string {
+  const beleg = e.beleg && BELEG_LABELS[e.beleg] ? ` (${BELEG_LABELS[e.beleg]})` : "";
+  if (released) return `freigegeben${beleg}`;
+  return e.verifiziert ? "geprüft" : `ungeprüft${beleg}`;
+}
+
 export const BELEG_LABELS: Record<string, string> = {
   amtlich_geoeffnet: "amtliche Quelle geprüft",
   amtlich_aus_artikel: "amtliche Quelle (aus Wissensartikel)",
@@ -102,6 +118,10 @@ export interface ChecklistResult {
   entries: ChecklistEntry[];
   /** Why there is no (complete) list yet, in plain words; empty when the list is complete. */
   missing: string[];
+  /** Set by the server: every entry sent is released (RC-N6). */
+  freigegeben?: boolean;
+  /** Set by the server: further entries for this target exist but are not released. */
+  unvollstaendig?: boolean;
 }
 
 /** Why there is no (complete) list yet, in plain words. Needs no checklist data. */

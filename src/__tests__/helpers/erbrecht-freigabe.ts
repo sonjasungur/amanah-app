@@ -6,7 +6,8 @@ export const FREIGEGEBEN = { religion: true, medizin: false, recht: true } as co
 
 /** Simulated per-text release record with the matching content hash (tests only; the register stays inactive). */
 export function eintrag(id: string, text = ERBRECHT_INHALTE.find((x) => x.id === id)!.text, fachgebiete = ERBRECHT_INHALTE.find((x) => x.id === id)!.fachgebiete) {
-  return { aktiv: true, pruefung: "freigegeben", hash: erbrechtInhaltHash({ id, text, fachgebiete }), bericht: "Testbericht", datum: "2030-01-01" };
+  const geltung = ERBRECHT_INHALTE.find((x) => x.id === id)!.geltung;
+  return { aktiv: true, pruefung: "freigegeben", hash: erbrechtInhaltHash({ id, text, fachgebiete, geltung }), bericht: "Testbericht", datum: "2030-01-01" };
 }
 
 /** Every text of the register released (tests only). */

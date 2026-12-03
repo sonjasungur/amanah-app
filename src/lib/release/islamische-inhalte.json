@@ -1420,7 +1420,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ ordnete die Waschung seiner verstorbenen Tochter an (Ṣaḥīḥ al-Buḫārī 1253) und die Waschung eines Mannes, der im Weihezustand gestorben war (Ṣaḥīḥ al-Buḫārī 1265).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:ghusl"
     },
     {
       "id": "form:rule-texts:GHUSL_RULES.2",
@@ -1439,7 +1440,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Nach Ibn Rušd (Bidāyat al-muǧtahid, Bd. 1, S. 240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass eine Ehefrau ihren verstorbenen Ehemann waschen darf, ist nach Ibn al-Munḏir Konsens (angeführt bei Ibn Qudāma, al-Muġnī, Bd. 2, S. 390; ebenso Ibn Rušd, Bidāya, Bd. 1, S. 241).",
-      "status": "zurueckgestellt"
+      "status": "zurueckgestellt",
+      "geltung": "kasten:ghusl"
     },
     {
       "id": "form:rule-texts:GHUSL_RULES.3",
@@ -1458,7 +1460,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 338) bleibt bei der Waschung der Bereich zwischen Nabel und Knie bedeckt; eine abweichende Meinung ist ihm dazu nicht bekannt. Empfohlen ist nach ihm, in einem geschützten Raum zu waschen und nur die Helfenden anwesend sein zu lassen (S. 339); wer wäscht oder anwesend ist, soll verbergen, was er sieht, und nicht davon erzählen (S. 340).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:ghusl"
     },
     {
       "id": "form:rule-texts:GHUSL_RULES.4",
@@ -1477,7 +1480,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Den genauen Ablauf bestimmen das Waschteam und seine Rechtsschule.",
-      "status": "ohne-beleg"
+      "status": "ohne-beleg",
+      "geltung": "kasten:ghusl"
     },
     {
       "id": "form:rule-texts:KAFAN_RULES.1",
@@ -1498,7 +1502,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt.",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:kafan"
     },
     {
       "id": "form:rule-texts:KAFAN_RULES.2",
@@ -1517,7 +1522,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ wurde in drei weiße jemenitische Baumwolltücher gehüllt, ohne Hemd und ohne Turban (Ṣaḥīḥ al-Buḫārī 1264).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:kafan"
     },
     {
       "id": "form:rule-texts:KAFAN_RULES.3",
@@ -1536,7 +1542,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Nach Ibn Rušd (Bidāyat al-muǧtahid, Bd. 1, S. 245) gilt: Nach aš-Šāfiʿī und Aḥmad wird ein Mann in drei, eine Frau in fünf Tücher gehüllt; nach Abū Ḥanīfa sind es bei einer Frau mindestens drei, Sunna fünf, bei einem Mann mindestens zwei, Sunna drei; nach Mālik gibt es keine feste Zahl, ein Tuch genügt, eine ungerade Zahl ist empfohlen.",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:kafan"
     },
     {
       "id": "form:rule-texts:PRAYER_RULES.1",
@@ -1555,7 +1562,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ betete über Verstorbene (Ṣaḥīḥ al-Buḫārī 1245). Über einen Verstorbenen, der Schulden ohne Deckung hinterließ, betete er zunächst nicht selbst und sagte: ‚Betet über euren Gefährten‘ (Ṣaḥīḥ al-Buḫārī 2289).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:prayer"
     },
     {
       "id": "form:rule-texts:PRAYER_RULES.2",
@@ -1574,7 +1582,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Wie gebetet wird, richtet sich nach der Gemeinde vor Ort.",
-      "status": "ohne-beleg"
+      "status": "ohne-beleg",
+      "geltung": "kasten:prayer"
     },
     {
       "id": "form:rule-texts:PRAYER_RULES.3",
@@ -1593,7 +1602,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam (al-ǧanāza): War er rechtschaffen, so ist es Gutes, zu dem ihr ihn bringt; war er es nicht, so ist es ein Übel, das ihr von euren Nacken ablegt.“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a). Gefragt wird nur, was dir wichtiger ist, wenn abgewogen werden muss.",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:prayer"
     },
     {
       "id": "form:rule-texts:WOMEN_RULES.1",
@@ -1612,7 +1622,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Als Saʿd ibn Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre in die Moschee bringen und beteten über ihn (Ṣaḥīḥ Muslim 973b).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:women"
     },
     {
       "id": "form:rule-texts:WOMEN_RULES.2",
@@ -1631,7 +1642,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Umm ʿAṭiyya berichtet: „Uns (Frauen) wurde untersagt, Leichenzügen zu folgen, doch wurde es uns nicht streng auferlegt.“ (Ṣaḥīḥ al-Buḫārī 1278; Ṣaḥīḥ Muslim 938a). ʿĀʾiša fragte den Propheten ﷺ, wie sie zu den Verstorbenen von al-Baqīʿ sprechen solle, und er lehrte sie den Gruß „Friede sei auf den Bewohnern der Wohnstätten unter den Gläubigen und Muslimen …“ (Ṣaḥīḥ Muslim 974b).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "kasten:women"
     },
     {
       "id": "form:rule-texts:WOMEN_RULES.3",
@@ -1650,7 +1662,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort.",
-      "status": "ohne-beleg"
+      "status": "ohne-beleg",
+      "geltung": "kasten:women"
     },
     {
       "id": "form:rule-texts:OPTION_NOTES.washerWife",
@@ -1669,7 +1682,8 @@
       "datum": null,
       "aktiv": false,
       "text": "nach Ibn al-Munḏir Konsens (al-Muġnī, Bd. 2, S. 390)",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "option:washerWife"
     },
     {
       "id": "form:rule-texts:OPTION_NOTES.washerHusband",
@@ -1688,7 +1702,8 @@
       "datum": null,
       "aktiv": false,
       "text": "umstritten: nach Ibn Rušd (Bidāya, Bd. 1, S. 241) erlaubt es die Mehrheit, Abū Ḥanīfa nicht; nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 390) ist es die bekannte Lehre Aḥmads (ebenso Mālik, aš-Šāfiʿī), eine zweite Überlieferung von Aḥmad und Abū Ḥanīfa verneinen es",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "option:washerHusband"
     },
     {
       "id": "form:rule-texts:OPTION_NOTES.scentCamphor",
@@ -1707,7 +1722,8 @@
       "datum": null,
       "aktiv": false,
       "text": "wie überliefert (Ṣaḥīḥ al-Buḫārī 1253)",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "option:scentCamphor"
     },
     {
       "id": "form:rule-texts:OPTION_NOTES.notify",
@@ -1726,7 +1742,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ gab den Tod an-Naǧāšīs am Tag seines Todes bekannt und betete mit den Leuten über ihn (Ṣaḥīḥ al-Buḫārī 1245).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "option:notify"
     },
     {
       "id": "form:rule-texts:OPTION_NOTES.dignity",
@@ -1745,7 +1762,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Bedeckung und Verschwiegenheit sind nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 338 und 340) vorgesehen.",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "option:dignity"
     },
     {
       "id": "form:janazah-wishes:PRAYER_PLACE_NOTE",
@@ -1764,7 +1782,8 @@
       "datum": null,
       "aktiv": false,
       "text": "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam …“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a).",
-      "status": "belegt"
+      "status": "belegt",
+      "geltung": "quelle:gebetsort"
     }
   ]
 }

@@ -8,6 +8,9 @@
  *   (keywords in src/lib/release/stichwoerter.json, withheld statements left out) and requires both "fachgebiete" and
  *   "fachgebieteAbgeleitet" to contain them (R2: shortening both marks does not pass); each area switched on in
  *   "fachgebiete" and documented by the owner in docs/release/freigaben.json (religion-redaktionell, medizin, recht);
+ * - rule texts (art "regeltext", RC-N2): the hash must equal contentHash({ id, text, status, fachgebiete, geltung }) of
+ *   the list entry (same as regelHash in src/lib/release/b-inhalte.ts), so changed wording, status, subject areas or
+ *   place void the release;
  * - hard blocks (src/lib/release/sperren.json): no blocked article is active.
  * That the hash matches the delivered content is checked by the test suite (release-integrity in fast-c-wissen) and
  * again at runtime (a mismatch is never delivered).
@@ -16,6 +19,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { contentHash } from "./release-geltung.mjs";
 
 const root = join(import.meta.dirname, "..");
 const arg = (name, fallback) => {
@@ -132,6 +136,11 @@ for (const r of active) {
     if (!(r.fachgebieteAbgeleitet ?? []).includes(a)) findings.push(`${who}: Fachgebiet ${a} fehlt in fachgebieteAbgeleitet (vom Prüfskript aus dem Inhalt abgeleitet)`);
   }
   for (const a of areas) if (areasOn[a] !== true || !documented(AREA_ENTRY[a])) findings.push(`${who}: Fachgebiet ${a} nicht freigegeben`);
+  if (r.art === "regeltext") {
+    if (typeof r.geltung !== "string" || !r.geltung.trim()) findings.push(`${who}: geltung (Ort der Anzeige) fehlt`);
+    const erwartet = contentHash({ id: r.id, text: r.text, status: r.status, fachgebiete: [...(r.fachgebiete ?? [])], geltung: r.geltung });
+    if (r.hash !== erwartet) findings.push(`${who}: Inhalts-Hash passt nicht (Text, Status, Fachgebiete oder Ort geändert?) – erwartet ${erwartet}`);
+  }
   if (r.art === "artikel" && (sperren.artikel ?? []).includes(r.id)) findings.push(`${who}: hart gesperrter Artikel (sperren.json)`);
 }
 

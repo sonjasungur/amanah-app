@@ -22,6 +22,8 @@ export interface RuleResponse {
   rules: Record<RuleSetId, readonly RuleText[]>;
   notes: Partial<Record<OptionNoteId, RuleText>>;
   prayerPlaceSource?: RuleText;
+  /** Set by the server: every text sent is released (RC-N6). */
+  freigegeben?: boolean;
 }
 
 export const RULES_URL = "/api/vorsorge/regeln";

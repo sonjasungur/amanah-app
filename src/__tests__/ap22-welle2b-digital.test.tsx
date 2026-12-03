@@ -76,7 +76,7 @@ describe("Page", () => {
       fireEvent.click(open[0]);
     });
     expect(screen.getByTestId("digital-letter-rule").textContent).toContain("Keine automatische Kündigung");
-    expect(screen.getByTestId("digital-letter-status").textContent).toContain("UNGEPRÜFT");
+    expect(screen.getByTestId("digital-letter-status").textContent).toContain("Freigegeben nach fachlicher Prüfung"); // RC-N6
     fireEvent.change(screen.getByTestId("digital-letter-field-vertragsnummer"), { target: { value: "K-99887766" } });
     fireEvent.change(screen.getByTestId("digital-letter-field-todestag"), { target: { value: "01.12.2026" } });
     const preview = (screen.getByTestId("digital-letter-preview") as HTMLTextAreaElement).value;
@@ -111,6 +111,6 @@ describe("Owner rule: no unreviewed legal templates in production", () => {
     const body = vorlagenAntwort(bFreigabe(true)) as { preview: true; vorlagen: unknown[]; status: string };
     expect(body.preview).toBe(true);
     expect(body.vorlagen).toHaveLength(8);
-    expect(body.status).toContain("UNGEPRÜFT");
+    expect(body.status).not.toContain("UNGEPRÜFT"); // RC-N6: released templates carry no draft mark
   });
 });

@@ -22,7 +22,7 @@ export function useBurialChecklistLookup(data: Pick<AmanahOrdnerData, "janazahWi
       if (!alive) return;
       const results = new Map<string, ChecklistResult>();
       answers.forEach((a, i) => {
-        if (a.preview) results.set(list[i], { entries: a.entries, missing: a.missing });
+        if (a.preview) results.set(list[i], { entries: a.entries, missing: a.missing, freigegeben: a.freigegeben, unvollstaendig: a.unvollstaendig });
       });
       setLoaded({ key, results });
     });

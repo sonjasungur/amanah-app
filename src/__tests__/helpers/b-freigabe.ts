@@ -13,7 +13,7 @@ export function regelEintraegeFreigegeben(): ReleaseEntry[] {
   return RELEASE_ENTRIES.map((e) => {
     if (e.art !== "regeltext") return e;
     const r = ALLE_REGELN.find((x) => x.id === e.id)!;
-    return { ...e, aktiv: true, pruefung: "redaktionell_quellengeprueft", hash: regelHash(r), opusBericht: "Testbericht Opus", fableBericht: "Testbericht Fable", datum: "2030-01-01" };
+    return { ...e, aktiv: true, pruefung: "redaktionell_quellengeprueft", hash: regelHash(r, e.fachgebiete ?? []), opusBericht: "Testbericht Opus", fableBericht: "Testbericht Fable", datum: "2030-01-01" };
   });
 }
 

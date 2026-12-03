@@ -13,7 +13,7 @@ import { janazahStructured, DELAY_LABELS } from "@/lib/vorsorge/janazah-wishes";
 import { personRefNames } from "@/lib/vorsorge/person-refs";
 import { burialChecklists, burialConflicts, burialDecision, checklistEntryDetail, placeLabel } from "@/lib/vorsorge/burial-decision";
 import { printSafe } from "@/lib/validation/secret-guard";
-import { CHECKLIST_NOTICE, CHECKLIST_STATUS, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
+import { checklistHeader, type ChecklistResult, type ChecklistTarget } from "@/lib/burial/checklists";
 import { groupDebts, assetDetail, centralObligationRows, debtDetail, debtTitle, donationSummary } from "@/lib/vorsorge/estate";
 import { ROLE_LABELS } from "@/lib/vorsorge/people";
 import { legalDocumentStates } from "@/lib/vorsorge/handover";
@@ -438,12 +438,12 @@ export function buildNotfallinfo(data: AmanahOrdnerData, options: DocOptions = {
 /** EA-13.3: one checklist per chosen target, marked unreviewed; never a universal list. */
 function burialChecklistSections(data: AmanahOrdnerData, options: DocOptions): (DocSection | null)[] {
   if (!options.burialChecklist) return [];
-  return burialChecklists(data, options.burialChecklist).map(({ label, entries, missing }) =>
+  return burialChecklists(data, options.burialChecklist).map(({ label, entries, missing, freigegeben }) =>
     section(
       `Unterlagen – ${label}`,
       [
-        { kind: "callout", tone: "info", text: `${CHECKLIST_STATUS}. ${CHECKLIST_NOTICE}` },
-        entries.length ? { kind: "list", items: entries.map((e) => ({ title: e.dokument, detail: checklistEntryDetail(e) })) } : null,
+        { kind: "callout", tone: "info", text: checklistHeader(freigegeben) },
+        entries.length ? { kind: "list", items: entries.map((e) => ({ title: e.dokument, detail: checklistEntryDetail(e, freigegeben) })) } : null,
         missing.length ? { kind: "list", items: missing.map((title) => ({ title })) } : null,
       ],
       { icon: "documents" },

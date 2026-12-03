@@ -147,7 +147,7 @@ export function DigitalLetter({ item, set: templateSet, onClose }: { item: Digit
           <a href={link} target="_blank" rel="noreferrer" className="underline text-primary inline-flex items-center gap-1" data-testid="digital-letter-provider-link">
             Formular des Anbieters öffnen <ExternalLink size={12} aria-hidden />
           </a>{" "}
-          <span className="text-xs text-muted">(Link ungeprüft)</span>
+          {!templateSet.freigegeben && <span className="text-xs text-muted">(Link ungeprüft)</span>}
         </p>
       )}
       <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-muted">

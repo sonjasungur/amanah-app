@@ -168,7 +168,7 @@ describe("Page Ghusl & Kafan", () => {
     const { default: Page } = await import("@/app/dashboard/ghusl-kafan/page");
     render(<Page />);
     expect((await screen.findByTestId("ghusl-rules")).textContent).toContain("Männer Männer und Frauen Frauen waschen");
-    expect(screen.getByTestId("ghusl-rules-review").textContent).toContain("Noch nicht fachlich geprüft");
+    expect(screen.getByTestId("ghusl-rules-review").textContent).toBe("Zur Orientierung, keine Fatwa."); // RC-N6
     expect((await screen.findByTestId("kafan-rules")).textContent).toContain("Ṣaḥīḥ al-Buḫārī 1264");
 
     act(() => {

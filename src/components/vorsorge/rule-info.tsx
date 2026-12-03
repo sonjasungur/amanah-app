@@ -35,7 +35,7 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
         ))}
       </ul>
       <p className="mt-2 text-xs text-muted" data-testid={testId ? `${testId}-review` : undefined}>
-        Noch nicht fachlich geprüft. Zur Orientierung, keine Fatwa.
+        {result.freigegeben ? "Zur Orientierung, keine Fatwa." : "Noch nicht fachlich geprüft. Zur Orientierung, keine Fatwa."}
       </p>
     </div>
   );

@@ -1,6 +1,6 @@
 import "server-only";
 import daten from "./erbrecht-inhalte.json";
-import { FACHGEBIETE, contentHash, type Fachgebiet } from "./release-list";
+import { FACHGEBIETE, contentHash, stabil, type Fachgebiet } from "./release-list";
 import type { AmpelTexte, InheritanceHintCode, InheritanceTrafficLight, VorbereitungHinweise } from "./erbrecht-typen";
 
 /**
@@ -30,6 +30,11 @@ export interface ErbrechtInhalt {
   kanal: string;
   fachgebiete: Fachgebiet[];
   text: string;
+  /**
+   * RC-N1: scope of a B checklist entry or letter template (every field of the source that decides to whom, where and
+   * how the text is shown; computed in b-inhalte.ts). Part of the hash; without it such a text is never released.
+   */
+  geltung?: Record<string, unknown>;
   freigabe: ErbrechtFreigabe;
 }
 
@@ -43,14 +48,20 @@ const NACH_ID = new Map(ERBRECHT_INHALTE.map((x) => [x.id, x]));
 const REGISTER_EINTRAEGE: ErbrechtEintraege = Object.fromEntries(ERBRECHT_INHALTE.map((x) => [x.id, x.freigabe]));
 
 /**
- * The hash a release record must carry: over what is delivered (id, text) and its subject areas (AB-6), so a changed
- * text or a changed subject-area mark voids the release. scripts/validate-erbrecht-release.mjs computes the same.
+ * The hash a release record must carry: over what is delivered (id, text), its subject areas (AB-6) and its scope
+ * (RC-N1), so a changed text, subject-area mark or scope voids the release. scripts/validate-erbrecht-release.mjs
+ * computes the same.
  */
-export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text" | "fachgebiete">): string {
-  return contentHash({ id: x.id, text: x.text, fachgebiete: [...x.fachgebiete] });
+export function erbrechtInhaltHash(x: Pick<ErbrechtInhalt, "id" | "text" | "fachgebiete" | "geltung">): string {
+  return contentHash({ id: x.id, text: x.text, fachgebiete: [...x.fachgebiete], ...(x.geltung ? { geltung: stabil(x.geltung) } : {}) });
 }
 
+/** B checklists and letter templates need a scope in their register entry (RC-N1). */
+const brauchtGeltung = (x: Pick<ErbrechtInhalt, "id" | "kanal">) => /^(checkliste|vorlage)\./.test(x.id) || x.kanal === "bestattung-checklisten" || x.kanal === "digitaler-nachlass-vorlagen";
+const hatGeltung = (g: unknown) => Boolean(g && typeof g === "object" && !Array.isArray(g) && Object.keys(g).length > 0);
+
 function eintragGueltig(x: ErbrechtInhalt, eintraege: ErbrechtEintraege): boolean {
+  if (brauchtGeltung(x) && !hatGeltung(x.geltung)) return false;
   const f = eintraege[x.id];
   if (!f || typeof f !== "object") return false;
   const r = f as Record<string, unknown>;
@@ -72,7 +83,12 @@ export function fachgebieteFreigegeben(gebiete: readonly unknown[] | null | unde
 /** Subject areas released AND the text's own record active with the matching content hash. */
 export function erbrechtInhaltFreigegeben(id: string, areas: unknown = FACHGEBIETE, eintraege: ErbrechtEintraege = REGISTER_EINTRAEGE): boolean {
   const inhalt = NACH_ID.get(id);
-  return Boolean(inhalt && fachgebieteFreigegeben(inhalt.fachgebiete, areas) && eintragGueltig(inhalt, eintraege));
+  return Boolean(inhalt && inhaltFreigegeben(inhalt, areas, eintraege));
+}
+
+/** The same decision for a given register entry (default records: the entry's own). */
+export function inhaltFreigegeben(inhalt: ErbrechtInhalt, areas: unknown = FACHGEBIETE, eintraege: ErbrechtEintraege = { [inhalt.id]: inhalt.freigabe }): boolean {
+  return fachgebieteFreigegeben(inhalt.fachgebiete, areas) && eintragGueltig(inhalt, eintraege);
 }
 
 /** The released text, or null (unknown id, subject area or text not released). */

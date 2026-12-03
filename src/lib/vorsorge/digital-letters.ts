@@ -40,11 +40,16 @@ export interface LetterHead {
 export interface LetterTemplateSet {
   /** "UNGEPRÜFT – Entwurf zur anwaltlichen Prüfung …" */
   status: string;
-  /** "Bitte prüfen, ergänzen und selbst versenden. Wasiyya versendet nichts und kündigt nichts automatisch." */
+  /** Usage rule of the template file (grundregel). */
   rule: string;
+  /** Set by the server: every template sent is released (RC-N6). */
+  freigegeben?: boolean;
   briefkopf: LetterHead;
   vorlagen: LetterTemplate[];
 }
+
+/** RC-N6: status line of a set whose templates are all released (replaces the draft mark of the file). */
+export const LETTER_STATUS_RELEASED = "Freigegeben nach fachlicher Prüfung. Keine Rechtsberatung.";
 
 /** Typed when the letter is made, never stored (schreibvorlagen-digital.json, platzhalter_definition). */
 export const NOT_STORED_FIELDS = ["vertragsnummer", "kundennummer", "rufnummer", "versicherungsscheinnummer", "mitgliedsnummer"] as const;

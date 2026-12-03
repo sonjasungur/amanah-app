@@ -39,6 +39,14 @@ export const FACHGEBIETE: Readonly<Record<Fachgebiet, boolean>> = {
   recht: LIST.fachgebiete?.recht === true,
 };
 
+/** The value with all object keys sorted (array order is part of the content), for hashes and comparisons. */
+export function stabil(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stabil);
+  if (!value || typeof value !== "object") return value;
+  const o = value as Record<string, unknown>;
+  return Object.fromEntries(Object.keys(o).sort().filter((k) => o[k] !== undefined).map((k) => [k, stabil(o[k])]));
+}
+
 export function contentHash(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 32);
 }

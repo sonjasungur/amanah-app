@@ -183,7 +183,7 @@ describe("Page Bestattung", () => {
     await within(lists[0]).findAllByTestId("burial-checklist-entry");
     await within(lists[1]).findAllByTestId("burial-checklist-entry");
     expect(within(lists[0]).getAllByTestId("burial-checklist-entry").length).toBeGreaterThan(3);
-    expect(within(lists[0]).getAllByTestId("burial-checklist-unverified").every((n) => n.textContent === "ungeprüft")).toBe(true);
+    expect(within(lists[0]).getAllByTestId("burial-checklist-unverified").every((n) => n.textContent!.startsWith("freigegeben"))).toBe(true); // RC-N6
     expect(within(lists[1]).getAllByTestId("burial-checklist-entry").length).toBeGreaterThan(3);
 
     const saved = useAmanahStore.getState().janazahWishes;

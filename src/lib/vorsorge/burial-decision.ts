@@ -1,6 +1,6 @@
 import { printSafe } from "@/lib/validation/secret-guard";
 import type { AmanahOrdnerData, BurialChoice, BurialCriterion, BurialDecision, BurialPlaceKind, BurialPreference, JanazahWishes } from "@/lib/domain/types";
-import { BELEG_LABELS, BUNDESLAENDER, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, type ChecklistEntry, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
+import { BUNDESLAENDER, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistEntryMark, type ChecklistEntry, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
 import type { LegacyEntry } from "@/lib/vorsorge/ghusl-kafan-wishes";
 
 /**
@@ -264,7 +264,7 @@ export function burialChecklistTargets(d: BurialDecision): { label: string; targ
 }
 
 /** One line of details for an entry: authority, source, who, note, condition, source link, date, status. */
-export function checklistEntryDetail(e: ChecklistEntry): string {
+export function checklistEntryDetail(e: ChecklistEntry, released?: boolean): string {
   return [
     `Behörde: ${e.behoerde}`,
     `Bezugsquelle: ${e.bezugsquelle}`,
@@ -273,7 +273,7 @@ export function checklistEntryDetail(e: ChecklistEntry): string {
     e.hinweis ? `Hinweis: ${e.hinweis}` : null,
     `Quelle: ${e.quelle_link}`,
     `Stand: ${e.stand}`,
-    e.verifiziert ? "geprüft" : `ungeprüft${e.beleg && BELEG_LABELS[e.beleg] ? ` (${BELEG_LABELS[e.beleg]})` : ""}`,
+    checklistEntryMark(e, released),
   ]
     .filter(Boolean)
     .join(" · ");

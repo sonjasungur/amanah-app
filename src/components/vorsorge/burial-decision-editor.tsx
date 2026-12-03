@@ -4,7 +4,7 @@ import { useId } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 import type { BurialCriterion, BurialDecision, BurialPreference, JanazahWishes } from "@/lib/domain/types";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
-import { BUNDESLAENDER, CHECKLIST_NOTICE, CHECKLIST_STATUS, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistMissing, checklistQuery, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
+import { BUNDESLAENDER, CHECKLIST_INCOMPLETE, REPATRIATION_COUNTRIES, TRANSPORT_LABELS, checklistEntryMark, checklistHeader, checklistMissing, checklistQuery, type ChecklistResult, type ChecklistTarget, type Transport } from "@/lib/burial/checklists";
 import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 import {
   ALTERNATIVE_KIND_LABELS,
@@ -59,9 +59,11 @@ function CountrySelect({ value, other, onChange, testId }: { value?: string; oth
  * unreviewed legal content in production); otherwise a neutral pointer stands in their place.
  */
 export function BurialChecklist({ label, target }: { label: string; target: ChecklistTarget }) {
-  const missing = checklistMissing(target);
   const result = useUnreviewed<ChecklistResult>(`/api/bestattung/checkliste?${checklistQuery(target)}`);
+  // RC-N6: a partly released list says so.
+  const missing = [...checklistMissing(target), ...(result && result.preview && result.unvollstaendig ? [CHECKLIST_INCOMPLETE] : [])];
   const entries = result && result.preview ? result.entries : [];
+  const released = Boolean(result && result.preview && result.freigegeben);
   return (
     <section className="rounded-xl border border-border p-3" data-testid="burial-checklist" aria-label={`Unterlagen – ${label}`}>
       <h4 className="font-semibold text-sm">Unterlagen – {label}</h4>
@@ -71,7 +73,7 @@ export function BurialChecklist({ label, target }: { label: string; target: Chec
         </p>
       ) : (
         <p className="text-xs text-muted mt-1" data-testid="burial-checklist-status">
-          {CHECKLIST_STATUS}. {CHECKLIST_NOTICE}
+          {checklistHeader(released)}
         </p>
       )}
       {missing.map((m) => (
@@ -105,7 +107,7 @@ export function BurialChecklist({ label, target }: { label: string; target: Chec
                 </dd>
                 <dt className="text-muted">Stand</dt>
                 <dd>
-                  {e.stand} · <span data-testid="burial-checklist-unverified">{e.verifiziert ? "geprüft" : "ungeprüft"}</span>
+                  {e.stand} · <span data-testid="burial-checklist-unverified">{released ? checklistEntryMark(e, true) : e.verifiziert ? "geprüft" : "ungeprüft"}</span>
                 </dd>
               </dl>
             </li>
@@ -219,7 +221,7 @@ export function BurialDecisionEditor() {
                 <option key={code} value={code}>{name}</option>
               ))}
             </Select>
-            <p className="text-xs text-muted mt-1">Die Regeln hängen vom Bundesland ab, in dem jemand stirbt bzw. bestattet wird. Meist ist das der Wohnort.</p>
+            <p className="text-xs text-muted mt-1">Bundesland wählen, damit die passenden Unterlagen erscheinen.</p>
           </div>
           {repatriationChosen && (
             <div>
