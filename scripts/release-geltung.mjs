@@ -30,6 +30,9 @@ export const HINWEIS_GELTUNG = {
   "hinweis.bestattung-bundesland": { anzeige: ["bestattung:feld-bundesland"] },
   "hinweis.behandlungswuensche-verbindlich": { anzeige: ["behandlungswuensche:formular", "dokument:notfallinfo-gesundheit"] },
   "hinweis.behandlungswuensche-paket": { anzeige: ["notfallpaket:teil-gesundheit"] },
+  "hinweis.ueberfuehrung-dauer-kosten": { anzeige: ["bestattung:hinweis-ueberfuehrung"] },
+  "hinweis.dokumente-rechtsform": { anzeige: ["dokument:familienmappe-rechtlich-zu-klaeren"] },
+  "hinweis.bestatter-fristen": { anzeige: ["dokument:janazah-naechste-schritte"] },
 };
 
 /** Register id -> scope for every checklist entry and letter template of the source files. */

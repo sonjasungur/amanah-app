@@ -53,9 +53,8 @@ export const FAMILY_GRAVE_LABELS: Record<NonNullable<Exclude<BurialDecision["fam
 export const NOT_CARRIED_OUT =
   "Wasiyya hält deine Wünsche und die Unterlagen fest. Beantragen, überführen und bestatten tun Angehörige, Bestatter und Behörden; Wasiyya führt nichts selbst durch.";
 
-/** Practical note only (Fable M6): no religious weighing in the label. */
-export const REPATRIATION_NOTE =
-  "Eine Überführung dauert meist mehrere Tage und kostet deutlich mehr. Besprich die Abwägung mit deiner Familie und einem Imam.";
+/** Usage hint only (Fable M6); the former sentence on duration and cost is locked in the register (hinweis.ueberfuehrung-dauer-kosten). */
+export const REPATRIATION_NOTE = "Besprich die Abwägung mit deiner Familie und einem Imam.";
 
 const KINDS = Object.keys(BURIAL_KIND_LABELS) as BurialPlaceKind[];
 const CRITERIA = Object.keys(CRITERIA_LABELS) as BurialCriterion[];

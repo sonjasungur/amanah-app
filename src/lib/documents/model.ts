@@ -496,7 +496,7 @@ function janazahSteps(data: AmanahOrdnerData, options: DocOptions = {}): DocSect
   const mosque = docValue(j.preferredMosque) ?? docValue(j.mosqueCommunity) ?? docValue(c.mosqueImam);
   const items: { title: string; detail?: string }[] = [];
   if (docValue(j.trustedContact)) items.push({ title: `Vertrauensperson informieren: ${j.trustedContact.trim()}`, detail: "Sie kennt diese Wünsche und kann die nächsten Schritte abstimmen." });
-  items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Der Bestatter hilft in der Regel bei Fristen und Unterlagen." });
+  items.push(funeral ? { title: `Bestatter anrufen: ${funeral}`, detail: "Fristen und Unterlagen mit dem Bestatter besprechen." } : { title: "Einen Bestatter anrufen, der islamische Bestattungen begleitet", detail: "Fristen und Unterlagen mit dem Bestatter besprechen." });
   items.push(mosque ? { title: `Moschee informieren: ${mosque}`, detail: "Waschung und Janazah-Gebet absprechen." } : { title: "Eine Moschee oder Gemeinde informieren", detail: "Waschung und Janazah-Gebet absprechen." });
   const burial = burialDecision(data);
   if (burial.first.kind === "repatriation") items.push({ title: `${placeLabel(burial.first)} ansprechen`, detail: [docValue(j.repatriationNotes), docValue(j.burialCountryNotes)].filter(Boolean).join(" · ") || (options.burialChecklist ? "Der Bestatter kennt Ablauf und Unterlagen. Die Liste der Unterlagen steht in diesem Dokument." : "Der Bestatter kennt Ablauf und Unterlagen.") });
@@ -847,7 +847,7 @@ export function buildGesamt(data: AmanahOrdnerData, options: DocOptions = {}): D
       {
         title: "Rechtlich noch zu klären",
         icon: "legal",
-        note: "Diese Dokumente wirken nur in ihrer eigenen rechtlichen Form. Wasiyya hält nur fest, ob es sie gibt und wo sie liegen.",
+        note: "Wasiyya hält nur fest, ob es diese Dokumente gibt und wo sie liegen.",
         blocks: [
           { kind: "list", items: legal.map((l) => ({ title: `${l.title}: ${l.label}`, detail: [l.location && `Ort: ${l.location}`, `Ansprechpartner: ${l.who}`].filter(Boolean).join(" · ") })) },
           { kind: "callout", tone: "info", text: `${moduleText("testament-form-print")} ${moduleText("vorsorge-documents-print")}` },

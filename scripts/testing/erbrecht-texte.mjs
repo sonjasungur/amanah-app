@@ -64,11 +64,13 @@ export const KANAELE = [
   "src/components/vorsorge/legacy-entries.tsx",
   "src/components/vorsorge/contact-choice.tsx",
   "src/lib/vorsorge/unreviewed.ts",
+  "src/lib/vorsorge/burial-decision.ts",
 ];
 
 /**
- * RC-N5: modules with texts that a channel imports directly and that are NOT checked, each with its reason. A new
- * import of a text module that stands neither here nor in KANAELE fails the test. "offen" = not classified yet.
+ * RC-N5: modules with texts that a channel imports directly and that are NOT checked text by text, each with its
+ * reason. A new import of a text module that stands neither here nor in KANAELE fails the test. "geprüft 03.12.2026":
+ * looked through once for subject-matter claims (the found ones are in the register); later changes are not caught.
  */
 export const NICHT_KANAL = {
   "src/lib/inheritance/calculate.ts": "server-only, Rechner; Freigabe nur als Ganzes mit dem Regelwerk",
@@ -77,23 +79,22 @@ export const NICHT_KANAL = {
   "src/components/ui/button.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
   "src/components/ui/input.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
   "src/components/ui/progress.tsx": "Bedienelement ohne eigene Texte (nur Klassen)",
-  "src/lib/store/use-amanah-store.ts": "offen: Speicher, nicht eingestuft",
-  "src/components/modules/module-page.tsx": "offen: Modulrahmen, nicht eingestuft",
-  "src/components/islamic-knowledge/related-knowledge.tsx": "offen: Verweise ins Wissenszentrum (Strang C, Freigabe je Text)",
-  "src/lib/documents/model.ts": "offen: Druckmodell aller Dokumente, nicht eingestuft",
-  "src/components/documents/document-view.tsx": "offen: Druckansicht, nicht eingestuft",
-  "src/lib/vorsorge/burial-decision.ts": "offen: Bestattung (Strang B), nicht eingestuft",
-  "src/components/vorsorge/choice-group.tsx": "offen: Bedienelement, nicht eingestuft",
-  "src/components/vorsorge/guarded-text.tsx": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
-  "src/lib/vorsorge/digital-legacy.ts": "offen: digitaler Nachlass (Strang B), nicht eingestuft",
-  "src/lib/vorsorge/digital-letters.ts": "offen: Briefmechanik (Strang B), nicht eingestuft; die Vorlagen selbst stehen im Register",
-  "src/lib/validation/secret-like.ts": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
-  "src/lib/validation/secret-guard.ts": "offen: Geheimnisschutz-Meldungen, nicht eingestuft",
-  "src/lib/vorsorge/ghusl-kafan-wishes.ts": "offen: Ghusl/Kafan-Wünsche (Strang B), nicht eingestuft; die Regeltexte stehen im Register",
-  "src/lib/modules/janazah-sections.ts": "offen: Janazah-Abschnitte, nicht eingestuft",
-  "src/lib/server/auth-utils.ts": "offen: Servermeldung, nicht eingestuft",
-  "src/lib/utils/date-input.ts": "offen: Datumsmeldungen, nicht eingestuft",
-  "src/lib/vorsorge/power-of-attorney.ts": "offen: Vollmacht (Strang B), nicht eingestuft",
+  "src/lib/store/use-amanah-store.ts": "geprüft 03.12.2026: Speichermeldungen",
+  "src/components/modules/module-page.tsx": "geprüft 03.12.2026: Bedienhinweis",
+  "src/components/islamic-knowledge/related-knowledge.tsx": "geprüft 03.12.2026: Verweise ins Wissenszentrum (Strang C, Freigabe je Text)",
+  "src/lib/documents/model.ts": "geprüft 03.12.2026: Titel, Bedienhinweise, Abgrenzungen und Verweise auf Ansprechpersonen",
+  "src/components/documents/document-view.tsx": "geprüft 03.12.2026: Druckhinweise",
+  "src/components/vorsorge/choice-group.tsx": "geprüft 03.12.2026: Bedienelement",
+  "src/components/vorsorge/guarded-text.tsx": "geprüft 03.12.2026: Geheimnisschutz-Meldungen",
+  "src/lib/vorsorge/digital-legacy.ts": "geprüft 03.12.2026: Beschriftungen und Auswahlwerte",
+  "src/lib/vorsorge/digital-letters.ts": "geprüft 03.12.2026: Beschriftungen; die Vorlagen selbst stehen im Register",
+  "src/lib/validation/secret-like.ts": "geprüft 03.12.2026: Geheimnisschutz-Meldungen",
+  "src/lib/validation/secret-guard.ts": "geprüft 03.12.2026: Geheimnisschutz-Meldungen",
+  "src/lib/vorsorge/ghusl-kafan-wishes.ts": "geprüft 03.12.2026: Fragen und Auswahlwerte; die Regeltexte stehen im Register",
+  "src/lib/modules/janazah-sections.ts": "geprüft 03.12.2026: Beschriftungen",
+  "src/lib/server/auth-utils.ts": "geprüft 03.12.2026: Servermeldung",
+  "src/lib/utils/date-input.ts": "geprüft 03.12.2026: Datumsmeldungen",
+  "src/lib/vorsorge/power-of-attorney.ts": "geprüft 03.12.2026: Beschriftungen und Hinweis auf die ausstehende rechtliche Prüfung",
 };
 
 function dateien(p) {

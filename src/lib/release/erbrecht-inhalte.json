@@ -3284,6 +3284,66 @@
         "bericht": null,
         "datum": null
       }
+    },
+    {
+      "id": "hinweis.ueberfuehrung-dauer-kosten",
+      "kanal": "bestattung-hinweise",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Eine Überführung dauert meist mehrere Tage und kostet deutlich mehr.",
+      "geltung": {
+        "anzeige": [
+          "bestattung:hinweis-ueberfuehrung"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "hinweis.dokumente-rechtsform",
+      "kanal": "dokument-hinweise",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Diese Dokumente wirken nur in ihrer eigenen rechtlichen Form.",
+      "geltung": {
+        "anzeige": [
+          "dokument:familienmappe-rechtlich-zu-klaeren"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
+    },
+    {
+      "id": "hinweis.bestatter-fristen",
+      "kanal": "dokument-hinweise",
+      "fachgebiete": [
+        "recht"
+      ],
+      "text": "Der Bestatter hilft in der Regel bei Fristen und Unterlagen.",
+      "geltung": {
+        "anzeige": [
+          "dokument:janazah-naechste-schritte"
+        ]
+      },
+      "freigabe": {
+        "aktiv": false,
+        "pruefung": "ausstehend",
+        "hash": null,
+        "bericht": null,
+        "datum": null
+      }
     }
   ]
 }

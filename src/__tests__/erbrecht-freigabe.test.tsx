@@ -164,7 +164,7 @@ describe("Register der gesperrten Inhalte", () => {
 
   it("deckt alle Kanäle des Inventars ab", () => {
     const kanaele = new Set(ERBRECHT_INHALTE.map((x) => x.kanal));
-    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "bestattung-hinweise", "digitaler-nachlass-vorlagen", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe", "vorsorge-hinweise"]);
+    expect([...kanaele].sort()).toEqual(["anwaltsfragen-normen", "bestattung-checklisten", "bestattung-hinweise", "digitaler-nachlass-vorlagen", "dokument-hinweise", "testament-ampel", "testament-vorbereitung", "testament-vorbereitung-hilfe", "vorsorge-hinweise"]);
     const normen = buildAllNormIds();
     for (const id of normen) expect(ERBRECHT_INHALTE.some((x) => x.id === `norm.${id}`), id).toBe(true);
   });

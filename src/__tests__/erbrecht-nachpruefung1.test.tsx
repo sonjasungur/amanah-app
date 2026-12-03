@@ -381,3 +381,18 @@ describe("RC-N6 (Rest): teilweise freigegebene Regelkästen sind als unvollstän
     expect(screen.queryByTestId("k-incomplete")).toBeNull();
   });
 });
+
+describe("Koordinator-Restpunkt 3: weitere Behauptungen gesperrt", () => {
+  it.each([
+    ["hinweis.ueberfuehrung-dauer-kosten", "src/lib/vorsorge/burial-decision.ts", "Eine Überführung dauert meist mehrere Tage und kostet deutlich mehr."],
+    ["hinweis.dokumente-rechtsform", "src/lib/documents/model.ts", "Diese Dokumente wirken nur in ihrer eigenen rechtlichen Form."],
+    ["hinweis.bestatter-fristen", "src/lib/documents/model.ts", "Der Bestatter hilft in der Regel bei Fristen und Unterlagen."],
+  ])("%s: wortgleich gesperrt im Register, nicht mehr im Client", async (id, datei, satz) => {
+    const { HINWEIS_GELTUNG } = await import("../../scripts/release-geltung.mjs");
+    const x = ERBRECHT_INHALTE.find((y) => y.id === id)!;
+    expect(x.text).toBe(satz);
+    expect(x.geltung).toEqual((HINWEIS_GELTUNG as Record<string, unknown>)[id]);
+    expect(x.freigabe.aktiv).toBe(false);
+    expect(lies(datei)).not.toContain(satz);
+  });
+});
