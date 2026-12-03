@@ -121,7 +121,9 @@ export function regelnAntwort(f: BFreigabe = {}) {
   const notes = Object.fromEntries(Object.entries(OPTION_NOTES).filter(([, n]) => frei(n)));
   const prayerPlaceSource = frei(PRAYER_PLACE_SOURCE) ? PRAYER_PLACE_SOURCE : undefined;
   if (!Object.values(rules).some((l) => l.length) && !Object.keys(notes).length && !prayerPlaceSource) return { preview: false as const };
-  return { preview: true as const, freigegeben: true as const, rules, notes, ...(prayerPlaceSource ? { prayerPlaceSource } : {}) };
+  // RC-N6: rule boxes with locked texts are named, so the page can mark them as incomplete.
+  const unvollstaendig = (Object.keys(rules) as (keyof typeof RULE_SETS)[]).filter((k) => rules[k].length < RULE_SETS[k].length);
+  return { preview: true as const, freigegeben: true as const, unvollstaendig, rules, notes, ...(prayerPlaceSource ? { prayerPlaceSource } : {}) };
 }
 
 /** Answer of GET /api/digitaler-nachlass/vorlagen. */

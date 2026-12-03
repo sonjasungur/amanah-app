@@ -12,7 +12,7 @@ import { LETTER_TEMPLATE_SET } from "@/lib/vorsorge/digital-letter-templates";
 import { CHECKLIST_INCOMPLETE, filterChecklist, type ChecklistEntry, type ChecklistResult } from "@/lib/burial/checklists";
 import type { LetterTemplate, LetterTemplateSet } from "@/lib/vorsorge/digital-letters";
 import { checklistEntryDetail } from "@/lib/vorsorge/burial-decision";
-import { clearUnreviewedCache } from "@/lib/vorsorge/unreviewed";
+import { RULES_INCOMPLETE, clearUnreviewedCache } from "@/lib/vorsorge/unreviewed";
 import { MEDICAL_PACKAGE_NOTE, MEDICAL_WISHES_NOTE } from "@/lib/vorsorge/medical-wishes";
 import { BurialChecklist } from "@/components/vorsorge/burial-decision-editor";
 import { RuleInfo } from "@/components/vorsorge/rule-info";
@@ -363,5 +363,21 @@ describe("Koordinator-Restpunkt 1: Rechtssätze der Behandlungswünsche gesperrt
     for (const f of ["src/lib/vorsorge/medical-wishes.ts", "src/lib/documents/model.ts", "src/lib/vorsorge/emergency-package.ts"]) {
       expect(lies(f), f).not.toMatch(/Damit ein Wunsch verbindlich wird|Rechtlich gilt nur/);
     }
+  });
+});
+
+describe("RC-N6 (Rest): teilweise freigegebene Regelkästen sind als unvollständig gekennzeichnet", () => {
+  const teil = { ...F, entries: regelEintraegeFreigegeben().map((e) => (e.id === "form:rule-texts:GHUSL_RULES.2" ? { ...e, aktiv: false } : e)) };
+
+  it("Server nennt genau die unvollständigen Kästen", () => {
+    expect((b.regelnAntwort(teil) as { unvollstaendig: string[] }).unvollstaendig).toEqual(["ghusl"]);
+    expect((b.regelnAntwort(F) as { unvollstaendig: string[] }).unvollstaendig).toEqual([]);
+  });
+
+  it("Anzeige: Hinweis nur im unvollständigen Kasten", async () => {
+    vi.stubGlobal("fetch", async () => Response.json(b.regelnAntwort(teil)));
+    render(<><RuleInfo title="Ghusl" set="ghusl" testId="g" /><RuleInfo title="Kafan" set="kafan" testId="k" /></>);
+    await waitFor(() => expect(screen.getByTestId("g-incomplete").textContent).toBe(RULES_INCOMPLETE));
+    expect(screen.queryByTestId("k-incomplete")).toBeNull();
   });
 });

@@ -24,7 +24,11 @@ export interface RuleResponse {
   prayerPlaceSource?: RuleText;
   /** Set by the server: every text sent is released (RC-N6). */
   freigegeben?: boolean;
+  /** Set by the server: rule boxes for which further texts exist but are not released. */
+  unvollstaendig?: readonly RuleSetId[];
 }
+
+export const RULES_INCOMPLETE = "Diese Erläuterungen sind unvollständig: Noch nicht alle sind freigegeben.";
 
 export const RULES_URL = "/api/vorsorge/regeln";
 

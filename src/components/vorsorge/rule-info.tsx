@@ -1,7 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
-import { RULES_URL, type OptionNoteId, type RuleResponse, type RuleSetId } from "@/lib/vorsorge/unreviewed";
+import { RULES_INCOMPLETE, RULES_URL, type OptionNoteId, type RuleResponse, type RuleSetId } from "@/lib/vorsorge/unreviewed";
 import { useUnreviewed } from "@/lib/vorsorge/use-unreviewed";
 
 /**
@@ -34,6 +34,11 @@ export function RuleInfo({ title, set, testId }: { title: string; set: RuleSetId
           </li>
         ))}
       </ul>
+      {result.unvollstaendig?.includes(set) && (
+        <p className="mt-2 font-semibold text-warning" data-testid={testId ? `${testId}-incomplete` : undefined}>
+          {RULES_INCOMPLETE}
+        </p>
+      )}
       <p className="mt-2 text-xs text-muted" data-testid={testId ? `${testId}-review` : undefined}>
         {result.freigegeben ? "Zur Orientierung, keine Fatwa." : "Noch nicht fachlich geprüft. Zur Orientierung, keine Fatwa."}
       </p>

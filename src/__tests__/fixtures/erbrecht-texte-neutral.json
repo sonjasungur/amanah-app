@@ -822,6 +822,9 @@
       "medicalWishes.whoSpeaksToDoctors",
       "Über mögliche Nebenwirkungen starker Mittel möchte ich vorher mit Ärzten sprechen",
       "Šahāda leise vorsprechen (Talqīn)"
+    ],
+    "src/lib/vorsorge/unreviewed.ts": [
+      "Diese Erläuterungen sind unvollständig: Noch nicht alle sind freigegeben."
     ]
   }
 }

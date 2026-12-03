@@ -63,6 +63,7 @@ export const KANAELE = [
   "src/components/print/asset-print-view.tsx",
   "src/components/vorsorge/legacy-entries.tsx",
   "src/components/vorsorge/contact-choice.tsx",
+  "src/lib/vorsorge/unreviewed.ts",
 ];
 
 /**
