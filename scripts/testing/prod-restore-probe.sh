@@ -116,12 +116,19 @@ dc config -q || { echo "FAIL compose configuration"; exit 1; }
 psqlq() { docker exec -i "$P-postgres" psql -X -At -q -U probe -d amanah_probe -v ON_ERROR_STOP=1 "$@"; }
 health() { curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:$PORT/api/health"; }
 wait_health() { for _ in $(seq 1 90); do [ "$(health)" = 200 ] && return 0; sleep 1; done; return 1; }
+# No "docker logs | grep -q" here: with pipefail, grep -q ends at the first match, docker logs dies of SIGPIPE (141)
+# and a line that is there counts as missing.
+logs_have() { grep -q -- "$1" <<<"$(docker logs "$P-app" 2>&1)"; }
 refused_with() { # $1 code: app start must be refused with this code
   dc up -d app >/dev/null 2>&1
-  for _ in $(seq 1 90); do docker logs "$P-app" 2>&1 | grep -q "ALARM start refused: $1" && break; sleep 1; done
+  for _ in $(seq 1 90); do logs_have "ALARM start refused: $1" && break; sleep 1; done
   local served; served="$(health)"
   dc stop app >/dev/null 2>&1
-  docker logs "$P-app" 2>&1 | grep -q "ALARM start refused: $1" && [ "$served" != 200 ]
+  logs_have "ALARM start refused: $1" && [ "$served" != 200 ] && return 0
+  echo "     refused_with $1 failed: health answered $served; app log (ALARM lines, then tail):"
+  docker logs "$P-app" 2>&1 | grep ALARM | tail -n 10 | sed 's/^/     app: /'
+  docker logs --tail 20 "$P-app" 2>&1 | sed 's/^/     app: /'
+  return 1
 }
 start_ok() { dc up -d app >/dev/null 2>&1 && wait_health; }
 exists() { [ "$(psqlq -c "SELECT count(*) FROM users WHERE id='$1'")" = 1 ]; }
@@ -191,7 +198,7 @@ wait_health && ! exists probe-gone && exists probe-keep && ! exists probe-later 
 manual_restore "$NEW" && exists probe-gone && ok "manual psql restore by hand brought the deleted account back (as an attacker would)"
 c1="$(health)"
 for _ in $(seq 1 30); do [ "$(health)" = 200 ] && break; sleep 1; done
-[ "$c1" = 503 ] && docker logs "$P-app" 2>&1 | grep -q "database set back under the running application" && ! exists probe-gone \
+[ "$c1" = 503 ] && logs_have "database set back under the running application" && ! exists probe-gone \
   && ok "restore lock: first request after the restore answered $c1, gate closed until the reconciliation, account deleted again" || { bad "restore lock (first answer $c1)"; docker logs --tail 40 "$P-app" 2>&1 | sed 's/^/     app: /'; }
 
 # ---------- 6. short database outage without restore: no false password replacement ----------
