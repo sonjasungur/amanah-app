@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+import { create } from "zustand";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { hasAuthSession, sessionUserId } from "@/lib/auth/api-auth-provider";
@@ -73,7 +75,8 @@ export function keepLocalOnlySections(remote: AmanahOrdnerData, local: AmanahOrd
 }
 
 /** Whose folder was read in this session. Until then a save could replace what the account holds. */
-let folderReadFor: string | null = null;
+const folderRead = create<{ userId: string | null }>(() => ({ userId: null }));
+const setFolderReadFor = (userId: string | null) => folderRead.setState({ userId });
 /** After a failed read: the state to compare with, so that what was typed since survives the next read. */
 let unreadBaseline: { userId: string | null; data: AmanahOrdnerData } | null = null;
 /** The last state both sides agreed on. */
@@ -81,7 +84,7 @@ let accountState: AmanahOrdnerData | null = null;
 let runningSync: Promise<void> | null = null;
 
 onDeviceDataWipe(() => {
-  folderReadFor = null;
+  setFolderReadFor(null);
   unreadBaseline = null;
   accountState = null;
 });
@@ -97,11 +100,22 @@ export function discardDeviceDataWithoutSession(): void {
 
 /** True once the account folder was read for this session; before that, nothing may be merged in. */
 export function isAccountFolderKnown(): boolean {
-  return folderReadFor !== null && folderReadFor === sessionUserId();
+  const readFor = folderRead.getState().userId;
+  return readFor !== null && readFor === sessionUserId();
+}
+
+const isAccountFolderPending = () => isRemotePersistenceActive() && !isAccountFolderKnown();
+
+/**
+ * True while a signed-in person's account folder has not been read. Nothing may offer input then: the
+ * fields would look empty, and an entry made now would replace its whole section in the account.
+ */
+export function useAccountFolderPending(): boolean {
+  return useSyncExternalStore(folderRead.subscribe, isAccountFolderPending, () => false);
 }
 
 function reportFolderUnreadable(error: FolderUnreadableError, baseline: AmanahOrdnerData): void {
-  folderReadFor = null;
+  setFolderReadFor(null);
   unreadBaseline = { userId: sessionUserId(), data: baseline };
   useAmanahStore.setState({ folderProblem: "unreadable", saveStatus: "error", saveError: error.message });
 }
@@ -276,7 +290,7 @@ async function readAndMergeAccountFolder(): Promise<void> {
   // The working copy of another account must never be shown to, or uploaded into, this one.
   const owner = deviceDataOwner();
   if (owner !== null && owner !== userId) wipeDeviceData();
-  folderReadFor = null;
+  setFolderReadFor(null);
   useAmanahStore.setState({ saveStatus: "saving", saveError: null });
   const atStart = unreadBaseline?.userId === userId ? unreadBaseline.data : pickDataFields(useAmanahStore.getState());
 
@@ -292,7 +306,7 @@ async function readAndMergeAccountFolder(): Promise<void> {
     useAmanahStore.setState({ folderProblem: "load_failed", saveStatus: "error", saveError: "Daten konnten nicht vom Konto geladen werden." });
     return;
   }
-  folderReadFor = userId;
+  setFolderReadFor(userId);
   unreadBaseline = null;
   accountState = remoteData;
   if (userId) markDeviceDataOwner(userId);
