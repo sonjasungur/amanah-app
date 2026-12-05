@@ -49,7 +49,7 @@ export const SAVE_FAILURE_MESSAGES: Record<SaveFailureKind, string> = {
   session: "Deine Anmeldung ist abgelaufen. Deine Eingaben bleiben in diesem Tab erhalten. Bitte melde dich erneut an.",
   offline: "Keine Verbindung zum Server. Deine Eingaben bleiben in diesem Tab und werden gesendet, sobald die Verbindung wieder steht.",
   server: "Der Server hat die Speicherung nicht bestätigt. Deine Eingaben bleiben in diesem Tab und werden erneut gesendet.",
-  rejected: "Die Speicherung wurde abgelehnt. Deine Eingaben bleiben in diesem Tab erhalten.",
+  rejected: "Die Speicherung wurde abgelehnt. Deine Eingaben bleiben in diesem Tab erhalten. Bevor du neu lädst oder den Tab schließt: Sichere sie unter Einstellungen mit „Vollständige Sicherung (JSON)“. Ein Komplettimport dieser Datei ersetzt den ganzen Ordner und kann neuere Angaben im Konto überschreiben.",
   conflict: "Nicht gespeichert: Dein Ordner wurde inzwischen an anderer Stelle geändert. Es wurde nichts überschrieben. Deine Eingaben bleiben in diesem Tab erhalten.",
   superseded: "Ein neuerer Stand aus diesem Tab ist schon im Konto. Deine Eingaben bleiben in diesem Tab und werden erneut gesendet.",
 };

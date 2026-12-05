@@ -8,9 +8,15 @@ import { getDeploymentEnv } from "@/lib/deployment-env";
  * Publishing needs an explicit owner decision and its own change.
  */
 /**
+ * Staging addresses whose name does not say "staging". Matched exactly (owner order 05.12.2026: article review on
+ * staging); any other host, subdomain or look-alike stays a production marker.
+ */
+const STAGING_HOSTS: readonly string[] = ["amanah-test.mscisystems.com"];
+
+/**
  * Fable Nachprüfung R3: production markers beside the deployment flag. A production build (NODE_ENV=production) counts
  * as production when its database or its public address is not a staging one, even if AMANAH_DEPLOYMENT_ENV says
- * "staging" (staging uses the database amanah_staging and a staging.* / localhost address).
+ * "staging" (staging uses the database amanah_staging and a staging.*, localhost or listed staging address).
  */
 export function hasProductionMarkers(env: NodeJS.ProcessEnv = process.env): boolean {
   if (env.NODE_ENV !== "production") return false;
@@ -25,7 +31,7 @@ export function hasProductionMarkers(env: NodeJS.ProcessEnv = process.env): bool
     } catch {
       return true;
     }
-    if (!/staging|localhost|127\.0\.0\.1/i.test(host)) return true;
+    if (!STAGING_HOSTS.includes(host) && !/staging|localhost|127\.0\.0\.1/i.test(host)) return true;
   }
   return false;
 }

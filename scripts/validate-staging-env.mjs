@@ -20,6 +20,8 @@ const ALLOWED_IN_STAGING = [
   "AMANAH_BILLING_MODE=stripe_test",
   "AMANAH_DEV_OUTBOX must not",
   "AMANAH_INTERNAL_TOOLS must not",
+  // Article review on password-protected staging (owner orders 22.11., 26.11. and 05.12.2026).
+  "AMANAH_KNOWLEDGE_PREVIEW must not",
   "AMANAH_STAGING_DIRECT_LOGIN must not",
   "AMANAH_DEPLOYMENT_ENV=staging is not allowed",
   "NEXT_PUBLIC_AMANAH_ENVIRONMENT=staging is not allowed",
@@ -116,6 +118,9 @@ export function validateStagingEnv(env = process.env) {
       errors.push("AMANAH_STRIPE_WEBHOOK_SECRET (whsec_…) of the staging webhook endpoint is required");
     }
     warnings.push("Stripe: use the test keys of the separate Amanah account, never keys of another business (docs 25)");
+  }
+  if (env.AMANAH_KNOWLEDGE_PREVIEW === "true") {
+    warnings.push("AMANAH_KNOWLEDGE_PREVIEW=true: unpublished drafts are readable, keep staging behind its password");
   }
   warnings.push("Use data keys, session secret and database credentials that differ from production");
 
