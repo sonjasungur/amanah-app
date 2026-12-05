@@ -69,7 +69,7 @@ async function mockAuthMe(page: Page): Promise<void> {
 async function mockApiLoad(page: Page, janazahOverrides: Record<string, unknown> = {}): Promise<void> {
   await page.route("**/api/amanah", async (route) => {
     if (route.request().method() !== "GET") {
-      await route.continue();
+      await route.fallback();
       return;
     }
     await route.fulfill({
@@ -105,7 +105,7 @@ test.describe("API save error and retry", () => {
     let putCallCount = 0;
     await page.route("**/api/amanah", async (route) => {
       if (route.request().method() !== "PUT") {
-        await route.continue();
+        await route.fallback();
         return;
       }
       putCallCount++;
@@ -164,7 +164,7 @@ test.describe("API save error and retry", () => {
       if (route.request().method() === "PUT") {
         await route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: "Error" }) });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -203,7 +203,7 @@ test.describe("API delete error and success", () => {
           body: JSON.stringify({ error: "Delete failed" }),
         });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -250,7 +250,7 @@ test.describe("API delete error and success", () => {
       } else if (route.request().method() === "GET") {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: {} }) });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -453,7 +453,7 @@ for (const vp of VIEWPORTS) {
         if (route.request().method() === "PUT") {
           await route.fulfill({ status: 500, body: JSON.stringify({ error: "err" }) });
         } else {
-          await route.continue();
+          await route.fallback();
         }
       });
 
@@ -486,7 +486,7 @@ for (const vp of VIEWPORTS) {
             body: putCount === 1 ? JSON.stringify({ error: "err" }) : "{}",
           });
         } else {
-          await route.continue();
+          await route.fallback();
         }
       });
 
