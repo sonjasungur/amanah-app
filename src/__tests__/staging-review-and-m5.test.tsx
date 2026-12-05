@@ -1,3 +1,6 @@
+import { spawn } from "child_process";
+import { createServer } from "http";
+import type { AddressInfo } from "net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { hasProductionMarkers, isEditorialPreviewEnabled, isKnowledgePreviewEnabled } from "@/lib/flags/knowledge-preview";
 import { SAVE_FAILURE_MESSAGES } from "@/lib/storage/types";
@@ -67,5 +70,46 @@ describe("M5: securing open entries", () => {
     expect(translations.de["folderConflict.importWarning"]).toContain("kann den neueren Stand im Konto überschreiben");
     expect(translations.en["folderConflict.importWarning"]).toContain("overwrite the newer state");
     expect(translations.de["storage.importConfirm"]).toContain("gehen neuere Angaben verloren");
+  });
+});
+
+/** Runs the staging security check against a stand-in that answers with the given status per path. */
+async function securityCheck(status: (host: string, path: string) => number, extra: Record<string, string>) {
+  const server = createServer((req, res) => res.writeHead(status(String(req.headers.host).split(":")[0], req.url ?? "/")).end());
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const port = (server.address() as AddressInfo).port;
+  try {
+    return await new Promise<string>((done) => {
+      const child = spawn("bash", ["scripts/staging-security-check.sh"], {
+        env: { PATH: process.env.PATH ?? "", BASE_URL: `http://127.0.0.1:${port}`, ...(extra.PUBLIC ? { PUBLIC_URL: `http://localhost:${port}` } : {}), ...extra } as unknown as NodeJS.ProcessEnv,
+      });
+      let out = "";
+      child.stdout.on("data", (d) => (out += d));
+      child.on("close", () => done(out));
+    });
+  } finally {
+    server.close();
+  }
+}
+
+describe("staging security check and the article review", () => {
+  const protectedPublic = (host: string, path: string) => (host === "localhost" ? 401 : path === "/wissen/redaktion" ? 200 : 404);
+
+  it("switch off: the review page must not be reachable", async () => {
+    expect(await securityCheck(protectedPublic, {})).toContain("FAIL internal page /wissen/redaktion answered 200");
+  });
+
+  it("switch on: reachable inside, password required on the public address", async () => {
+    const out = await securityCheck(protectedPublic, { EXPECT_ARTICLE_REVIEW: "true", PUBLIC: "1" });
+    expect(out).toContain("OK   article review reachable (preview switch on)");
+    expect(out).toContain("OK   public /wissen/redaktion needs the password");
+    expect(out).toContain("OK   public /wissen/zentrum needs the password");
+    expect(out).not.toContain("FAIL internal page");
+  });
+
+  it("switch on without password protection or without a public address: fails", async () => {
+    const open = await securityCheck(() => 200, { EXPECT_ARTICLE_REVIEW: "true", PUBLIC: "1" });
+    expect(open).toContain("FAIL public /wissen/redaktion answered 200 without password (must be 401)");
+    expect(await securityCheck(protectedPublic, { EXPECT_ARTICLE_REVIEW: "true" })).toContain("FAIL article review is on, but no PUBLIC_URL");
   });
 });
