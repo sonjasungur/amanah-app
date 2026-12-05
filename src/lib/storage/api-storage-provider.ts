@@ -25,14 +25,14 @@ async function throwIfFolderUnreadable(res: Response): Promise<void> {
 
 export class ApiStorageProvider implements StorageProvider {
   private writeScope: FolderWriteScope = "full";
-  private head: FolderHeadInfo = { revision: NO_FOLDER_REVISION, writeId: null };
+  private head: FolderHeadInfo | null = null;
 
   lastWriteScope(): FolderWriteScope {
     return this.writeScope;
   }
 
   /** The caller decides whether the working copy takes this revision over (store-sync.ts). */
-  lastHead(): FolderHeadInfo {
+  lastHead(): FolderHeadInfo | null {
     return this.head;
   }
 
@@ -48,10 +48,14 @@ export class ApiStorageProvider implements StorageProvider {
   /** Nothing was written. A newer own write (sent while leaving) is no conflict: send the current state again. */
   private async refusedAsOutdated(res: Response): Promise<SaveFailedError> {
     const body = (await res.json().catch(() => ({}))) as { code?: string; revision?: string; writeId?: string | null };
-    const own = readFolderBase()?.own ?? [];
-    if (body.code === FOLDER_CONFLICT_CODE && body.revision && body.writeId && own.includes(body.writeId)) {
-      confirmFolderWrite(body.writeId, body.revision);
-      return new SaveFailedError("superseded");
+    const current = readFolderBase();
+    if (body.code === FOLDER_CONFLICT_CODE && body.revision) {
+      // The account already stands where a later write of this tab was confirmed: this one was overtaken.
+      if (current?.base === body.revision) return new SaveFailedError("superseded");
+      if (body.writeId && current?.own.includes(body.writeId)) {
+        confirmFolderWrite(body.writeId, body.revision);
+        return new SaveFailedError("superseded");
+      }
     }
     return new SaveFailedError("conflict");
   }
@@ -75,15 +79,15 @@ export class ApiStorageProvider implements StorageProvider {
     if (!res.ok) throw new Error("Laden vom Server fehlgeschlagen.");
     const body = await res.json();
     this.writeScope = body.writeScope === "free_sections" ? "free_sections" : "full";
-    this.head = {
-      revision: typeof body.revision === "string" ? body.revision : NO_FOLDER_REVISION,
-      writeId: typeof body.writeId === "string" ? body.writeId : null,
-    };
+    // A server without revisions (rolled back image) names none: then there is nothing to compare.
+    this.head = typeof body.revision === "string" ? { revision: body.revision, writeId: typeof body.writeId === "string" ? body.writeId : null } : null;
     return normalizeData(body.data ?? {});
   }
 
   async save(data: AmanahOrdnerData): Promise<SaveResult> {
     this.getHeaders(); // throws without a session
+    // Nothing leaves an offline browser: such an attempt needs no name that would crowd out one that did.
+    if (typeof navigator !== "undefined" && navigator.onLine === false) throw new SaveFailedError("offline");
     const { headers, writeId } = this.writeHeaders();
     let res: Response;
     try {
@@ -120,6 +124,7 @@ export class ApiStorageProvider implements StorageProvider {
    */
   async saveWhileLeaving(body: string): Promise<SaveResult | SaveFailedError | null> {
     this.getHeaders();
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
     const { headers, writeId } = this.writeHeaders();
     try {
       const res = await fetch("/api/amanah", { method: "PUT", headers, body, keepalive: true });

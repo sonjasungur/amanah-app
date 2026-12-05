@@ -2,6 +2,7 @@
 
 import { AmanahCheck } from "@/components/check/amanah-check";
 import { StorageModeBanner } from "@/components/auth/storage-mode-banner";
+import { FolderConflictNotice } from "@/components/storage/folder-conflict-notice";
 import { Disclaimer } from "@/components/ui/disclaimer";
 import { MobileStickyCta } from "@/components/layout/mobile-sticky-cta";
 import { CHECK_LABELS } from "@/lib/design-tokens";
@@ -18,6 +19,7 @@ export default function CheckPage() {
         <p className="text-center text-body-lg text-muted mb-10 max-w-xl mx-auto leading-relaxed">
           {CHECK_TOTAL} Fragen zu deiner Situation und Vorbereitung — ehrlich antworten, damit du weißt, was noch fehlt.
         </p>
+        <FolderConflictNotice />
         <AmanahCheck />
         <div className="mt-10">
           <Disclaimer />

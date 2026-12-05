@@ -581,7 +581,7 @@ export function hitLabels(hits: readonly SecretHit[]): string {
 }
 
 export const BLOCKED_MESSAGE = "Nicht gespeichert – bitte die Nummer oder den Code entfernen.";
-export const WARN_MESSAGE = "Gespeichert. Sieht nach einer Nummer oder einem Code aus und wird deshalb nicht gedruckt.";
+export const WARN_MESSAGE = "Sieht nach einer Nummer oder einem Code aus und wird deshalb nicht gedruckt.";
 
 /** Form view of the check. */
 export function assessSecret(text: string | null | undefined): { level: "none" | "warn" | "block"; message?: string; hits: SecretHit[] } {

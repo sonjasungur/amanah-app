@@ -8,7 +8,7 @@ import { migrateRawData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData, DebtAmanahItem, DigitalLegacyItem } from "@/lib/domain/types";
 import { STORAGE_KEY, type FolderProblem, type SaveStatus } from "@/lib/storage/types";
 import { clearAmanahData } from "@/lib/storage/amanah-storage";
-import { isRemotePersistenceActive, isSaveInFlight, persistStoreChanges, saveBeforeLeaving } from "@/lib/storage/store-sync";
+import { forgetAccountState, isRemotePersistenceActive, isSaveInFlight, persistStoreChanges, saveBeforeLeaving, settleSaves } from "@/lib/storage/store-sync";
 import { clearUnsentChange, folderBackedStorage, onDeviceDataWipe } from "@/lib/storage/device-data";
 import { pickDataFields } from "@/lib/store/store-utils";
 import { changedAreas } from "@/lib/vorsorge/areas";
@@ -223,7 +223,10 @@ export async function flushBeforeSignOut(): Promise<boolean> {
 
 export async function resetAmanahStore(): Promise<void> {
   cancelPendingSave();
+  // A write still on its way must not arrive after the deletion.
+  await settleSaves();
   await clearAmanahData();
+  forgetAccountState();
   clearUnsentChange();
   useAmanahStore.setState({ ...defaultAmanahData, saveStatus: "saved", saveError: null, folderConflict: false, lastSaved: null });
 }

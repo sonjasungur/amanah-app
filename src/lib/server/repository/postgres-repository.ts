@@ -149,10 +149,12 @@ export class PostgresRepository implements ServerRepository {
   }
 
   async deleteAmanahData(userId: string): Promise<void> {
-    await prisma.$transaction([
-      prisma.amanahDataVersion.deleteMany({ where: { userId } }),
-      prisma.amanahData.deleteMany({ where: { userId } }),
-    ]);
+    // Under the same lock as a write: a parallel save cannot recreate the folder in between.
+    await prisma.$transaction(async (tx) => {
+      await lockFolder(tx, userId);
+      await tx.amanahDataVersion.deleteMany({ where: { userId } });
+      await tx.amanahData.deleteMany({ where: { userId } });
+    });
   }
 
   async assertFolderReadable(userId: string): Promise<void> {

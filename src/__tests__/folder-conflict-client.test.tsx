@@ -10,9 +10,9 @@ import { I18nProvider } from "@/lib/i18n/context";
 import { clearOutbox } from "@/lib/server/mailer";
 import { getServerRepository, resetServerRepository } from "@/lib/server/repository";
 import { clearUnsentChange, wipeDeviceData } from "@/lib/storage/device-data";
-import { importOwnData, persistStoreChanges, saveBeforeLeaving, syncStoreWithRemoteAfterAuth, takeAccountState } from "@/lib/storage/store-sync";
+import { adoptAccountRevision, importOwnData, persistStoreChanges, saveBeforeLeaving, syncStoreWithRemoteAfterAuth, takeAccountState } from "@/lib/storage/store-sync";
 import { pickDataFields } from "@/lib/store/store-utils";
-import { flushBeforeSignOut, useAmanahStore } from "@/lib/store/use-amanah-store";
+import { flushBeforeSignOut, resetAmanahStore, useAmanahStore } from "@/lib/store/use-amanah-store";
 import { browserRequest, registerVerified } from "./session-helpers";
 
 /**
@@ -279,6 +279,142 @@ describe("file import and guided entry (both use importOwnData)", () => {
     await expect(importOwnData(named("Offline eingelesen", pickDataFields(store())))).resolves.toBe("unsaved");
     expect(store().lastSaved).toBe(before);
     expect(tabName()).toBe("Offline eingelesen");
+  });
+});
+
+describe("after deleting the folder here", () => {
+  it("importing the backup of the deleted state writes it again", async () => {
+    await openTab("Aus der Sicherung");
+    const backup = pickDataFields(store());
+    await resetAmanahStore();
+    expect(await server().getAmanahData(session.userId)).toBeNull();
+    writes = 0;
+    await expect(importOwnData(backup)).resolves.toBe("saved");
+    expect(writes).toBe(1);
+    expect(await accountName()).toBe("Aus der Sicherung");
+  });
+});
+
+describe("overtaken, failed and rolled back writes", () => {
+  it("a leaving write that a later confirmed save overtook is no conflict", async () => {
+    await openTab();
+    type("Erster");
+    let held: (() => Promise<void>) | null = null;
+    vi.mocked(fetch).mockImplementationOnce((input, init) => new Promise<Response>((resolve) => (held = async () => resolve(await serve(input, init)))));
+    saveBeforeLeaving();
+    type("Zweiter");
+    await persistStoreChanges();
+    await held!();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(store().folderConflict).toBe(false);
+    expect(await accountName()).toBe("Zweiter");
+  });
+
+  it("a leaving write that fails while the page stays is reported, not left as 'saving'", async () => {
+    await openTab();
+    type("Ohne Netz versteckt");
+    useAmanahStore.setState({ saveStatus: "saving" });
+    network = "down";
+    saveBeforeLeaving();
+    await vi.waitFor(() => expect(store().saveStatus).toBe("error"));
+    network = "up";
+    await persistStoreChanges();
+    expect(await accountName()).toBe("Ohne Netz versteckt");
+  });
+
+  it("attempts of an offline browser do not push the stored write out of the list", async () => {
+    await openTab();
+    type("Angekommen");
+    vi.mocked(fetch).mockImplementationOnce(async (input, init) => {
+      await serve(input, init);
+      throw new TypeError("answer lost");
+    });
+    await persistStoreChanges();
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    for (let i = 0; i < 130; i++) {
+      type(`Offline ${i}`);
+      await persistStoreChanges();
+    }
+    online.mockRestore();
+    await persistStoreChanges();
+    expect(store().folderConflict).toBe(false);
+    expect(await accountName()).toBe("Offline 129");
+  });
+
+  it("against a server that names no revision there is nothing to compare", async () => {
+    await openTab();
+    type("Offen");
+    network = "down";
+    await persistStoreChanges();
+    network = "up";
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      const response = await serve(input, init);
+      if (init?.method) return response;
+      const older = (await response.json()) as Record<string, unknown>;
+      delete older.revision;
+      delete older.writeId;
+      return Response.json(older);
+    });
+    await syncStoreWithRemoteAfterAuth();
+    expect(store().folderConflict).toBe(false);
+  });
+
+  it("after restoring a version nothing counts as already stored", async () => {
+    await openTab("Vor der Wiederherstellung");
+    await elsewhere("Wiederhergestellt");
+    adoptAccountRevision((await server().getAmanahFolder(session.userId)).head.revision);
+    writes = 0;
+    await persistStoreChanges();
+    expect(writes).toBe(1);
+  });
+});
+
+describe("account without Plus: some sections exist only in the tab", () => {
+  const asset = (description: string) => ({ id: "a1", type: "bank" as const, description });
+  const letter = "Nur in diesem Tab";
+  async function openFreeTab() {
+    vi.stubEnv("AMANAH_BILLING_ENFORCE", "true");
+    vi.stubEnv("AMANAH_PLUS_LAUNCH_AT", "2000-01-01T00:00:00Z");
+    await server().saveAmanahData(session.userId, { ...named("Gratis"), assets: [asset("Konto")] });
+    await syncStoreWithRemoteAfterAuth();
+    useAmanahStore.setState({ familyMessage: { ...store().familyMessage, familyLetter: letter } });
+    await persistStoreChanges();
+    expect(store().saveStatus).toBe("partial");
+  }
+
+  it("a folder deleted elsewhere stays deleted; only the tab's own sections remain", async () => {
+    await openFreeTab();
+    await server().deleteAmanahData(session.userId);
+    writes = 0;
+    await syncStoreWithRemoteAfterAuth();
+    expect(writes).toBe(0);
+    expect(await server().getAmanahData(session.userId)).toBeNull();
+    expect(tabName()).toBe("");
+    expect(store().assets).toEqual([]);
+    expect(store().familyMessage.familyLetter).toBe(letter);
+    expect(store().saveStatus).toBe("partial");
+  });
+
+  it("a section emptied elsewhere is not filled again from an older tab", async () => {
+    await openFreeTab();
+    await server().saveAmanahData(session.userId, { ...(await server().getAmanahData(session.userId))!, assets: [] });
+    await syncStoreWithRemoteAfterAuth();
+    expect(store().assets).toEqual([]);
+    expect((await server().getAmanahData(session.userId))!.assets).toEqual([]);
+    expect(store().familyMessage.familyLetter).toBe(letter);
+  });
+
+  it("taking over the account state replaces the stored sections and says that not all is saved", async () => {
+    await openFreeTab();
+    await server().deleteAmanahData(session.userId);
+    type("Veraltet");
+    await persistStoreChanges();
+    expect(store().folderConflict).toBe(true);
+    expect(await takeAccountState()).toBe(true);
+    expect(tabName()).toBe("");
+    expect(store().assets).toEqual([]);
+    expect(store().familyMessage.familyLetter).toBe(letter);
+    expect(store().saveStatus).toBe("partial");
   });
 });
 

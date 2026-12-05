@@ -1,5 +1,5 @@
 import { sessionUserId } from "@/lib/auth/api-auth-provider";
-import { readFolderBaseRaw, writeFolderBaseRaw } from "./device-data";
+import { onDeviceDataWipe, readFolderBaseRaw, writeFolderBaseRaw } from "./device-data";
 
 /**
  * What the working copy of this browser tab is based on (owner order D1): the account revision it
@@ -13,10 +13,16 @@ export interface FolderBase {
   own: string[];
 }
 
-const MAX_OWN = 20;
+const MAX_OWN = 100;
 
-/** Used when the browser storage cannot be written; the running page still knows its base. */
+/** What the running page knows; it counts when the browser storage could not be written. */
 let inMemory: FolderBase | null = null;
+let storageBehind = false;
+
+onDeviceDataWipe(() => {
+  inMemory = null;
+  storageBehind = false;
+});
 
 export function readFolderBase(): FolderBase | null {
   const userId = sessionUserId();
@@ -28,13 +34,15 @@ export function readFolderBase(): FolderBase | null {
   } catch {
     stored = null;
   }
-  const record = stored ?? inMemory;
+  const record = storageBehind ? inMemory : (stored ?? inMemory);
   return record && record.userId === userId && typeof record.base === "string" && Array.isArray(record.own) ? record : null;
 }
 
 function write(record: FolderBase | null): void {
   inMemory = record;
-  writeFolderBaseRaw(record ? JSON.stringify(record) : null);
+  const raw = record ? JSON.stringify(record) : null;
+  writeFolderBaseRaw(raw);
+  storageBehind = readFolderBaseRaw() !== raw;
 }
 
 /** The working copy now stands on this account revision. */

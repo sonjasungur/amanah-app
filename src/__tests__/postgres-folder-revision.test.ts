@@ -47,6 +47,19 @@ describe.runIf(runIntegration)("Postgres: account folder revision (owner order D
     await repo.deleteUser(user.id);
   });
 
+  it("a write that names no new revision (older image) still changes it", async () => {
+    const { repo, prisma, user } = await setup();
+    await repo.saveAmanahData(user.id, withName("Neu"), on(NO_FOLDER_REVISION));
+    const { head } = await repo.getAmanahFolder(user.id);
+    // What the previous image does: it knows nothing of the two columns.
+    await prisma.$executeRaw`UPDATE amanah_data SET data = data WHERE user_id = ${user.id}`;
+    const after = (await repo.getAmanahFolder(user.id)).head;
+    expect(after.revision).not.toBe(head.revision);
+    expect(after.writeId).toBeNull();
+    await expect(repo.saveAmanahData(user.id, withName("Alter Tab"), on(head.revision))).rejects.toBeInstanceOf(FolderConflictError);
+    await repo.deleteUser(user.id);
+  });
+
   it("a row from before the migration reads as '0'; deletion elsewhere leaves nothing to write onto", async () => {
     const { repo, prisma, user, name } = await setup();
     await repo.saveAmanahData(user.id, withName("Bestand"));

@@ -39,7 +39,7 @@ export function assertFolderCurrent(head: FolderHead, claim: FolderWriteClaim): 
 }
 
 const ID = /^[A-Za-z0-9-]{1,64}$/;
-const MAX_OWN = 20;
+const MAX_OWN = 100;
 
 /**
  * A request without a base claims that the account holds nothing: it can create a folder, but never

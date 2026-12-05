@@ -81,7 +81,7 @@ export interface StorageProvider {
   /** From the last load; only the account provider knows it. */
   lastWriteScope?(): FolderWriteScope;
   /** From the last load; only the account provider knows it. */
-  lastHead?(): FolderHeadInfo;
+  lastHead?(): FolderHeadInfo | null;
   clear(): Promise<void>;
 }
 

@@ -11,7 +11,7 @@ import { lastFolderHead, lastFolderWriteScope, loadAmanahData, saveAmanahData } 
 import { adoptFolderBase, rebaseFolder, matchesFolderBase, readFolderBase } from "./folder-base";
 import { apiStorageProvider } from "./api-storage-provider";
 import { getActiveStorageLabel } from "./storage-config";
-import { FolderUnreadableError, NO_FOLDER_REVISION, RETRYABLE_SAVE_FAILURES, SAVE_FAILURE_MESSAGES, SaveFailedError, type FolderHeadInfo } from "./types";
+import { FolderUnreadableError, NO_FOLDER_REVISION, RETRYABLE_SAVE_FAILURES, SAVE_FAILURE_MESSAGES, SaveFailedError } from "./types";
 import { useSecretFindings } from "./secret-findings";
 import {
   clearUnsentChange,
@@ -301,7 +301,9 @@ export function saveBeforeLeaving(): void {
   }
   // The page may stay (hidden tab): only the account's answer makes it "saved".
   void apiStorageProvider.saveWhileLeaving(body).then((result) => {
-    if (result === null || sessionUserId() !== userId) return;
+    if (sessionUserId() !== userId) return;
+    // No usable answer and the page is still here: send the ordinary way, which names the reason and retries.
+    if (result === null) return void persistStoreChanges();
     if (result instanceof SaveFailedError) {
       if (result.kind === "conflict") reportConflict();
       return;
@@ -335,8 +337,19 @@ export function importOwnData(data: AmanahOrdnerData): Promise<ImportOutcome> {
   });
 }
 
-/** The account now holds exactly what the tab shows (restore from the history). */
+/** What was confirmed last is no longer in the account (deleted): nothing may count as already stored. */
+export function forgetAccountState(): void {
+  accountState = null;
+}
+
+/** Resolves once every write already started has been answered. */
+export async function settleSaves(): Promise<void> {
+  await saveChain.catch(() => undefined);
+}
+
+/** The account was changed from this tab by other means (restore from the history). */
 export function adoptAccountRevision(revision: string): void {
+  forgetAccountState();
   adoptFolderBase(revision);
   clearUnsentChange();
   useAmanahStore.setState({ folderConflict: false });
@@ -359,8 +372,9 @@ export async function takeAccountState(): Promise<boolean> {
   const local = pickDataFields(useAmanahStore.getState());
   const head = lastFolderHead();
   if (head) adoptAccountRevision(head.revision);
-  showAccountState(lastFolderWriteScope() === "free_sections" ? keepLocalOnlySections(remote, local) : remote);
-  useAmanahStore.setState({ folderConflict: false, saveError: null });
+  const shown = lastFolderWriteScope() === "free_sections" ? keepUnstoredSections(remote, local) : remote;
+  showAccountState(shown);
+  useAmanahStore.setState({ folderConflict: false, saveError: null, ...(sameContent(shown, remote) ? {} : { saveStatus: "partial" as const }) });
   return true;
 }
 
@@ -373,6 +387,20 @@ export function syncStoreWithRemoteAfterAuth(): Promise<void> {
   return run;
 }
 
+/**
+ * For a copy that already stood on an account folder: the sections a free account stores come from
+ * the account alone, also when they are empty there. Only what the account never holds stays.
+ */
+function keepUnstoredSections(remote: AmanahOrdnerData, local: AmanahOrdnerData): AmanahOrdnerData {
+  const merged: Record<string, unknown> = { ...remote };
+  const defaults = defaultAmanahData as unknown as Record<string, unknown>;
+  for (const [key, value] of Object.entries(local)) {
+    if (key === "lastSaved" || (FREE_ACCOUNT_SECTIONS as readonly string[]).includes(key)) continue;
+    if (JSON.stringify(value) !== JSON.stringify(defaults[key])) merged[key] = value;
+  }
+  return merged as unknown as AmanahOrdnerData;
+}
+
 /** Takes what was just read into the tab; nothing of it is waiting to be sent. */
 function showAccountState(data: AmanahOrdnerData): void {
   useAmanahStore.getState().importData(data);
@@ -383,11 +411,6 @@ function showAccountState(data: AmanahOrdnerData): void {
 function freeSectionsDiffer(merged: AmanahOrdnerData, remote: AmanahOrdnerData): boolean {
   const keys = [...FREE_ACCOUNT_SECTIONS, "familyConversation"] as (keyof AmanahOrdnerData)[];
   return keys.some((key) => JSON.stringify(merged[key]) !== JSON.stringify(remote[key]));
-}
-
-/** A working copy based on an existing folder, while the account now holds none. */
-function deletedElsewhere(head: FolderHeadInfo | null, base: string | null): boolean {
-  return head?.revision === NO_FOLDER_REVISION && base !== null && base !== NO_FOLDER_REVISION;
 }
 
 /** Sends a merge made while reading. Until the account confirms it, it is not "saved". */
@@ -445,25 +468,33 @@ async function readAndMergeAccountFolder(): Promise<void> {
       return;
     }
     if (head) rebaseFolder(head);
-    if (deletedElsewhere(head, base)) {
-      // The folder this tab holds a copy of was deleted elsewhere: the copy must not bring it back.
-      // Sections the account never holds (no Plus access) exist only here and stay.
-      showAccountState(lastFolderWriteScope() === "free_sections" ? keepLocalOnlySections(remoteData, localData) : remoteData);
-      useAmanahStore.setState({ saveStatus: "idle", saveError: null, lastSaved: null });
-      return;
-    }
     const editedWhileLoading = (Object.keys(localData) as (keyof AmanahOrdnerData)[]).filter((key) => localData[key] !== atStart[key]);
     const withEdits = (base: AmanahOrdnerData): AmanahOrdnerData =>
       editedWhileLoading.reduce((data, key) => ({ ...data, [key]: localData[key] }), base);
     const remoteHasData = hasMeaningfulLocalData(remoteData);
     const localHasData = hasMeaningfulLocalData(localData);
 
-    if (remoteHasData && lastFolderWriteScope() === "free_sections") {
-      const merged = withEdits(keepLocalOnlySections(remoteData, localData));
+    // Whether this copy stood on an existing folder, and whether the account changed since. Such a copy
+    // is not new input: what was emptied or deleted elsewhere must not come back from it.
+    const fromFolder = base !== null && base !== NO_FOLDER_REVISION;
+    const accountMovedOn = head !== null && base !== null && head.revision !== base;
+
+    if (lastFolderWriteScope() === "free_sections" && (remoteHasData || fromFolder)) {
+      const merged = withEdits(fromFolder ? keepUnstoredSections(remoteData, localData) : keepLocalOnlySections(remoteData, localData));
       showAccountState(merged);
       if (editedWhileLoading.length > 0 || freeSectionsDiffer(merged, remoteData)) await sendMerged(merged);
       // Sections only this tab holds: the account has not got everything shown here.
       else if (!sameContent(merged, remoteData)) useAmanahStore.setState({ saveStatus: "partial" });
+      else if (!hasMeaningfulLocalData(merged)) useAmanahStore.setState({ saveStatus: "idle", lastSaved: null });
+      return;
+    }
+
+    if (!remoteHasData && fromFolder && accountMovedOn) {
+      // Emptied or deleted elsewhere.
+      const merged = withEdits(remoteData);
+      showAccountState(merged);
+      if (editedWhileLoading.length > 0) await sendMerged(merged);
+      else useAmanahStore.setState({ saveStatus: "idle", saveError: null, lastSaved: null });
       return;
     }
 
@@ -477,7 +508,7 @@ async function readAndMergeAccountFolder(): Promise<void> {
       const localCheckHasData =
         localCheck &&
         (localCheck.phase === "result" || localCheck.index > 0 || Object.keys(localCheck.answers ?? {}).length > 0);
-      const takeLocalCheck = Boolean(remoteCheckEmpty && localCheckHasData);
+      const takeLocalCheck = Boolean(!accountMovedOn && remoteCheckEmpty && localCheckHasData);
       const merged = withEdits(takeLocalCheck ? { ...remoteData, checkProgress: localCheck } : remoteData);
       showAccountState(merged);
       if (takeLocalCheck || editedWhileLoading.length > 0) await sendMerged(merged);
@@ -485,7 +516,7 @@ async function readAndMergeAccountFolder(): Promise<void> {
     }
 
     if (localHasData) {
-      await saveToAccount(localData);
+      await sendMerged(localData);
       return;
     }
 

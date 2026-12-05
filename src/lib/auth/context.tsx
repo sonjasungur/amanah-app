@@ -69,7 +69,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (sessionChangedElsewhere()) reload();
     };
     const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted && sessionChangedElsewhere()) reload();
+      if (!event.persisted) return;
+      // With an account the working copy in the tab may be newer than what this kept page holds in
+      // memory: reading it again keeps an older state from being saved over it.
+      if (sessionChangedElsewhere() || (getAuthMode() === "api" && shownUserId.current !== null)) reload();
     };
     window.addEventListener("storage", onStorage);
     window.addEventListener("pageshow", onPageShow);
