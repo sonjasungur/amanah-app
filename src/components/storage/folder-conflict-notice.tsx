@@ -37,6 +37,8 @@ export function FolderConflictNotice() {
         {t("folderConflict.title")}
       </CardTitle>
       <p className="mt-2 text-sm text-foreground">{t("folderConflict.text")}</p>
+      <p className="mt-2 text-sm text-foreground" data-testid="folder-conflict-steps">{t("folderConflict.steps")}</p>
+      <p className="mt-2 text-sm font-semibold text-foreground" data-testid="folder-conflict-import-warning">{t("folderConflict.importWarning")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Button type="button" size="sm" data-testid="folder-conflict-download" onClick={() => exportToJson(pickDataFields(useAmanahStore.getState()))}>
           <Download size={14} className="mr-1.5" aria-hidden />
