@@ -1,8 +1,9 @@
+import { withProductionAiBlock } from "@/lib/ai/production-guard";
 import { handleAiRoute } from "@/lib/ai/api-handler";
 import { getAmanahAIProvider } from "@/lib/ai/ai-provider";
 import { NextResponse } from "next/server";
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const freeText = String(body.freeText || body.text || "").trim();
   if (!freeText) {
@@ -15,3 +16,6 @@ export async function POST(request: Request) {
     body as Record<string, unknown>
   );
 }
+
+// T-2: in production always 404, independent of any environment switch.
+export const POST = withProductionAiBlock(handlePOST);

@@ -1,0 +1,1789 @@
+{
+  "_hinweis": "Redaktionelle Quellenfreigabe islamischer Inhalte nach Owner-Entscheidung vom 01.12.2026 (ENTSCHEIDUNG-ISLAMISCHE-INHALTSFREIGABE-20261201.md). Agenten bereiten Einträge vor; nur der Owner setzt pruefung=redaktionell_quellengeprueft nach bestandener Opus- und Fable-Prüfung, trägt fableBericht und datum ein und setzt aktiv=true. Eine Freigabe gilt nur für genau diese Version. Erbrechner/Erbvergleich (19a–19e), Unterthema rechenbeispiele und Absätze der Art beispiel, das Unterthema rechenbeispiele, gesperrte Artikel und jede Stelle mit durchgerechneten Anteilen/Beträgen bleiben unabhängig davon gesperrt (src/lib/release/sperren.json). Liegt in src/, weil docs/ nicht Teil des Server-Images ist. Fable H2 (01.12.2026): Eine Freigabe ist an den Inhalts-Hash gebunden (hash = articleContentHash bzw. helpContentHash) und je Aussage an teile {Aussagen-id: Hash}; nur dort genannte Aussagen werden ausgeliefert. 8-H2 (Fable 01.12.2026): fachgebiete je Eintrag; ausgeliefert wird nur, wenn jedes genannte Fachgebiet oben unter fachgebiete freigegeben ist (Owner; Gegenstück in docs/release/freigaben.json: religion-redaktionell, medizin, recht). Fehlen fachgebiete oder sind sie leer, braucht der Eintrag alle drei Fachgebiete (fail-closed).",
+  "fachgebiete": {
+    "religion": false,
+    "medizin": false,
+    "recht": false
+  },
+  "inhalte": [
+    {
+      "id": "p25-a-erbverse",
+      "art": "artikel",
+      "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-a-grundlagen",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-a-missverstaendnisse-rechtsschulen",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-a-schulden",
+      "art": "artikel",
+      "version": 6,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-b-begleitung-sterbender",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-b-geduld-trauer-beileid",
+      "art": "artikel",
+      "version": 4,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-b-krankheit-tod",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-b-nach-dem-tod",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-c-angehoerige",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-c-beisetzung-friedhof",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-c-ghusl-kafan",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-c-salat-al-janaza",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-c-vorbereitung",
+      "art": "artikel",
+      "version": 6,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p26-c-faq",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p26-e-bestattungsrecht",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-d-persoenliche-wuensche",
+      "art": "artikel",
+      "version": 6,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-d-schulden-amana",
+      "art": "artikel",
+      "version": 3,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-d-testament-wasiyya",
+      "art": "artikel",
+      "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-d-verantwortung-kinder",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-e-anwalt-notar",
+      "art": "artikel",
+      "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-e-bestattung-deutschland",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-e-erbrecht-vergleich",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-f-barzakh",
+      "art": "artikel",
+      "version": 4,
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-f-bittgebete-verstorbene",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-f-rechenschaft",
+      "art": "artikel",
+      "version": 4,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-f-sadaqa-jariya-wissen",
+      "art": "artikel",
+      "version": 3,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-b-quran-tod",
+      "art": "artikel",
+      "version": 7,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-c-bestattungswuensche",
+      "art": "artikel",
+      "version": 8,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-a-vorsorge-dokumente",
+      "art": "artikel",
+      "version": 5,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-a-gesetzliche-erbfolge",
+      "art": "artikel",
+      "version": 7,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-e-testament-form-international",
+      "art": "artikel",
+      "version": 7,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p25-a-wasiyya",
+      "art": "artikel",
+      "version": 8,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-f-fatwas",
+      "art": "artikel",
+      "version": 7,
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "p27-einstieg",
+      "art": "artikel",
+      "version": 6,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "teile": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghusl-waschung",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghusl-anwesende",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghusl-wuerde",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.islamicBurialDesired",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.noUnnecessaryDelay",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.ghusl",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.preferredGhuslPersons",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.genderSpecificWishes",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghuslKafan.whoMayBePresent",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghuslKafan.dignityBoundaries",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "ghuslKafan.familyFarewell",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.kafan",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.janazahPrayer",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.preferredMosque",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "janazah.peopleToNotify",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "neu.rechtsschule",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "neu.frauenTeilnahme",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "neu.duaWunsch",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.medicalWishes",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.lifeSustainingGeneral",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.ventilation",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.artificialNutrition",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.resuscitation",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.painAndSedation",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.organDonation",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.religiousWishes",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.imamSeelsorge",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.dignityBoundaries",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.whoSpeaksToDoctors",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.documentLocation",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "emergencyCard.hasPatientenverfuegung",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.placeOfDeath",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.openQuestionsDoctor",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [],
+      "fachgebieteAbgeleitet": [],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.openQuestionsLawyer",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "medicalWishes.openQuestionsImam",
+      "art": "hilfetext",
+      "version": "qp-20261201",
+      "fachgebiete": [
+        "medizin"
+      ],
+      "fachgebieteAbgeleitet": [
+        "medizin"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "akuter-todesfall-schritte",
+      "art": "seite",
+      "version": 1,
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": null,
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "startseite-akhira",
+      "art": "seite",
+      "version": 1,
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": null,
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false
+    },
+    {
+      "id": "form:rule-texts:GHUSL_RULES.1",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ ordnete die Waschung seiner verstorbenen Tochter an (Ṣaḥīḥ al-Buḫārī 1253) und die Waschung eines Mannes, der im Weihezustand gestorben war (Ṣaḥīḥ al-Buḫārī 1265).",
+      "status": "belegt",
+      "geltung": "kasten:ghusl"
+    },
+    {
+      "id": "form:rule-texts:GHUSL_RULES.2",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Nach Ibn Rušd (Bidāyat al-muǧtahid, Bd. 1, S. 240) sind sich die Gelehrten einig, dass Männer Männer und Frauen Frauen waschen. Dass eine Ehefrau ihren verstorbenen Ehemann waschen darf, ist nach Ibn al-Munḏir Konsens (angeführt bei Ibn Qudāma, al-Muġnī, Bd. 2, S. 390; ebenso Ibn Rušd, Bidāya, Bd. 1, S. 241).",
+      "status": "zurueckgestellt",
+      "geltung": "kasten:ghusl"
+    },
+    {
+      "id": "form:rule-texts:GHUSL_RULES.3",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 338) bleibt bei der Waschung der Bereich zwischen Nabel und Knie bedeckt; eine abweichende Meinung ist ihm dazu nicht bekannt. Empfohlen ist nach ihm, in einem geschützten Raum zu waschen und nur die Helfenden anwesend sein zu lassen (S. 339); wer wäscht oder anwesend ist, soll verbergen, was er sieht, und nicht davon erzählen (S. 340).",
+      "status": "belegt",
+      "geltung": "kasten:ghusl"
+    },
+    {
+      "id": "form:rule-texts:GHUSL_RULES.4",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Den genauen Ablauf bestimmen das Waschteam und seine Rechtsschule.",
+      "status": "ohne-beleg",
+      "geltung": "kasten:ghusl"
+    },
+    {
+      "id": "form:rule-texts:KAFAN_RULES.1",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion",
+        "recht"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion",
+        "recht"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Nach Ibn Qudāma (al-Muġnī 2/388, ḥanbalitisch) werden Leichentuch und die notwendigen Kosten von Vorbereitung und Beisetzung aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt.",
+      "status": "belegt",
+      "geltung": "kasten:kafan"
+    },
+    {
+      "id": "form:rule-texts:KAFAN_RULES.2",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ wurde in drei weiße jemenitische Baumwolltücher gehüllt, ohne Hemd und ohne Turban (Ṣaḥīḥ al-Buḫārī 1264).",
+      "status": "belegt",
+      "geltung": "kasten:kafan"
+    },
+    {
+      "id": "form:rule-texts:KAFAN_RULES.3",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Nach Ibn Rušd (Bidāyat al-muǧtahid, Bd. 1, S. 245) gilt: Nach aš-Šāfiʿī und Aḥmad wird ein Mann in drei, eine Frau in fünf Tücher gehüllt; nach Abū Ḥanīfa sind es bei einer Frau mindestens drei, Sunna fünf, bei einem Mann mindestens zwei, Sunna drei; nach Mālik gibt es keine feste Zahl, ein Tuch genügt, eine ungerade Zahl ist empfohlen.",
+      "status": "belegt",
+      "geltung": "kasten:kafan"
+    },
+    {
+      "id": "form:rule-texts:PRAYER_RULES.1",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ betete über Verstorbene (Ṣaḥīḥ al-Buḫārī 1245). Über einen Verstorbenen, der Schulden ohne Deckung hinterließ, betete er zunächst nicht selbst und sagte: ‚Betet über euren Gefährten‘ (Ṣaḥīḥ al-Buḫārī 2289).",
+      "status": "belegt",
+      "geltung": "kasten:prayer"
+    },
+    {
+      "id": "form:rule-texts:PRAYER_RULES.2",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Wie gebetet wird, richtet sich nach der Gemeinde vor Ort.",
+      "status": "ohne-beleg",
+      "geltung": "kasten:prayer"
+    },
+    {
+      "id": "form:rule-texts:PRAYER_RULES.3",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam (al-ǧanāza): War er rechtschaffen, so ist es Gutes, zu dem ihr ihn bringt; war er es nicht, so ist es ein Übel, das ihr von euren Nacken ablegt.“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a). Gefragt wird nur, was dir wichtiger ist, wenn abgewogen werden muss.",
+      "status": "belegt",
+      "geltung": "kasten:prayer"
+    },
+    {
+      "id": "form:rule-texts:WOMEN_RULES.1",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Als Saʿd ibn Abī Waqqāṣ starb, ließen die Frauen des Propheten ﷺ seine Bahre in die Moschee bringen und beteten über ihn (Ṣaḥīḥ Muslim 973b).",
+      "status": "belegt",
+      "geltung": "kasten:women"
+    },
+    {
+      "id": "form:rule-texts:WOMEN_RULES.2",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Umm ʿAṭiyya berichtet: „Uns (Frauen) wurde untersagt, Leichenzügen zu folgen, doch wurde es uns nicht streng auferlegt.“ (Ṣaḥīḥ al-Buḫārī 1278; Ṣaḥīḥ Muslim 938a). ʿĀʾiša fragte den Propheten ﷺ, wie sie zu den Verstorbenen von al-Baqīʿ sprechen solle, und er lehrte sie den Gruß „Friede sei auf den Bewohnern der Wohnstätten unter den Gläubigen und Muslimen …“ (Ṣaḥīḥ Muslim 974b).",
+      "status": "belegt",
+      "geltung": "kasten:women"
+    },
+    {
+      "id": "form:rule-texts:WOMEN_RULES.3",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Es gelten die Regeln der Gemeinde und des Friedhofs vor Ort.",
+      "status": "ohne-beleg",
+      "geltung": "kasten:women"
+    },
+    {
+      "id": "form:rule-texts:OPTION_NOTES.washerWife",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "nach Ibn al-Munḏir Konsens (al-Muġnī, Bd. 2, S. 390)",
+      "status": "belegt",
+      "geltung": "option:washerWife"
+    },
+    {
+      "id": "form:rule-texts:OPTION_NOTES.washerHusband",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "umstritten: nach Ibn Rušd (Bidāya, Bd. 1, S. 241) erlaubt es die Mehrheit, Abū Ḥanīfa nicht; nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 390) ist es die bekannte Lehre Aḥmads (ebenso Mālik, aš-Šāfiʿī), eine zweite Überlieferung von Aḥmad und Abū Ḥanīfa verneinen es",
+      "status": "belegt",
+      "geltung": "option:washerHusband"
+    },
+    {
+      "id": "form:rule-texts:OPTION_NOTES.scentCamphor",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "wie überliefert (Ṣaḥīḥ al-Buḫārī 1253)",
+      "status": "belegt",
+      "geltung": "option:scentCamphor"
+    },
+    {
+      "id": "form:rule-texts:OPTION_NOTES.notify",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ gab den Tod an-Naǧāšīs am Tag seines Todes bekannt und betete mit den Leuten über ihn (Ṣaḥīḥ al-Buḫārī 1245).",
+      "status": "belegt",
+      "geltung": "option:notify"
+    },
+    {
+      "id": "form:rule-texts:OPTION_NOTES.dignity",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Bedeckung und Verschwiegenheit sind nach Ibn Qudāma (al-Muġnī, Bd. 2, S. 338 und 340) vorgesehen.",
+      "status": "belegt",
+      "geltung": "option:dignity"
+    },
+    {
+      "id": "form:janazah-wishes:PRAYER_PLACE_NOTE",
+      "art": "regeltext",
+      "version": "v3-20261201",
+      "fachgebiete": [
+        "religion"
+      ],
+      "fachgebieteAbgeleitet": [
+        "religion"
+      ],
+      "hash": null,
+      "pruefung": "ausstehend",
+      "opusBericht": "docs/qa/produktion-20261125/ap22-endabnahme-20261127/quellenpruefung/QUELLENPRUEFUNG-OPUS.md",
+      "fableBericht": null,
+      "datum": null,
+      "aktiv": false,
+      "text": "Der Prophet ﷺ sagte: „Beeilt euch mit dem Leichnam …“ (Ṣaḥīḥ al-Buḫārī 1315; Ṣaḥīḥ Muslim 944a).",
+      "status": "belegt",
+      "geltung": "quelle:gebetsort"
+    }
+  ]
+}

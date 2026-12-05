@@ -10,7 +10,7 @@ import { parseImportJson } from "@/lib/storage/amanah-storage";
 import { LocalStorageProvider } from "@/lib/storage/local-storage-provider";
 import { STORAGE_KEY } from "@/lib/storage/types";
 import { cultureFilterCards } from "@/lib/knowledge/kulturfilter";
-import { checkInheritance } from "@/lib/domain/validation";
+import { checkInheritance } from "@/lib/release/erbrecht-ampel";
 
 describe("Islamic Sources", () => {
   it("has required source entries", () => {
@@ -28,15 +28,15 @@ describe("Islamic Sources", () => {
 });
 
 describe("Knowledge Base", () => {
-  it("returns only non-draft articles", () => {
+  it("returns only organisational help until a review is documented", () => {
     const articles = getAllPublishedArticles();
-    expect(articles.length).toBeGreaterThan(10);
-    expect(articles.every((a) => a.reviewStatus !== "draft")).toBe(true);
+    expect(articles.length).toBe(5);
+    expect(articles.every((a) => a.reviewStatus !== "reviewed")).toBe(true);
   });
 
-  it("searches knowledge by query", () => {
-    const results = searchKnowledge("janazah");
-    expect(results.length).toBeGreaterThan(0);
+  it("searches knowledge by query, without unreviewed religious entries", () => {
+    expect(searchKnowledge("notfallkontakte").length).toBeGreaterThan(0);
+    expect(searchKnowledge("janazah").filter((a) => /janazah/i.test(a.title))).toEqual([]);
   });
 
   it("all culture filter cards have sources", () => {
@@ -66,16 +66,12 @@ describe("Inheritance Check", () => {
       desiredWasiyyah: "Tochter ausschließen und alles an Sohn",
     });
     expect(result.status).toBe("red");
-    expect(result.warnings.length).toBeGreaterThan(0);
+    expect(result.warnings).toEqual(["alles", "toechter"]);
   });
 
   it("returns green for basic profile", () => {
-    const result = checkInheritance({
-      ...defaultAmanahData.inheritanceProfile,
-      sons: 2,
-      daughters: 1,
-      married: true,
-    });
+    const base: Parameters<typeof checkInheritance>[0] = { ...defaultAmanahData.inheritanceProfile };
+    const result = checkInheritance({ ...base, desiredWasiyyah: "" });
     expect(result.status).toBe("green");
   });
 });

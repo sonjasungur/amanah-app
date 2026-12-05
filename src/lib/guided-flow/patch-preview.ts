@@ -1,6 +1,8 @@
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getNestedValue } from "@/lib/domain/validation";
 import { labelForField } from "@/lib/ai/context";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, DIRECTIVE_LOCATION_PATH, DOCTOR_CONTACTS_APPEND_PATH } from "./config";
+import { directiveDocument } from "@/lib/vorsorge/medical-wishes";
 import type { PatchPreviewItem, SuggestedUpdate, UpdateConfidence } from "./types";
 
 function confidenceToStatus(
@@ -23,7 +25,13 @@ export function buildPatchPreview(
     fieldPath: u.fieldPath,
     label: u.label || labelForField(u.fieldPath),
     moduleId: u.moduleId,
-    oldValue: getNestedValue(data, u.fieldPath) ?? "",
+    // A new digital-legacy or debts entry replaces nothing, so there is no old value to show.
+    oldValue:
+      u.fieldPath === DIGITAL_LEGACY_APPEND_PATH || u.fieldPath === DEBTS_APPEND_PATH || u.fieldPath === DOCTOR_CONTACTS_APPEND_PATH
+        ? ""
+        : u.fieldPath === DIRECTIVE_LOCATION_PATH
+          ? (directiveDocument(data)?.location ?? "")
+          : (getNestedValue(data, u.fieldPath) ?? ""),
     newValue: u.value,
     confidence: u.confidence,
     status: confidenceToStatus(u.confidence, hasClarification && u.confidence !== "high"),
@@ -33,5 +41,6 @@ export function buildPatchPreview(
 export function formatPreviewValue(value: unknown): string {
   if (value === null || value === undefined) return "—";
   if (typeof value === "boolean") return value ? "Ja" : "Nein";
+  if (Array.isArray(value)) return value.length ? `${value.length} Einträge` : "—";
   return String(value);
 }

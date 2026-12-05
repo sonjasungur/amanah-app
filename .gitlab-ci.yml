@@ -1,41 +1,75 @@
-# MSC security gates — repository-local; does not replace GitHub Actions
+# MSC security gates — repository-local mirror of .github/workflows/security-secrets.yml.
+# Must stay in sync with the GitHub workflow (enforced by src/__tests__/t4-ci-parity.test.ts):
+# same gitleaks version, same history scan (--remerge-diff --full-history --all), same range check
+# of sensitive file names with exceptions read from the BASE state (MSC_EXCEPTIONS_REF), on every
+# branch, every tag and every merge request.
 stages:
   - security
 
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # A branch with an open merge request is checked by the merge request pipeline (no duplicate run).
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
 variables:
   GIT_DEPTH: "0"
+  GIT_STRATEGY: clone
   GITLEAKS_VERSION: "8.24.3"
+  # The checkout may belong to another uid than the job; per-command safe.directory, no global config change.
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: safe.directory
+  GIT_CONFIG_VALUE_0: "*"
 
-tracked-sensitive-files:
-  stage: security
-  image: alpine:3.20.3
-  before_script:
-    - apk add --no-cache bash git
-  script:
-    - bash scripts/security/check-tracked-sensitive-files.sh
-
-gitleaks-history:
+security-secrets:
   stage: security
   image:
     name: zricethezav/gitleaks:v8.24.3
     entrypoint: [""]
   variables:
     GIT_DEPTH: "0"
-  script:
+  before_script:
+    - command -v bash >/dev/null 2>&1 && command -v git >/dev/null 2>&1 || apk add --no-cache bash git
     - gitleaks version
+    # The binary prints "v8.24.3"; GITLEAKS_VERSION carries no "v".
+    - test "$(gitleaks version | tr -d '[:space:]' | sed 's/^v//')" = "$GITLEAKS_VERSION"
+  script:
+    # Sensitive file names (exceptions are read from the base state, not from the change under review)
+    - |
+      set -eu
+      ZERO=0000000000000000000000000000000000000000
+      if [ "${CI_PIPELINE_SOURCE}" = "merge_request_event" ]; then
+        BASE="${CI_MERGE_REQUEST_DIFF_BASE_SHA}"
+        export MSC_EXCEPTIONS_REF="$BASE"
+        bash scripts/security/check-tracked-sensitive-files.sh --range "$BASE..${CI_COMMIT_SHA}"
+      else
+        BEFORE="${CI_COMMIT_BEFORE_SHA:-$ZERO}"
+        if [ "$BEFORE" != "$ZERO" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+          export MSC_EXCEPTIONS_REF="$BEFORE"
+          bash scripts/security/check-tracked-sensitive-files.sh --range "$BEFORE..${CI_COMMIT_SHA}"
+        else
+          bash scripts/security/check-tracked-sensitive-files.sh --range "${CI_COMMIT_SHA}"
+        fi
+      fi
+      bash scripts/security/check-tracked-sensitive-files.sh --tracked
+    # Gitleaks history (redacted)
     - |
       if [ -f .gitleaksignore ]; then
-        gitleaks detect --source . --config .gitleaks.toml --gitleaks-ignore-path .gitleaksignore --redact --no-banner --exit-code 1
+        gitleaks detect --source . --config .gitleaks.toml --gitleaks-ignore-path .gitleaksignore --log-opts="--remerge-diff --full-history --all" --redact --no-banner --exit-code 1
       elif [ -f .gitleaks-baseline.json ]; then
-        gitleaks detect --source . --config .gitleaks.toml --baseline-path .gitleaks-baseline.json --redact --no-banner --exit-code 1
+        gitleaks detect --source . --config .gitleaks.toml --baseline-path .gitleaks-baseline.json --log-opts="--remerge-diff --full-history --all" --redact --no-banner --exit-code 1
       else
-        gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
+        gitleaks detect --source . --config .gitleaks.toml --log-opts="--remerge-diff --full-history --all" --redact --no-banner --exit-code 1
       fi
 
 security-policy-validation:
   stage: security
   image: alpine:3.20.3
   script:
+    # Policy files present
     - test -f SECURITY.md
     - test -f AI_POLICY.md
     - test -f .gitleaks.toml

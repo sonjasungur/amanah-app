@@ -1,0 +1,1718 @@
+[
+ {
+  "opusIds": [
+   "p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#2"
+  ],
+  "v2": "K",
+  "file": "p26",
+  "articleId": "p25-a-missverstaendnisse-rechtsschulen",
+  "field": "paragraph",
+  "sectionIndex": 1,
+  "unwithhold": false,
+  "unwithholdParts": [
+   " Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig."
+  ],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-141"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-6-141",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Ohne Zustimmung der übrigen Erben ist ein solches Vermächtnis unwirksam. Stimmen sie nach dem Tod zu, wird es nach der Mehrheit der Gelehrten wirksam; eine Minderheit hält es auch dann für nichtig.",
+  "new": "Drittes Missverständnis: „Das Erbe gehört sofort vollständig den Erben.“ Die Erbverse nennen ausdrücklich, dass die Anteile erst nach Begleichung der Schulden und Erfüllung eines Vermächtnisses gelten. Wer Schulden verschweigt, gefährdet diese Ordnung. Viertes Missverständnis: „Ein zusätzliches Vermächtnis an einen meiner Erben ist ein gutes Werk.“ Nach Ibn Kaṯīr (zu 4:12) soll ein Vermächtnis keinen Erben über seinen Anteil hinaus begünstigen. Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung.",
+  "note": "Zurückgestellter Teil (Grund nennt auch thema:3#1, dort nur refs/Wortlaut unverändert, bereits umgesetzt) durch korrektur_v2 ersetzt. F-mughni-6-141 aus p27/p25-a-wasiyya übernehmen (Artikel in p26, Quelle in p27-Datei)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:sunnah:1#1"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [
+   " Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb)."
+  ],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Den Tod bedenken. Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb). Zu Ibn ʿUmar sagte er: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“ Ibn ʿUmar pflegte zu sagen: Nimm von deiner Gesundheit für deine Krankheit und von deinem Leben für deinen Tod (Buḫārī 6416).",
+  "note": "Grenzfall at-Tirmiḏī 2307 (ṣaḥīḥ bei al-Albānī/Šākir, ḥasan bei at-Tirmiḏī, al-Munḏirī, Baššār ʿAwwād): nach enger Auslegung H4/H5 weiter zurückgestellt, bis zur Neuprüfung/Owner-Fable-Entscheidung (withheldUntil null). Ersatzwortlaut für den Fall der Zulassung steht in korrektur_v2. Buḫārī-6416-Teil bleibt ausgeliefert."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:1"
+  ],
+  "v2": "B",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 0,
+  "old": "Sarg, wenn der Staat ihn verlangt: Die ägyptische Dār al-Iftāʾ wurde gefragt, wie eine Sargbestattung zu beurteilen ist, die staatliche Vorschriften verlangen (Fatwa Nr. 8092, 2015). Antwort: Entscheidend sei eine Grube, die den Körper schützt und ihn und seinen Geruch verbirgt; diese Bestattung sei nicht verboten. Manche Gelehrte hielten den Sarg für verpönt, das entfalle aber bei Notwendigkeit.",
+  "note": "BELEGT: Dār al-Iftāʾ Nr. 8092 (dar-alifta.org) – Zuordnung, Anlass, Inhalt gedeckt; Quelle F-daralifta-8092 vorhanden."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 1,
+  "old": "Nichtmuslimischer Friedhof: Auf die Frage, ob ein Muslim auf einem nichtmuslimischen Friedhof bestattet werden darf, wenn es keine eigenen muslimischen Friedhöfe gibt und außerhalb der Friedhöfe nicht bestattet werden darf, antwortet IslamQA unter Berufung auf den Islamischen Fiqh-Rat: Das ist zulässig, wenn es notwendig ist (Fatwa Nr. 1827).",
+  "note": "Fiqh-Rat-Beschluss nicht identifizierbar, nur über IslamQA 1827 (K-Q4). Inhalt ist über Dār al-Iftāʾ Nr. 2241 in differingOpinions dargestellt."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:3"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-8852"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 2,
+  "old": "Überführung und schriftlicher Wille: In IslamQA-Fatwa Nr. 8852 hatte ein Mann schriftlich verfügt, an seinem Sterbeort beigesetzt zu werden; die Verwandten brachten ihn trotzdem in ihr fernes Heimatdorf. Die Antwort: Die Verfügung des Verstorbenen ist auszuführen. Nach Ibn Qudāma und dem Ständigen Komitee ist eine Überführung vor der Beisetzung nur aus triftigem Grund zulässig; als Beispiel nennt das Komitee die Heimat, damit die Familie das Grab besuchen kann – sofern die Verzögerung nicht zur Verwesung führt und die Würde gewahrt bleibt.",
+  "new": "Überführung: Ibn Qudāma (al-Muġnī 2/193–194) schreibt, ein Verstorbener werde nur aus berechtigtem Grund in einen anderen Ort überführt; das sei die Lehre von al-Auzāʿī und Ibn al-Munḏir. Das Ständige Komitee (Fatāwā islāmiyya 2/31–32) gibt als Auffassung der Mehrheit der Rechtsgelehrten wieder, dass eine Überführung vor der Beisetzung nur aus berechtigtem Grund zulässig ist, etwa in die Heimat, damit die Familie das Grab besuchen kann, sofern die Verzögerung keine Veränderung des Leichnams bewirkt und seine Würde gewahrt bleibt (beide zitiert nach IslamQA Nr. 8852, 2002).",
+  "sourcesPending": [
+   {
+    "ref": "F-mughni-2-193",
+    "type": "gelehrter",
+    "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+    "work": "al-Muġnī",
+    "locator": "Bd. 2, S. 193–194 (Ausgabe laut IslamQA unbekannt; in Maktabat al-Qāhira 1388/1968 nicht nachgeschlagen)",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending). Satz „Die Verfügung des Verstorbenen ist auszuführen“ gestrichen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:auffassungen:1"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionIndex": 7,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [
+   "Bei der Überführung gibt das Ständige Komitee (Fatāwā islāmiyya 2/31–32) die Auffassung der Mehrheit der Rechtsgelehrten wieder: nur aus berechtigtem Grund und unter Bedingungen. Dār al-Iftāʾ (Nr. 2241) zieht die Überführung ins Heimatland vor, wenn es am Sterbeort keinen muslimischen Friedhof gibt. "
+  ],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [
+   "F-daralifta-2241"
+  ],
+  "refsRemove": [
+   "F-islamqa-8852"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-f-fatwas",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Beim Sarg halten ihn nach der Fatwa der Dār al-Iftāʾ (Nr. 8092) manche Gelehrte ohne Bedarf für verpönt, bei Notwendigkeit aber nicht; dieselbe Fatwa nennt die hanafitische Auffassung, die ihn bei Frauen bevorzugt. Eine einhellige Auffassung gibt es dazu nach den hier gelesenen Quellen nicht. Bei der Überführung steht nach IslamQA 8852 die Mehrheitsmeinung (nur aus triftigem Grund) neben der vom Ständigen Komitee genannten, an Bedingungen geknüpften Ausnahme. Wie eine mehrtägige Überführung aus Deutschland zu bewerten ist, ist eine Frage an Gelehrte.",
+  "new": "Beim Sarg halten ihn nach Dār al-Iftāʾ al-Miṣriyya (Nr. 8092; Nr. 2241) manche Rechtsgelehrte ohne Bedarf für verpönt, bei Bedarf nicht; dieselbe Fatwa gibt die ḥanafitische Auffassung wieder, die ihn bei Frauen bevorzugt. Bei der Überführung gibt das Ständige Komitee (Fatāwā islāmiyya 2/31–32) die Auffassung der Mehrheit der Rechtsgelehrten wieder: nur aus berechtigtem Grund und unter Bedingungen. Dār al-Iftāʾ (Nr. 2241) zieht die Überführung ins Heimatland vor, wenn es am Sterbeort keinen muslimischen Friedhof gibt. Wie eine mehrtägige Überführung aus Deutschland zu bewerten ist, ist eine Frage an Gelehrte.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   }
+  ],
+  "note": "Sarg-Satz und Schlusssatz ausgeliefert (nur Dār al-Iftāʾ). Überführungs-Sätze (Komitee + Gegenposition Dār al-Iftāʾ 2241, Q5) bleiben zusammen zurückgestellt, bis die Komitee-Fundstelle im Original belegt ist (Komitee nur über IslamQA gelesen)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:differingOpinions"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "differingOpinions",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [
+   "Überführung: Nach dem Ständigen Komitee (Fatāwā islāmiyya 2/31–32, zitiert nach IslamQA 8852) ist sie nach der Mehrheit der Rechtsgelehrten nur aus berechtigtem Grund zulässig, z. B. in die Heimat, damit die Familie das Grab besuchen kann, sofern keine Veränderung des Leichnams droht und seine Würde gewahrt bleibt. Nichtmuslimischer Friedhof: Das Ständige Komitee lehnt ihn ab (Fatāwā islāmiyya 2/36; Fatāwā al-Laǧna ad-Dāʾima 8/454); Dār al-Iftāʾ (Nr. 2241) lässt ihn als letzte Möglichkeit aus Notwendigkeit zu. "
+  ],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-daralifta-2241",
+    "fromArticle": "p27-f-fatwas",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "old": "Sarg: nach Dār al-Iftāʾ (Nr. 8092) bei einer Gruppe von Gelehrten verpönt, bei Notwendigkeit (z. B. staatlicher Pflicht) nicht; Hanafiten bevorzugen ihn bei Frauen. Überführung: nach der Mehrheit (Ibn Qudāma, Ständiges Komitee in IslamQA 8852) nur aus triftigem Grund; das Komitee nennt die Heimat als erlaubtes Beispiel unter Bedingungen (keine Verwesung durch Verzögerung, Wahrung der Würde). Nichtmuslimischer Friedhof: bei Notwendigkeit zulässig (IslamQA 1827). Verhältnis von Eile (B1315) und staatlichen Mindestfristen: in den Quellen nicht entschieden.",
+  "new": "Sarg: Nach Dār al-Iftāʾ al-Miṣriyya (Fatwa Nr. 8092, 2015; Nr. 2241) halten ihn manche Rechtsgelehrte für verpönt; die Verpöntheit entfalle bei Bedarf, etwa bei staatlicher Vorschrift; nach den Ḥanafiten sei er für Frauen zu bevorzugen (so dieselbe Fatwa). Überführung: Nach dem Ständigen Komitee (Fatāwā islāmiyya 2/31–32, zitiert nach IslamQA 8852) ist sie nach der Mehrheit der Rechtsgelehrten nur aus berechtigtem Grund zulässig, z. B. in die Heimat, damit die Familie das Grab besuchen kann, sofern keine Veränderung des Leichnams droht und seine Würde gewahrt bleibt. Nichtmuslimischer Friedhof: Das Ständige Komitee lehnt ihn ab (Fatāwā islāmiyya 2/36; Fatāwā al-Laǧna ad-Dāʾima 8/454); Dār al-Iftāʾ (Nr. 2241) lässt ihn als letzte Möglichkeit aus Notwendigkeit zu. Verhältnis von Eile (Buḫārī 1315) und staatlichen Mindestfristen: in den ausgewerteten Quellen nicht entschieden.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-36",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 36",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 105373 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-8-454",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā al-Laǧna ad-Dāʾima",
+    "locator": "Bd. 8, S. 454",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 98408 gelesen"
+   }
+  ],
+  "note": "Bisher ganz zurückgestellt (withheldFields.differingOpinions.withheld). Sarg- und Eile-Teil ausgeliefert; Überführung und Friedhof (Komitee vs. Dār al-Iftāʾ) bleiben als Teil zurückgestellt, bis Komitee-Fundstellen im Original belegt sind."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:sunnah:1"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Abū Umāma berichtet, dass er den Propheten ﷺ sagen hörte: „Allah, der Mächtige und Erhabene, hat jedem Berechtigten sein Recht gegeben; daher gibt es kein Vermächtnis für einen Erben.“ (Sunan Abī Dāwūd 3565). In derselben Überlieferung folgen weitere Sätze, etwa dass eine Frau nichts aus ihrem Haus ohne Erlaubnis ihres Mannes ausgibt; hier zitiert ist nur der Satz zum Vermächtnis. Nach den Angaben im verwendeten Hadith-Spiegel stufen al-Albānī und Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd diese Nummer als ṣaḥīḥ ein, Zubair ʿAlī Zaī als ḥasan.",
+  "note": "Hadith außerhalb Buḫārī/Muslim ohne widerspruchsfreie ṣaḥīḥ-Einstufung (H4/H5) – dauerhaft bis Neuprüfung (withheldUntil null); korrektur_v2: Absatz entfernen, Aussage bleibt über Ibn Kaṯīr (einleitung/kontext) und al-Muġnī 6/141 belegt."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:sunnah:2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "sunnah",
+  "paragraphIndex": 1,
+  "old": "Dieselbe Kernaussage steht im Buch der Testamente bei Abū Dāwūd unter Nr. 2870, ebenfalls über Abū Umāma, dort ohne die weiteren Sätze. Für diese Nummer gibt der Spiegel andere Einstufungen an: al-Albānī und Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd „ḥasan ṣaḥīḥ“, Šuʿaib al-Arnaʾūṭ „ḥasan“, Zubair ʿAlī Zaī „ṣaḥīḥ“. Die Einstufungen gelten jeweils nur für die genannte Nummer.",
+  "note": "Hadith außerhalb Buḫārī/Muslim ohne widerspruchsfreie ṣaḥīḥ-Einstufung (H4/H5) – dauerhaft bis Neuprüfung (withheldUntil null); korrektur_v2: Absatz entfernen, Aussage bleibt über Ibn Kaṯīr (einleitung/kontext) und al-Muġnī 6/141 belegt."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:sunnah:3"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "sunnah",
+  "paragraphIndex": 2,
+  "old": "Die Fassung über ʿAmr ibn Ḫāriǧa, auf die sich Ibn Kaṯīr bei 2:180 bezieht, steht bei at-Tirmiḏī (Nr. 2121; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums): Der Prophet ﷺ hielt eine Ansprache auf seiner Kamelstute und sagte: „Allah hat jedem Berechtigten sein Recht gegeben, und kein Vermächtnis für einen Erben.“ At-Tirmiḏī selbst nennt sie „ḥasan ṣaḥīḥ“; der Spiegel verzeichnet außerdem Aḥmad Muḥammad Šākir und al-Albānī mit „ṣaḥīḥ“, Baššār ʿAwwād Maʿrūf mit „ḥasan ṣaḥīḥ“ und Zubair ʿAlī Zaī mit „ḥasan“.",
+  "note": "Hadith außerhalb Buḫārī/Muslim ohne widerspruchsfreie ṣaḥīḥ-Einstufung (H4/H5) – dauerhaft bis Neuprüfung (withheldUntil null); korrektur_v2: Absatz entfernen, Aussage bleibt über Ibn Kaṯīr (einleitung/kontext) und al-Muġnī 6/141 belegt."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:1"
+  ],
+  "v2": "B",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 0,
+  "old": "Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) stellt zuerst fest: Ein Vermächtnis an einen Erben, dem die übrigen Erben nicht zustimmen, ist nach Ibn al-Munḏir und Ibn ʿAbd al-Barr nach Konsens ungültig. Stimmen sie zu, ist es nach der Mehrheit der Gelehrten wirksam; das sei auch die vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī. Einige Hanbaliten, al-Muzanī, die Ẓāhiriten und eine Meinung aš-Šāfiʿīs halten es dagegen auch mit Zustimmung für ungültig – es sei denn, die Erben geben dem Bedachten eine neue Schenkung. Ibn Qudāma erwähnt dabei, dass der Hadith auch mit dem Zusatz „es sei denn, die Erben stimmen zu“ überliefert sei, ohne hier eine Quelle zu nennen.",
+  "note": "BELEGT (al-Muġnī 6/141 wörtlich gedeckt). Optionale Präzisierung „nach Auffassung der Mehrheit (fī qawl al-ǧumhūr)“ nicht übernommen."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:2"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 1,
+  "old": "Den praktischen Unterschied erklärt Ibn Qudāma ausdrücklich: Ist das Vermächtnis an sich gültig, dann ist die Zustimmung nur eine Bestätigung; es genügt, dass der Erbe sagt „ich stimme zu“ oder „ich setze es um“, und das Vermächtnis wird verbindlich. Ist es ungültig, dann ist die Zustimmung eine neue Schenkung, für die die Voraussetzungen einer Schenkung gelten: ausdrückliche Erklärung, Annahme und Übergabe. Wer so zugestimmt hat, kann vor der Übergabe zurücktreten.",
+  "new": "Den praktischen Unterschied erklärt Ibn Qudāma ausdrücklich (al-Muġnī 6/141): Ist das Vermächtnis an sich gültig, dann ist die Zustimmung nur eine Bestätigung; es genügt, dass der Erbe sagt „ich stimme zu“ oder „ich setze es um“, und das Vermächtnis wird verbindlich. Ist es ungültig, dann ist die Zustimmung eine neue Schenkung, für die die Voraussetzungen einer Schenkung gelten: ausdrückliche Erklärung, Annahme und Übergabe. Wer so zugestimmt hat, kann vor der Übergabe zurücktreten."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:3"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 2,
+  "old": "Für ein Vermächtnis an Nichterben über ein Drittel hinaus gilt nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 146) nach allen Gelehrten: Im Drittel ist es ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab. Ob diese Zustimmung Bestätigung oder neue Schenkung ist, sei derselbe Streit wie beim Vermächtnis an einen Erben. An-Nawawī schreibt in seinem Kommentar zu den Saʿd-Hadithen (Šarḥ Ṣaḥīḥ Muslim, Bd. 11, S. 77), die Gelehrten seien sich einig, dass ein Vermächtnis über ein Drittel ohne Zustimmung des Erben nicht wirksam wird, mit seiner Zustimmung aber selbst für das ganze Vermögen.",
+  "new": "Für ein Vermächtnis an Nichterben über ein Drittel hinaus gilt nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 146) nach allen Gelehrten: Im Drittel ist es ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab. Ob diese Zustimmung Bestätigung oder neue Schenkung ist, sei derselbe Streit wie beim Vermächtnis an einen Erben. An-Nawawī schreibt in seinem Kommentar zu den Saʿd-Hadithen (Šarḥ Ṣaḥīḥ Muslim, Bd. 11, S. 77), die Gelehrten „in diesen Zeiten“ seien sich einig, dass bei vorhandenem Erben ein Vermächtnis über ein Drittel nur mit dessen Zustimmung wirksam wird, mit Zustimmung aber selbst für das ganze Vermögen."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:4"
+  ],
+  "v2": "B",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 3,
+  "old": "Zum Zeitpunkt (al-Muġnī, Bd. 6, S. 147): Zustimmung und Ablehnung zählen erst nach dem Tod. Wer zu Lebzeiten zugestimmt hat, kann nach dem Tod noch ablehnen – so Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa und andere. Eine Gruppe früher Gelehrter (u. a. al-Ḥasan, ʿAṭāʾ, az-Zuhrī, al-Auzāʿī) hielt die Zustimmung zu Lebzeiten für bindend; Mālik unterschied: Zustimmung in gesunden Tagen bindet nicht, Zustimmung in der letzten Krankheit bindet. Zur Person (Bd. 6, S. 148): Zustimmen kann nur, wer über sein Vermögen verfügen darf; Kinder, geistig Erkrankte und wegen Verschwendung Beschränkte können nicht wirksam zustimmen.",
+  "note": "BELEGT (al-Muġnī 6/147–148)."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:5"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 4,
+  "old": "Zur oft zitierten Zusatzformulierung: Ibn Ḥaǧar al-ʿAsqalānī schreibt in Bulūġ al-Marām (S. 194), ad-Dāraquṭnī habe den Hadith von Ibn ʿAbbās überliefert und am Ende hinzugefügt: „… es sei denn, die Erben wollen es“; die Überliefererkette sei ḥasan. Diese Bewertung stammt von Ibn Ḥaǧar; den Text bei ad-Dāraquṭnī selbst und weitere Einstufungen konnten wir nicht abrufen.",
+  "note": "Zusatz bei ad-Dāraquṭnī nur ḥasan (Ibn Ḥaǧar) – H5; korrektur_v2: Absatz entfernen. Dauerhaft bis Neuprüfung."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:6"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 5,
+  "old": "IslamQA wurde 2017 von einer Familie gefragt: Der Vater hatte vor seinem Tod mündlich verfügt, dass jede Tochter eine Wohnung im Familienhaus bekommt, und alle waren damals einverstanden; später kam es darüber zum Streit. Die Antwort: Ein Vermächtnis an einen Erben müssen die Erben nicht umsetzen. Wer von den Erben volljährig und verständig (rašīd) zustimmt, für dessen Anteil wird es umgesetzt; wer nicht zustimmt, für dessen Anteil nicht. Ein Vermächtnis an Nichterben bis zu einem Drittel muss dagegen erfüllt werden.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:7"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 6,
+  "old": "Eine IslamQA-Antwort vom Januar 2026 betrifft einen Vater, der schriftlich verfügt hatte, dass seine Tochter so viel erbt wie ihre Brüder; ein Sohn wusste davon, war aber nie ausdrücklich gefragt worden. Die Antwort: Das Vermächtnis an einen Erben ist verboten und wird nur mit Zustimmung der Erben umgesetzt; maßgeblich ist die Zustimmung nach dem Tod, nicht das Einverständnis zu Lebzeiten. Wer nicht zustimmt, erhält seinen vollen Anteil, und die Ablehnung sei kein Mangel an Respekt gegenüber dem Vater.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:fatwa:8"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 7,
+  "old": "Ibn Qudāma hält es außerdem für besser, das Drittel nicht ganz auszuschöpfen, auch wenn man wohlhabend ist, und nennt das Fünftel als Vermächtnis von Abū Bakr (al-Muġnī, Bd. 6, S. 139 f.). Zu nichtmuslimischen Empfängern schreibt er (Bd. 6, S. 217): Das Vermächtnis eines Muslims an einen Nichtmuslim unter muslimischer Schutzherrschaft (ḏimmī) ist gültig; ein Gegenteil sei ihm nicht bekannt. Als Beispiel nennt er Ṣafiyya bint Ḥuyayy, die ihrem jüdischen Bruder ein Drittel eines Verkaufserlöses vermachte, nachdem er den Islam – und damit das Erbe – abgelehnt hatte.",
+  "new": "Ibn Qudāma hält für den Wohlhabenden ein Vermächtnis von einem Fünftel für vorzuziehen; Ähnliches werde von Abū Bakr und ʿAlī berichtet (al-Muġnī, Bd. 6, S. 139). Zu nichtmuslimischen Empfängern schreibt er (Bd. 6, S. 217): Das Vermächtnis eines Muslims an einen ḏimmī ist gültig; das werde von Šuraiḥ, aš-Šaʿbī, aṯ-Ṯaurī, aš-Šāfiʿī, Isḥāq und den Ḥanafiten berichtet, eine Gegenauffassung sei ihm nicht bekannt. Er führt (nach Saʿīd, über ʿIkrima) an, dass Ṣafiyya bint Ḥuyayy ihrem jüdischen Bruder ein Drittel eines Verkaufserlöses vermachte, nachdem er den Islam – und damit das Erbe – abgelehnt hatte."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:auffassungen:1"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-147"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Rechtsnatur der Zustimmung: Nach der Mehrheit ist das Vermächtnis an einen Erben oder über das Drittel an sich gültig, aber von der Zustimmung abhängig. Die Zustimmung setzt den Willen des Verstorbenen nur in Kraft; ein kurzes „ich stimme zu“ genügt, und ein Widerruf ist danach nicht mehr möglich. Nach der Gegenauffassung (einige Hanbaliten, al-Muzanī, die Ẓāhiriten, eine Meinung aš-Šāfiʿīs) ist das Vermächtnis an einen Erben nichtig; was die Erben dann geben, ist ihre eigene Schenkung mit allen Voraussetzungen einer Schenkung und bis zur Übergabe widerruflich. Dass ein Vermächtnis über das Drittel mit Zustimmung umgesetzt wird, ist nach an-Nawawī Konsens; nach Ibn Qudāma gilt der Streit über die Rechtsnatur der Zustimmung dort genauso.",
+  "new": "Rechtsnatur der Zustimmung: Nach Ibn Qudāma (al-Muġnī 6/141) ist das Vermächtnis an einen Erben nach der vorherrschenden Lehre bei Aḥmad und aš-Šāfiʿī und nach der Mehrheit an sich gültig und von der Zustimmung abhängig; die Zustimmung setzt es nur in Kraft, ein „ich stimme zu“ genügt, ein späterer Rücktritt ist nach dieser Auffassung nicht möglich (6/147). Nach der von ihm genannten Gegenauffassung (einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten, eine Meinung aš-Šāfiʿīs) ist es nichtig; was die Erben geben, ist eine eigene Schenkung, bis zur Übergabe widerruflich. Dass ein Vermächtnis über das Drittel mit Zustimmung umgesetzt wird, nennt an-Nawawī (11/77) Konsens „in diesen Zeiten“; nach Ibn Qudāma (6/146) gilt der Streit über die Rechtsnatur dort genauso."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:auffassungen:2"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-612406"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Zeitpunkt der Zustimmung: Nach Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa und anderen zählt nur die Zustimmung nach dem Tod; ein Einverständnis zu Lebzeiten bindet nicht. Mālik ließ eine Zustimmung in der letzten Krankheit gelten, andere frühe Gelehrte jede Zustimmung zu Lebzeiten. Die IslamQA-Antwort von 2026 folgt der ersten Auffassung.",
+  "new": "Zeitpunkt der Zustimmung (nach Ibn Qudāma, al-Muġnī 6/147): Nach Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa und anderen zählt nur die Zustimmung nach dem Tod; ein Einverständnis zu Lebzeiten bindet nicht. Mālik ließ eine Zustimmung in der letzten Krankheit gelten, andere frühe Gelehrte jede Zustimmung zu Lebzeiten."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:auffassungen:3"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-146"
+  ],
+  "refsRemove": [
+   "F-islamqa-258670"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Wer zustimmen kann: Nur Erben, die volljährig und geschäftsfähig sind und über ihr Vermögen verfügen dürfen. Die Zustimmung eines Minderjährigen ist unwirksam. Stimmen nur einige Erben zu, wird das Vermächtnis nach IslamQA nur im Anteil der Zustimmenden umgesetzt; Ibn Qudāma beschreibt ebenfalls, dass ein Erbe ganz, teilweise oder gar nicht zustimmen kann.",
+  "new": "Wer zustimmen kann: Nach Ibn Qudāma (al-Muġnī 6/148) nur, wer über sein Vermögen verfügen darf; Kinder, geistig Erkrankte und wegen Verschwendung Beschränkte können nicht wirksam zustimmen. Jeder Erbe kann nach ihm ganz, teilweise oder gar nicht zustimmen (6/146)."
+ },
+ {
+  "opusIds": [
+   "p27:p25-a-wasiyya:differingOpinions#1"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p25-a-wasiyya",
+  "field": "differingOpinions",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [
+   "Zustimmung der Erben (iǧāza): Ohne Zustimmung ist ein Vermächtnis an einen Erben nach Konsens ungültig, über ein Drittel nur im Drittel wirksam (al-Muġnī 6/141, 6/146; an-Nawawī 11/77). Mit Zustimmung: Mehrheit (vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī) – Vermächtnis an sich gültig, Zustimmung ist bloße Umsetzung, formlos und nicht widerruflich. Gegenauffassung (einige Hanbaliten, al-Muzanī, Ẓāhiriten, eine Meinung aš-Šāfiʿīs) – Vermächtnis an Erben nichtig, Zustimmung ist neue Schenkung der Erben mit Erklärung, Annahme, Übergabe; widerruflich bis zur Übergabe. Zeitpunkt: nur nach dem Tod (Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa u. a.; IslamQA 612406); Mālik: auch in der letzten Krankheit; al-Ḥasan, ʿAṭāʾ, az-Zuhrī, al-Auzāʿī u. a.: auch zu Lebzeiten bindend. Wer: nur verfügungsberechtigte (volljährige, geschäftsfähige) Erben; Teilzustimmung wirkt nur im Anteil des Zustimmenden (IslamQA 258670). "
+  ],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "old": "Zustimmung der Erben (iǧāza): Ohne Zustimmung ist ein Vermächtnis an einen Erben nach Konsens ungültig, über ein Drittel nur im Drittel wirksam (al-Muġnī 6/141, 6/146; an-Nawawī 11/77). Mit Zustimmung: Mehrheit (vorherrschende Lehre bei Aḥmad und aš-Šāfiʿī) – Vermächtnis an sich gültig, Zustimmung ist bloße Umsetzung, formlos und nicht widerruflich. Gegenauffassung (einige Hanbaliten, al-Muzanī, Ẓāhiriten, eine Meinung aš-Šāfiʿīs) – Vermächtnis an Erben nichtig, Zustimmung ist neue Schenkung der Erben mit Erklärung, Annahme, Übergabe; widerruflich bis zur Übergabe. Zeitpunkt: nur nach dem Tod (Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa u. a.; IslamQA 612406); Mālik: auch in der letzten Krankheit; al-Ḥasan, ʿAṭāʾ, az-Zuhrī, al-Auzāʿī u. a.: auch zu Lebzeiten bindend. Wer: nur verfügungsberechtigte (volljährige, geschäftsfähige) Erben; Teilzustimmung wirkt nur im Anteil des Zustimmenden (IslamQA 258670). Weiter (Ibn Kaṯīr zu 2:180): 2:180 für Erben aufgehoben (Mehrheit) bzw. nur für Erben aufgehoben, für Nichterben gültig, bzw. nicht aufgehoben (Abū Muslim al-Iṣfahānī).",
+  "new": "Zustimmung der Erben (iǧāza): Ibn Qudāma (al-Muġnī 6/141) berichtet nach Ibn al-Munḏir und Ibn ʿAbd al-Barr Konsens, dass ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben ungültig ist; mit Zustimmung ist es nach ihm „nach Auffassung der Mehrheit“ wirksam, und nach der vorherrschenden Lehre bei Aḥmad und aš-Šāfiʿī an sich gültig (Zustimmung = Umsetzung). Gegenauffassung nach Ibn Qudāma: einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Meinung aš-Šāfiʿīs (Zustimmung = neue Schenkung, bis zur Übergabe widerruflich). Über ein Drittel: nach Ibn Qudāma (6/146) „nach allen Gelehrten“ im Drittel verbindlich, darüber von der Zustimmung abhängig; an-Nawawī (11/77) berichtet für „diese Zeiten“ Konsens, dass es mit Zustimmung wirksam ist. Zeitpunkt (6/147): nach Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa u. a. nur nach dem Tod; Mālik: auch in der letzten Krankheit; al-Ḥasan, ʿAṭāʾ, az-Zuhrī, al-Auzāʿī u. a.: auch zu Lebzeiten. Wer: nur Verfügungsberechtigte (6/148); jeder Erbe kann ganz, teilweise oder nicht zustimmen (6/146). Weiter (Ibn Kaṯīr zu 2:180): 2:180 für Erben aufgehoben (Mehrheit) bzw. nur für Erben aufgehoben, für Nichterben gültig, bzw. nicht aufgehoben (Abū Muslim al-Iṣfahānī).",
+  "note": "Teil #1 nach korrektur_v2 ersetzt („Ibn Kaṯīr zu 2:180: [unverändert]“ = bestehender, bereits ausgelieferter Teil „Weiter (Ibn Kaṯīr zu 2:180): …“). IslamQA-Verweise 612406/258670 entfallen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:sunnah:2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 3,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "sunnah",
+  "paragraphIndex": 1,
+  "old": "Zum Vermächtnis an Erben überliefert Abū Dāwūd (2870) von Abū Umāma den Satz: „Allah hat jedem, dem ein Recht zusteht, sein Recht gegeben; also gibt es kein Vermächtnis für einen Erben.“ Al-Albānī stuft diese Fassung als ḥasan ṣaḥīḥ ein, Šuʿaib al-Arnaʾūṭ als ḥasan (nach den Angaben im hadith-api-Spiegel, nicht gegen eine Druckausgabe geprüft).",
+  "note": "AD2870 ohne widerspruchsfreie ṣaḥīḥ-Einstufung (H4/H5); korrektur_v2: Absatz entfernen. Dauerhaft bis Neuprüfung."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:1"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 0,
+  "old": "Testament in einem Land ohne islamisches Erbrecht: Auf IslamQA (Nr. 6902, 10.10.1999) fragte ein Muslim, der in einem Land lebt, in dem die Scharia nicht angewandt wird, ob er ein vom Gericht anerkanntes Testament schreiben dürfe, das die islamische Teilung festlegt. Aš-Šaiḫ ʿAbdallāh b. Ǧibrīn antwortete: Wenn der Nachlass sonst nicht islamisch verteilt würde, sei ihm das Pflicht. IslamQA Nr. 47032 (08.02.2004), Antwort an einen Familienvater, der fragte, wie er sein Testament schariakonform schreiben soll, ist zurückhaltender: Ein Teilungstestament sei nicht Pflicht und eher zu lassen, außer man befürchte Streit oder lebe in einem Land, dessen Recht die islamische Teilung nicht anwendet – dann dürfe man sie vorab festlegen.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 1,
+  "old": "Wenn staatliches Recht anders verteilt: IslamQA Nr. 332046 (05.08.2021) betraf einen Mann, der in Frankreich starb und nur ein formunwirksames, am Computer geschriebenes Papier hinterließ; das französische Recht teilte anders als das islamische. Die Antwort: Für die Verteilung unter Muslimen sei das widersprechende staatliche Recht nicht maßgeblich; Angehörige, die nur nach staatlichem Recht etwas erhalten, sollen auf die islamische Regel hingewiesen werden. Vermächtnisse an Nicht-Erben gelten bis zu einem Drittel, darüber nur mit Zustimmung der Erben.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:3"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 2,
+  "old": "Vermächtnis an einen Erben: In IslamQA Nr. 612406 (12.01.2026) hatte ein Vater verfügt, dass seine Tochter so viel erbt wie jeder Sohn; ein Sohn fragte, ob er das ausführen müsse. Die Antwort: Ein Vermächtnis an einen Erben ist verboten, aber nach der zitierten ḥanbalitischen Lehre nicht nichtig, sondern von der Zustimmung der übrigen Erben abhängig; maßgeblich ist allein die Zustimmung nach dem Tod. Wer ablehnt, erhält seinen vollen Anteil, und die Ablehnung sei kein Ungehorsam gegenüber dem Vater.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:4"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 3,
+  "old": "Schulden und Zakat: In IslamQA Nr. 270056 (26.12.2017) fragten Kinder, deren Vater jahrelang zu wenig Zakat gezahlt hatte, ob sie die vermachte Stiftung dafür anrechnen dürfen. Die Antwort: Unbezahlte Zakat ist eine Schuld, die vor Vermächtnis und Erbe aus dem Nachlass zu zahlen ist; die Stiftung darf nicht angerechnet werden. Sie gibt nach Ibn ʿUṯaimīn die Reihenfolge wieder: Bestattungskosten, gesicherte Schulden, übrige Schulden gegenüber Allah und Menschen, Vermächtnis bis zu einem Drittel, dann das Erbe. Ob Erben eine Schuld aus eigenem Geld zahlen müssen, verneinen IslamQA Nr. 223267 (24.03.2015, Frage eines Sohnes zu einem Goldkredit seines Vaters) und Ibn Bāz (binbaz.org.sa Nr. 16080, Frage zum Hadith über die an der Schuld hängende Seele): Gezahlt wird aus dem Nachlass, und zwar zügig; ohne Nachlass besteht keine Pflicht, eine freiwillige Zahlung wird aber belohnt.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen. F-binbaz-16080 (binbaz.org.sa) ist nach K-Q4 grundsätzlich zulässige Originalquelle – bei Neuprüfung berücksichtigen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:8"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 7,
+  "old": "Verzögerung und Obduktion: IslamQA Nr. 488638 (24.12.2023) antwortet auf die Frage, ob man wegen fehlender behördlicher Papiere die Beisetzung verschieben dürfe: Das sei ein anerkannter Grund; dann solle man auch das Totengebet verschieben, damit Gebet und Beisetzung zusammenfallen. Zur Untersuchung von Verstorbenen hält IslamQA Nr. 114834 (13.12.2011, Frage eines angehenden Mitarbeiters eines toxikologischen Labors) die Sektion zur Klärung der Todesursache bei Verdacht auf ein Verbrechen für erlaubt. Die Fatwa-Zentrale von islamweb (Nr. 87495, 24.04.2004) ist enger: Untersuchung ja, Sektion nur bei erheblichem Nutzen und wenn es keinen anderen Weg gibt.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:5"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-105373",
+   "F-islamqa-98408"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 4,
+  "old": "Friedhof: Das Ständige Komitee (al-Laǧna ad-Dāʾima, u. a. Ibn Bāz) beantwortete die Frage von Muslimen, die über eine Woche zu einem muslimischen Friedhof reisen müssten, mit einem Nein zur Beisetzung auf nichtmuslimischen Friedhöfen; Muslime sollten eigene Friedhöfe anlegen (wiedergegeben in IslamQA Nr. 105373). Zu einem in Frankreich Verstorbenen ohne muslimischen Friedhof am Ort riet es, ihn im freien Gelände zu bestatten oder, wenn ohne große Last möglich, in ein Land mit muslimischem Friedhof zu überführen (IslamQA Nr. 98408). Dār al-Iftāʾ al-Miṣriyya (Fatwa Nr. 2241, ʿAlī Ǧumʿa, 20.02.2012) antwortete Muslimen, deren Grabfeld in einem nichtmuslimischen Staat voll war, anders: zuerst ein muslimischer Friedhof am Ort, sonst Überführung, außer bei unzumutbarer Last; dann ein Einzelgrab; und wenn auch das fehlt, sei ein nichtmuslimischer Friedhof aus Notwendigkeit zulässig.",
+  "new": "Friedhof: Das Ständige Komitee (al-Laǧna ad-Dāʾima, u. a. Ibn Bāz) beantwortete die Frage von Muslimen, die über eine Woche zu einem muslimischen Friedhof reisen müssten, mit einem Nein zur Beisetzung auf nichtmuslimischen Friedhöfen; Muslime sollten eigene Friedhöfe anlegen (Fatāwā islāmiyya 2/36, zitiert nach IslamQA Nr. 105373). Zu einem in Frankreich Verstorbenen ohne muslimischen Friedhof am Ort riet es, ihn im freien Gelände zu bestatten oder, wenn ohne große Last möglich, in ein Land mit muslimischem Friedhof zu überführen (Fatāwā al-Laǧna ad-Dāʾima 8/454, zitiert nach IslamQA Nr. 98408). Dār al-Iftāʾ al-Miṣriyya (Fatwa Nr. 2241, ʿAlī Ǧumʿa, 20.02.2012) antwortete Muslimen, deren Grabfeld in einem nichtmuslimischen Staat voll war, anders: zuerst ein muslimischer Friedhof am Ort, sonst Überführung, außer bei unzumutbarer Last; dann ein Einzelgrab; und wenn auch das fehlt, sei ein nichtmuslimischer Friedhof aus Notwendigkeit zulässig.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-36",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 36",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 105373 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-8-454",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā al-Laǧna ad-Dāʾima",
+    "locator": "Bd. 8, S. 454",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 98408 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:6"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-8852"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 5,
+  "old": "Überführung: In IslamQA Nr. 8852 (21.10.2002) hatten Brüder einen Verstorbenen gegen sein schriftliches Testament 14 Autostunden weit in ihr Dorf gebracht. Die Antwort zitiert Ibn Qudāma (Überführung nur aus berechtigtem Grund) und das Ständige Komitee: Die Mehrheit der Rechtsgelehrten erlaube die Überführung nur aus berechtigtem Grund, wozu sie auch den Trost der Familie zählt, und nur, wenn sich der Leichnam nicht verändert und seine Würde gewahrt bleibt; das Komitee selbst empfiehlt die Beisetzung am Sterbeort. Wer das Testament wissentlich missachtete, habe gesündigt.",
+  "new": "Überführung: Ibn Qudāma (al-Muġnī 2/193–194) schreibt, ein Verstorbener werde nur aus berechtigtem Grund in einen anderen Ort überführt; das sei die Lehre von al-Auzāʿī und Ibn al-Munḏir. Das Ständige Komitee (Fatāwā islāmiyya 2/31–32) gibt als Auffassung der Mehrheit der Rechtsgelehrten wieder, dass eine Überführung vor der Beisetzung nur aus berechtigtem Grund zulässig ist, etwa in die Heimat, damit die Familie das Grab besuchen kann, sofern die Verzögerung keine Veränderung des Leichnams bewirkt und seine Würde gewahrt bleibt (beide zitiert nach IslamQA Nr. 8852, 2002).",
+  "sourcesPending": [
+   {
+    "ref": "F-mughni-2-193",
+    "type": "gelehrter",
+    "author": "Ibn Qudāma al-Maqdisī (gest. 620 h)",
+    "work": "al-Muġnī",
+    "locator": "Bd. 2, S. 193–194 (Ausgabe laut IslamQA unbekannt; in Maktabat al-Qāhira 1388/1968 nicht nachgeschlagen)",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending). Wortlaut wie p27-c-bestattungswuensche:fatwa:3 (korrektur_v2 verweist darauf); IslamQA-eigene Bewertung (Vermächtnis auszuführen, Sünde der Brüder) gestrichen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:7"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-34511"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 6,
+  "old": "Sarg: IslamQA Nr. 34511 (24.06.2003), Antwort auf das Testament eines Mannes, im Sarg beerdigt zu werden: Nach dieser Antwort ist der Sarg ohne Bedarf verpönt; bei Bedarf (feuchter Boden u. Ä.) erlauben ihn manche. Die Dār al-Iftāʾ (Nr. 8092) nennt außerdem die hanafitische Auffassung, die ihn bei Frauen bevorzugt. Zum gesetzlichen Sargzwang äußert sich Dār al-Iftāʾ al-Miṣriyya ausdrücklich: Fatwa Nr. 8092 (englisch, 03.03.2015) auf die Frage nach einer Sargbestattung gemäß staatlichen Vorschriften und Nr. 2241 sagen, die Verpöntheit entfalle bei Bedarf; als Bedarf gilt in Nr. 2241 auch, sich in die Gepflogenheiten des Landes einzufügen.",
+  "new": "Sarg: Nach Dār al-Iftāʾ al-Miṣriyya halten ihn einige Rechtsgelehrte für verpönt, weil er gebrannten Ziegeln gleiche; die Verpöntheit entfalle bei Bedarf, und nach den Ḥanafiten sei er für Frauen zu bevorzugen (Fatwa Nr. 8092, englisch, auf die Frage nach einer Sargbestattung gemäß staatlichen Vorschriften; ebenso Nr. 2241, die als Bedarf auch das Einfügen in die Gepflogenheiten des Landes nennt)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:10"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [
+   "F-binbaz-14544"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 9,
+  "old": "Neuere Fatwas zur Rezitation: Ibn Bāz (binbaz.org.sa Nr. 14544) antwortete einem Mann, der täglich liest und den Lohn seinen Eltern schenkt, das sei nicht durch die Sunna begründet; er empfiehlt Bittgebet, Ṣadaqa, Ḥaǧǧ und ʿUmra. Dār al-Iftāʾ al-Miṣriyya (Nr. 4751, Šauqī ʿAllām, 28.04.2019) hält dagegen die gemeinsame Lesung des Qurʾān mit geschenktem Lohn für erlaubt und gut.",
+  "new": "Neuere Fatwa zur Rezitation: Dār al-Iftāʾ al-Miṣriyya (Nr. 4751, Šauqī ʿAllām, 2019) hält die gemeinsame Lesung des Qurʾān mit geschenktem Lohn für die Verstorbenen für erlaubt und gut.",
+  "note": "Ibn-Bāz-Satz (binbaz.org.sa 14544) laut korrektur_v2 gestrichen; nach K-Q4-Entscheid wäre Ibn Bāz mit offizieller Website zulässig – bei der K-Q4-Neuprüfung wieder aufnehmen (Gegenauffassung bleibt über Ibn Taymiyya/Ibn Kaṯīr dargestellt). Einleitungswort „Neuere Fatwas“ → „Neuere Fatwa“ (nur noch eine)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:fatwa:11#2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 4,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [
+   " Ibn Bāz antwortete auf die Frage nach einer längeren Beileidszeit, es gebe keine feste Grenze; drei Tage seien die Grenze der Trauerzurückhaltung, nicht des Beileids (IslamQA Nr. 149507). Dass die Trauerfamilie für die Kondolierenden kocht, lehnt er ab, das Sitzen zu Hause ohne Bewirtung erlaubt er (IslamQA Nr. 13307; binbaz.org.sa Nr. 7187). IslamQA Nr. 215016 (13.01.2014) stellt beide Richtungen zum Beileidstreffen dar und hält es für zulässig, wenn es frei von Verbotenem bleibt."
+  ],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "fatwa",
+  "paragraphIndex": 10,
+  "old": "Beileid: Ibn Taymiyya, gefragt „nach dem, was mit dem Beileid zusammenhängt“ (Maǧmūʿ al-Fatāwā Bd. 24, S. 380–381), nennt das Beileid empfohlen, empfiehlt Worte wie „Allah mache deinen Lohn groß, schenke dir schönen Trost und vergebe deinem Verstorbenen“ und nennt Essen für die Trauerfamilie empfohlen. Ibn Bāz antwortete auf die Frage nach einer längeren Beileidszeit, es gebe keine feste Grenze; drei Tage seien die Grenze der Trauerzurückhaltung, nicht des Beileids (IslamQA Nr. 149507). Dass die Trauerfamilie für die Kondolierenden kocht, lehnt er ab, das Sitzen zu Hause ohne Bewirtung erlaubt er (IslamQA Nr. 13307; binbaz.org.sa Nr. 7187). IslamQA Nr. 215016 (13.01.2014) stellt beide Richtungen zum Beileidstreffen dar und hält es für zulässig, wenn es frei von Verbotenem bleibt.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen. Ibn-Taymiyya-Teil bleibt ausgeliefert."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:auffassungen:1"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-105373",
+   "F-islamqa-98408"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Friedhof ohne muslimisches Grabfeld: Das Ständige Komitee lehnt die Beisetzung auf einem nichtmuslimischen Friedhof ab und zieht freies Gelände oder eine Überführung vor. Dār al-Iftāʾ al-Miṣriyya lässt sie zu, wenn es weder einen muslimischen Friedhof noch ein Einzelgrab gibt und die Überführung unzumutbar ist. Beide stimmen überein, dass ein eigener muslimischer Friedhof oder ein eigenes Grabfeld der Normalfall sein soll.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-36",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 36",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 105373 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-8-454",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā al-Laǧna ad-Dāʾima",
+    "locator": "Bd. 8, S. 454",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 98408 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending).",
+  "new": "Friedhof ohne muslimisches Grabfeld: Das Ständige Komitee (Fatāwā islāmiyya 2/36; Fatāwā al-Laǧna ad-Dāʾima 8/454, zitiert nach IslamQA) lehnt die Beisetzung auf einem nichtmuslimischen Friedhof ab und zieht freies Gelände oder eine Überführung vor. Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) lässt sie zu, wenn es weder einen muslimischen Friedhof noch ein Einzelgrab gibt und die Überführung unzumutbar ist. Beide nennen einen muslimischen Friedhof bzw. ein eigenes Grabfeld als ersten Weg."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:auffassungen:2"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-8852"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Überführung: Für das Ständige Komitee ist die Beisetzung am Sterbeort die Regel und die Überführung die begründungsbedürftige Ausnahme. Dār al-Iftāʾ al-Miṣriyya stellt die Überführung ins Herkunftsland vor ein Grab am Sterbeort, wenn es dort keinen muslimischen Friedhof gibt. Der Unterschied liegt also darin, wann ein Grab am Sterbeort als ausreichend gilt.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending). Satz „Der Unterschied liegt also darin …“ gestrichen (F2/Q3).",
+  "new": "Überführung: Für das Ständige Komitee (Fatāwā islāmiyya 2/31–32, zitiert nach IslamQA Nr. 8852) ist die Beisetzung am Sterbeort die Regel und die Überführung die begründungsbedürftige Ausnahme. Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) stellt die Überführung ins Herkunftsland vor ein Grab am Sterbeort, wenn es dort keinen muslimischen Friedhof gibt."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:auffassungen:3"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Obduktion: IslamQA hält die rechtsmedizinische Sektion zur Klärung eines Verbrechens für eindeutig erlaubt. Islamweb erlaubt zunächst nur die Untersuchung ohne Sektion und die Sektion nur bei erheblichem Nutzen ohne Alternative. Beide berufen sich auf dieselben Gremien (Rat der Großgelehrten, Islamische Fiqh-Akademie); die Beschlüsse selbst wurden hier nicht eingesehen.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen. Beschlüsse der Gremien (Rat der Großgelehrten, Islamische Fiqh-Akademie) nicht eingesehen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:auffassungen:5"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "paragraph",
+  "sectionIndex": 5,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 4,
+  "old": "Beileidstreffen: Šāfiʿiten, Ḥanbaliten und viele Mālikiten halten das Zusammensitzen zum Empfang von Beileid für verpönt; andere, darunter Ibn Bāz, halten es für zulässig, wenn es frei von Verbotenem bleibt und die Familie nicht für Gäste kocht. Einig sind sich die hier zitierten Antworten, dass Nachbarn und Verwandte die Familie versorgen sollen, nicht umgekehrt.",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen. Schulzuordnungen nur aus IslamQA 215016 (F1)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:1"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 0,
+  "faqField": null,
+  "old": "Soll ich in Deutschland ein Testament machen, damit mein Nachlass islamisch verteilt wird?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:2"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 1,
+  "faqField": null,
+  "old": "Muss ich im Testament jeden Anteil selbst ausrechnen?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:3"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 2,
+  "faqField": null,
+  "old": "Was gilt, wenn mein Testament nach deutschem Recht unwirksam ist?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:4"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 3,
+  "faqField": null,
+  "old": "Dürfen Erben nehmen, was ihnen nur das staatliche Recht zuspricht?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:8"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 7,
+  "faqField": null,
+  "old": "Mein Vater hat zu wenig Zakat gezahlt. Was müssen wir tun?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:9"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 8,
+  "faqField": null,
+  "old": "Müssen wir die Schulden unseres Vaters aus eigenem Geld bezahlen?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:13"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 12,
+  "faqField": null,
+  "old": "Müssen Angehörige meinen schriftlichen Wunsch zum Bestattungsort beachten?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:15"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 14,
+  "faqField": null,
+  "old": "Die Beisetzung verzögert sich wegen der Behörden. Ist das eine Sünde?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:16"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 15,
+  "faqField": null,
+  "old": "Was gilt, wenn eine Obduktion angeordnet wird?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:20"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 19,
+  "faqField": null,
+  "old": "Wie lange darf man Beileid aussprechen?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:21"
+  ],
+  "v2": "Z",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 20,
+  "faqField": null,
+  "old": "Darf sich die Familie zu Hause versammeln, um Beileid zu empfangen?",
+  "note": "K-Q4: Quelle ist IslamQA bzw. Einzelfatwa/islamweb; nach Owner-Entscheid K-Q4 (01.12.2026) nur mit Originalquelle des Gelehrten/Gremiums verwendbar – Neuprüfung der 21 K-Q4-Aussagen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:5"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "T2:180",
+   "F-mughni-6-141"
+  ],
+  "refsRemove": [
+   "F-islamqa-612406",
+   "AD2870"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "T2:180",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   },
+   {
+    "ref": "F-mughni-6-141",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "faqIndex": 4,
+  "faqField": "answer",
+  "question": "Darf ein Vater per Testament der Tochter so viel geben wie dem Sohn?",
+  "old": "Das ist ein Vermächtnis an einen Erben. Nach IslamQA Nr. 612406 ist es verboten, aber nicht nichtig: Es wird nur ausgeführt, soweit die übrigen Erben nach dem Tod zustimmen; wer ablehnt, erhält seinen vollen Anteil. Grundlage ist der Hadith „kein Vermächtnis für einen Erben“ (Abū Dāwūd 2870).",
+  "new": "Das ist ein Vermächtnis an einen Erben. Ibn Kaṯīr (zu 2:180) berichtet, dass ein Vermächtnis an Erben nicht mehr Pflicht und nach einem in den Sunan überlieferten Hadith untersagt ist. Ibn Qudāma (al-Muġnī 6/141) berichtet Konsens, dass es ohne Zustimmung der übrigen Erben ungültig ist, und nach der Mehrheit, dass es mit ihrer Zustimmung wirksam wird.",
+  "note": "AD2870 nicht mehr als Beleg (H4/H5); Quelle AD2870 bleibt im Artikel nur für zurückgestellte Inhalte."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:6"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-147"
+  ],
+  "refsRemove": [
+   "F-islamqa-612406"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-6-147",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "faqIndex": 5,
+  "faqField": "answer",
+  "question": "Zählt meine Zustimmung, wenn mein Vater mich zu Lebzeiten fragt?",
+  "old": "Nach IslamQA Nr. 612406, gestützt auf Ibn Qudāma, zählt nur die Zustimmung oder Ablehnung nach dem Tod des Erblassers; was vorher gesagt wurde, bindet nicht. Die Ablehnung gilt in dieser Antwort nicht als Ungehorsam gegenüber dem Vater.",
+  "new": "Nach Ibn Qudāma (al-Muġnī 6/147) zählt nach Aḥmad, aš-Šāfiʿī, Abū Ḥanīfa und anderen nur die Zustimmung oder Ablehnung nach dem Tod; Mālik ließ eine Zustimmung in der letzten Krankheit gelten, al-Ḥasan, ʿAṭāʾ, az-Zuhrī, al-Auzāʿī u. a. jede Zustimmung zu Lebzeiten."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:7"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "T4:11"
+  ],
+  "refsRemove": [
+   "F-islamqa-270056"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 6,
+  "faqField": "answer",
+  "question": "Was wird zuerst bezahlt: Schulden, Vermächtnis oder Erbe?",
+  "old": "Nach der in IslamQA Nr. 270056 wiedergegebenen Reihenfolge von Ibn ʿUṯaimīn: zuerst die Bestattungskosten, dann gesicherte Schulden, dann die übrigen Schulden gegenüber Allah und Menschen, dann das Vermächtnis bis zu einem Drittel an Nicht-Erben, zuletzt das Erbe. Grundlage ist der Vorbehalt in 4:11.",
+  "new": "Nach 4:11 gelten die Erbanteile „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“; Ibn Kaṯīr (zu 4:11) berichtet, dass die Schuld nach Übereinstimmung der Gelehrten vor dem Vermächtnis kommt.",
+  "note": "Qurʾān-Zitat aus germanVerbatim Q4:11 (mit Auslassung). Rang der Bestattungskosten (Ibn ʿUṯaimīn über IslamQA) gestrichen bis K-Q4-Neuprüfung. Frage unverändert."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:10"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "B2742",
+   "F-mughni-6-146"
+  ],
+  "refsRemove": [
+   "F-islamqa-332046",
+   "F-islamqa-270056"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "B2742",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   },
+   {
+    "ref": "F-mughni-6-146",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "faqIndex": 9,
+  "faqField": "answer",
+  "question": "Darf ich mehr als ein Drittel vermachen?",
+  "old": "Nach IslamQA Nr. 332046 gilt ein Vermächtnis an Nicht-Erben bis zu einem Drittel; was darüber hinausgeht, hängt von der Zustimmung der Erben ab. IslamQA Nr. 270056 sagt dasselbe für ein vermachtes Stiftungsvermögen.",
+  "new": "Der Prophet ﷺ sagte zu Saʿd: „Ein Drittel, und ein Drittel ist viel“ (Buḫārī 2742). Nach Ibn Qudāma (al-Muġnī 6/146) ist ein Vermächtnis an Nichterben nach allen Gelehrten im Drittel ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab.",
+  "note": "Hadith-Wortlaut an die Wiedergabe in B2742 (summary) und p25-a-wasiyya angeglichen („Ein Drittel …“ statt „Das Drittel …“ aus korrektur_v2)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:11"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-105373",
+   "F-islamqa-98408"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 10,
+  "faqField": "answer",
+  "question": "Darf ein Muslim auf einem allgemeinen Friedhof beigesetzt werden?",
+  "old": "Das Ständige Komitee lehnt das ab und zieht freies Gelände oder eine Überführung vor (IslamQA Nr. 105373 und 98408). Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) erlaubt es aus Notwendigkeit, wenn es weder einen muslimischen Friedhof noch ein Einzelgrab gibt und eine Überführung unzumutbar ist. Einig sind beide, dass ein muslimisches Grabfeld der Normalfall sein soll.",
+  "new": "Das Ständige Komitee lehnt das ab und zieht freies Gelände oder eine Überführung vor (Fatāwā islāmiyya 2/36; Fatāwā al-Laǧna ad-Dāʾima 8/454, zitiert nach IslamQA Nr. 105373 und 98408). Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) erlaubt es aus Notwendigkeit, wenn es weder einen muslimischen Friedhof noch ein Einzelgrab gibt und eine Überführung unzumutbar ist. Beide nennen ein muslimisches Grabfeld als ersten Weg.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-36",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 36",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 105373 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-8-454",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā al-Laǧna ad-Dāʾima",
+    "locator": "Bd. 8, S. 454",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 98408 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:12"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": true,
+  "rewithholdParts": [],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-8852"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 11,
+  "faqField": "answer",
+  "question": "Soll ich in Deutschland beigesetzt oder ins Herkunftsland überführt werden?",
+  "old": "Das Ständige Komitee empfiehlt die Beisetzung am Sterbeort und erlaubt die Überführung nur aus berechtigtem Grund, ohne Veränderung des Leichnams und unter Wahrung seiner Würde (IslamQA Nr. 8852). Dār al-Iftāʾ al-Miṣriyya bevorzugt die Überführung, wenn es am Sterbeort keinen muslimischen Friedhof gibt (Nr. 2241). Halte deinen Wunsch schriftlich fest.",
+  "new": "Das Ständige Komitee (Fatāwā islāmiyya 2/31–32, zitiert nach IslamQA Nr. 8852) gibt als Auffassung der Mehrheit der Rechtsgelehrten wieder: Beisetzung am Sterbeort, Überführung nur aus berechtigtem Grund, ohne Veränderung des Leichnams und unter Wahrung seiner Würde; als Beispiel nennt es die Heimat, damit die Familie das Grab besuchen kann. Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) zieht die Überführung ins Heimatland vor, wenn es am Sterbeort keinen muslimischen Friedhof gibt, außer bei unzumutbarer Last. Halte deinen Wunsch schriftlich fest.",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   }
+  ],
+  "note": "Text nach korrektur_v2 gesetzt, aber weiter zurückgestellt: Die Stellungnahme des Ständigen Komitees (bzw. Ibn Qudāma 2/193–194) ist laut Nachtrag nur als Zitat bei IslamQA gelesen, nicht im Original. Eine Quelle mit Original-/offizieller URL kann daher nicht angelegt werden (IslamQA nie als Beleg-URL, source-rules.ts). Freigabe erst, wenn die Fundstelle im Original bzw. auf der offiziellen Seite nachgelesen und als sourcesNew angelegt ist (siehe sourcesPending)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:faq:14"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "faq",
+  "sectionIndex": null,
+  "unwithhold": true,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [
+   "F-islamqa-34511"
+  ],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "faqIndex": 13,
+  "faqField": "answer",
+  "question": "Ist eine Beisetzung im Sarg erlaubt, wenn sie vorgeschrieben ist?",
+  "old": "Ohne Bedarf gilt der Sarg nach IslamQA Nr. 34511 als verpönt. Dār al-Iftāʾ al-Miṣriyya erlaubt ihn, wenn staatliche Vorschriften ihn verlangen: Die Verpöntheit entfalle bei Notwendigkeit (Nr. 8092; ebenso Nr. 2241). Ob in deinem Bundesland Sargpflicht besteht, regelt das Landesrecht.",
+  "new": "Dār al-Iftāʾ al-Miṣriyya erlaubt den Sarg, wenn staatliche Vorschriften ihn verlangen: Einige Rechtsgelehrte hielten ihn für verpönt, die Verpöntheit entfalle aber bei Bedarf (Nr. 8092; ebenso Nr. 2241). Ob in deinem Bundesland Sargpflicht besteht, regelt das Landesrecht."
+ },
+ {
+  "opusIds": [
+   "p27:p27-f-fatwas:differingOpinions#1"
+  ],
+  "v2": "K",
+  "file": "p27",
+  "articleId": "p27-f-fatwas",
+  "field": "differingOpinions",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [
+   "Belegt nach den abgerufenen Fatwas: (1) Friedhof: Ständiges Komitee gegen Beisetzung auf nichtmuslimischen Friedhöfen (freies Gelände oder Überführung), Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) erlaubt sie als letzte Möglichkeit. (2) Überführung: Ständiges Komitee empfiehlt Beisetzung am Sterbeort, Überführung nur aus berechtigtem Grund; Dār al-Iftāʾ bevorzugt die Überführung, wenn am Sterbeort kein muslimischer Friedhof besteht. (3) Sarg: ohne Bedarf verpönt (IslamQA 34511); bei staatlicher Vorschrift erlaubt (Dār al-Iftāʾ 8092, 2241). (4) Obduktion: IslamQA 114834 erlaubt rechtsmedizinische Sektion; islamweb 87495 nur bei erheblichem Nutzen ohne Alternative. (5) ",
+   "; Dār al-Iftāʾ 4751",
+   ", nicht durch die Sunna begründet (Ibn Bāz 14544)",
+   " (6) Beileidstreffen: verpönt (Šāfiʿiten, Ḥanbaliten, viele Mālikiten) vs. zulässig ohne Bewirtung durch die Familie (Ibn Bāz, IslamQA 215016). (7) Testament: Pflicht, wenn sonst nicht islamisch geteilt wird (Ibn Ǧibrīn), vs. erlaubt (IslamQA 47032)."
+  ],
+  "rewithhold": false,
+  "rewithholdParts": [
+   "(1) Friedhof: Ständiges Komitee dagegen (freies Gelände oder Überführung), Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) als letzte Möglichkeit erlaubt. (2) Überführung: Ständiges Komitee – nach der Mehrheit der Rechtsgelehrten nur aus berechtigtem Grund; Dār al-Iftāʾ – Überführung, wenn am Sterbeort kein muslimischer Friedhof. "
+  ],
+  "withheldUntil": "K-Q4",
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [],
+  "sourcesNew": [],
+  "old": "Belegt nach den abgerufenen Fatwas: (1) Friedhof: Ständiges Komitee gegen Beisetzung auf nichtmuslimischen Friedhöfen (freies Gelände oder Überführung), Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) erlaubt sie als letzte Möglichkeit. (2) Überführung: Ständiges Komitee empfiehlt Beisetzung am Sterbeort, Überführung nur aus berechtigtem Grund; Dār al-Iftāʾ bevorzugt die Überführung, wenn am Sterbeort kein muslimischer Friedhof besteht. (3) Sarg: ohne Bedarf verpönt (IslamQA 34511); bei staatlicher Vorschrift erlaubt (Dār al-Iftāʾ 8092, 2241). (4) Obduktion: IslamQA 114834 erlaubt rechtsmedizinische Sektion; islamweb 87495 nur bei erheblichem Nutzen ohne Alternative. (5) Rezitation für Verstorbene: kommt an (Ibn Taymiyya; nach ihm Aḥmad, Abū Ḥanīfa, Teil der Mālikiten/Šāfiʿiten; Dār al-Iftāʾ 4751), kommt nicht an (meiste Mālikiten/Šāfiʿiten nach Ibn Taymiyya; aš-Šāfiʿī nach Ibn Kaṯīr zu 53:39), nicht durch die Sunna begründet (Ibn Bāz 14544). (6) Beileidstreffen: verpönt (Šāfiʿiten, Ḥanbaliten, viele Mālikiten) vs. zulässig ohne Bewirtung durch die Familie (Ibn Bāz, IslamQA 215016). (7) Testament: Pflicht, wenn sonst nicht islamisch geteilt wird (Ibn Ǧibrīn), vs. erlaubt (IslamQA 47032).",
+  "new": "Belegt nach den abgerufenen Fatwas: (1) Friedhof: Ständiges Komitee dagegen (freies Gelände oder Überführung), Dār al-Iftāʾ al-Miṣriyya (Nr. 2241) als letzte Möglichkeit erlaubt. (2) Überführung: Ständiges Komitee – nach der Mehrheit der Rechtsgelehrten nur aus berechtigtem Grund; Dār al-Iftāʾ – Überführung, wenn am Sterbeort kein muslimischer Friedhof. (3) Sarg: nach Dār al-Iftāʾ (8092, 2241) bei einigen Rechtsgelehrten verpönt, bei Bedarf (staatliche Vorschrift, Einfügen in Landessitte) nicht. (5) Rezitation für Verstorbene: kommt an (Ibn Taymiyya; nach ihm Aḥmad, Abū Ḥanīfa, Teil der Mālikiten/Šāfiʿiten; Dār al-Iftāʾ 4751), kommt nicht an (meiste Mālikiten/Šāfiʿiten nach Ibn Taymiyya; aš-Šāfiʿī nach Ibn Kaṯīr zu 53:39).",
+  "sourcesPending": [
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-31",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 31–32",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 8852 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-islamiyya-2-36",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā islāmiyya",
+    "locator": "Bd. 2, S. 36",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 105373 gelesen"
+   },
+   {
+    "ref": "F-lajna-fatawa-8-454",
+    "type": "gremium",
+    "author": "al-Laǧna ad-Dāʾima li-l-Buḥūṯ al-ʿIlmiyya wa-l-Iftāʾ (Ständiges Komitee)",
+    "work": "Fatāwā al-Laǧna ad-Dāʾima",
+    "locator": "Bd. 8, S. 454",
+    "url": null,
+    "readVia": "nur Zitat in IslamQA Nr. 98408 gelesen"
+   }
+  ],
+  "note": "Nach korrektur_v2: (1)–(3) und (5) behalten, (4), (6), (7) sowie Ibn-Bāz-/IslamQA-/Ibn-Ǧibrīn-Angaben gestrichen; Nummer „(5)“ wie in korrektur_v2 belassen. (3) Sarg und (5) Rezitation ausgeliefert; (1) und (2) (Komitee vs. Dār al-Iftāʾ) bleiben zurückgestellt, bis Komitee-Fundstellen im Original belegt sind."
+ },
+ {
+  "opusIds": [
+   "owner:vermaechtnis-an-erben-gleichlautend"
+  ],
+  "v2": "Owner",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionIndex": 6,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-141"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-6-141",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Ob ein Vermächtnis an einen Erben gültig wird, wenn die übrigen Erben zustimmen, und wie religiös mit Ansprüchen umzugehen ist, die das deutsche Recht über den islamischen Anteil hinaus gewährt, ist in den hier gelesenen Quellen nicht behandelt. Diese Fragen sind als offene Fragen für Gelehrte festgehalten.",
+  "new": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Wie religiös mit Ansprüchen umzugehen ist, die das deutsche Recht über den islamischen Anteil hinaus gewährt, ist in den hier gelesenen Quellen nicht behandelt; diese Frage ist als offene Frage für Gelehrte festgehalten.",
+  "note": "Owner-Zusatzauftrag: widersprechende Aussage („in den hier gelesenen Quellen nicht behandelt“) an p26:p25-a-missverstaendnisse-rechtsschulen:thema:3#2 und p27 p25-a-wasiyya:fatwa:1 (al-Muġnī 6/141) angeglichen. Absatz nicht zurückgestellt. openQuestions[0] (Zustimmung der Erben) ist damit beantwortet – Redaktion: streichen oder als erledigt markieren (Feld hier nicht editierbar). Keine beispiel-Absätze berührt."
+ },
+ {
+  "opusIds": [
+   "owner:vermaechtnis-an-erben-gleichlautend"
+  ],
+  "v2": "Owner",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "differingOpinions",
+  "sectionIndex": null,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-6-141",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "old": "Belegt bei Ibn Kaṯīr (zu 2:180): Mehrheit – Pflicht zum Vermächtnis an Eltern und Verwandte durch die Erbverse aufgehoben; einige Frühgelehrte – nur für Erben aufgehoben, für nichterbende Verwandte fortgeltend; Abū Muslim al-Iṣfahānī – keine Aufhebung. Belegt bei Ibn Kaṯīr (zu 4:12): Schuldanerkenntnis zugunsten eines Erben nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre aš-Šāfiʿīs ungültig, nach der neuen Lehre aš-Šāfiʿīs gültig; als List zur Benachteiligung einhellig verboten. Weitere Unterschiede der Rechtsschulen (z. B. Zustimmung der Erben zu einem Vermächtnis an einen Erben) sind in diesem Entwurf nicht belegt erfasst.",
+  "new": "Belegt bei Ibn Kaṯīr (zu 2:180): Mehrheit – Pflicht zum Vermächtnis an Eltern und Verwandte durch die Erbverse aufgehoben; einige Frühgelehrte – nur für Erben aufgehoben, für nichterbende Verwandte fortgeltend; Abū Muslim al-Iṣfahānī – keine Aufhebung. Belegt bei Ibn Kaṯīr (zu 4:12): Schuldanerkenntnis zugunsten eines Erben nach Abū Ḥanīfa, Mālik, Aḥmad und der alten Lehre aš-Šāfiʿīs ungültig, nach der neuen Lehre aš-Šāfiʿīs gültig; als List zur Benachteiligung einhellig verboten. Belegt bei Ibn Qudāma (al-Muġnī 6/141): Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam (Konsens nach Ibn al-Munḏir und Ibn ʿAbd al-Barr); mit Zustimmung nach der Mehrheit wirksam, nach einigen Ḥanbaliten, al-Muzanī, den Ẓāhiriten und einer Auffassung aš-Šāfiʿīs auch dann unwirksam, es sei denn, die Erben machen eine neue Schenkung. Weitere Unterschiede der Rechtsschulen sind in diesem Entwurf nicht belegt erfasst.",
+  "note": "Owner-Zusatzauftrag: Schlusssatz widersprach der belegten Aussage; angeglichen."
+ },
+ {
+  "opusIds": [
+   "owner:vermaechtnis-an-erben-gleichlautend"
+  ],
+  "v2": "Owner",
+  "file": "p26",
+  "articleId": "p25-d-testament-wasiyya",
+  "field": "paragraph",
+  "sectionIndex": 7,
+  "unwithhold": false,
+  "unwithholdParts": [],
+  "rewithhold": false,
+  "rewithholdParts": [],
+  "withheldUntil": null,
+  "refsAdd": [
+   "F-mughni-6-141",
+   "F-mughni-6-146"
+  ],
+  "refsRemove": [],
+  "sourcesAdd": [
+   {
+    "ref": "F-mughni-6-141",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   },
+   {
+    "ref": "F-mughni-6-146",
+    "fromArticle": "p25-a-wasiyya",
+    "fromFile": "p27"
+   }
+  ],
+  "sourcesNew": [],
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Ob ein Vermächtnis an einen Erben gültig wird, wenn die übrigen Erben zustimmen, und was gilt, wenn jemand mehr als ein Drittel vermacht, ist in den hier geprüften Quellen nicht mit belegten Positionen der Rechtsschulen erfasst. Diese Fragen sind als offene Fragen an Gelehrte festgehalten.",
+  "new": "Zum Vermächtnis an einen Erben: Nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 141) ist ein Vermächtnis an einen Erben ohne Zustimmung der übrigen Erben unwirksam; Ibn al-Munḏir und Ibn ʿAbd al-Barr berichten darüber nach ihm Konsens. Stimmen die übrigen Erben zu, ist es nach Ibn Qudāma nach Auffassung der Mehrheit der Gelehrten wirksam; einige Ḥanbaliten, al-Muzanī, die Ẓāhiriten und eine Auffassung aš-Šāfiʿīs halten es auch dann für unwirksam, es sei denn, die Erben machen eine neue Schenkung. Für ein Vermächtnis an Nichterben über ein Drittel hinaus gilt nach Ibn Qudāma (al-Muġnī, Bd. 6, S. 146) nach allen Gelehrten: Im Drittel ist es ohne Zustimmung verbindlich; was darüber hinausgeht, hängt von der Zustimmung der Erben nach dem Tod ab.",
+  "note": "NICHT ausdrücklich im Brief genannt, aber gleicher Widerspruch („in den hier geprüften Quellen nicht … erfasst“) in einem ausgelieferten p26-Artikel (K-Q4: Widersprüche vollständig beseitigen). Wortlaut aus p26 thema:3#2 und p27 p25-a-wasiyya:fatwa:3 (BELEGT/KORRIGIEREN). Bei Bedarf weglassen. openQuestions[0] dort ebenfalls beantwortet."
+ }
+]

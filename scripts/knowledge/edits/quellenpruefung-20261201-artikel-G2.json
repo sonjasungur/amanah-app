@@ -1,0 +1,1395 @@
+[
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:summary"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "summary",
+  "old": "Drei Verse der Sure an-Nisāʾ legen die meisten Erbanteile fest. Der Artikel erklärt sie mit Tafsīr Ibn Kaṯīr und der Sunna, zeigt die echten Auslegungsfragen (zwei Töchter, Mutter neben Ehepartner und Vater, Kalāla, Restberechtigte) und rechnet drei Lernbeispiele ohne Rechtswirkung nachvollziehbar durch.",
+  "new": "Drei Verse der Sure an-Nisāʾ legen die meisten Erbanteile fest. Der Artikel erklärt sie mit Tafsīr Ibn Kaṯīr und der Sunna und zeigt die Auslegungsfragen, die Ibn Kaṯīr nennt (zwei Töchter, Mutter neben Ehepartner und Vater, Kalāla, Restberechtigte).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:einleitung:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Dieser Artikel geht die Verse Satz für Satz durch, erklärt sie mit dem Tafsīr von Ibn Kaṯīr und den Überlieferungen bei al-Bukhārī und Muslim und zeigt, wo die Gelehrten auslegen mussten, weil der Wortlaut einen Fall nicht ausdrücklich nennt. Am Ende stehen drei Lernbeispiele mit nachvollziehbaren Rechenschritten. Sie sind ausdrücklich keine Berechnung für einen echten Erbfall und haben keine rechtliche oder religiöse Verbindlichkeit.",
+  "new": "Dieser Artikel geht die Verse Satz für Satz durch, erklärt sie mit dem Tafsīr von Ibn Kaṯīr und den Überlieferungen bei al-Bukhārī und Muslim und zeigt, wo die Gelehrten auslegen mussten, weil der Wortlaut einen Fall nicht ausdrücklich nennt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Man kann die drei Verse grob nach Personengruppen ordnen. 4:11 regelt die Kinder und die Eltern des Verstorbenen. 4:12 regelt die Ehepartner und eine besondere Gruppe von Geschwistern, nämlich die Geschwister mütterlicherseits, für den Fall, dass der Verstorbene weder Eltern noch Kinder hinterlässt. 4:176 regelt die übrigen Geschwister, also vollbürtige und väterlicherseits verwandte, wieder für den Fall der sogenannten Kalāla.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "Q4:176",
+   "T4:12",
+   "T4:176"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Zwei Begriffe helfen dir beim Verständnis. Ein fester Anteil (farḍ) ist ein im Qurʾān genannter Bruchteil: die Hälfte, ein Viertel, ein Achtel, zwei Drittel, ein Drittel oder ein Sechstel. Ein Restberechtigter (ʿaṣaba) erhält, was nach den festen Anteilen übrig bleibt. Die Verse nennen diesen Begriff nicht ausdrücklich, aber die Sunna erklärt ihn: Zuerst werden die festen Anteile gegeben, der Rest geht an den nächsten männlichen Verwandten. Dass Söhne und Töchter zusammen den Rest im Verhältnis zwei zu eins teilen, erklärt Ibn Kaṯīr als Regel der Restberechtigten.",
+  "refsAdd": [
+   "B6732",
+   "M1615a",
+   "T4:176"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:thema:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Ein dritter Begriff ist Kalāla: ein Erbfall in der Seitenlinie, wenn der Verstorbene keine Nachkommen und – nach der Mehrheit – auch keinen Vater hinterlässt.",
+  "refsAdd": [
+   "T4:12",
+   "T4:176"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:quran:5"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 4,
+  "old": "4:176 beginnt mit „Sie fragen dich um Belehrung“ und gibt die Antwort zur „seitlichen Verwandtschaft“. Stirbt ein Mann ohne Kinder und hat eine Schwester, erhält sie die Hälfte; er beerbt sie, wenn sie keine Kinder hat. Zwei Schwestern erhalten zwei Drittel. Sind es Brüder und Schwestern, erhält ein Männlicher so viel wie zwei Weibliche. Der Vers endet: „Allah gibt euch Klarheit, damit ihr (nicht) in die Irre geht.“",
+  "new": "4:176 beginnt mit „Sie fragen dich um Belehrung“ und gibt die Antwort zum „Erbanteil seitlicher Verwandtschaft“. Stirbt ein Mann ohne Kinder und hat eine Schwester, erhält sie die Hälfte; er beerbt sie, wenn sie keine Kinder hat. Zwei Schwestern erhalten zwei Drittel. Sind es Brüder und Schwestern, erhält ein Männlicher so viel wie zwei Weibliche. Der Vers endet: „Allah gibt euch Klarheit, damit ihr (nicht) in die Irre geht.“",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitat wörtlich nach germanVerbatim Q4:176 (Bubenheim)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Die Aussagen ʿUmars zeigen Demut vor einer schwierigen Frage: Selbst er fand die Kalāla und den Großvater neben Geschwistern nicht leicht. Wenn Einzelfälle schwierig sind, ist das kein Mangel, sondern der Grund, warum man Fachleute fragt.",
+  "new": "Nach Buḫārī 5588 wünschte ʿUmar eine klare Festlegung zum Großvater, zur Kalāla und zu Arten des Ribā; nach Muslim 1617a fragte er den Propheten ﷺ zu keiner Sache so oft wie zur Kalāla.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:auffassungen:3"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 2,
+  "old": "Wenn die Summe nicht aufgeht: Rechnet man die Bruchteile aus 4:11 und 4:12 zusammen, ergibt sich in manchen Familien mehr als das Ganze. Hinterlässt ein Mann etwa eine Ehefrau, zwei Töchter und beide Eltern, ergeben ein Achtel, zwei Drittel, ein Sechstel und ein Sechstel zusammen 27 Vierundzwanzigstel. In anderen Familien bleibt etwas übrig, ohne dass ein Restberechtigter da ist, etwa wenn nur eine Tochter und die Mutter erben: Die Hälfte und ein Sechstel ergeben zwei Drittel, ein Drittel bleibt offen. Für den ersten Fall verwendet die Fachliteratur den Begriff ʿAwl, für den zweiten den Begriff Radd. Wie diese Fälle zu lösen sind, wer die jeweilige Lösung begründet hat und wo die Rechtsschulen voneinander abweichen, ist in den hier geprüften Quellen nicht belegt. Deshalb wird hier keine Regel angegeben; die Fragen sind für Gelehrte offen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:praxis:1"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Die folgenden drei Beispiele sind Lernbeispiele ohne jede Rechtswirkung. Sie gelten nicht als Fatwa und ersetzen keine Berechnung durch eine fachkundige Person. Sie gehen jeweils davon aus, dass Schulden und ein etwaiges Vermächtnis bereits abgezogen sind, dass alle Genannten Muslime sind und dass es keine weiteren Angehörigen gibt. Jeder Rechenschritt nennt die Stelle, aus der er folgt. Ob die Beispiele so verwendet werden dürfen, ist als offene Frage an Gelehrte vermerkt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:praxis:2"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Beispiel 1 – Ehefrau, ein Sohn, eine Tochter. Ein Mann stirbt; der zu verteilende Nachlass beträgt 48.000 Euro. Schritt 1: Er hat Kinder, also erhält die Ehefrau nach 4:12 ein Achtel: 48.000 ÷ 8 = 6.000 Euro. Schritt 2: Es bleiben 42.000 Euro. Schritt 3: Nach 4:11 erhält der Sohn so viel wie zwei Töchter. Man teilt den Rest also in drei gleiche Teile: 42.000 ÷ 3 = 14.000 Euro. Die Tochter erhält einen Teil (14.000 Euro), der Sohn zwei Teile (28.000 Euro). Probe: 6.000 + 14.000 + 28.000 = 48.000 Euro. Als Bruchteile: Ehefrau 3/24, Tochter 7/24, Sohn 14/24. Dass die Kinder den Rest nach dem Anteil der Ehefrau gemeinsam übernehmen, folgt nicht allein aus dem Wortlaut, sondern aus dem Hadith über die Restberechtigten und aus Ibn Kaṯīrs Erklärung zu 4:176.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:praxis:3"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 2,
+  "old": "Beispiel 2 – eine Tochter, Mutter und Vater. Ein Mann stirbt; der Nachlass beträgt 36.000 Euro. Schritt 1: Nach 4:11 erhält eine einzelne Tochter die Hälfte: 18.000 Euro. Schritt 2: Weil er ein Kind hat, erhält jeder Elternteil nach 4:11 ein Sechstel: je 6.000 Euro. Schritt 3: Zusammen sind das 30.000 Euro; 6.000 Euro bleiben übrig. Schritt 4: Diesen Rest erhält nach Ibn Kaṯīrs Erklärung zu 4:11 der Vater zusätzlich als Restberechtigter, im Einklang mit dem Hadith „was übrig bleibt, gehört dem nächsten männlichen Verwandten“. Ergebnis: Tochter 18.000 Euro (1/2), Mutter 6.000 Euro (1/6), Vater 12.000 Euro (1/3). Probe: 18.000 + 6.000 + 12.000 = 36.000 Euro.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-erbverse:praxis:4"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p26",
+  "articleId": "p25-a-erbverse",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 3,
+  "old": "Beispiel 3 – Ehemann, Mutter und Vater, keine Kinder und keine Geschwister. Eine Frau stirbt; der Nachlass beträgt 60.000 Euro. Schritt 1: Sie hat keine Kinder, also erhält der Ehemann nach 4:12 die Hälfte: 30.000 Euro. Schritt 2: Nach 4:11 erhält die Mutter ein Drittel, wenn keine Kinder da sind und die Eltern erben. Hier beginnt eine echte Auslegungsfrage: ein Drittel wovon? Nach der Mehrheitsmeinung, die Ibn Kaṯīr für richtig hält, ein Drittel des Rests: 30.000 ÷ 3 = 10.000 Euro; der Vater erhält den Rest von 20.000 Euro, also wie im Fall der Eltern allein das Doppelte der Mutter. Nach der Meinung, die Ibn Kaṯīr Ibn ʿAbbās zuschreibt, ein Drittel des Ganzen: 20.000 Euro; der Vater erhielte dann 10.000 Euro. Probe in beiden Fällen: 60.000 Euro. Das Beispiel zeigt, dass schon ein einfacher Fall eine Auslegung braucht.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "meta:p25-a-erbverse:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-a-erbverse",
+  "field": "leadAnswer",
+  "old": "Die Verse 4:11, 4:12 und 4:176 legen die meisten festen Erbanteile fest: für Kinder, Eltern, Ehepartner und Geschwister. Ihr Wortlaut beantwortet viele Fälle direkt; einige Fragen, etwa zwei Töchter, die Mutter neben Ehepartner und Vater oder die Kalāla, haben die Gelehrten unterschiedlich ausgelegt. Die Lernbeispiele im Artikel zeigen den Rechenweg, ersetzen aber keine Berechnung für deine Familie.",
+  "new": "Die Verse 4:11, 4:12 und 4:176 legen die meisten festen Erbanteile fest: für Kinder, Eltern, Ehepartner und Geschwister. Ihr Wortlaut beantwortet viele Fälle direkt; einige Fragen, etwa zwei Töchter, die Mutter neben Ehepartner und Vater oder die Kalāla, haben die Gelehrten unterschiedlich ausgelegt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:einleitung:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Viele Muslime in Deutschland kennen das islamische Erbrecht nur bruchstückhaft: dass ein Sohn mehr erhält als eine Tochter, dass man „nur ein Drittel“ vermachen darf, oder dass Schulden zuerst bezahlt werden müssen. Diese Bruchstücke sind nicht falsch, aber ohne Zusammenhang führen sie leicht zu Missverständnissen. Dieser Artikel erklärt deshalb die Grundgedanken: woher die Anteile kommen, in welcher Reihenfolge ein Nachlass behandelt wird, welche Rechte die Erben haben und was ein Erbhindernis ist. Einzelne Verse, die Schulden, das Vermächtnis und die Unterschiede der Rechtsschulen werden in eigenen Artikeln vertieft.",
+  "refsAdd": [
+   "B2742"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "B2742",
+    "fromArticle": "p25-a-wasiyya"
+   }
+  ],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Variante „Quelle ergänzen“ gewählt; B2742 aus p25-a-wasiyya (p27-Fassung maßgeblich, enthält B2742; auch in p26-Fassung vorhanden)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Das islamische Erbrecht beantwortet drei Fragen. Erstens: Was gehört überhaupt zum Erbe? Zweitens: Wer erbt? Drittens: Wie viel erhält jeder? Auf die erste Frage antworten die Erbverse mit einer Reihenfolge: Vom Nachlass werden zuerst Schulden beglichen und ein etwaiges Vermächtnis erfüllt; erst was danach bleibt, wird verteilt. Auf die zweite und dritte Frage antworten die Verse 4:11, 4:12 und 4:176 mit festen Bruchteilen für bestimmte Angehörige: Kinder, Eltern, Ehepartner und Geschwister.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "T4:11"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Bei der Verteilung unterscheidet man zwei Gruppen. Die erste Gruppe sind Angehörige, deren Anteil im Qurʾān als Bruchteil genannt ist, zum Beispiel die Hälfte, ein Viertel, ein Achtel, zwei Drittel, ein Drittel oder ein Sechstel. In der Fachsprache heißen sie aṣḥāb al-furūḍ, Inhaber fester Anteile. Die zweite Gruppe erhält, was nach den festen Anteilen übrig bleibt. Diese Restberechtigten heißen ʿaṣaba. Die Grundlage für diese Zweiteilung ist ein Hadith, der weiter unten erklärt wird.",
+  "refsAdd": [
+   "B6732",
+   "M1615a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:thema:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Das Erbrecht ist kein Werturteil über Menschen. Dass ein Angehöriger mehr oder weniger erhält, sagt nichts über seinen Wert oder seine Liebe zum Verstorbenen. Die Anteile hängen von der Stellung in der Familie und den damit verbundenen Pflichten ab. Es ist auch kein Bereich, in dem der Einzelne nach Belieben umverteilen soll: Die Erbverse selbst nennen die Anteile eine Verpflichtung und, im folgenden Vers, „Allahs Grenzen“.",
+  "new": "Nach Ibn Kaṯīr (zu 4:13) sind die Anteile nach der Nähe zum Verstorbenen, dem Bedarf und dem Verlust der Angehörigen bemessen. 4:11 nennt sie eine „Verpflichtung von Allah“, 4:13 „Allahs Grenzen“.",
+  "refsAdd": [
+   "T4:13",
+   "Q4:11",
+   "Q4:13"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitate „Verpflichtung von Allah“ (Q4:11) und „Allahs Grenzen“ (Q4:13) wörtlich in germanVerbatim."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:quran:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 0,
+  "old": "Der Ausgangspunkt ist 4:7. Dort heißt es, dass den Männern ein Anteil an dem zusteht, was Eltern und nächste Verwandte hinterlassen, und ebenso den Frauen – „sei es wenig oder viel – ein festgesetzter Anteil“. Der Vers stellt damit zuerst den Grundsatz auf: Männer und Frauen sind erbberechtigt, und der Anteil ist festgelegt, nicht verhandelbar.",
+  "new": "Der Ausgangspunkt ist 4:7. Dort heißt es, dass den Männern ein Anteil an dem zusteht, was Eltern und nächste Verwandte hinterlassen, und ebenso den Frauen – „sei es wenig oder viel – ein festgesetzter Anteil“. Der Vers stellt damit zuerst den Grundsatz auf: Männer und Frauen sind erbberechtigt, und der Anteil ist festgesetzt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "old": "Unmittelbar danach spricht 4:8 eine Situation an, die viele Familien kennen: Bei der Verteilung sind Verwandte, Waisen und Arme zugegen, die selbst keinen Anteil haben. Der Vers sagt, man solle sie „davon versorgen“ und „geziemende Worte“ zu ihnen sagen. Das Erbrecht wird hier mit einer Haltung verbunden: Großzügigkeit und Freundlichkeit gegenüber denen, die zusehen.",
+  "new": "Unmittelbar danach spricht 4:8 eine Situation an, die viele Familien kennen: Bei der Verteilung sind Verwandte, Waisen und Arme zugegen, die selbst keinen Anteil haben. Der Vers sagt: „versorgt sie davon und sagt zu ihnen geziemende Worte“. Ibn Kaṯīr erklärt, Bedürftige sollen bei der Verteilung eines großen Vermögens etwas erhalten, weil sie sich danach sehnen (T4:8).",
+  "refsAdd": [
+   "T4:8"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitat wörtlich nach germanVerbatim Q4:8; Haltungssatz durch Ibn-Kaṯīr-Satz ersetzt."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:quran:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 3,
+  "old": "Vers 4:13 fasst zusammen: „Dies sind Allahs Grenzen.“ Wer Allah und Seinem Gesandten gehorcht, dem wird der Eintritt in Gärten verheißen. Der Vers ordnet die Erbanteile damit in den Glauben ein: Sie sind nicht nur Regeln der Verteilung, sondern eine Frage des Gehorsams.",
+  "new": "Vers 4:13 fasst zusammen: „Dies sind Allahs Grenzen.“ Wer Allah und Seinem Gesandten gehorcht, dem wird der Eintritt in Gärten verheißen. Ibn Kaṯīr erklärt, Gehorsam beziehe sich hier auf diese Anteile: keinen Erben durch List zu begünstigen oder zu kürzen (T4:13).",
+  "refsAdd": [
+   "T4:13"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Die Berichte zu 4:8 zeigen, dass schon unter den Gefährten und frühen Gelehrten diskutiert wurde, wie verbindlich dieser Vers ist. Gemeinsam ist allen Auffassungen der Gedanke, dass die Teilung eines Erbes nicht kalt und abweisend geschehen soll. Wer erbt, kann von seinem Anteil freiwillig etwas abgeben; wer fremdes Vermögen verwaltet, etwa das von Waisen, darf das nicht, soll aber freundlich bleiben. Das ist eine Unterscheidung, die auch heute hilft, wenn Minderjährige erben.",
+  "new": "Die Berichte zu 4:8 zeigen, dass schon unter den Gefährten und frühen Gelehrten diskutiert wurde, wie verbindlich dieser Vers ist. Nach Buḫārī 2759 soll, wer erbt, den Anwesenden etwas geben; wer nur verwaltet, etwa für Waisen, soll freundlich erklären, dass er nichts abgeben darf.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Erster Satz (Diskussion um Verbindlichkeit) nicht in der Streichliste, daher belassen; Inhaltssatz durch B2759-Fassung ersetzt, beide genannten Sätze gestrichen. refs nicht entfernt (Format kennt kein refsRemove)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Der Bericht von Ibn ʿAbbās über die Zeit vor den Erbversen erklärt, warum 2:180 ein Vermächtnis für Eltern und Verwandte vorschrieb und die Erbverse diese Regel für die Erben ablösten. Das wird im Artikel über die Waṣiyya ausführlich behandelt.",
+  "new": "Nach Ibn ʿAbbās (Buḫārī 2747) gehörte das Vermögen früher den Kindern, die Eltern erhielten ein Vermächtnis; dann hob Allah davon auf, was Er wollte. Das Verhältnis zu 2:180 behandelt der Artikel über die Waṣiyya.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Für Muslime in Deutschland ist der wichtigste Gedanke: Das Erbe ist eine Amana, ein anvertrautes Gut, das nach einer festen Ordnung weitergegeben wird. Viele Familien wissen nicht genau, wer nach islamischem Verständnis erbt, und beginnen erst nach dem Todesfall darüber zu sprechen – oft unter Trauer und Druck. Es hilft, wenn du dich zu Lebzeiten in Ruhe mit den Grundsätzen vertraut machst, deine Familiensituation aufschreibst, offene Schulden klärst und deine Wünsche festhältst.",
+  "new": "Viele Familien wissen nicht genau, wer nach islamischem Verständnis erbt, und beginnen erst nach dem Todesfall darüber zu sprechen – oft unter Trauer und Druck. Es hilft, wenn du dich zu Lebzeiten in Ruhe mit den Grundsätzen vertraut machst, deine Familiensituation aufschreibst, offene Schulden klärst und deine Wünsche festhältst.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-grundlagen:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-grundlagen",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Auf zwei Punkte solltest du besonders achten. Erstens leben viele Muslime in Familien mit nichtmuslimischen Angehörigen. Sprich dann frühzeitig mit einem Gelehrten darüber, wie du diese Angehörigen fair bedenken kannst. Zweitens ist die Haltung aus 4:8 ein guter Maßstab für die Teilung selbst: Wer erbt, kann großzügig sein, und wer verteilt, sollte freundlich sprechen – auch wenn nicht jeder Wunsch erfüllt werden kann.",
+  "new": "Auf zwei Punkte solltest du besonders achten. Erstens leben viele Muslime in Familien mit nichtmuslimischen Angehörigen. Sprich dann frühzeitig mit einem Gelehrten darüber, wie du diese Angehörigen fair bedenken kannst. Zweitens gilt nach 4:8 und Buḫārī 2759 für die Teilung selbst: Wer erbt, kann großzügig sein, und wer verteilt, sollte freundlich sprechen – auch wenn nicht jeder Wunsch erfüllt werden kann.",
+  "refsAdd": [
+   "Q4:8",
+   "B2759"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "„ist die Haltung aus 4:8 ein guter Maßstab“ minimal durch „gilt nach 4:8 und Buḫārī 2759“ ersetzt; Rest unverändert."
+ },
+ {
+  "opusIds": [
+   "meta:p25-a-grundlagen:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-a-grundlagen",
+  "field": "leadAnswer",
+  "old": "Der Qurʾān legt für nahe Angehörige feste Anteile fest, für Männer und Frauen. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis bis zu einem Drittel erfüllt; erst der Rest wird verteilt. Ob die Bestattungskosten noch vor den Schulden stehen, führt der Artikel als offene Frage. Religionsverschiedenheit ist nach einem Hadith bei al-Buḫārī ein Erbhindernis.",
+  "refsAdd": [],
+  "sourcesAdd": [
+   {
+    "ref": "B2742",
+    "fromArticle": "p25-a-wasiyya"
+   }
+  ],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Variante „Quelle B2742 im Artikel ergänzen“ gewählt (gleiche Ergänzung wie p26:p25-a-grundlagen:einleitung:2); Wortlaut unverändert."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:summary"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "summary",
+  "old": "Der Qurʾān erinnert daran, dass jedes Leben endet, und versteht dies nach Ibn Kaṯīr auch als Trost für alle Menschen. In Buḫārī und Muslim erscheint Krankheit nicht als Strafe, sondern als Prüfung, in der Behandlung, Bittgebet und Geduld ihren Platz haben. Fragen zu Behandlungsgrenzen am Lebensende bleiben offen und gehören zu Gelehrten und Ärzten.",
+  "new": "Der Qurʾān erinnert daran, dass jedes Leben endet (3:185); Ibn Kaṯīr nennt den Vers einen Trost für alle Menschen. Nach Buḫārī tilgt Allah durch Krankheit und Leid Verfehlungen (Buḫārī 5640, 5642); Allah hat für jede Krankheit eine Heilung herabgesandt (Buḫārī 5678). Fragen zu Behandlungsgrenzen am Lebensende bleiben offen und gehören zu Gelehrten und Ärzten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "meta:p25-b-krankheit-tod:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "leadAnswer",
+  "old": "Der Qurʾān erinnert daran, dass jedes Leben endet; Ibn Kaṯīr versteht das auch als Trost. In al-Buḫārī und Muslim ist Krankheit keine Strafe, sondern Prüfung, in der Behandlung, Bittgebet und Geduld ihren Platz haben. Fragen zu Behandlungsgrenzen am Lebensende gehören zu Gelehrten und Ärzten.",
+  "new": "Der Qurʾān erinnert daran, dass jedes Leben endet (3:185); Ibn Kaṯīr nennt den Vers einen Trost für alle Menschen. Nach Buḫārī tilgt Allah durch Krankheit und Leid Verfehlungen (Buḫārī 5640, 5642); Allah hat für jede Krankheit eine Heilung herabgesandt (Buḫārī 5678). Fragen zu Behandlungsgrenzen am Lebensende bleiben offen und gehören zu Gelehrten und Ärzten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Im Glauben an den Jüngsten Tag ist der Tod kein Ende, sondern ein Übergang. Das diesseitige Leben gilt als Zeit des Handelns und der Prüfung, das Jenseits als Ort des vollen Ausgleichs. Wer den Tod bedenkt, soll daraus nicht Lebensmüdigkeit ziehen, sondern Klarheit: Was ist wirklich wichtig? Wem schulde ich noch etwas? Mit wem sollte ich mich versöhnen? Was soll geschehen, wenn ich selbst nicht mehr entscheiden kann?",
+  "new": "Nach 3:185 wird jede Seele den Tod kosten, und erst am Tag der Auferstehung wird der Lohn in vollem Maß gegeben; nach 21:35 prüft Allah die Menschen mit Schlechtem und Gutem.",
+  "refsAdd": [
+   "Q3:185",
+   "Q21:35"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Krankheit wird in den hier ausgewerteten Quellen weder verharmlost noch als Zeichen göttlichen Zorns gedeutet. Sie gehört zu den Prüfungen, die Menschen im Leben treffen. In ihr haben mehrere Dinge zugleich Platz: Schmerz und Klage, ärztliche Behandlung, Bittgebet, Geduld und die Hoffnung auf Allahs Barmherzigkeit. Diese Elemente stehen nicht gegeneinander. Wer Medikamente nimmt, betet trotzdem; wer geduldig ist, darf dennoch weinen und um Heilung bitten.",
+  "new": "Nach den Überlieferungen bei al-Buḫārī tilgt Allah durch Krankheit Verfehlungen (5640, 5642); es gibt für jede Krankheit eine Heilung (5678); der Prophet ﷺ ließ einer kranken Frau die Wahl zwischen Geduld und Bittgebet um Heilung (5652).",
+  "refsAdd": [
+   "B5640",
+   "B5642",
+   "B5678",
+   "B5652"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:thema:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Einige Begriffe kehren in diesem Zusammenhang immer wieder: ṣabr (Geduld, Standhaftigkeit), šukr (Dankbarkeit), duʿāʾ (Bittgebet) und tawakkul (Gottvertrauen). Geduld bedeutet nicht, Gefühle zu unterdrücken oder Schmerzen zu verschweigen. Gemeint ist, im Leid nicht an Allah zu verzweifeln und nichts zu sagen oder zu tun, was Ihm missfällt. Gottvertrauen bedeutet nicht, auf Hilfsmittel zu verzichten, sondern sie zu nutzen und das Ergebnis Allah zu überlassen.",
+  "new": "Einige Begriffe kehren in diesem Zusammenhang immer wieder: ṣabr (Geduld, Standhaftigkeit), šukr (Dankbarkeit), duʿāʾ (Bittgebet) und tawakkul (Gottvertrauen).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Erläuterungen gestrichen (Begründung nennt K-Q1 für tawakkul-Beleg); keine Zurückstellung, daher withheldUntil null."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "old": "Fast mit denselben Worten beginnt ein Vers in Sure al-Anbiyāʾ, der aber einen anderen Akzent setzt: „Jede Seele wird den Tod kosten. Und Wir prüfen euch mit Schlechtem und Gutem als Versuchung. Und zu Uns werdet ihr zurückgebracht.“ Hier wird ausdrücklich gesagt, dass nicht nur Schweres, sondern auch Gutes eine Prüfung ist. Krankheit ist also nicht die einzige Prüfung im Leben eines Menschen; Gesundheit, Wohlstand und Erfolg sind es ebenso.",
+  "new": "Fast mit denselben Worten beginnt ein Vers in Sure al-Anbiyāʾ, der aber einen anderen Akzent setzt: „Jede Seele wird den Tod kosten. Und Wir prüfen euch mit Schlechtem und Gutem als Versuchung. Und zu Uns werdet ihr zurückgebracht.“ Hier wird ausdrücklich gesagt, dass nicht nur Schweres, sondern auch Gutes eine Prüfung ist. Ibn Kaṯīr führt von Ibn ʿAbbās an: Härte und Leichtigkeit, Gesundheit und Krankheit, Reichtum und Armut.",
+  "refsAdd": [
+   "T21:35"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:quran:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 2,
+  "old": "Sure al-Ǧumuʿa spricht den menschlichen Wunsch an, dem Tod auszuweichen: „Sag: Gewiß, der Tod, vor dem ihr flieht -, gewiß, er wird euch begegnen. Hierauf werdet ihr zu dem Kenner des Verborgenen und des Offenbaren zurückgebracht, und dann wird Er euch kundtun, was ihr zu tun pflegtet.“ Der Vers nimmt die Angst vor dem Tod ernst, stellt aber nüchtern fest, dass Flucht nicht möglich ist. Er lenkt den Blick auf die Rückkehr zu Allah und auf das, was ein Mensch getan hat.",
+  "new": "Sure al-Ǧumuʿa spricht den menschlichen Wunsch an, dem Tod auszuweichen: „Sag: Gewiß, der Tod, vor dem ihr flieht -, gewiß, er wird euch begegnen. Hierauf werdet ihr zu dem Kenner des Verborgenen und des Offenbaren zurückgebracht, und dann wird Er euch kundtun, was ihr zu tun pflegtet.“ Der Vers stellt fest, dass Flucht nicht möglich ist. Er lenkt den Blick auf die Rückkehr zu Allah und auf das, was ein Mensch getan hat.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:quran:5"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 4,
+  "old": "Schließlich enthält der letzte Vers der Sure al-Baqara sowohl eine Zusage als auch ein Bittgebet: „Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. Ihr kommt (nur) zu, was sie verdient hat, und angelastet wird ihr (nur), was sie verdient hat. „Unser Herr, belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen. Unser Herr, lege uns keine Bürde auf, wie Du sie denjenigen vor uns auferlegt hast. Unser Herr, bürde uns nichts auf, wozu wir keine Kraft haben. Verzeihe uns, vergib uns und erbarme Dich unser! Du bist unser Schutzherr. So verhilf uns zum Sieg über das ungläubige Volk!“ Der erste Satz sagt, dass Allah keiner Seele mehr auferlegt, als sie zu leisten vermag. Der zweite Teil ist ein Gebet um Nachsicht, um Entlastung und um Erbarmen, das jeder Mensch mit seinen eigenen Anliegen sprechen kann.",
+  "new": "Schließlich enthält der letzte Vers der Sure al-Baqara sowohl eine Zusage als auch ein Bittgebet: „Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. Ihr kommt (nur) zu, was sie verdient hat, und angelastet wird ihr (nur), was sie verdient hat. „Unser Herr, belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen. Unser Herr, lege uns keine Bürde auf, wie Du sie denjenigen vor uns auferlegt hast. Unser Herr, bürde uns nichts auf, wozu wir keine Kraft haben. Verzeihe uns, vergib uns und erbarme Dich unser! Du bist unser Schutzherr. So verhilf uns zum Sieg über das ungläubige Volk!“ Der erste Satz sagt, dass Allah keiner Seele mehr auferlegt, als sie zu leisten vermag. Der zweite Teil ist ein Gebet um Nachsicht, um Entlastung und um Erbarmen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Die Überlieferungen über das Tilgen von Verfehlungen sind kein Aufruf, Krankheit zu suchen oder Behandlung abzulehnen. Sie beantworten eine Frage, die viele Kranke quält: Hat mein Leiden einen Sinn, oder bin ich von Allah verlassen? Die Antwort dieser Hadithe lautet, dass selbst kleine Beschwerden bei Allah nicht verloren gehen. Für Angehörige folgt daraus auch, Kranken nicht zu unterstellen, ihre Krankheit sei eine Strafe für etwas Bestimmtes. Keiner der hier ausgewerteten Texte erlaubt einen solchen Schluss über einen einzelnen Menschen.",
+  "new": "Nach Buḫārī 5640 und 5642 tilgt Allah durch Leid, selbst durch einen Dornstich, Verfehlungen. Keiner dieser Texte sagt, eine bestimmte Krankheit sei Strafe für eine bestimmte Tat.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Der Bericht über die Frau mit den Anfällen zeigt, dass der Prophet ﷺ ihr eine echte Wahl ließ. Er hat ihr die Bitte um Heilung nicht verboten und auch nicht die Geduld als einzig richtige Haltung vorgeschrieben. Zugleich nahm er ihr Anliegen um ihre Würde ernst und betete dafür. Zusammen mit Buḫārī 5678 ergibt sich ein ausgewogenes Bild: Es gibt Heilmittel, und sie zu suchen ist sinnvoll; zugleich kann Geduld in einer Krankheit, die nicht weicht, großen Lohn haben. Welche Behandlung im Einzelfall angezeigt ist, sagen diese Überlieferungen nicht; das bleibt eine Frage an Ärztinnen und Ärzte und in Grenzfällen an Gelehrte.",
+  "new": "Der Bericht über die Frau mit den Anfällen zeigt, dass der Prophet ﷺ ihr eine echte Wahl ließ. Er hat ihr die Bitte um Heilung nicht verboten und auch nicht die Geduld als einzig richtige Haltung vorgeschrieben. Zugleich nahm er ihr Anliegen um ihre Würde ernst und betete dafür. Welche Behandlung im Einzelfall angezeigt ist, sagen diese Überlieferungen nicht; das bleibt eine Frage an Ärztinnen und Ärzte und in Grenzfällen an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Buḫārī 5671 ist für die Begleitung schwer kranker Menschen besonders wichtig. Der Hadith verbietet nicht, Erschöpfung auszusprechen. Er lenkt sie aber in ein Gebet, das die Entscheidung über Leben und Tod bei Allah lässt. Wer einen Kranken sagen hört, er wolle nicht mehr, kann ihm mit diesem Gebet eine Sprache anbieten, statt ihn zu tadeln. Der Hadith ist dabei keine Aussage über medizinische Entscheidungen am Lebensende; diese Fragen werden weiter unten als offene Fragen geführt.",
+  "new": "Der Hadith verbietet nicht, Erschöpfung auszusprechen. Er lenkt sie aber in ein Gebet, das die Entscheidung über Leben und Tod bei Allah lässt. Der Hadith ist dabei keine Aussage über medizinische Entscheidungen am Lebensende; diese Fragen werden weiter unten als offene Fragen geführt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Nach Streichung beginnt der Absatz mit „Der Hadith verbietet nicht …“; Bezug auf Buḫārī 5671 bleibt über refs erhalten."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Muslim 2999 beschreibt Geduld und Dankbarkeit als zwei Seiten derselben Haltung. Er setzt keinen Maßstab, an dem man andere messen sollte, sondern beschreibt eine Möglichkeit, die jedem Gläubigen offensteht. Geduld bedeutet in diesem Zusammenhang nicht, dass man auf Klage bei Allah, auf Behandlung oder auf menschliche Hilfe verzichten müsste.",
+  "new": "Muslim 2999 nennt Dankbarkeit bei Erfreulichem und Geduld bei Schaden.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:kontext:5"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 4,
+  "old": "Bei Buḫārī 6416 ist genau zu unterscheiden: Der erste Satz („Sei in dieser Welt wie ein Fremder …“) ist ein Wort des Propheten ﷺ. Der Rat, die Gesundheit für die Krankheit und das Leben für den Tod zu nutzen, ist im selben Bericht als Aussage Ibn ʿUmars überliefert. Beides passt zum Gedanken der Vorsorge, sollte aber in Texten nicht vermischt zitiert werden, als stamme alles vom Propheten ﷺ.",
+  "new": "Bei Buḫārī 6416 ist genau zu unterscheiden: Der erste Satz („Sei in dieser Welt wie ein Fremder …“) ist ein Wort des Propheten ﷺ. Der Rat, die Gesundheit für die Krankheit und das Leben für den Tod zu nutzen, ist im selben Bericht als Aussage Ibn ʿUmars überliefert. Beides sollte in Texten nicht vermischt zitiert werden, als stamme alles vom Propheten ﷺ.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Für Muslime in Deutschland stellt sich die Frage nach schwerer Krankheit meist im Krankenhaus, in der Palliativversorgung, im Hospiz oder in der Pflege zu Hause. Die Quellen ermutigen dazu, Behandlung anzunehmen, offen mit Ärztinnen und Ärzten zu sprechen und zugleich geistlichen Halt zu suchen: im Gebet, soweit es möglich ist, im Lesen oder Hören des Qurʾān, im Bittgebet und im Besuch von Familie und Gemeinde. Viele Kliniken haben Seelsorgedienste; ob dort auch muslimische Ansprechpartner vermittelt werden, muss man vor Ort erfragen.",
+  "new": "Für Muslime in Deutschland stellt sich die Frage nach schwerer Krankheit meist im Krankenhaus, in der Palliativversorgung, im Hospiz oder in der Pflege zu Hause. Nach Buḫārī 5678 hat Allah keine Krankheit herabgesandt, ohne eine Heilung für sie herabzusenden. Viele Kliniken haben Seelsorgedienste; ob dort auch muslimische Ansprechpartner vermittelt werden, muss man vor Ort erfragen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Ganzer Satz „Die Quellen ermutigen …“ ersetzt; übrige Praxissätze unverändert."
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Angehörige helfen Kranken oft am meisten, wenn sie zuhören, ohne sofort zu trösten oder zu belehren. Das Bittgebet aus Buḫārī 5671 und die Bitten am Ende von 2:286 können gemeinsam gesprochen werden. Du kannst Allah auch jederzeit mit eigenen Worten bitten. Wer schwer erkrankt ist, sollte nicht das Gefühl bekommen, er müsse für seine Familie stark sein. Tränen, Fragen und Zweifel gehören zu einer solchen Prüfung dazu.",
+  "new": "Angehörige helfen Kranken oft am meisten, wenn sie zuhören, ohne sofort zu trösten oder zu belehren. Das Bittgebet aus Buḫārī 5671 und die Bitten am Ende von 2:286 können gemeinsam gesprochen werden. Du kannst Allah auch jederzeit mit eigenen Worten bitten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-b-krankheit-tod:praxis:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-b-krankheit-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 3,
+  "old": "Der Rat, die Gesundheit für die Zeit der Krankheit zu nutzen, lässt sich ganz praktisch verstehen: Gespräche über Wünsche, Vollmachten, Schulden und anvertrautes Gut gelingen leichter, solange du gesund bist und Kraft hast. Wenn du sie aufschiebst, müssen deine Angehörigen später oft unter Druck entscheiden.",
+  "new": "Der Rat Ibn ʿUmars (Buḫārī 6416), die Gesundheit für die Zeit der Krankheit zu nutzen, lässt sich ganz praktisch verstehen: Gespräche über Wünsche, Vollmachten, Schulden und anvertrautes Gut gelingen leichter, solange du gesund bist und Kraft hast. Wenn du sie aufschiebst, müssen deine Angehörigen später oft unter Druck entscheiden.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Wer einen Menschen verliert, stellt sich fast unweigerlich die Frage, wo dieser Mensch jetzt ist. Der Körper wird gewaschen, in Tücher gehüllt und bestattet, doch für Muslime endet die Geschichte eines Menschen damit nicht. Zwischen dem Tod und dem Tag der Auferstehung liegt nach islamischer Lehre eine eigene Zeit, die der Qurʾān Barzakh nennt. Über diese Zeit wird in Familien oft gesprochen, manchmal tröstend, manchmal mit Angst und manchmal mit Bildern, deren Herkunft niemand mehr kennt.",
+  "refsAdd": [
+   "Q23:100"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Das arabische Wort barzakh bezeichnet etwas Trennendes zwischen zwei Dingen. Bubenheim und Elyas geben es im Qurʾān mit „trennendes Hindernis“ wieder. In der islamischen Glaubenslehre ist daraus der Name für die Phase geworden, in der sich ein Mensch nach seinem Tod befindet: Er ist nicht mehr im diesseitigen Leben, aber auch noch nicht beim Tag der Auferstehung und der endgültigen Vergeltung angekommen.",
+  "new": "Das arabische Wort barzakh bezeichnet etwas Trennendes zwischen zwei Dingen. Bubenheim und Elyas geben es im Qurʾān mit „trennendes Hindernis“ wieder. Nach Muḥammad b. Kaʿb (bei Ibn Kaṯīr zu 23:100) sind die Verstorbenen im Barzakh weder bei den Menschen des Diesseits noch bei denen des Jenseits.",
+  "refsAdd": [
+   "Q23:100",
+   "T23:99"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Man kann sich den Weg eines Menschen nach islamischem Verständnis grob in drei Abschnitten vorstellen: das diesseitige Leben, in dem er handelt und Verantwortung trägt; den Barzakh, in dem er nicht mehr selbst handeln kann und auf die Auferstehung wartet; und das Jenseits nach der Auferstehung. Diese Einteilung ist eine Lesehilfe. Sie ersetzt nicht die Quellen, die im Folgenden vorgestellt werden.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur „Absatz streichen“: als nicht auszuliefern markiert (withhold), Text nicht gelöscht; keine Zurückstellung mit Freigabebedingung."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:thema:3"
+  ],
+  "urteil": "K",
+  "status": "offen",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 2,
+  "old": "Eine Unterscheidung gilt von Anfang an: Was im Barzakh geschieht, gehört zum Verborgenen (al-ġaib). Menschen wissen darüber nur, was Allah im Qurʾān offenbart und was der Prophet ﷺ mitgeteilt hat. Bilder und Vorstellungen, die sich jemand selbst ausmalt, haben dagegen keine Grundlage. Deshalb ist bei diesem Thema Bescheidenheit angebracht: Man sagt, was überliefert ist, und überlässt alles Weitere dem Wissen Allahs. Und niemand kennt das Ergehen eines bestimmten Verstorbenen.",
+  "new": "Was im Barzakh geschieht, gehört zum Verborgenen; dieser Artikel gibt nur wieder, was Qurʾān und Sunna dazu sagen. Und niemand kennt das Ergehen eines bestimmten Verstorbenen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Teil 1 und 2 umgesetzt (new). Offen: letzter Satz „Und niemand kennt das Ergehen eines bestimmten Verstorbenen.“ soll mit Buḫārī 1243 belegt werden; B1243 steht in keinem p26/p27-Artikel in sources (kein refsAdd möglich). Absatz bis zur Aufnahme von B1243 zurückgehalten."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "old": "Ein zweiter Vers wird in der Sunna ausdrücklich mit dem Grab verbunden: „Allah festigt diejenigen, die glauben, durch das beständige Wort im diesseitigen Leben und im Jenseits. Doch Allah läßt die Ungerechten in die Irre gehen. Allah tut, was Er will.“ Der Vers selbst spricht allgemein vom diesseitigen Leben und vom Jenseits. Dass mit dem Jenseits hier auch die Befragung im Grab gemeint ist, ergibt sich aus der Erklärung des Propheten ﷺ, die weiter unten vorgestellt wird.",
+  "refsAdd": [
+   "B1369",
+   "M2871a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:quran:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 2,
+  "old": "In Sure 40 heißt es über die Leute Pharaos: „So bewahrte Allah ihn vor den Bosheiten dessen, was sie an Ränken geschmiedet hatten, und die Leute Fir’auns umschloß die böse Strafe,“ und weiter: „das (Höllen)feuer, dem sie morgens und abends vorgeführt werden. Und am Tag, da sich die Stunde erhebt (, wird es heißen): Laßt die Leute Fir’auns in die strengste Strafe eingehen.“ Der Vers unterscheidet zwei Zeiträume: ein Vorführen „morgens und abends“ und danach den Tag, an dem sich die Stunde erhebt. Damit beschreibt er einen Zustand vor der Auferstehung, also im Barzakh.",
+  "new": "In Sure 40 heißt es über die Leute Pharaos: „So bewahrte Allah ihn vor den Bosheiten dessen, was sie an Ränken geschmiedet hatten, und die Leute Fir’auns umschloß die böse Strafe,“ und weiter: „das (Höllen)feuer, dem sie morgens und abends vorgeführt werden. Und am Tag, da sich die Stunde erhebt (, wird es heißen): Laßt die Leute Fir’auns in die strengste Strafe eingehen.“ Der Vers unterscheidet zwei Zeiträume: ein Vorführen „morgens und abends“ und danach den Tag, an dem sich die Stunde erhebt. Ibn Kaṯīr nennt den Vers eine große Grundlage, mit der die Ahl as-Sunna die Strafe im Barzakh belegen.",
+  "refsAdd": [
+   "T40:46"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:quran:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 3,
+  "old": "Schließlich spricht der Qurʾān über diejenigen, die auf Allahs Weg getötet werden: „Und sagt nicht von denen, die auf Allahs Weg getötet werden, sie seien tot! Nein! Vielmehr sind sie lebendig; aber ihr nehmt es nicht wahr.“ Auch dieser Vers zeigt, dass der Tod nicht das Ende des Daseins ist, und er betont zugleich, dass die Lebenden diesen Zustand nicht wahrnehmen.",
+  "new": "Schließlich spricht der Qurʾān über diejenigen, die auf Allahs Weg getötet werden: „Und sagt nicht von denen, die auf Allahs Weg getötet werden, sie seien tot! Nein! Vielmehr sind sie lebendig; aber ihr nehmt es nicht wahr.“ Der Vers sagt über die auf Allahs Weg Getöteten, dass sie lebendig sind, die Lebenden es aber nicht wahrnehmen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:tafsir:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 0,
+  "old": "Ibn Kaṯīr versteht 23:99–100 als Beschreibung des Sterbenden, der ungläubig war oder Allahs Gebote vernachlässigt hat. Er stellt viele Parallelstellen zusammen, in denen Menschen um Aufschub oder Rückkehr bitten: beim Sterben, bei der Auferstehung und vor dem Feuer. Allen ist gemeinsam, dass die Bitte nicht erhört wird. Das Wort „Keineswegs“ erklärt er als klare Abweisung. Besonders eindrücklich ist ein Wort Qatādas, das er anführt: Der Sterbende wünscht sich nicht seine Familie oder seine Sippe zurück, sondern die Gelegenheit, Allah zu gehorchen. Daraus sollen die Lebenden lernen, solange sie noch handeln können.",
+  "new": "Ibn Kaṯīr versteht 23:99–100 als Beschreibung des Sterbenden, der ungläubig war oder Allahs Gebote vernachlässigt hat. Er stellt viele Parallelstellen zusammen, in denen Menschen um Aufschub oder Rückkehr bitten: beim Sterben, bei der Auferstehung und vor dem Feuer. Allen ist gemeinsam, dass die Bitte nicht erhört wird. Das Wort „Keineswegs“ erklärt er als klare Abweisung. Ibn Kaṯīr führt ein Wort Qatādas an: Der Sterbende wünscht sich nicht seine Familie oder seine Sippe zurück, sondern die Gelegenheit, Allah zu gehorchen. Qatāda fügt hinzu: Schaut auf den Wunsch des Ungläubigen und Nachlässigen und handelt danach.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Aus den Überlieferungen ergibt sich ein schlichtes Grundgerüst: Nach der Bestattung wird der Mensch nach seinem Glauben gefragt; dem Gläubigen wird sein Platz gezeigt; und diese Zeit dauert bis zur Auferstehung. Die Berichte bei Bukhari und Muslim sind dabei auffallend knapp. Sie schildern keine Landschaften und keine Zeitangaben, sondern das Wesentliche: Bekenntnis, Ergebnis, Warten.",
+  "new": "Aus den Überlieferungen ergibt sich ein schlichtes Grundgerüst: Nach der Bestattung wird der Mensch nach seinem Glauben gefragt; dem Gläubigen wird sein Platz gezeigt; und diese Zeit dauert bis zur Auferstehung.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Die Berichte von ʿĀʾiša zeigen, dass dieses Wissen durch Offenbarung kam und nicht durch Vermutung, und sie zeigen die Antwort des Propheten ﷺ darauf: Er suchte bei Allah Zuflucht, regelmäßig und nach jedem Gebet. Der Umgang mit dem Thema ist also das Bittgebet, nicht das Ausmalen von Einzelheiten.",
+  "new": "Die Berichte von ʿĀʾiša zeigen, dass dieses Wissen durch Offenbarung kam und nicht durch Vermutung, und sie zeigen die Antwort des Propheten ﷺ darauf: Er suchte bei Allah Zuflucht, regelmäßig und nach jedem Gebet.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Für Angehörige liegt in den Überlieferungen auch viel Hoffnung. Die Festigkeit bei der Befragung ist nach 14:27 ein Geschenk Allahs an die Gläubigen, nicht eine Prüfung der Wortgewandtheit. Und nach Muslim 1631 ist die Verbindung zwischen Lebenden und Verstorbenen nicht abgerissen: Fortwirkende Wohltaten, weitergegebenes Wissen und das Bittgebet der Kinder erreichen den Verstorbenen weiterhin. Das Beispiel Abū Salamas in Muslim 920a zeigt, dass man für Verstorbene gerade um ein weites und helles Grab bitten kann.",
+  "new": "Nach 14:27 festigt Allah die Gläubigen mit dem beständigen Wort. Nach Muslim 1631 endet das Wirken des Menschen mit dem Tod außer in drei Dingen: fortlaufende Spende, nützliches Wissen und ein rechtschaffenes Kind, das für ihn bittet. In Muslim 920a bat der Prophet ﷺ für Abū Salama um ein weites und erleuchtetes Grab.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Für viele Familien in Deutschland stellt sich die Frage nach dem Barzakh weniger theoretisch als seelsorgerlich: Wie spricht man mit Kindern über einen verstorbenen Großvater, wie mit trauernden Angehörigen, wie mit nichtmuslimischen Kolleginnen, Nachbarn oder Verwandten? Die Quellen erlauben eine ruhige und klare Sprache: Mit dem Tod beginnt eine Zeit des Wartens bis zur Auferstehung; Allah weiß, was darin geschieht; die Lebenden können für den Verstorbenen bitten und Gutes in seinem Namen tun.",
+  "refsAdd": [
+   "Q23:100",
+   "M1631",
+   "B1388"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "B1388",
+    "fromArticle": "p25-b-nach-dem-tod"
+   }
+  ],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Bleib bei dem, was überliefert ist, und gib Schilderungen, deren Herkunft du nicht kennst, nicht weiter. Das schützt besonders Kinder und Menschen in Trauer vor unnötiger Angst. Über das Ergehen eines bestimmten Verstorbenen urteilst du nicht. Bitte stattdessen für ihn.",
+  "new": "Bleib bei dem, was überliefert ist, und gib Schilderungen, deren Herkunft du nicht kennst, nicht weiter. Bitte für den Verstorbenen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Variante „streichen“ gewählt (B1243 existiert in keinem Artikel). Nach Streichung hätte „Bitte stattdessen für ihn.“ keinen Bezug; minimal zu „Bitte für den Verstorbenen.“ angepasst."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-barzakh:amanah:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-barzakh",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 0,
+  "old": "In Wasiyya lässt sich festhalten, was die Familie im Todesfall wissen sollte: die Notfallkarte mit den wichtigsten Kontakten, die Janazah-Wünsche zu Waschung, Gebet und Bestattung und die Ablage wichtiger Dokumente. Je weniger Angehörige in den ersten Tagen suchen müssen, desto mehr Ruhe bleibt für das, was die Quellen in den Mittelpunkt stellen: das Bittgebet für den Verstorbenen.",
+  "new": "In Wasiyya lässt sich festhalten, was die Familie im Todesfall wissen sollte: die Notfallkarte mit den wichtigsten Kontakten, die Janazah-Wünsche zu Waschung, Gebet und Bestattung und die Ablage wichtiger Dokumente. Je weniger Angehörige in den ersten Tagen suchen müssen, desto mehr Ruhe bleibt für das Bittgebet für den Verstorbenen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:differingOpinions"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "differingOpinions",
+  "old": "Belegt ist, dass die Bestattung nicht ohne Grund verzögert werden soll (Buḫārī 1315, Muslim 944a) und dass Eile das Gebet und ein ordentliches Leichentuch nicht verdrängen soll (Muslim 943). Welche Gründe eine Verzögerung rechtfertigen, wird in der Rechtsliteratur unterschiedlich beantwortet; diese Positionen sind in den hier zulässigen Quellen nicht belegt und bleiben offene Fragen.",
+  "new": "Belegt ist die Anweisung, sich mit dem Verstorbenen zu beeilen (Buḫārī 1315; Muslim 944a), und dass der Prophet eine nächtliche Bestattung missbilligte, bevor gebetet werden konnte (Muslim 943). Welche Gründe eine Verzögerung rechtfertigen, beantworten die hier ausgewerteten Quellen nicht; das bleibt eine offene Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Das arabische Wort Janāza bezeichnet sowohl den Verstorbenen auf der Bahre als auch die Gesamtheit dessen, was die Lebenden für ihn tun. In der Praxis sind das vier Aufgaben: den Verstorbenen waschen (Ghusl), ihn in Tücher hüllen (Kafan), gemeinsam für ihn beten (Ṣalāt al-Janāza) und ihn beisetzen. Diese Aufgaben werden in der islamischen Tradition als Dienst der Gemeinschaft verstanden, nicht als Privatsache einer einzelnen Familie. Wer einen Trauerzug begleitet oder beim Gebet steht, tut etwas für den Verstorbenen und zugleich für sich selbst.",
+  "new": "Das arabische Wort Janāza bezeichnet sowohl den Verstorbenen auf der Bahre als auch das, was die Lebenden für ihn tun: ihn waschen (Ghusl), in Tücher hüllen (Kafan), für ihn beten (Ṣalāt al-Janāza) und ihn beisetzen. Das Begleiten von Trauerzügen nennt ein Hadith als eines der Rechte eines Muslims gegenüber anderen (Buḫārī 1240).",
+  "refsAdd": [
+   "B1240"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:quran:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 0,
+  "old": "Der Qurʾān spricht den Tod nüchtern und zugleich tröstend an. In Sure 3, Vers 185 heißt es: „Jede Seele wird den Tod kosten. Und erst am Tag der Auferstehung wird euch euer Lohn in vollem Maß zukommen.“ Der Vers fährt fort, dass erfolgreich ist, wer vom Feuer ferngehalten und ins Paradies eingelassen wird, und dass das diesseitige Leben nur ein trügerischer Genuss ist. Der Tod wird hier nicht verschwiegen, sondern als gemeinsames Schicksal aller Menschen benannt; zugleich verlagert der Vers den Blick auf das, was danach kommt.",
+  "new": "Der Qurʾān spricht den Tod nüchtern und zugleich tröstend an. In Sure 3, Vers 185 heißt es: „Jede Seele wird den Tod kosten. Und erst am Tag der Auferstehung wird euch euer Lohn in vollem Maß zukommen.“ Der Vers fährt fort, dass erfolgreich ist, wer vom Feuer ferngehalten und ins Paradies eingelassen wird, und dass das diesseitige Leben nur trügerischer Genuss ist.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Letzter Satz gestrichen; Wortlaut des vorletzten Satzes nach Korrektur („nur trügerischer Genuss“)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:quran:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 3,
+  "old": "Für Angehörige können diese Verse eine Hilfe sein. Der Tod erscheint in ihnen nicht als Zufall und nicht als Versagen der Familie oder der Ärzte, sondern als Abberufung zu einer bestimmten Zeit. Viele Muslime sprechen den Satz „Wir gehören Allah, und zu Ihm kehren wir zurück“ unwillkürlich, wenn sie vom Tod eines Menschen erfahren. Er ist kein Formelzwang, sondern eine Ausrichtung des Herzens in einem Moment, in dem man sonst wenig sagen kann.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur „Absatz streichen“: als nicht auszuliefern markiert (withhold), Text nicht gelöscht."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:tafsir:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 3,
+  "old": "Für Trauernde lässt sich aus diesen Erläuterungen eine doppelte Botschaft ableiten: Der Verlust trifft alle Menschen, und nichts Gutes, das der Verstorbene getan hat, geht verloren. Der Körper, der zurückbleibt, ist der Körper eines Menschen, dessen Seele zu ihrem Herrn gegangen ist; ihm gebührt Achtung, und die Lebenden handeln in dem Bewusstsein, dass sie selbst diesen Weg gehen werden. Bevor organisiert wird, darf innegehalten werden. Diese Ableitung ist eine redaktionelle Einordnung, keine Aussage Ibn Kaṯīrs.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur „Absatz streichen“: als nicht auszuliefern markiert (withhold), Text nicht gelöscht."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:sunnah:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Der ausführlichste Bericht über den Augenblick nach dem Tod stammt von Umm Salama. Als ihr Ehemann Abū Salama gestorben war, kam der Prophet zu ihm; dessen Blick war starr geworden, und der Prophet schloss ihm die Augen. Er sagte, wenn die Seele genommen werde, folge ihr der Blick. Als Angehörige laut klagten, bat er sie, für sich nur Gutes zu erbitten, weil die Engel zu dem, was gesagt wird, „Āmīn“ sprechen. Dann betete er für Abū Salama: um Vergebung, um Erhöhung seines Rangs unter den Rechtgeleiteten, um einen guten Nachfolger für seine Hinterbliebenen, um Vergebung für alle Anwesenden und um ein weites, erleuchtetes Grab (Muslim 920a).",
+  "new": "Der ausführlichste Bericht über den Augenblick nach dem Tod stammt von Umm Salama. Als ihr Ehemann Abū Salama gestorben war, kam der Prophet zu ihm; dessen Blick war starr geworden, und der Prophet schloss ihm die Augen. Er sagte, wenn die Seele genommen werde, folge ihr der Blick. Als Angehörige laut klagten, bat er sie, für sich nur Gutes zu erbitten, weil die Engel zu dem, was gesagt wird, „Āmīn“ sprechen. Dann betete er für Abū Salama: um Vergebung, um Erhöhung seines Rangs unter den Rechtgeleiteten, um einen guten Nachfolger für seine Hinterbliebenen, um Vergebung „für uns und ihn“ und um ein weites, erleuchtetes Grab (Muslim 920a).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:sunnah:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 2,
+  "old": "Dass die Nachricht vom Tod weitergegeben werden darf, zeigt der Bericht über den Negus (an-Naǧāšī). Der Prophet gab seinen Tod noch am Todestag bekannt, ging mit den Menschen zum Gebetsplatz, stellte sie in Reihen auf und sprach vier Takbīr (Buḫārī 1245).",
+  "new": "Der Prophet gab den Tod des Negus (an-Naǧāšī) noch am Todestag bekannt, ging mit den Menschen zum Gebetsplatz, stellte sie in Reihen auf und sprach vier Takbīr (Buḫārī 1245).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Aus dem Bericht über Abū Salama ergeben sich keine komplizierten Rituale, sondern einfache, menschliche Handlungen: die Augen schließen, ruhig bleiben, keine Worte sprechen, die man später bereut, und für den Verstorbenen bitten. Bemerkenswert ist, dass der Prophet die Trauer der Familie nicht verbot, sondern ihre Worte lenkte. Wer in diesem Moment nicht weiß, was er sagen soll, kann sich an seinem Bittgebet orientieren: Vergebung, ein hoher Rang, Fürsorge für die Hinterbliebenen, ein weites und helles Grab (Muslim 920a).",
+  "new": "Nach dem Bericht über Abū Salama schloss der Prophet dem Verstorbenen die Augen, sagte den klagenden Angehörigen, sie sollten für sich nur Gutes erbitten, und bat für den Verstorbenen um Vergebung, einen hohen Rang, einen guten Nachfolger für die Hinterbliebenen und ein weites, erleuchtetes Grab (Muslim 920a).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Der Hadith über die Eile (Buḫārī 1315, Muslim 944a) nennt keine Stundenzahl. Er begründet die Eile mit dem, was den Verstorbenen erwartet, nicht mit einer Frist. Gemeint ist, die Bestattung nicht ohne Grund hinauszuschieben. Wie mit Gründen umzugehen ist, die außerhalb der Macht der Familie liegen – etwa behördliche Verfahren, eine angeordnete Obduktion, die Anreise naher Angehöriger oder eine Überführung –, regelt der Hadith nicht. Muslim 943 zeigt allerdings, dass Schnelligkeit nicht auf Kosten des Gebets und der Sorgfalt gehen soll: Der Prophet missbilligte eine nächtliche Bestattung, bei der das Gebet nicht stattfinden konnte, und forderte ein gutes Leichentuch. Eile und Würde gehören also zusammen.",
+  "new": "Der Hadith über die Eile (Buḫārī 1315; Muslim 944a) nennt keine Stundenzahl und begründet die Eile mit dem, was den Verstorbenen erwartet. Wie mit Gründen umzugehen ist, die außerhalb der Macht der Familie liegen – etwa behördliche Verfahren, eine angeordnete Obduktion, die Anreise naher Angehöriger oder eine Überführung –, regelt der Hadith nicht. Nach Muslim 943 missbilligte der Prophet eine nächtliche Bestattung, bei der das Gebet nicht stattfinden konnte, und sagte, das Leichentuch solle gut sein.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Der Bericht über den Negus (Buḫārī 1245) zeigt, dass eine Todesnachricht nicht verschwiegen werden muss; sie wird bekannt gegeben, damit Menschen für den Verstorbenen beten können. Buḫārī 1240 erinnert daran, dass das Begleiten eines Verstorbenen ein Recht des Verstorbenen ist. Und die Frage des Propheten nach Schulden (Buḫārī 2289) macht deutlich, dass zur Vorbereitung auch gehört, die Verpflichtungen des Verstorbenen ernst zu nehmen. Im Hadith betete der Prophet erst für einen Verschuldeten ohne Nachlass, als ein Gefährte die Schuld übernahm.",
+  "new": "Der Prophet gab den Tod des Negus bekannt und betete mit den Menschen für ihn (Buḫārī 1245). Das Begleiten von Trauerzügen zählt zu den Rechten eines Muslims gegenüber anderen (Buḫārī 1240). Vor dem Gebet fragte der Prophet nach Schulden und betete für einen Verschuldeten ohne Nachlass erst, als ein Gefährte die Schuld übernahm (Buḫārī 2289).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:auffassungen:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Dass eine Bestattung nicht ohne Grund verzögert werden soll, ist durch Buḫārī 1315 und Muslim 944a belegt. Wie viel Verzögerung aus welchen Gründen hinnehmbar ist, wird in der Rechtsliteratur der Schulen erörtert; in den für diesen Artikel verwendeten Quellen sind diese Positionen jedoch nicht belegt. Der Artikel stellt sie deshalb nicht dar und führt die Frage als offen an Gelehrte. Ebenso offen bleibt, wie verbreitete Bräuche – etwa Gedenktage am 7. oder 40. Tag – zu bewerten sind; der Hadith über die Eile sagt dazu nichts.",
+  "new": "Die Anweisung zur Eile ist durch Buḫārī 1315 und Muslim 944a belegt. Wie viel Verzögerung aus welchen Gründen hinnehmbar ist, beantworten die hier verwendeten Quellen nicht; die Frage ist offen an Gelehrte gerichtet. Ebenso offen bleibt, wie Bräuche wie Gedenktage am 7. oder 40. Tag zu bewerten sind.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "In Deutschland kann eine Bestattung meist nicht so schnell stattfinden wie in manchen Herkunftsländern. Zwischen Tod und Beisetzung liegen in der Regel ärztliche Leichenschau, Totenschein, Beurkundung beim Standesamt und die Abstimmung mit der Friedhofsverwaltung. Der Hadith verlangt nach dem oben Gesagten keine unmögliche Eile, sondern dass man nicht unnötig wartet. Ruf deshalb früh eine Moscheegemeinde oder einen Bestatter mit Erfahrung in islamischen Bestattungen an. Viele Gemeinden haben Ansprechpartner oder Waschteams, die wissen, welche Schritte vor Ort nötig sind.",
+  "new": "In Deutschland kann eine Bestattung meist nicht so schnell stattfinden wie in manchen Herkunftsländern. Zwischen Tod und Beisetzung liegen in der Regel ärztliche Leichenschau, Totenschein, Beurkundung beim Standesamt und die Abstimmung mit der Friedhofsverwaltung. Ruf deshalb früh eine Moscheegemeinde oder einen Bestatter mit Erfahrung in islamischen Bestattungen an. Viele Gemeinden haben Ansprechpartner oder Waschteams, die wissen, welche Schritte vor Ort nötig sind.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Für die Familie bewährt sich eine einfache Aufgabenteilung: Eine Person spricht mit Ärzten, Behörden und Bestatter, eine organisiert Waschung, Gebet und Beisetzung mit der Gemeinde, und eine kümmert sich um die Trauernden, besonders um Kinder und ältere Angehörige. Unmittelbar nach dem Tod kannst du nach dem Vorbild aus dem Bericht über Abū Salama die Augen schließen, ruhig sprechen und für den Verstorbenen bitten. Laute Vorwürfe, Streit über Erbschaft oder Schuldzuweisungen haben in diesen Stunden keinen Platz.",
+  "new": "Für die Familie bewährt sich eine einfache Aufgabenteilung: Eine Person spricht mit Ärzten, Behörden und Bestatter, eine organisiert Waschung, Gebet und Beisetzung mit der Gemeinde, und eine kümmert sich um die Trauernden, besonders um Kinder und ältere Angehörige. Unmittelbar nach dem Tod kannst du, wie im Bericht über Abū Salama (Muslim 920a), die Augen schließen und für den Verstorbenen bitten. Laute Vorwürfe, Streit über Erbschaft oder Schuldzuweisungen haben in diesen Stunden keinen Platz.",
+  "refsAdd": [
+   "M920a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Wortlaut der Korrektur übernimmt „ruhig sprechen“ nicht; entsprechend entfallen."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-vorbereitung:amanah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-vorbereitung",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 1,
+  "old": "Eine Übersicht über Schulden und anvertraute Güter hilft deiner Familie, die Frage zu beantworten, die schon der Prophet stellte: Hat der Verstorbene Verpflichtungen hinterlassen? Ein kurzer Satz im Familienbrief – etwa „Bitte bestattet mich zügig und schlicht nach islamischer Art und streitet nicht“ – kann deinen Angehörigen helfen, in einer belastenden Situation gemeinsam zu entscheiden. Ein Familiengespräch über diese Wünsche zu Lebzeiten nimmt vielen Fragen die Schärfe.",
+  "new": "Eine Übersicht über Schulden und anvertraute Güter hilft deiner Familie bei der Frage, die schon der Prophet vor dem Totengebet stellte (Buḫārī 2289): Hat der Verstorbene Verpflichtungen hinterlassen? Ein kurzer Satz im Familienbrief – etwa „Bitte bestattet mich zügig und schlicht nach islamischer Art und streitet nicht“ – kann deinen Angehörigen helfen, in einer belastenden Situation gemeinsam zu entscheiden. Ein Familiengespräch über diese Wünsche zu Lebzeiten nimmt vielen Fragen die Schärfe.",
+  "refsAdd": [
+   "B2289"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "meta:p25-c-vorbereitung:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-c-vorbereitung",
+  "field": "leadAnswer",
+  "old": "Waschung, Leichentuch, Gebet und Beisetzung sollen nach der Sunna zügig geschehen, ohne unnötiges Warten. In Deutschland liegen dazwischen Leichenschau, Totenschein, Beurkundung und Absprachen mit dem Friedhof; die Eile bedeutet deshalb, nicht unnötig zu warten, nicht Unmögliches zu verlangen.",
+  "new": "Der Prophet sagte: Beeilt euch mit dem Verstorbenen (Buḫārī 1315; Muslim 944a). In Deutschland liegen zwischen Tod und Beisetzung Leichenschau, Totenschein, Beurkundung und Absprachen mit dem Friedhof; wie die Eile in dieser Lage zu verstehen ist, ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ }
+]

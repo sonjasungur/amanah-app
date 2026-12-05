@@ -96,7 +96,7 @@ export function safeResponseTemplate(intent: UserIntent): string {
   switch (intent) {
     case "legal":
     case "validity":
-      return `${BLOCKED_REDIRECT}\n\nDer Amanah-Assistent kann bei rechtlichen Fragen nur beim Ordnen und Formulieren helfen — keine Rechtsberatung.`;
+      return `${BLOCKED_REDIRECT}\n\nDer Wasiyya-Assistent kann bei rechtlichen Fragen nur beim Ordnen und Formulieren helfen — keine Rechtsberatung.`;
     case "medical":
     case "diagnosis":
     case "treatment":
@@ -104,7 +104,7 @@ export function safeResponseTemplate(intent: UserIntent): string {
     case "fatwa":
       return `${BLOCKED_REDIRECT}\n\nBei religiösen Urteilsfragen verweise ich auf qualifizierte Imam/Gelehrte — keine Fatwa.`;
     case "inheritance_calculation":
-      return `${BLOCKED_REDIRECT}\n\nErbanteile können hier nicht verbindlich berechnet werden. Nutze den Orientierungs-Check im Testament-Modul und konsultiere Imam/Gelehrte und Anwalt/Notar.`;
+      return `${BLOCKED_REDIRECT}\n\nErbanteile werden hier nicht berechnet. Halte deine Fragen im Erbprofil fest und kläre sie mit Imam/Gelehrten und Anwalt/Notar.`;
     case "blocked":
       return `${BLOCKED_REDIRECT}\n\nAmanah sendet nichts automatisch an Angehörige. Exportiere und teile Dokumente nur bewusst und sicher.`;
     default:

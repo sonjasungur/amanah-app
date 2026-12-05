@@ -1,11 +1,15 @@
 import type { FieldConfig } from "@/components/modules/module-form";
 import { t, type Locale } from "@/lib/i18n/translations";
 
+/** Structured editors (AP22 EA-11–13) shown in a step in addition to the plain fields. */
+export type JanazahEditor = "notify" | "ghuslKafan" | "prayer" | "burial" | "personal";
+
 export interface JanazahSection {
   id: string;
   title: string;
   description: string;
   fields: FieldConfig[];
+  editor?: JanazahEditor;
 }
 
 export function getJanazahSections(locale: string): JanazahSection[] {
@@ -16,12 +20,12 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       title: t(loc, "janazah.section.grunddaten.title"),
       description: t(loc, "janazah.section.grunddaten.desc"),
       fields: [
-        { key: "fullName", label: t(loc, "janazah.field.fullName"), type: "text", testId: "janazah-fullName" },
+        // AP22 EA-10.1: the name for the grave marker. Storage key stays "fullName" (no data migration).
+        { key: "fullName", label: t(loc, "janazah.field.fullName"), helpText: t(loc, "janazah.field.fullName.help"), type: "text", testId: "janazah-fullName" },
         {
           key: "birthDate",
           label: t(loc, "janazah.field.birthDate"),
-          type: "text",
-          placeholder: t(loc, "janazah.field.birthDatePlaceholder"),
+          type: "date",
           showWhenProfileBirthDateEmpty: true,
           testId: "janazah-birthDate",
         },
@@ -33,68 +37,88 @@ export function getJanazahSections(locale: string): JanazahSection[] {
       id: "benachrichtigung",
       title: t(loc, "janazah.section.benachrichtigung.title"),
       description: t(loc, "janazah.section.benachrichtigung.desc"),
+      // AP22 EA-12.1 / D-08: people to notify come from "Familie & Kontakte" (editor); the old text stays as "Früher eingetragen".
+      editor: "notify",
       fields: [
-        { key: "peopleToNotify", label: t(loc, "janazah.field.peopleToNotify"), type: "textarea", testId: "janazah-peopleToNotify" },
-        { key: "mosqueCommunity", label: t(loc, "janazah.field.mosqueCommunity"), type: "text", testId: "janazah-mosqueCommunity" },
-        { key: "preferredFuneralDirector", label: t(loc, "janazah.field.preferredFuneralDirector"), type: "text", testId: "janazah-preferredFuneralDirector" },
+        // AP22 EA-12.2: merged into "preferredMosque". Shown only while an earlier entry differs from it, so no value is lost.
+        { key: "mosqueCommunity", label: t(loc, "janazah.field.mosqueCommunity.legacy"), helpText: t(loc, "janazah.field.mosqueCommunity.legacyHelp"), type: "text", testId: "janazah-mosqueCommunity", showWhenLegacyDiffers: "preferredMosque" },
+        { key: "preferredFuneralDirector", help: "moschee-bestatter", label: t(loc, "janazah.field.preferredFuneralDirector"), type: "text", testId: "janazah-preferredFuneralDirector" },
         { key: "additionalContacts", label: t(loc, "janazah.field.additionalContacts"), type: "textarea", testId: "janazah-additionalContacts" },
       ],
     },
     {
-      id: "ghusl-janazah",
-      title: t(loc, "janazah.section.ghuslJanazah.title"),
-      description: t(loc, "janazah.section.ghuslJanazah.desc"),
-      fields: [
-        { key: "islamicBurialDesired", label: t(loc, "janazah.field.islamicBurialDesired"), type: "boolean", testId: "janazah-islamicBurialDesired" },
-        { key: "noUnnecessaryDelay", label: t(loc, "janazah.field.noUnnecessaryDelay"), type: "boolean", testId: "janazah-noUnnecessaryDelay" },
-        { key: "ghusl", label: t(loc, "janazah.field.ghusl"), type: "textarea", testId: "janazah-ghusl" },
-        { key: "preferredGhuslPersons", label: t(loc, "janazah.field.preferredGhuslPersons"), type: "text", testId: "janazah-preferredGhuslPersons" },
-        { key: "genderSpecificWishes", label: t(loc, "janazah.field.genderSpecificWishes"), type: "textarea", testId: "janazah-genderSpecificWishes" },
-        { key: "kafan", label: t(loc, "janazah.field.kafan"), type: "textarea", testId: "janazah-kafan" },
-        { key: "janazahPrayer", label: t(loc, "janazah.field.janazahPrayer"), type: "textarea", testId: "janazah-janazahPrayer" },
-        { key: "preferredMosque", label: t(loc, "janazah.field.preferredMosque"), type: "text", testId: "janazah-preferredMosque" },
-      ],
+      // AP22 EA-11.2: Ghusl and Kafan in one place (D-20, D-21), shared with the page "Ghusl & Kafan".
+      id: "ghusl-kafan",
+      title: t(loc, "janazah.section.ghuslKafan.title"),
+      description: t(loc, "janazah.section.ghuslKafan.desc"),
+      editor: "ghuslKafan",
+      fields: [],
     },
     {
+      // AP22 EA-11/12/14: prayer, priority, legal school, mosque (one field) and the women of the family.
+      id: "gebet",
+      title: t(loc, "janazah.section.gebet.title"),
+      description: t(loc, "janazah.section.gebet.desc"),
+      editor: "prayer",
+      fields: [],
+    },
+    {
+      // AP22 EA-13: guided decision with first wish and alternative, checklists per federal state or country (D-22).
       id: "beisetzung",
       title: t(loc, "janazah.section.beisetzung.title"),
       description: t(loc, "janazah.section.beisetzung.desc"),
-      fields: [
-        { key: "burialGermany", label: t(loc, "janazah.field.burialGermany"), type: "boolean", testId: "janazah-burialGermany" },
-        {
-          key: "repatriation",
-          label: t(loc, "janazah.field.repatriation"),
-          type: "select",
-          options: [
-            { value: "yes", label: t(loc, "janazah.field.repatriation.yes") },
-            { value: "no", label: t(loc, "janazah.field.repatriation.no") },
-            { value: "unsure", label: t(loc, "janazah.field.repatriation.unsure") },
-          ],
-          testId: "janazah-repatriation",
-        },
-        { key: "preferredCemetery", label: t(loc, "janazah.field.preferredCemetery"), type: "text", testId: "janazah-preferredCemetery" },
-        { key: "muslimGraveyard", label: t(loc, "janazah.field.muslimGraveyard"), type: "boolean", testId: "janazah-muslimGraveyard" },
-        { key: "familyGrave", label: t(loc, "janazah.field.familyGrave"), type: "text", testId: "janazah-familyGrave" },
-        { key: "burialCountryNotes", label: t(loc, "janazah.field.burialCountryNotes"), type: "textarea", testId: "janazah-burialCountryNotes" },
-        { key: "repatriationNotes", label: t(loc, "janazah.field.repatriationNotes"), type: "textarea", testId: "janazah-repatriationNotes" },
-        { key: "documentNotes", label: t(loc, "janazah.field.documentNotes"), type: "textarea", testId: "janazah-documentNotes" },
-      ],
+      editor: "burial",
+      fields: [],
     },
     {
       id: "persoenlich",
       title: t(loc, "janazah.section.persoenlich.title"),
       description: t(loc, "janazah.section.persoenlich.desc"),
+      editor: "personal",
       fields: [
-        { key: "peopleToInclude", label: t(loc, "janazah.field.peopleToInclude"), type: "textarea", testId: "janazah-peopleToInclude" },
+        // "peopleToInclude" is chosen from contacts in the prayer step now (AP22 EA-14.2); the old text stays visible there.
         { key: "messageToFamily", label: t(loc, "janazah.field.messageToFamily"), type: "textarea", testId: "janazah-messageToFamily" },
-        { key: "obligationsNotes", label: t(loc, "janazah.field.obligationsNotes"), type: "textarea", testId: "janazah-obligationsNotes" },
-        { key: "debtsAmanahNotes", label: t(loc, "janazah.field.debtsAmanahNotes"), type: "textarea", testId: "janazah-debtsAmanahNotes" },
-        { key: "donationWishes", label: t(loc, "janazah.field.donationWishes"), type: "textarea", testId: "janazah-donationWishes" },
+        // AP22 EA-15.2 / D-14, D-16: debts, Amanah and donations are read from their central place (editor "personal").
         { key: "culturalExclusions", label: t(loc, "janazah.field.culturalExclusions"), type: "textarea", testId: "janazah-culturalExclusions" },
         { key: "additionalWishes", label: t(loc, "janazah.field.additionalWishes"), type: "textarea", testId: "janazah-additionalWishes" },
       ],
     },
   ];
+}
+
+export interface JanazahVisibilityContext {
+  values: Record<string, unknown>;
+  /** Birth date already recorded elsewhere (person profile or emergency card). */
+  knownBirthDate?: string;
+}
+
+const filled = (v: unknown) => typeof v === "string" && v.trim() !== "";
+
+/**
+ * Which fields a section shows (guided flow and preview alike):
+ * - birthDate only while no birth date is recorded elsewhere, or when the Janazah entry itself already holds one
+ *   (before AP22 the check read userProfile.birthDate, which has no input, so the field always appeared).
+ * - a merged legacy field (mosqueCommunity) only while it holds a value that differs from the field it was merged into.
+ */
+export function visibleJanazahFields(fields: FieldConfig[], ctx: JanazahVisibilityContext): FieldConfig[] {
+  return fields.filter((field) => {
+    if (field.showWhenProfileBirthDateEmpty) return !filled(ctx.knownBirthDate) || filled(ctx.values[field.key]);
+    if (field.showWhenLegacyDiffers) {
+      const own = ctx.values[field.key];
+      const target = ctx.values[field.showWhenLegacyDiffers];
+      return filled(own) && String(own).trim() !== String(target ?? "").trim();
+    }
+    return true;
+  });
+}
+
+/** Name suggestion for the grave marker from data the person already entered (EA-10.1); never written silently. */
+export function graveNameSuggestion(data: { userProfile?: { name?: string }; emergencyCard?: { name?: string } }): { name: string; from: string } | null {
+  const card = data.emergencyCard?.name?.trim();
+  if (card) return { name: card, from: "Notfallkarte" };
+  const profile = data.userProfile?.name?.trim();
+  if (profile) return { name: profile, from: "Profil" };
+  return null;
 }
 
 // backward-compat default (DE)

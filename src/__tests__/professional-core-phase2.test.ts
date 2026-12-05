@@ -13,23 +13,24 @@ function read(rel: string): string {
 }
 
 describe("janazah-sections: structure", () => {
-  it("defines exactly 5 sections in the correct order", () => {
-    expect(janazahSections).toHaveLength(5);
+  it("defines exactly 6 sections in the correct order (AP22 Welle 2 B)", () => {
+    expect(janazahSections).toHaveLength(6);
     expect(janazahSections.map((s) => s.id)).toEqual([
       "grunddaten",
       "benachrichtigung",
-      "ghusl-janazah",
+      "ghusl-kafan",
+      "gebet",
       "beisetzung",
       "persoenlich",
     ]);
   });
 
-  it("each section has id, title, description and fields", () => {
+  it("each section has id, title, description and fields or a structured editor", () => {
     for (const section of janazahSections) {
       expect(section.id).toBeTruthy();
       expect(section.title).toBeTruthy();
       expect(section.description).toBeTruthy();
-      expect(section.fields.length).toBeGreaterThan(0);
+      expect(section.fields.length > 0 || Boolean(section.editor)).toBe(true);
     }
   });
 });
@@ -74,8 +75,9 @@ describe("janazah-guided-flow: file structure", () => {
     expect(flow).toContain("currentStep === 0");
   });
 
-  it("includes SaveStatusIndicator", () => {
-    expect(flow).toContain("SaveStatusIndicator");
+  it("shows no second save status; the dashboard's storage bar carries the single one", () => {
+    expect(flow).not.toContain("<SaveStatusIndicator");
+    expect(read("src/components/auth/storage-mode-banner.tsx")).toContain("<SaveStatusIndicator compact");
   });
 
   it("includes Zurück zum Vorsorgeplan link", () => {
@@ -200,8 +202,8 @@ describe("settings page: structure", () => {
     expect(settings).toContain("resetAmanahStore");
   });
 
-  it("uses getActiveStorageLabel for storage display", () => {
-    expect(settings).toContain("getActiveStorageLabel");
+  it("uses the hydration-safe storage label for storage display", () => {
+    expect(settings).toContain("useActiveStorageLabel");
   });
 
   it("uses isAiUiEnabled gating", () => {
@@ -263,7 +265,9 @@ describe("no external data transfer in PDF export", () => {
   const pdfPage = read("src/app/dashboard/pdf/page.tsx");
 
   it("uses window.print() not external service", () => {
-    expect(pdfPage).toContain("window.print");
+    const panel = read("src/components/documents/document-panel.tsx");
+    expect(panel).toContain("window.print");
+    expect(panel).not.toContain("fetch(");
     expect(pdfPage).not.toContain("fetch(");
     expect(pdfPage).not.toContain("axios");
   });

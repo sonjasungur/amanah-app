@@ -44,7 +44,10 @@ async function prepareAuthSession(page: Page): Promise<void> {
   }, MOCK_SESSION);
 }
 
-/** Mock /api/auth/me to return the session (keeps useAuth context happy). */
+/**
+ * Mock /api/auth/me to return the session (keeps useAuth context happy) and
+ * /api/consent as granted, so the storage-consent step does not block these failure-path tests.
+ */
 async function mockAuthMe(page: Page): Promise<void> {
   await page.route("**/api/auth/me", async (route) => {
     await route.fulfill({
@@ -53,13 +56,20 @@ async function mockAuthMe(page: Page): Promise<void> {
       body: JSON.stringify({ session: MOCK_SESSION }),
     });
   });
+  await page.route("**/api/consent", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ status: { sensitive_folder_storage: { granted: true } }, history: [] }),
+    });
+  });
 }
 
 /** Mock GET /api/amanah to return existing janazah data. */
 async function mockApiLoad(page: Page, janazahOverrides: Record<string, unknown> = {}): Promise<void> {
   await page.route("**/api/amanah", async (route) => {
     if (route.request().method() !== "GET") {
-      await route.continue();
+      await route.fallback();
       return;
     }
     await route.fulfill({
@@ -95,7 +105,7 @@ test.describe("API save error and retry", () => {
     let putCallCount = 0;
     await page.route("**/api/amanah", async (route) => {
       if (route.request().method() !== "PUT") {
-        await route.continue();
+        await route.fallback();
         return;
       }
       putCallCount++;
@@ -115,8 +125,9 @@ test.describe("API save error and retry", () => {
 
     const fullNameInput = page.getByTestId("janazah-fullName").locator("input");
     await fullNameInput.fill("Updated Name for Error Test");
+    await fullNameInput.blur(); // protected field: saved on leaving (owner order 01.12.2026)
 
-    // Wait for first failing save (autosave on change).
+    // Wait for first failing save (autosave on leaving the field).
     await page.waitForFunction(() => {
       const byTestId = document.querySelector('[data-testid="save-status-error"]');
       const hasErrorText =
@@ -153,7 +164,7 @@ test.describe("API save error and retry", () => {
       if (route.request().method() === "PUT") {
         await route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: "Error" }) });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -161,6 +172,7 @@ test.describe("API save error and retry", () => {
     await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
 
     await page.getByTestId("janazah-fullName").locator("input").fill("No Save User");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await page.getByTestId("janazah-next-button").click();
 
     await page.waitForFunction(() => {
@@ -191,7 +203,7 @@ test.describe("API delete error and success", () => {
           body: JSON.stringify({ error: "Delete failed" }),
         });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -238,7 +250,7 @@ test.describe("API delete error and success", () => {
       } else if (route.request().method() === "GET") {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: {} }) });
       } else {
-        await route.continue();
+        await route.fallback();
       }
     });
 
@@ -296,6 +308,7 @@ test.describe("Local reset cancels pending debounce", () => {
 
     // Change a field (triggers debounce, does NOT yet save)
     await page.getByTestId("janazah-fullName").locator("input").fill("Changed Before Reset");
+    await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
 
     // Immediately navigate to settings (debounce ~400ms hasn't fired)
     await page.goto("/dashboard/einstellungen");
@@ -392,7 +405,8 @@ test.describe("AI consent states", () => {
     await page.goto("/dashboard/einstellungen");
     await page.waitForSelector('[data-testid="settings-ai-section"]', { timeout: 15000 });
 
-    const revokeBtn = page.getByText(/Widerrufen|Revoke|Consent widerrufen/i).first();
+    // Scoped to the AI section: the settings page also has a revoke button for the storage consent.
+    const revokeBtn = page.getByTestId("settings-ai-section").getByText(/Widerrufen|Revoke|Consent widerrufen/i).first();
     if (await revokeBtn.count() > 0 && await revokeBtn.isVisible()) {
       await revokeBtn.click();
       const consent = await page.evaluate(() => localStorage.getItem("amanah-ai-consent"));
@@ -439,13 +453,14 @@ for (const vp of VIEWPORTS) {
         if (route.request().method() === "PUT") {
           await route.fulfill({ status: 500, body: JSON.stringify({ error: "err" }) });
         } else {
-          await route.continue();
+          await route.fallback();
         }
       });
 
       await page.goto("/dashboard/janazah?schritt=0");
       await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
       await page.getByTestId("janazah-fullName").locator("input").fill("Error viewport test");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       // Wait for error state from failing autosave.
       await page.waitForFunction(
         () =>
@@ -471,13 +486,14 @@ for (const vp of VIEWPORTS) {
             body: putCount === 1 ? JSON.stringify({ error: "err" }) : "{}",
           });
         } else {
-          await route.continue();
+          await route.fallback();
         }
       });
 
       await page.goto("/dashboard/janazah?schritt=0");
       await page.waitForSelector('[data-testid="janazah-guided-flow"]', { timeout: 20000 });
       await page.getByTestId("janazah-fullName").locator("input").fill("Retry viewport");
+      await page.getByTestId("janazah-fullName").locator("input").blur(); // protected field: saved on leaving (owner order 01.12.2026)
       // First PUT fails on autosave.
       await page.waitForFunction(() => {
         const byTestId = document.querySelector('[data-testid="save-status-error"]');

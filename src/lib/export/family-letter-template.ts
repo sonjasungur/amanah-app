@@ -1,20 +1,26 @@
+import { hasTreatmentWishes } from "@/lib/vorsorge/medical-wishes";
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
+import { moduleText } from "@/lib/content/module-texts";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { getAllModuleProgress } from "@/lib/domain/validation";
 import { moduleConfigs } from "@/lib/modules/config";
+import { burialDecision, effectiveAlternative, placeLabel } from "@/lib/vorsorge/burial-decision";
 
 const DISCLAIMER =
   "\n\n---\nHinweis: Dies ist ein persönlicher Entwurf zur Vorbereitung — keine Rechtsberatung, keine medizinische Beratung, keine Fatwa. Bitte mit Vertrauensperson, Imam/Gelehrten und ggf. Anwalt/Notar fachlich prüfen lassen.";
 
 function burialLabel(data: AmanahOrdnerData): string | null {
-  const b = data.burialPreference;
-  if (!b) return null;
-  if (b.burialGermanyPreferred) return "Beisetzung in Deutschland bevorzugt";
-  if (b.repatriationPreferred) return "Überführung ins Herkunftsland bevorzugt";
-  if (b.decisionCriteria) return b.decisionCriteria;
-  return null;
+  // AP22 EA-13: the guided decision (derived from the old answers until it is saved).
+  const d = burialDecision(data);
+  const first = placeLabel(d.first);
+  if (!first) return null;
+  const alt = effectiveAlternative(d);
+  const alternative = alt.kind && alt.kind !== "none" ? placeLabel(alt) : null;
+  return alternative ? `Erster Wunsch: ${first}; Alternative: ${alternative}` : `Erster Wunsch: ${first}`;
 }
 
 export function buildFamilyLetterTemplate(data: AmanahOrdnerData): string {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const name = data.emergencyCard?.name || data.userProfile?.name || "[Dein Name]";
   const ec1 = data.emergencyCard?.emergencyContact1;
   const ec2 = data.emergencyCard?.emergencyContact2;
@@ -33,24 +39,24 @@ export function buildFamilyLetterTemplate(data: AmanahOrdnerData): string {
   const lines: string[] = [
     `Liebe Familie,`,
     ``,
-    `ich schreibe euch diesen Brief, damit ihr im Notfall oder nach meinem Tod nicht ratlos seid. Mit Mein Wille halte ich meine persönlichen Wünsche für Vorsorge, Janazah und Notfall fest — als Orientierung für euch, nicht als rechtsgültiges Testament.`,
+    `ich schreibe euch diesen Brief, damit ihr im Notfall oder nach meinem Tod nicht ratlos seid. Mit Wasiyya halte ich meine persönlichen Wünsche für Vorsorge, Janazah und Notfall fest — als Orientierung für euch, nicht als rechtsgültiges Testament.`,
     ``,
     `## Im Notfall — wen zuerst kontaktieren`,
     contact1 ? `- Hauptkontakt: ${contact1}` : `- Hauptkontakt: [bitte im Ordner ergänzen — Notfallkarte]`,
-    vollmacht ? `- Vorsorgevollmacht: ${vollmacht} darf für mich entscheiden (Dokument liegt im Ordner).` : `- Vorsorgevollmacht: [noch nicht dokumentiert — bitte im Ordner prüfen]`,
-    pv ? `- Medizinische Wünsche: ${pv.slice(0, 200)}${pv.length > 200 ? "…" : ""}` : `- Patientenverfügung / medizinische Wünsche: [noch offen — Ordner prüfen]`,
+    vollmacht ? `- Vorsorgevollmacht: ${vollmacht} ${moduleText("letter-vollmacht")}` : `- Vorsorgevollmacht: [noch nicht dokumentiert — bitte im Ordner prüfen]`,
+    pv ? `- Medizinische Wünsche: ${pv.slice(0, 200)}${pv.length > 200 ? "…" : ""}` : hasTreatmentWishes(data.medicalWishes) ? `- Medizinische Wünsche: im Ordner unter „Wünsche bei Krankheit“ (keine Patientenverfügung)` : `- Patientenverfügung / medizinische Wünsche: [noch offen — Ordner prüfen]`,
   ];
   if (contact2) lines.push(`- Zweitkontakt: ${contact2}`);
   lines.push(
     `## Janazah & Bestattung`,
     bestatter ? `- Bevorzugter Bestatter/Kontakt: ${bestatter}` : `- Bestatter: [noch nicht benannt — Moschee oder Ordner prüfen]`,
     burial ? `- Bestattungswunsch: ${burial}` : `- Beisetzung in Deutschland oder Überführung: [bitte im Ordner festhalten]`,
-    `- Mir ist wichtig: islamische Grundsätze, zeitnahe Janazah, Würde bei Ghusl und Kafan. Keine teuren kulturellen Feiern, die euch belasten.`,
+    moduleText("letter-janazah"),
     ``,
     `## Unterlagen & digitaler Nachlass`,
-    `- Alle Details, Dokumente und Kontakte stehen in Mein Wille (Dashboard / Export).`,
+    `- Alle Details, Dokumente und Kontakte stehen in Wasiyya (Dashboard / Export).`,
     digital > 0 ? `- Digitale Konten: ${digital} Einträge dokumentiert — Zugangsanweisung im Ordner.` : `- Digitaler Nachlass: [noch nicht vollständig erfasst]`,
-    schulden > 0 ? `- Schulden & Amanah: ${schulden} Punkte dokumentiert — bitte fachlich klären, bevor der Nachlass verteilt wird.` : `- Schulden & Amanah: [bitte prüfen, ob noch offen]`,
+    schulden > 0 ? `- Schulden & Amanah: ${schulden} Punkte dokumentiert — ${moduleText("letter-schulden")}` : `- Schulden & Amanah: [bitte prüfen, ob noch offen]`,
     ``,
     `## Was noch offen ist`,
   );

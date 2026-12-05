@@ -1,3 +1,9 @@
+import { sanitizeForOutput } from "@/lib/vorsorge/output-sanitize";
+import { digitalEntrySummary } from "@/lib/vorsorge/digital-legacy";
+import { powerOfAttorneyRows } from "@/lib/vorsorge/power-of-attorney";
+import { directiveRows, medicalWishesRows } from "@/lib/vorsorge/medical-wishes";
+import { outputSafe, printSafe } from "@/lib/validation/secret-guard";
+import { debtDetail, debtTitle, legacyDebtTexts } from "@/lib/vorsorge/estate";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { createEmergencyExportBundle } from "@/lib/domain/schema";
 
@@ -37,16 +43,19 @@ function str(v: unknown): string {
 }
 
 export function buildReadableEmergencySections(data: AmanahOrdnerData): ReadableEmergencySections[] {
+  data = sanitizeForOutput(data); // Fable R4: one cleaning step before every output.
   const bundle = createEmergencyExportBundle(data);
   const sanitized = sanitizeForExport(bundle.data) as AmanahOrdnerData;
   const ec = sanitized.emergencyCard ?? data.emergencyCard;
-  const mw = data.medicalWishes;
   const poa = data.powerOfAttorney;
   const jw = data.janazahWishes;
   const fm = data.familyMessage;
-  const digital = data.powerOfAttorney.digitalAccounts || data.digitalLegacy?.length
-    ? `${data.powerOfAttorney.digitalAccounts || ""}${data.digitalLegacy?.length ? ` (${data.digitalLegacy.length} Einträge)` : ""}`.trim()
-    : "";
+  // D-26: digital accounts live in the digital legacy; the old power-of-attorney text is still shown, unless it looks like a secret.
+  const legacyDigital = printSafe(data.powerOfAttorney.digitalAccounts) ?? "";
+  const digitalItems = (data.digitalLegacy ?? []).map((d) => {
+    const s = digitalEntrySummary(data, d);
+    return { label: `${s.kind}: ${s.title}`, value: str(s.detail) };
+  });
 
   return [
     {
@@ -64,20 +73,19 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     {
       title: "Dokumente & medizinische Hinweise",
       items: [
-        { label: "Dokumentenort", value: str(mw.documentLocation) },
-        { label: "Patientenverfügung vorhanden", value: str(ec.hasPatientenverfuegung) },
+        // Fable 8-M2 / K-M3: status and place of the Patientenverfügung from one source (document list, else the card).
+        ...directiveRows(data).map(([label, value]) => ({ label, value: str(value) })),
         { label: "Vorsorgevollmacht vorhanden", value: str(ec.hasVorsorgevollmacht) },
-        { label: "Medizinische Hinweise", value: str(mw.medicalWishes) },
         { label: "Allergien", value: str(ec.allergies) },
-        { label: "Ansprechpartner Ärzte", value: str(mw.whoSpeaksToDoctors) },
+        // AP22 EA-08: wishes (keine Patientenverfügung), structured first, old texts as "früher eingetragen".
+        ...medicalWishesRows(data).filter(([, value]) => value !== null).map(([label, value]) => ({ label, value: str(value) })),
       ],
     },
     {
-      title: "Vertrauensperson / Vollmacht",
+      title: "Vertrauensperson / Wünsche zur Vollmacht (keine Vollmacht)",
       items: [
-        { label: "Bevollmächtigte Person", value: str(poa.authorizedPerson) },
-        { label: "Ersatzperson", value: str(poa.substitutePerson) },
-        { label: "Dokumente-Hinweis", value: str(poa.documents) },
+        // New structure first, old free texts as "früher eingetragen" (AP22 EA-07.3).
+        ...powerOfAttorneyRows({ powerOfAttorney: poa, familyMembers: data.familyMembers }).map(([label, value]) => ({ label, value: str(value) })),
       ],
     },
     {
@@ -91,17 +99,21 @@ export function buildReadableEmergencySections(data: AmanahOrdnerData): Readable
     },
     {
       title: "Digitaler Nachlass (Hinweise)",
-      items: [{ label: "Digitale Konten", value: str(digital || "—") }],
+      items: [
+        ...digitalItems,
+        ...(legacyDigital ? [{ label: "Digitale Konten (früher in der Vollmacht eingetragen)", value: legacyDigital }] : []),
+        ...(digitalItems.length || legacyDigital ? [] : [{ label: "Digitale Konten", value: "—" }]),
+      ],
     },
     {
       title: "Schulden & Verpflichtungen",
       items: [
+        // AP22 EA-16 / D-14: the central list; old free texts of other areas follow as "früher eingetragen".
         {
           label: "Einträge",
-          value: data.debtsAmanah.length
-            ? data.debtsAmanah.map((d) => `${d.description} (${d.person})`).join("; ")
-            : str(data.barzakhPlan?.importantDebtsAmanah),
+          value: data.debtsAmanah.length ? data.debtsAmanah.map((d) => [debtTitle(d), debtDetail(data, d)].filter(Boolean).join(" – ")).join("; ") : "—",
         },
+        ...legacyDebtTexts(data).map((l) => ({ label: `${l.label} (früher eingetragen)`, value: outputSafe(l.value) })),
       ],
     },
     {
@@ -119,7 +131,7 @@ export function buildReadableEmergencyMarkdown(data: AmanahOrdnerData): string {
     "Orientierung und Vorbereitung — keine Garantie auf Vollständigkeit oder rechtliche/medizinische/religiöse Wirksamkeit. Fachliche Prüfung empfohlen.";
   const sections = buildReadableEmergencySections(data);
   const lines = [
-    "# Amanah Notfallmappe",
+    "# Wasiyya Notfallmappe",
     "",
     `Exportiert: ${new Date().toLocaleString("de-DE")}`,
     "",
@@ -163,7 +175,7 @@ export function buildReadableEmergencyHtml(data: AmanahOrdnerData): string {
 <html lang="de">
 <head>
   <meta charset="utf-8"/>
-  <title>Amanah Notfallmappe</title>
+  <title>Wasiyya Notfallmappe</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; line-height: 1.5; }
     h1 { color: #1e4d3a; border-bottom: 2px solid #c9a227; padding-bottom: 0.5rem; }
@@ -177,7 +189,7 @@ export function buildReadableEmergencyHtml(data: AmanahOrdnerData): string {
   </style>
 </head>
 <body>
-  <h1>Amanah Notfallmappe</h1>
+  <h1>Wasiyya Notfallmappe</h1>
   <p><small>Exportiert: ${escapeHtml(new Date().toLocaleString("de-DE"))}</small></p>
   <div class="disclaimer">${escapeHtml(disclaimer)}</div>
   ${sectionHtml}
@@ -210,7 +222,7 @@ export function downloadReadableEmergencyMarkdown(data: AmanahOrdnerData): void 
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `amanah-notfallmappe-${new Date().toISOString().split("T")[0]}.md`;
+  a.download = `wasiyya-notfallmappe-${new Date().toISOString().split("T")[0]}.md`;
   a.click();
   URL.revokeObjectURL(url);
 }

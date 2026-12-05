@@ -7,8 +7,8 @@ const root = join(import.meta.dirname, "..");
 const modeArg = process.argv.find((arg) => arg.startsWith("--mode="));
 const mode = modeArg ? modeArg.split("=")[1] : "private-review";
 
-if (!["private-review", "public-pilot"].includes(mode)) {
-  console.error("✗ Invalid mode. Use --mode=private-review or --mode=public-pilot");
+if (!["private-review", "public-pilot", "public-release"].includes(mode)) {
+  console.error("✗ Invalid mode. Use --mode=private-review, --mode=public-pilot or --mode=public-release");
   process.exit(1);
 }
 
@@ -68,8 +68,15 @@ if (blockers.length === 0) ok("Required env variable names are present in .env.p
 requireEnv("NEXT_PUBLIC_AUTH_MODE", "api");
 requireEnv("NEXT_PUBLIC_STORAGE_MODE", "api");
 requireEnv("AMANAH_SERVER_STORAGE", "postgres");
-requireEnv("AMANAH_PUBLIC_REGISTRATION_ENABLED", "false");
-requireEnv("NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED", "false");
+if (mode === "public-release" && process.env.AMANAH_PUBLIC_REGISTRATION_ENABLED === "true") {
+  // Registration needs confirmed e-mail addresses: without real mail nobody could get in.
+  if (["brevo", "postmark"].includes(process.env.AMANAH_MAIL_TRANSPORT ?? "")) ok("Registration has a real mail transport");
+  else fail("Registration needs a configured mail provider");
+  requireEnv("NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED", "true");
+} else {
+  requireEnv("AMANAH_PUBLIC_REGISTRATION_ENABLED", "false");
+  requireEnv("NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED", "false");
+}
 requireEnv("AMANAH_AI_ENABLED", "false");
 requireEnv("NEXT_PUBLIC_AMANAH_AI_ENABLED", "false");
 
@@ -96,7 +103,70 @@ if (mode === "private-review") {
   }
 }
 
-if (mode === "public-pilot") {
+if (mode === "public-release") {
+  // Binding for any public release: nothing here can be waived by a passing test.
+  const { freigaben } = JSON.parse(read("docs/release/freigaben.json"));
+  for (const item of freigaben) {
+    const complete = item.status === "freigegeben" && item.pruefer?.trim() && item.datum?.trim() && item.dokument?.trim();
+    if (complete) ok(`Freigabe ${item.id} dokumentiert`);
+    else fail(`Freigabe fehlt: ${item.id}`);
+  }
+}
+
+{
+  // Owner 02.12.2026 (AB-7): per-text releases of the inheritance register, the same check as in deploy-preflight.sh.
+  const { spawnSync } = await import("node:child_process");
+  const res = spawnSync("node", [join(root, "scripts/validate-erbrecht-release.mjs"), join(root, "src/lib/release/erbrecht-inhalte.json"), join(root, "src/lib/release/islamische-inhalte.json")], { encoding: "utf8" });
+  if (res.status === 0) ok(res.stdout.trim());
+  else fail(`Erbrecht-Register: ${(res.stderr || res.stdout).trim()}`);
+}
+
+{
+  // Fable Strang C M1: the same content check as in deploy-preflight.sh.
+  const { spawnSync } = await import("node:child_process");
+  const res = spawnSync("node", [join(root, "scripts/validate-islamic-release.mjs")], { encoding: "utf8" });
+  if (res.status === 0) ok("Islamische Inhaltsfreigabe: Inhaltsprüfung ohne Befund");
+  else fail(`Islamische Inhaltsfreigabe: ${(res.stderr || res.stdout).trim()}`);
+}
+
+// Owner decision 01.12.2026: editorial release of Islamic content after the internal source checks (Opus, Fable).
+// Agents prepare src/lib/release/islamische-inhalte.json with aktiv=false; any active entry needs both reports and
+// the owner's documented entry "religion-redaktionell" in docs/release/freigaben.json. Checked in every mode.
+{
+  const { inhalte, fachgebiete = {} } = JSON.parse(read("src/lib/release/islamische-inhalte.json"));
+  const active = inhalte.filter((r) => r.aktiv === true);
+  // Fable 8-H2: subject-area release. Each area switched on in the list needs the owner's documented entry, and each
+  // active entry needs every area it touches switched on (medicine and law are never covered by the religious release).
+  const AREA_ENTRY = { religion: "religion-redaktionell", medizin: "medizin", recht: "recht" };
+  const { freigaben: allFreigaben } = JSON.parse(read("docs/release/freigaben.json"));
+  const documented = (id) => {
+    const f = allFreigaben.find((x) => x.id === id);
+    return f?.status === "freigegeben" && f.pruefer?.trim() && f.datum?.trim() && f.dokument?.trim();
+  };
+  for (const [area, on] of Object.entries(fachgebiete)) {
+    if (on === true && !documented(AREA_ENTRY[area])) fail(`Fachgebiet ${area} in islamische-inhalte.json freigegeben, aber Eintrag ${AREA_ENTRY[area]} in docs/release/freigaben.json fehlt`);
+  }
+  for (const r of active) {
+    for (const area of r.fachgebiete?.length ? r.fachgebiete : ["religion"]) {
+      if (fachgebiete[area] !== true) fail(`${r.art} ${r.id}: Fachgebiet ${area} nicht freigegeben`);
+    }
+  }
+  for (const r of active) {
+    if (r.pruefung !== "redaktionell_quellengeprueft" || !r.opusBericht?.trim() || !r.fableBericht?.trim() || !r.datum?.trim() || !r.hash?.trim()) {
+      fail(`Islamische Inhaltsfreigabe unvollständig: ${r.art} ${r.id} (Prüfung, Opus-/Fable-Bericht, Datum, Inhalts-Hash)`);
+    }
+  }
+  if (active.length) {
+    const { freigaben } = JSON.parse(read("docs/release/freigaben.json"));
+    const owner = freigaben.find((f) => f.id === "religion-redaktionell");
+    if (owner?.status === "freigegeben" && owner.pruefer?.trim() && owner.datum?.trim() && owner.dokument?.trim()) ok(`Islamische Inhalte: ${active.length} redaktionell freigegeben (Owner-Eintrag religion-redaktionell)`);
+    else fail("Islamische Inhalte aktiv freigegeben, aber Owner-Eintrag religion-redaktionell in docs/release/freigaben.json fehlt");
+  } else {
+    ok("Islamische Inhalte: keine aktive redaktionelle Freigabe");
+  }
+}
+
+if (mode === "public-pilot" || mode === "public-release") {
   requireEnv("NEXT_PUBLIC_SITE_URL");
   if (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.startsWith("https://")) {
     fail("NEXT_PUBLIC_SITE_URL must be HTTPS for public pilot");
@@ -117,10 +187,14 @@ if (mode === "public-pilot") {
   }
 
   const knowledgeEntries = read("src/lib/knowledge/entries.ts");
-  if (!knowledgeEntries.includes('return getAllEntries().filter((e) => e.reviewedStatus === "reviewed");')) {
-    fail("Public knowledge filter is not strict reviewed-only");
+  const knowledgeSafety = read("src/lib/knowledge/safety.ts");
+  if (
+    !knowledgeEntries.includes("return getAllEntries().filter(isProductionSafe);") ||
+    !knowledgeSafety.includes('return hasReviewEvidence(entry) || entry.reviewedStatus === "orientation";')
+  ) {
+    fail("Public knowledge filter does not require a documented review");
   } else {
-    ok("Public knowledge filter is reviewed-only");
+    ok("Public knowledge filter requires a documented review");
   }
 
   const wissenPage = read("src/app/wissen/page.tsx");

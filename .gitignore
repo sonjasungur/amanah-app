@@ -15,11 +15,13 @@
 
 # Playwright generated artifacts
 /test-results/
+/test-results-mobile/
 /playwright-report/
 /blob-report/
 
 # next.js
 /.next/
+/.next-e2e-flags/
 /out/
 
 # production
@@ -51,6 +53,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Prisma 7 generated client (prisma generate)
+/src/generated/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -72,6 +77,8 @@ next-env.d.ts
 *.keystore
 id_rsa
 id_ed25519
+id_ecdsa
+*.kdbx
 *.credentials.csv
 *credentials*.csv
 *credential*.json
@@ -93,3 +100,39 @@ id_ed25519
 security-scan-report*
 secret-scan-report*
 
+
+# --- MSC-Vorlage: Zugangsdaten nie einchecken (msc-secret-schutz), Stand 2026-12-01 ---
+!.env.sample
+!.env.template
+!.env.*.template
+*.sql
+*.dump
+id_rsa
+id_ed25519
+id_ecdsa
+*credential*.csv
+# Prisma-Schema-Migrationen gezielt zulassen; Begruendung in .msc-secret-ausnahmen
+!/prisma/migrations/*/migration.sql
+# Echte Gegenstuecke der *.example-Vorlagen und weitere Zugangsdaten-Dateien (Strang E, 2026-12-01)
+*.env
+.envrc
+.env-*
+.env_*
+env.local
+env.*.local
+*credential*.json
+.npmrc
+.netrc
+.pgpass
+.htpasswd
+id_dsa
+*.ppk
+*.p8
+*.sqlite
+*.sqlite3
+*.sql.zip
+*.sql.bz2
+*.tfstate
+# --- Ende MSC-Vorlage ---
+# Python bytecode (scripts/knowledge)
+__pycache__/

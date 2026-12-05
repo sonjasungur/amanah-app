@@ -1,4 +1,6 @@
+import { moduleText } from "@/lib/content/module-texts";
 import type { GuidedQuestion } from "./types";
+import { DEBTS_APPEND_PATH, DIGITAL_LEGACY_APPEND_PATH, DIRECTIVE_LOCATION_PATH, DOCTOR_CONTACTS_APPEND_PATH } from "./config";
 
 export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
@@ -50,18 +52,6 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     critical: false,
   },
   {
-    id: "gf-doc-location",
-    moduleId: "krankheit",
-    fieldPath: "medicalWishes.documentLocation",
-    questionText: "Wo findet deine Familie wichtige Dokumente?",
-    helpText: "Ort oder Hinweis — z. B. Ordner zu Hause, Tresor, Anwalt. Keine Passwörter.",
-    sensitivity: "low",
-    expectedAnswerType: "location",
-    canSkip: true,
-    priority: 5,
-    critical: true,
-  },
-  {
     id: "gf-medical-hints",
     moduleId: "krankheit",
     fieldPath: "medicalWishes.medicalWishes",
@@ -70,7 +60,7 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     sensitivity: "medium",
     expectedAnswerType: "freeform",
     canSkip: true,
-    priority: 6,
+    priority: 5,
     critical: false,
     safetyNotice: "Keine medizinische Beratung — nur dokumentieren, was du mit Arzt besprochen hast.",
   },
@@ -83,9 +73,23 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     sensitivity: "medium",
     expectedAnswerType: "boolean",
     canSkip: true,
-    priority: 7,
+    priority: 6,
     critical: true,
     safetyNotice: "Keine Rechtsberatung — nur Status dokumentieren.",
+  },
+  {
+    // Fable 8-M2: asks for the place of the Patientenverfügung itself and writes it into the document list.
+    // Not asked when there is none (flow-engine.ts).
+    id: "gf-doc-location",
+    moduleId: "krankheit",
+    fieldPath: DIRECTIVE_LOCATION_PATH,
+    questionText: "Wo liegt deine Patientenverfügung?",
+    helpText: "Ort oder Hinweis — z. B. Ordner zu Hause, bei einer Vertrauensperson, in der Hausarztpraxis. Keine Passwörter.",
+    sensitivity: "low",
+    expectedAnswerType: "location",
+    canSkip: true,
+    priority: 7,
+    critical: true,
   },
   {
     id: "gf-vollmacht-status",
@@ -127,9 +131,9 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-who-speaks-doctors",
     moduleId: "krankheit",
-    fieldPath: "medicalWishes.whoSpeaksToDoctors",
-    questionText: "Wer soll im Krankheitsfall mit Ärzten sprechen dürfen?",
-    helpText: "Name und Beziehung — zur Vorbereitung, nicht als medizinische Entscheidung.",
+    fieldPath: DOCTOR_CONTACTS_APPEND_PATH,
+    questionText: "Mit wem sollen Ärzte im Krankheitsfall sprechen können?",
+    helpText: "Name einer Vertrauensperson. Das ist keine Vollmacht und keine Entbindung von der Schweigepflicht.",
     sensitivity: "medium",
     expectedAnswerType: "person",
     canSkip: true,
@@ -165,7 +169,9 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     id: "gf-janazah-burial",
     moduleId: "janazah",
     fieldPath: "janazahWishes.islamicBurialDesired",
-    questionText: "Ist dir eine islamische Bestattung wichtig — ja oder nein?",
+    // Fable N10: same as the form – a confirmation, not a yes/no choice.
+    questionText: "Möchtest du festhalten, dass du eine Bestattung nach islamischen Regeln wünschst? Antworte mit „ja“ oder überspringe die Frage.",
+    confirmationOnly: true,
     helpText: "Zur Orientierung für Angehörige. Detailfragen mit Imam/Gelehrten besprechen.",
     sensitivity: "medium",
     expectedAnswerType: "boolean",
@@ -179,7 +185,7 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
     moduleId: "janazah",
     fieldPath: "janazahWishes.messageToFamily",
     questionText: "Gibt es einen kurzen Wunsch zur Bestattung, den deine Familie kennen soll?",
-    helpText: "Freitext — z. B. schlichte Janazah, keine aufwendigen Feiern.",
+    helpText: moduleText("janazah-wish-help"),
     sensitivity: "low",
     expectedAnswerType: "freeform",
     canSkip: true,
@@ -189,9 +195,10 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-digital-accounts",
     moduleId: "digitaler-nachlass",
-    fieldPath: "powerOfAttorney.digitalAccounts",
+    // D-26: the answer becomes an entry in the digital legacy, no longer a power-of-attorney text.
+    fieldPath: DIGITAL_LEGACY_APPEND_PATH,
     questionText: "Gibt es digitale Konten, auf die deine Familie achten sollte?",
-    helpText: "Nur Hinweise — E-Mail, Cloud, Abos. Keine Passwörter speichern.",
+    helpText: "Nur Hinweise — E-Mail, Cloud, Abos. Keine Passwörter, PINs oder Kontonummern.",
     sensitivity: "low",
     expectedAnswerType: "freeform",
     canSkip: true,
@@ -201,7 +208,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-debts-hint",
     moduleId: "schulden-amanah",
-    fieldPath: "barzakhPlan.importantDebtsAmanah",
+    // D-14: the answer becomes an entry in the central list "Schulden & Amanah" (to be sorted), no longer a Barzakh text.
+    fieldPath: DEBTS_APPEND_PATH,
     questionText: "Gibt es laufende Verträge, Schulden oder Verpflichtungen, die bekannt sein sollten?",
     helpText: "Kurze Hinweise — z. B. offene Darlehen, Zakat, anvertraute Gegenstände.",
     sensitivity: "medium",
@@ -238,7 +246,8 @@ export const GUIDED_QUESTION_PLAN: GuidedQuestion[] = [
   {
     id: "gf-burial-contact",
     moduleId: "bestattung",
-    fieldPath: "burialPreference.contactPerson",
+    // D-07 / EA-13: the contact for burial questions is the Janazah trusted person (burialPreference.contactPerson is an old field).
+    fieldPath: "janazahWishes.trustedContact",
     questionText: "Wer kann bei Bestattungsfragen als Ansprechpartner dienen?",
     helpText: "Name einer Person, die deine Familie unterstützen kann.",
     sensitivity: "low",

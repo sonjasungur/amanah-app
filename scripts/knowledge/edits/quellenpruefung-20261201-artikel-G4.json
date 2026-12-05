@@ -1,0 +1,1435 @@
+[
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:einleitung:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Schulden gehören zum Alltag. Viele Menschen in Deutschland haben einen Kredit für Wohnung oder Auto, laufende Verträge, einen Ratenkauf oder ein privates Darlehen in der Familie. Andere haben selbst Geld verliehen oder verwahren etwas für Freunde. Nach einem Todesfall wissen die Angehörigen davon oft nichts. Dieser Artikel erklärt, wie ernst Qurʾān und Sunna offene Schulden nehmen, warum sie vor dem Erbe stehen und wie du zu Lebzeiten dafür sorgen kannst, dass nichts verloren geht. Er will dir dabei kein schlechtes Gewissen machen: Schulden zu haben ist nicht verboten. Entscheidend ist, ehrlich mit ihnen umzugehen.",
+  "new": "Schulden gehören zum Alltag. Viele Menschen in Deutschland haben einen Kredit für Wohnung oder Auto, laufende Verträge, einen Ratenkauf oder ein privates Darlehen in der Familie. Andere haben selbst Geld verliehen oder verwahren etwas für Freunde. Nach einem Todesfall wissen die Angehörigen davon oft nichts. Dieser Artikel erklärt, wie ernst Qurʾān und Sunna offene Schulden nehmen, warum sie vor dem Erbe stehen und wie du zu Lebzeiten dafür sorgen kannst, dass nichts verloren geht. Er will dir dabei kein schlechtes Gewissen machen: Der Qurʾān regelt in 2:282, wie eine Schuld auf Frist aufgeschrieben wird. Entscheidend ist, ehrlich mit ihnen umzugehen.",
+  "refsAdd": [
+   "Q2:282"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Unter Schulden des Verstorbenen versteht man alles, was er anderen Menschen noch schuldet: Bankkredite, offene Rechnungen, Mietrückstände, Steuern, private Darlehen, aber auch Dinge, die ihm nur anvertraut waren und eigentlich anderen gehören. Im Arabischen spricht man bei Letzteren von amāna, anvertrautem Gut. Solche Gegenstände gehören nicht zum Nachlass, sondern müssen ihren Eigentümern zurückgegeben werden.",
+  "refsAdd": [
+   "Q4:58",
+   "T4:58"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Aus der Sicht des islamischen Erbrechts ergibt sich daraus eine Reihenfolge: Zuerst werden die Schulden aus dem Nachlass beglichen, danach wird ein etwaiges Vermächtnis erfüllt, und erst der Rest wird nach den festen Anteilen verteilt. Reicht der Nachlass nicht aus, stellt sich die Frage, wer für die übrigen Schulden einsteht. Die Sunna zeigt, wie die Gemeinschaft damals mit solchen Fällen umging; ob Erben religiös verpflichtet sind, aus eigenem Vermögen zu zahlen, ist eine eigene Frage, die die hier geprüften Quellen nicht entscheiden.",
+  "refsAdd": [
+   "T4:11",
+   "T4:12",
+   "B2289"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:quran:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 2,
+  "old": "4:58 sagt: „Allah befiehlt euch, anvertraute Güter ihren Eigentümern (wieder) auszuhändigen“. Für die Vorsorge bedeutet das: Was einem nur anvertraut ist, muss zurück – auch nach dem eigenen Tod.",
+  "new": "4:58 sagt: „Allah befiehlt euch, anvertraute Güter ihren Eigentümern (wieder) auszuhändigen“.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Der Bericht von Salama ibn al-Akwaʿ zeigt den entscheidenden Unterschied zwischen dem zweiten und dem dritten Verstorbenen: Beide hatten Schulden, aber nur beim zweiten konnten sie aus dem Nachlass beglichen werden. Es ging nicht darum, einen Verstorbenen zu bestrafen, sondern darum, dass das Recht des Gläubigers nicht verloren geht. Als Abū Qatāda die Schuld übernahm, war es gesichert.",
+  "new": "Der Bericht von Salama ibn al-Akwaʿ zeigt den entscheidenden Unterschied zwischen dem zweiten und dem dritten Verstorbenen: Beide hatten Schulden, aber nur beim zweiten konnten sie aus dem Nachlass beglichen werden. Als Abū Qatāda die Schuld übernahm, war es gesichert.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Die Überlieferung bei Muslim ergänzt, wie sich die Lage später änderte: Der Prophet ﷺ übernahm nun selbst die Begleichung für die, die nichts hinterließen, und was jemand hinterließ, gehörte seinen Erben. Daraus folgen zwei Gedanken. Erstens: Schulden werden ernst genommen, und das Erbe beginnt erst nach ihnen. Zweitens: Wer Verantwortung für die Gemeinschaft trägt, lässt einen Menschen, der mit Schulden stirbt, nicht allein. Eine Pflicht der Erben, Schulden aus eigenem Vermögen zu begleichen, begründen diese Berichte nicht unmittelbar; das ist als offene Frage vermerkt.",
+  "new": "Die Überlieferung bei Muslim ergänzt, wie sich die Lage später änderte: Der Prophet ﷺ übernahm nun selbst die Begleichung für die, die nichts hinterließen, und was jemand hinterließ, gehörte seinen Erben. Eine Pflicht der Erben, Schulden aus eigenem Vermögen zu begleichen, begründen diese Berichte nicht unmittelbar; das ist als offene Frage vermerkt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Die Hadithe über den Märtyrer und über das Zurückgeben der Rechte zeigen, wie schwer Rechte anderer Menschen wiegen: Selbst der höchste Rang lässt die Schuld nicht einfach verschwinden, und am Ende wird jedes Recht ausgeglichen. Der Hadith über die Absicht beim Leihen gibt dagegen Hoffnung. Wer ehrlich zurückzahlen will und dafür sorgt, dass seine Schulden bekannt sind, für den wird Allah eintreten. Für die Vorsorge heißt das: Nicht die Schuld an sich ist das Problem, sondern das Verschweigen.",
+  "new": "Nach Muslim 1886a wird dem Märtyrer jede Sünde vergeben außer der Schuld; nach Muslim 2582 werden am Tag der Auferstehung alle Rechte zurückgegeben. Nach Buḫārī 2387 zahlt Allah für den zurück, der fremdes Geld mit der Absicht nimmt, es zurückzuzahlen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Ebenso wichtig sind anvertraute Gegenstände: Schmuck, den du für jemanden aufbewahrst, Geld, das für einen bestimmten Zweck gesammelt wurde, oder Dinge, die du nur geliehen hast. Sie gehören nicht zum Erbe. Eine kurze Liste verhindert, dass sie nach dem Tod versehentlich verteilt werden.",
+  "refsAdd": [
+   "Q4:58"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-a-schulden:praxis:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-a-schulden",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 2,
+  "old": "Entdeckst du nach dem Tod eines Angehörigen Schulden, geh ruhig vor: Verschaff dir zuerst einen Überblick und lass dich dann rechtlich beraten, bevor du Zahlungen leistest oder Erklärungen abgibst. Dass Schulden aus dem Nachlass beglichen werden, ist islamisch geboten; ob Erben darüber hinaus aus eigenem Vermögen zahlen sollen, ist eine eigene Frage. Die rechtliche Haftung ist davon getrennt zu prüfen (§§ 1967, 1975 BGB). Kläre beides sorgfältig.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "T4:11"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "meta:p25-a-schulden:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-a-schulden",
+  "field": "leadAnswer",
+  "old": "Die Erbverse nennen die Anteile ausdrücklich „nach Abzug eines Vermächtnisses oder einer Schuld“. Nach Ibn Kaṯīr gehen Schulden dem Vermächtnis und der Erbteilung vor, und die Sunna zeigt, wie ernst offene Schulden genommen werden. Wer seine Schulden aufschreibt, schützt Gläubiger und Familie.",
+  "new": "Die Erbverse nennen die Anteile ausdrücklich „nach (Abzug) eines (etwaigen) Vermächtnisses … oder einer Schuld“. Nach Ibn Kaṯīr gehen Schulden dem Vermächtnis und der Erbteilung vor, und die Sunna zeigt, wie ernst offene Schulden genommen werden.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitat nach Bubenheim 4:11/4:12 (germanVerbatim); letzter Satz gestrichen (Option „streichen“ der Korrektur)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Wenn du als Muslim in Deutschland über deinen Nachlass nachdenkst, stehst du zwischen zwei Ordnungen. Die eine ist religiös: Der Qurʾān legt für Kinder, Eltern, Ehepartner und Geschwister feste Anteile fest und nennt sie „Grenzen Allahs“. Die andere ist staatlich: Das Bürgerliche Gesetzbuch bestimmt, wer rechtlich Erbe wird und welche Ansprüche bestehen. Beide Ordnungen wollen Gerechtigkeit für die Familie, aber sie kommen in vielen Fällen zu unterschiedlichen Ergebnissen.",
+  "new": "Wenn du als Muslim in Deutschland über deinen Nachlass nachdenkst, stehst du zwischen zwei Ordnungen. Die eine ist religiös: Der Qurʾān legt für Kinder, Eltern, Ehepartner und Geschwister feste Anteile fest und nennt sie „Allahs Grenzen“. Die andere ist staatlich: Das Bürgerliche Gesetzbuch bestimmt, wer rechtlich Erbe wird und welche Ansprüche bestehen. Beide Ordnungen kommen in vielen Fällen zu unterschiedlichen Ergebnissen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Beim Streichen von „wollen Gerechtigkeit für die Familie, aber“ auch das dann überzählige „sie“ entfernt, damit der Satz grammatisch bleibt."
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Das islamische Erbrecht (ʿilm al-farāʾiḍ) unterscheidet zwischen Erben mit festem Anteil, deren Bruchteile im Qurʾān genannt sind, und Restberechtigten, die erhalten, was danach übrig bleibt. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis erfüllt. Das Vermächtnis (waṣiyya) ist in der Höhe begrenzt und soll nach verbreiteter Lehre nicht an Personen gehen, die ohnehin erben. Wer im Einzelfall welchen Anteil erhält, hängt von der genauen Familienkonstellation ab und gehört in die Hände fachkundiger Gelehrter.",
+  "new": "Das islamische Erbrecht (ʿilm al-farāʾiḍ) unterscheidet zwischen Erben mit festem Anteil, deren Bruchteile im Qurʾān genannt sind, und Restberechtigten, die erhalten, was danach übrig bleibt. Vor jeder Verteilung werden die Schulden beglichen und ein etwaiges Vermächtnis erfüllt. Das Vermächtnis (waṣiyya) ist in der Höhe begrenzt und soll nach Ibn Kaṯīr (zu 2:180) nicht an Personen gehen, die ohnehin erben. Wer im Einzelfall welchen Anteil erhält, hängt von der genauen Familienkonstellation ab und gehört in die Hände fachkundiger Gelehrter.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "B6732",
+   "B2742",
+   "T2:180"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:quran:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 1,
+  "old": "Der folgende Vers 4:12 regelt die Anteile der Ehepartner und der Geschwister mütterlicherseits und wiederholt zweimal den Vorrang von Vermächtnis und Schuld. Er enthält außerdem die Einschränkung „ohne (jemandem) Schaden zuzufügen“: „Und euch steht die Hälfte vom dem zu, was eure Gattinnen hinterlassen, wenn sie keine Kinder haben. Wenn sie jedoch Kinder haben, dann steht euch ein Viertel von dem zu, was sie hinterlassen. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das sie festgesetzt haben, oder einer Schuld. Und ihnen steht ein Viertel von dem zu, was ihr hinterlaßt, wenn ihr keine Kinder habt. Wenn ihr jedoch Kinder habt, dann steht ihnen ein Achtel von dem zu, was ihr hinterlaßt. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das ihr festgesetzt habt, oder einer Schuld. Und wenn ein Mann oder eine Frau ohne Eltern oder Kinder beerbt wird und er (bzw. sie) einen (Halb)bruder oder eine (Halb)schwester (mütterlicherseits) hat, dann steht jedem von beiden ein Sechstel zu. Wenn es jedoch mehr als dies sind, dann sollen sie Teilhaber an einem Drittel sein. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das festgesetzt worden ist, oder einer Schuld, ohne Schädigung. (Das alles ist euch) anbefohlen von Allah. Allah ist Allwissend und Nachsichtig.“",
+  "new": "Der folgende Vers 4:12 regelt die Anteile der Ehepartner und der Geschwister mütterlicherseits und wiederholt dreimal den Vorrang von Vermächtnis und Schuld. Er enthält außerdem die Einschränkung „ohne Schädigung“: „Und euch steht die Hälfte vom dem zu, was eure Gattinnen hinterlassen, wenn sie keine Kinder haben. Wenn sie jedoch Kinder haben, dann steht euch ein Viertel von dem zu, was sie hinterlassen. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das sie festgesetzt haben, oder einer Schuld. Und ihnen steht ein Viertel von dem zu, was ihr hinterlaßt, wenn ihr keine Kinder habt. Wenn ihr jedoch Kinder habt, dann steht ihnen ein Achtel von dem zu, was ihr hinterlaßt. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das ihr festgesetzt habt, oder einer Schuld. Und wenn ein Mann oder eine Frau ohne Eltern oder Kinder beerbt wird und er (bzw. sie) einen (Halb)bruder oder eine (Halb)schwester (mütterlicherseits) hat, dann steht jedem von beiden ein Sechstel zu. Wenn es jedoch mehr als dies sind, dann sollen sie Teilhaber an einem Drittel sein. (Das alles) nach (Abzug) eines (etwaigen) Vermächtnisses, das festgesetzt worden ist, oder einer Schuld, ohne Schädigung. (Das alles ist euch) anbefohlen von Allah. Allah ist Allwissend und Nachsichtig.“",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:quran:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "quran",
+  "paragraphIndex": 3,
+  "old": "Älter in der Reihenfolge der Sure al-Baqara ist der Vers über das Vermächtnis an Eltern und Verwandte (2:180): „Vorgeschrieben ist euch, wenn sich einem von euch der Tod naht, sofern er Gut hinterläßt, ein Vermächtnis zugunsten der Eltern und nächsten Verwandten in rechtlicher Weise zu treffen, als eine Pflicht für die Gottesfürchtigen.“ Zwei Verse später folgt eine Regel für den Fall, dass ein Vermächtnis ungerecht ausfällt: „Wer aber von Seiten eines Erblassers Abweichung oder Sünde befürchtet und zwischen ihnen schlichtet, den trifft keine Sünde. Allah ist Allvergebend und Barmherzig.“",
+  "new": "In Sure al-Baqara steht der Vers über das Vermächtnis an Eltern und Verwandte (2:180): „Vorgeschrieben ist euch, wenn sich einem von euch der Tod naht, sofern er Gut hinterläßt, ein Vermächtnis zugunsten der Eltern und nächsten Verwandten in rechtlicher Weise zu treffen, als eine Pflicht für die Gottesfürchtigen.“ Zwei Verse später folgt eine Regel für den Fall, dass ein Vermächtnis ungerecht ausfällt: „Wer aber von Seiten eines Erblassers Abweichung oder Sünde befürchtet und zwischen ihnen schlichtet, den trifft keine Sünde. Allah ist Allvergebend und Barmherzig.“",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:tafsir:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 0,
+  "old": "Ibn Kaṯīr bezeichnet 4:11, 4:12 und 4:176 als die Verse, aus denen die Wissenschaft der Erbanteile abgeleitet wird; für die Streitfragen der Rechtsgelehrten verweist er auf eigene Fachwerke. „Allah verordnet euch hinsichtlich eurer Kinder“ versteht er als Gebot der Gerechtigkeit: In vorislamischer Zeit hätten nur Männer geerbt; der Vers gebe Töchtern wie Söhnen einen festen Anteil und unterscheide in der Höhe, was Ibn Kaṯīr mit den Unterhalts- und Erwerbslasten des Mannes begründet. Zum Vorbehalt „nach einem Vermächtnis oder einer Schuld“ berichtet er den Konsens der Gelehrten, dass Schulden vor dem Vermächtnis kommen.",
+  "new": "Ibn Kaṯīr bezeichnet 4:11, 4:12 und 4:176 als die Verse, aus denen die Wissenschaft der Erbanteile abgeleitet wird; für die Streitfragen der Rechtsgelehrten verweist er auf eigene Fachwerke. „Allah empfiehlt euch hinsichtlich eurer Kinder“ versteht er als Gebot der Gerechtigkeit: In vorislamischer Zeit hätten nur Männer geerbt; der Vers gebe Töchtern wie Söhnen einen festen Anteil und unterscheide in der Höhe, was Ibn Kaṯīr mit den Unterhalts- und Erwerbslasten des Mannes begründet. Zum Vorbehalt „nach einem Vermächtnis oder einer Schuld“ berichtet er den Konsens der Gelehrten, dass Schulden vor dem Vermächtnis kommen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:tafsir:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 1,
+  "old": "Zu 4:12 erklärt Ibn Kaṯīr die Wendung „ohne Schaden zuzufügen“: Das Vermächtnis soll gerecht sein und nicht dazu dienen, einen Erben auszuschließen, zu verkürzen oder über seinen Anteil hinaus zu begünstigen. Er führt den Satz an, Schädigung im Vermächtnis gehöre zu den großen Sünden, und hält dessen Fassung als Wort des Prophetengefährten Ibn ʿAbbās für die richtige. Zu 4:13 schreibt er, die Anteile seien nach Nähe und Bedarf zugeteilt; Gehorsam bedeute, keinen Erben durch eine List zu begünstigen oder zu verkürzen.",
+  "new": "Zu 4:12 erklärt Ibn Kaṯīr die Wendung „ohne Schädigung“: Das Vermächtnis soll gerecht sein und nicht dazu dienen, einen Erben auszuschließen, zu verkürzen oder über seinen Anteil hinaus zu begünstigen. Er führt den Satz an, Schädigung im Vermächtnis gehöre zu den großen Sünden, und gibt die Bewertung wieder, die richtige Fassung sei die als Wort Ibn ʿAbbās’ (mauqūf). Zu 4:13 schreibt er, die Anteile seien nach Nähe und Bedarf zugeteilt; Gehorsam bedeute, keinen Erben durch eine List zu begünstigen oder zu verkürzen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Zusammen ergeben Verse, Tafsir und Hadithe ein Bild mit drei Ebenen. Erstens die festen Anteile, die als Grenze Allahs verstanden werden. Zweitens das Vermächtnis, das in der Höhe auf ein Drittel begrenzt ist und bei Ibn Kaṯīr vor allem nichterbenden Verwandten und guten Zwecken zugeordnet wird. Drittens das Verbot, Erben durch Umwege zu begünstigen oder zu benachteiligen, das in 4:12 („ohne Schaden zuzufügen“) und in Ibn Kaṯīrs Erklärung zu 4:13 und 2:182 sichtbar wird.",
+  "new": "Die Quellen nennen drei Punkte. Erstens die festen Anteile, die als Grenze Allahs verstanden werden. Zweitens das Vermächtnis, das in der Höhe auf ein Drittel begrenzt ist und bei Ibn Kaṯīr nichterbenden Verwandten zugeordnet (empfohlen aus dem Drittel) wird. Drittens das Verbot, Erben durch Umwege zu begünstigen oder zu benachteiligen, das in 4:12 („ohne Schädigung“) und in Ibn Kaṯīrs Erklärung zu 4:13 und 2:182 sichtbar wird.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:praxis:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 2,
+  "old": "Der Gedanke aus 2:182 – Ausgleich und Versöhnung statt Streit – kann dabei leiten. Viele Konflikte entstehen nicht aus bösem Willen, sondern aus Unwissen. Ein offenes Familiengespräch zu Lebzeiten, in dem du erklärst, warum du eine bestimmte Verteilung wünschst, kann späteren Streit vermeiden. Niemand sollte aber unter Druck gesetzt werden, auf gesetzliche Rechte zu verzichten.",
+  "new": "Viele Konflikte entstehen nicht aus bösem Willen, sondern aus Unwissen. Ein offenes Familiengespräch zu Lebzeiten, in dem du erklärst, warum du eine bestimmte Verteilung wünschst, kann späteren Streit vermeiden. Niemand sollte aber unter Druck gesetzt werden, auf gesetzliche Rechte zu verzichten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-e-erbrecht-vergleich:amanah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-e-erbrecht-vergleich",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 1,
+  "old": "In den Bereich Schulden und Amāna gehören offene Verbindlichkeiten, denn sie gehen nach islamischem Verständnis jeder Verteilung vor. Der Familienbrief kann erklären, was dir wichtig ist und warum. Wasiyya berechnet keine Erbanteile, prüft keine Testamente und gibt keine Rechtsberatung; es hilft dir, deine Entscheidungen geordnet aufzuschreiben.",
+  "new": "In den Bereich Schulden und Amāna gehören offene Verbindlichkeiten, denn nach 4:11–12 und Ibn Kaṯīr (Konsens) gehen sie Vermächtnis und Verteilung vor. Der Familienbrief kann erklären, was dir wichtig ist und warum. Wasiyya berechnet keine Erbanteile, prüft keine Testamente und gibt keine Rechtsberatung; es hilft dir, deine Entscheidungen geordnet aufzuschreiben.",
+  "refsAdd": [
+   "Q4:11",
+   "Q4:12",
+   "T4:11"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "refs ergänzt, weil der neue Wortlaut 4:11–12 und Ibn Kaṯīr ausdrücklich nennt (alle in sources)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Wenn ein Mensch stirbt, bleibt den Angehörigen oft das Gefühl, nichts mehr für ihn tun zu können. Die islamischen Quellen sehen das anders. Das Bittgebet (duʿāʾ) für Verstorbene ist eine der Verbindungen, die über den Tod hinaus bestehen bleiben. Es braucht keinen besonderen Ort und keine besondere Zeit, und jeder kann es sprechen: Kinder für ihre Eltern, Eheleute füreinander, Freunde und Nachbarn.",
+  "new": "Wenn ein Mensch stirbt, bleibt den Angehörigen oft das Gefühl, nichts mehr für ihn tun zu können. Die islamischen Quellen sehen das anders. Das Bittgebet (duʿāʾ) für Verstorbene ist eine der Verbindungen, die über den Tod hinaus bestehen bleiben. Jeder kann es sprechen: Kinder für ihre Eltern, Eheleute füreinander, Freunde und Nachbarn.",
+  "refsAdd": [
+   "M1631",
+   "M2732a",
+   "Q59:10"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Nach Streichung des Orts-/Zeit-Teils beginnt der Restsatz groß („Jeder kann es sprechen“)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Ein Bittgebet ist ein persönliches Gespräch mit Allah, in dem du um etwas bittest. Für Verstorbene bittest du vor allem um Vergebung, um Erbarmen und um ein gutes Ergehen im Grab und im Jenseits. Neben überlieferten Formulierungen gibt es das freie Bittgebet in eigenen Worten.",
+  "new": "Ein Bittgebet ist ein persönliches Gespräch mit Allah, in dem du um etwas bittest. Für Verstorbene bittest du vor allem um Vergebung, um Erbarmen und um ein gutes Ergehen im Grab und im Jenseits.",
+  "refsAdd": [
+   "M920a",
+   "M963b"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:sunnah:9"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 8,
+  "old": "Neben dem Bittgebet nennt die Sunna weitere Formen der Hilfe für Verstorbene. Nach Bukhari 1952 fastet für einen Verstorbenen, der Fastentage schuldig blieb, sein naher Angehöriger.",
+  "new": "Nach Buḫārī 1952 sagte der Prophet ﷺ: Wer stirbt und Fastentage schuldig ist, für den fastet sein Walī (Sachwalter, naher Angehöriger). Wie das anzuwenden ist, wird unten als offene Frage geführt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Die überlieferten Bittgebete sind auffallend umfassend. Sie bitten nicht nur um Vergebung, sondern um ein weites und helles Grab, um eine ehrenvolle Aufnahme und um eine bessere Wohnstätte. Muslim 920a zeigt zudem, dass der Prophet ﷺ die Hinterbliebenen in das Bittgebet einschloss: „Vergib uns und ihm“ und die Bitte um einen Nachfolger für die Familie.",
+  "new": "Die überlieferten Bittgebete bitten nicht nur um Vergebung, sondern um ein weites und helles Grab, um eine ehrenvolle Aufnahme und um eine bessere Wohnstätte. Muslim 920a zeigt zudem, dass der Prophet ﷺ die Hinterbliebenen in das Bittgebet einschloss: „Vergib uns und ihm“ und die Bitte um einen Nachfolger für die Familie.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Der Gruß an die Bewohner der Gräber in Muslim 975 und 974a verbindet Lebende und Verstorbene: Man grüßt sie, erinnert sich daran, dass man ihnen folgen wird, und bittet für beide Seiten. Der Gräberbesuch ist nach Muslim 976b ausdrücklich erlaubt, weil er an den Tod erinnert. Für viele Familien ist das eine hilfreiche Haltung: Der Friedhof ist ein Ort des Gedenkens und der Bitte, nicht nur der Trauer.",
+  "new": "Der Gruß an die Bewohner der Gräber in Muslim 975 und 974a verbindet Lebende und Verstorbene: Man grüßt sie, erinnert sich daran, dass man ihnen folgen wird, und bittet für beide Seiten. Der Gräberbesuch ist nach Muslim 976b ausdrücklich erlaubt, weil er an den Tod erinnert.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Das Bittgebet ist an keinen Ort gebunden. Muslim 2732a zeigt, dass gerade das Bitten für einen anderen in dessen Abwesenheit wertvoll ist, und Muslim 1631 nennt das Bittgebet der Kinder als etwas, das den Verstorbenen weiterhin erreicht. Zusammen mit 59:10 ergibt sich ein Bild der Gemeinschaft, die über Generationen füreinander bittet.",
+  "new": "Muslim 2732a zeigt, dass gerade das Bitten für einen anderen in dessen Abwesenheit wertvoll ist, und Muslim 1631 nennt das Bittgebet der Kinder als etwas, das den Verstorbenen weiterhin erreicht.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "refs unverändert (Q59:10 bleibt gelistet, obwohl der Satz zu 59:10 entfällt)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Für Muslime in Deutschland ist der Friedhofsbesuch oft mit langen Wegen verbunden, besonders wenn Angehörige im Herkunftsland bestattet wurden. Für sie bitten kannst du trotzdem überall und jederzeit, auch in deinem eigenen Gebet oder in einem stillen Moment.",
+  "new": "Für Muslime in Deutschland ist der Friedhofsbesuch oft mit langen Wegen verbunden, besonders wenn Angehörige im Herkunftsland bestattet wurden. Für sie bitten kannst du trotzdem auch aus der Ferne (vgl. Muslim 2732a: Bitten in Abwesenheit), auch in deinem eigenen Gebet oder in einem stillen Moment.",
+  "refsAdd": [
+   "M2732a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-f-bittgebete-verstorbene:praxis:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 2,
+  "old": "Ihr könnt als Familie gemeinsam ein überliefertes Bittgebet lernen, etwa das Bittgebet aus dem Totengebet. Kinder, die erfahren, dass ihr Bittgebet den verstorbenen Großeltern nützt, erleben Trauer oft weniger hilflos. Die deutschen Wiedergaben in diesem Artikel sind dafür nur eine erste Hilfe und noch zu prüfen.",
+  "new": "Ihr könnt als Familie gemeinsam ein überliefertes Bittgebet lernen, etwa das Bittgebet aus dem Totengebet. Die deutschen Wiedergaben in diesem Artikel sind dafür nur eine erste Hilfe und noch zu prüfen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "meta:p25-f-bittgebete-verstorbene:leadAnswer"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "meta",
+  "articleId": "p25-f-bittgebete-verstorbene",
+  "field": "leadAnswer",
+  "old": "Für Verstorbene zu bitten ist in Qurʾān und Sunna fest verankert: Bittgebete für die Eltern und die vorausgegangenen Gläubigen im Qurʾān, Bittgebete nach dem Tod, beim Totengebet und beim Grabbesuch bei Muslim und al-Buḫārī. Sie sind an keinen Ort gebunden.",
+  "new": "Für Verstorbene zu bitten ist in Qurʾān und Sunna fest verankert: Bittgebete für die Eltern und die vorausgegangenen Gläubigen im Qurʾān, Bittgebete nach dem Tod, beim Totengebet und beim Grabbesuch bei Muslim und al-Buḫārī.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:differingOpinions"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "differingOpinions",
+  "old": "Zum Aufstehen vor einem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich später setzte (Muslim 962d). Wie diese Berichte zu gewichten sind, wird unterschiedlich beurteilt; ebenso Fragen wie der Grabbesuch durch Frauen, Grabsteine mit Namen oder die Bestattung im Sarg. Diese Positionen sind hier nicht belegt und als offene Fragen markiert.",
+  "new": "Zum Aufstehen vor einem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich später setzte (Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie die Bestattung im Sarg, Grabsteine mit Namen, der Grabbesuch durch Frauen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Nach dem Totengebet wird der Verstorbene zum Grab getragen und beigesetzt. In der islamischen Tradition wird er in die Erde gelegt, das Grab wird verschlossen und mit Erde aufgefüllt. Oft wird eine seitliche Nische (Laḥd) in die Grabwand gegraben, in die der Verstorbene gelegt wird; davor werden Ziegel oder Bretter gestellt. Das Grab soll schlicht bleiben. Die Menschen, die am Grab stehen, beten für den Verstorbenen, und Angehörige werden getröstet.",
+  "new": "Nach dem Totengebet wird der Verstorbene zum Grab getragen und beigesetzt. Überliefert ist eine seitliche Nische (Laḥd) mit davor aufgestellten Lehmziegeln, wie es beim Gesandten Allahs gemacht wurde (Muslim 966), und die Anordnung, Gräber einzuebnen (Muslim 968); untersagt wurde, sie zu verputzen und auf ihnen zu bauen (Muslim 970a).",
+  "refsAdd": [
+   "M966",
+   "M968",
+   "M970a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Der Friedhofsbesuch ist davon zu unterscheiden. Er kann Tage, Monate oder Jahre später stattfinden und dient der Erinnerung an den Tod, dem Gruß an die Verstorbenen und der Bitte für sie. Er ist kein Ort, an dem man Verstorbene um etwas bittet; die Bitte richtet sich an Allah.",
+  "new": "Der Friedhofsbesuch ist davon zu unterscheiden. Er kann Tage, Monate oder Jahre später stattfinden. Nach der Sunna erinnert er an den Tod (Muslim 976b); überliefert sind ein Gruß an die Verstorbenen und die Bitte an Allah um Vergebung und Wohlergehen für sie (Muslim 974a, 975).",
+  "refsAdd": [
+   "M976b",
+   "M974a",
+   "M975"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:tafsir:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "tafsir",
+  "paragraphIndex": 0,
+  "old": "Zu Sure 80, Vers 21 erklärt Ibn Kaṯīr, Allah lasse den Menschen nach seiner Erschaffung sterben und „mache ihn zu einem, der ein Grab hat“. Er erläutert den arabischen Sprachgebrauch: Man sage „qabartu“, wenn man selbst jemanden begräbt, und „aqbarahu“, wenn Allah ihm ein Grab gibt, und belegt das mit einem Vers des Dichters al-Aʿšā. Das Grab erscheint damit als etwas, das Allah dem Menschen gewährt.",
+  "new": "Zu Sure 80, Vers 21 erklärt Ibn Kaṯīr, Allah lasse den Menschen nach seiner Erschaffung sterben und „mache ihn zu einem, der ein Grab hat“. Er erläutert den arabischen Sprachgebrauch: Man sage „qabartu“, wenn man selbst jemanden begräbt, und „aqbarahu“, wenn Allah ihm ein Grab gibt, und belegt das mit einem Vers des Dichters al-Aʿšā.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Aus den Berichten über die Gestalt des Grabes ergibt sich ein klares Bild: eine seitliche Nische, davor Ziegel, ein eingeebnetes Grab, kein Verputz und kein Bauwerk darüber, und Achtung vor der Ruhe der Toten, die sich auch darin zeigt, nicht auf Gräbern zu sitzen (Muslim 966, 968, 970a, 971a). Das Grab soll nicht zum Prunkbau oder zum Ort der Selbstdarstellung werden. Wie weit Grabsteine mit Namen, Einfassungen oder Bepflanzung mit diesen Berichten vereinbar sind, ist damit noch nicht entschieden und eine Frage an Gelehrte.",
+  "new": "Die Berichte nennen eine seitliche Nische mit Ziegeln davor, das Einebnen des Grabes, das Verbot von Verputz und Bauten und das Verbot, auf Gräbern zu sitzen (Muslim 966, 968, 970a, 971a). Wie weit Grabsteine mit Namen, Einfassungen oder Bepflanzung damit vereinbar sind, beantworten diese Berichte nicht; das ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "refsRemove": [
+   "B1342"
+  ],
+  "old": "Die Berichte über die Beisetzung zeigen, dass sie eine Handarbeit der Angehörigen und der Gemeinschaft ist und dass in Notlagen Ausnahmen vorkamen, etwa zwei Verstorbene in einem Grab nach Uḥud (Buḫārī 1342, 1353). Der Bericht Ǧābirs über die Umbettung seines Vaters (Buḫārī 1351, 1352) zeigt, dass eine Umbettung in diesem Einzelfall vorkam; welche allgemeinen Regeln sich daraus ergeben, beantworten die Berichte nicht.",
+  "new": "Nach Uḥud legte der Prophet jeweils zwei Gefallene zusammen ins Grab (Buḫārī 1353). Ǧābir bettete seinen Vater nach sechs Monaten in ein eigenes Grab um (Buḫārī 1351, 1352). Welche allgemeinen Regeln sich daraus ergeben, beantworten die Berichte nicht.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "B1342 laut Begründung falsch zugeordnet und im neuen Text nicht mehr genannt: aus refs dieses Absatzes entfernen (refsRemove; Quelle in sources bleibt)."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Beim Aufstehen vor dem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich setzte und die Gefährten sich ebenfalls setzten (Muslim 962d). Wie diese Berichte zueinander stehen, wird unterschiedlich verstanden. Bemerkenswert bleibt die Begründung in Buḫārī 1313: Der Respekt vor einem Verstorbenen gilt jedem Menschen.",
+  "new": "Beim Aufstehen vor dem Trauerzug liegen sowohl die Anweisung aufzustehen (Buḫārī 1307, 1313) als auch der Bericht vor, dass der Prophet sich setzte und die Gefährten sich ebenfalls setzten (Muslim 962d). Als man dem Propheten sagte, es sei der Trauerzug eines Juden, sagte er: Ist es nicht eine Seele? (Buḫārī 1313).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:kontext:4"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 3,
+  "old": "Der Grabbesuch war zunächst verboten und wurde dann ausdrücklich erlaubt (Muslim 977a), mit der Begründung, dass er an den Tod erinnert (Muslim 976b). Die überlieferten Grußworte (Muslim 974a, 974b, 975) zeigen, worum es dabei geht: den Verstorbenen Frieden zu wünschen, für sie um Vergebung und Wohlergehen zu bitten und sich bewusst zu machen, dass man ihnen folgen wird. Dass ʿĀʾiša fragte, was sie beim Besuch sagen solle, und eine Antwort erhielt, wird in der Diskussion über den Grabbesuch von Frauen angeführt; die Bewertung dieser Frage bleibt den Gelehrten überlassen.",
+  "new": "Der Grabbesuch war zunächst verboten und wurde dann ausdrücklich erlaubt (Muslim 977a), mit der Begründung, dass er an den Tod erinnert (Muslim 976b). Die überlieferten Grußworte (Muslim 974a, 974b, 975) wünschen den Verstorbenen Frieden, bitten um Vergebung und Wohlergehen und sagen, dass man ihnen folgen wird. Ob und wie Frauen Gräber besuchen, beantworten diese Stellen nicht abschließend; die Frage gehört zu Gelehrten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:auffassungen:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Zum Aufstehen vor einem Trauerzug liegen in Buḫārī und Muslim Berichte vor, die unterschiedlich gewichtet werden (Buḫārī 1307, 1313; Muslim 962d). Auch Fragen wie die Bestattung im Sarg, die Gestaltung des Grabes mit Steinen und Namen, der Grabbesuch durch Frauen und die genaue Lage des Verstorbenen im Grab werden in der Rechtsliteratur unterschiedlich beantwortet. Diese Positionen konnten aus den zugelassenen Quellen nicht belegt werden und sind deshalb als offene Fragen erfasst.",
+  "new": "Zum Aufstehen vor einem Trauerzug liegen in Buḫārī und Muslim unterschiedliche Berichte vor (Buḫārī 1307, 1313; Muslim 962d). Wie diese Berichte zueinander stehen und Fragen wie die Bestattung im Sarg, Grabsteine mit Namen, der Grabbesuch durch Frauen und die genaue Lage im Grab beantworten die hier ausgewerteten Quellen nicht; sie sind als offene Fragen an Gelehrte erfasst.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Bei der Beisetzung können Angehörige und Gemeindemitglieder mithelfen, wenn der Friedhof das zulässt. Wer am Grab steht, kann für den Verstorbenen bitten und den Angehörigen beistehen. Beim späteren Besuch kannst du die überlieferten Grußworte sprechen, für die Verstorbenen um Vergebung bitten und die Ruhe der Gräber achten, also nicht auf Gräbern sitzen. Schlichte Gräber entsprechen dem Bild der Sunna; über Grabsteine, Einfassungen und Bepflanzung sprichst du am besten mit einem Gelehrten und der Friedhofsverwaltung.",
+  "new": "Bei der Beisetzung können Angehörige und Gemeindemitglieder mithelfen, wenn der Friedhof das zulässt. Wer am Grab steht, kann für den Verstorbenen bitten und den Angehörigen beistehen. Beim späteren Besuch kannst du die überlieferten Grußworte sprechen (Muslim 974b, 975), für die Verstorbenen um Vergebung bitten und nicht auf Gräbern sitzen (Muslim 970a, 971a). Überliefert sind das Einebnen der Gräber und das Verbot, sie zu verputzen und zu bebauen (Muslim 968, 970a); über Grabsteine, Einfassungen und Bepflanzung sprichst du am besten mit einem Gelehrten und der Friedhofsverwaltung.",
+  "refsAdd": [
+   "M974b",
+   "M975",
+   "M970a",
+   "M971a",
+   "M968"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Die ersten beiden Sätze („Bei der Beisetzung … beistehen.“) bleiben laut „…“ der Korrektur unverändert."
+ },
+ {
+  "opusIds": [
+   "p26:p25-c-beisetzung-friedhof:amanah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-c-beisetzung-friedhof",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 1,
+  "old": "Sprecht im Familiengespräch auch über die Zeit nach der Ruhezeit: Was soll geschehen, wenn die Ruhezeit abläuft? Wer kümmert sich um das Grab? Im Familienbrief kannst du deine Familie bitten, dein Grab zu besuchen, für dich zu beten und sich dabei an den eigenen Tod erinnern zu lassen, wie es die Sunna beschreibt.",
+  "new": "Sprecht im Familiengespräch auch über die Zeit nach der Ruhezeit: Was soll geschehen, wenn die Ruhezeit abläuft? Wer kümmert sich um das Grab? Im Familienbrief kannst du deine Familie bitten, dein Grab zu besuchen, für dich zu beten und sich dabei an den eigenen Tod erinnern zu lassen; nach Muslim 976b erinnern die Gräber an den Tod.",
+  "refsAdd": [
+   "M976b"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:einleitung:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Der Qurʾān und die Sunna nehmen Schulden und anvertraute Güter (Amāna) sehr ernst. Das geschieht nicht, um Angst zu machen, sondern weil es um die Rechte anderer Menschen geht, die mit dem Tod nicht verschwinden. Dieser Artikel erklärt, was die Quellen dazu sagen, wie Ibn Kaṯīr die zentralen Verse versteht, welche Überlieferungen bei al-Buḫārī und Muslim einschlägig sind, und wie man in Deutschland einfach und ruhig Klarheit schaffen kann.",
+  "new": "Der Qurʾān und die Sunna nehmen Schulden und anvertraute Güter (Amāna) ausführlich. Dieser Artikel erklärt, was die Quellen dazu sagen, wie Ibn Kaṯīr die zentralen Verse versteht, welche Überlieferungen bei al-Buḫārī und Muslim einschlägig sind, und wie man in Deutschland einfach und ruhig Klarheit schaffen kann.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Mit Schuld (dain) ist hier jede Verpflichtung gemeint, die man einem anderen gegenüber hat: geliehenes Geld, ein Kaufpreis, der noch offen ist, eine Rate, ein Unterhaltsbetrag. Amāna ist im engeren Sinn etwas, das einem anvertraut wurde, damit man es verwahrt und zurückgibt, etwa Schmuck, Dokumente oder Geld, das man für jemanden aufbewahrt. Im weiteren Sinn umfasst der Begriff alles, was einem Menschen an Pflichten anvertraut ist.",
+  "new": "Mit Schuld (dain) ist hier jede Verpflichtung gemeint, die man einem anderen gegenüber hat: geliehenes Geld, ein Kaufpreis, der noch offen ist, eine Rate, ein Unterhaltsbetrag. Amāna ist im engeren Sinn etwas, das einem anvertraut wurde, damit man es verwahrt und zurückgibt, etwa Schmuck, Dokumente oder Geld, das man für jemanden aufbewahrt. Im weiteren Sinn umfasst der Begriff nach Ibn Kaṯīr (zu 4:58) alle Pflichten, die einem Menschen anvertraut sind.",
+  "refsAdd": [
+   "T4:58"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:thema:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 1,
+  "old": "Für die Vorsorge sind beide Seiten wichtig: was du selbst schuldest und was andere dir schulden. Deine eigenen Schulden müssen nach dem Tod aus dem Nachlass beglichen werden, bevor das Erbe verteilt wird. Forderungen gehören zum Nachlass, und die Erben können sie nur einziehen oder erlassen, wenn sie davon wissen. Hinzu kommen religiöse Verpflichtungen, die du vielleicht noch nicht erfüllt hast, etwa ausstehende Zakāt oder ein Gelübde.",
+  "new": "Für die Vorsorge sind beide Seiten wichtig: was du selbst schuldest und was andere dir schulden. Deine eigenen Schulden werden nach dem Tod aus dem Nachlass beglichen, bevor das Erbe verteilt wird (4:11–12; nach Ibn Kaṯīr Konsens der Gelehrten). Forderungen gehören zum Nachlass, und die Erben können sie nur einziehen oder erlassen, wenn sie davon wissen. Hinzu kommen religiöse Verpflichtungen, etwa ausstehende Zakāt oder ein Gelübde (vgl. Ibn Kaṯīr zu 4:58; Buḫārī 2761).",
+  "refsAdd": [
+   "Q4:12",
+   "T4:12",
+   "T4:58",
+   "B2761"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Wortlaut der beiden Sätze exakt nach Korrektur (dort ohne „die du vielleicht noch nicht erfüllt hast“); mittlerer Satz unverändert."
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:sunnah:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 2,
+  "old": "Zugleich zeigen die Überlieferungen, dass Schulden an sich nichts Ehrenrühriges sind. ʿĀʾiša berichtet, dass der Prophet Lebensmittel auf eine Frist kaufte und seine Rüstung als Pfand gab, und dass er starb, während diese Rüstung noch verpfändet war. Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen.",
+  "new": "ʿĀʾiša berichtet, dass der Prophet Lebensmittel auf eine Frist kaufte und seine Rüstung als Pfand gab (Buḫārī 2068) und dass er starb, während diese Rüstung noch verpfändet war (Buḫārī 2916). Ǧābirs Vater bat seinen Sohn vor Uḥud ausdrücklich, seine Schulden zu begleichen (Buḫārī 1351).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Der Bericht über das Totengebet steht bei al-Buḫārī im Buch über die Übertragung von Schulden. Er zeigt zweierlei: Offene Schulden sind so gewichtig, dass der Prophet darauf aufmerksam machte, und ein anderer kann sie übernehmen. Für die Vorsorge folgt daraus nicht Furcht, sondern Klarheit: Wenn du deine Schulden aufschreibst und regelst, wer sie begleicht, nimmst du deiner Familie eine Last ab.",
+  "new": "Der Bericht über das Totengebet steht bei al-Buḫārī im Buch über die Übertragung von Schulden (al-Ḥawāla). Der Prophet fragte vor dem Gebet nach Schulden, und ein anderer – Abū Qatāda – übernahm die Schuld (Buḫārī 2289). Wer seine Schulden aufschreibt und regelt, wer sie begleicht, nimmt seiner Familie eine Last ab.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Der Hadith über die Absicht zur Rückzahlung gibt Menschen Hoffnung, die Schulden haben und sie ehrlich begleichen wollen. Er ist kein Freibrief, Schulden leichtfertig einzugehen; der Hadith über das Hinauszögern und die Zuflucht vor Verschuldung zeigen die andere Seite. Dass der Prophet selbst eine Schuld mit Pfand hatte, als er starb, zeigt, dass es nicht um Schuldfreiheit um jeden Preis geht, sondern um Ehrlichkeit, Absicherung und Rückzahlung. Ibn Kaṯīr erwähnt dasselbe Pfand zu 2:283, allerdings mit einer Fassung über Anas; hier wird die Fassung von ʿĀʾiša bei al-Buḫārī verwendet.",
+  "new": "Nach Buḫārī 2387 zahlt Allah für den zurück, der Geld nimmt und es zurückzahlen will; zugleich nennt Buḫārī 2400 das Hinauszögern durch einen Zahlungsfähigen Unrecht, und der Prophet suchte Zuflucht vor Verschuldung (Buḫārī 2397). Er starb, während seine Rüstung verpfändet war (Buḫārī 2916). Ibn Kaṯīr erwähnt dasselbe Pfand zu 2:283 in einer Fassung über Anas; hier wird die Fassung von ʿĀʾiša bei al-Buḫārī verwendet.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:kontext:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 2,
+  "old": "Ibn Kaṯīrs weite Deutung der Amāna zu 4:58 erklärt, warum religiöse Verpflichtungen wie Zakāt oder Gelübde in eine Vorsorgeliste gehören. Der Bericht über Saʿd ibn ʿUbāda zeigt, dass Angehörige ein offenes Gelübde erfüllen können; dazu müssen sie aber davon wissen. Wie andere offene religiöse Pflichten nach dem Tod zu behandeln sind, ist eine Frage an Gelehrte.",
+  "new": "Ibn Kaṯīr zählt zu 4:58 auch Rechte Allahs wie Zakāt, Sühneleistungen und Gelübde zur Amāna. Nach Buḫārī 2761 erfüllte Saʿd ibn ʿUbāda auf Anweisung des Propheten das offene Gelübde seiner Mutter. Wie andere offene religiöse Pflichten nach dem Tod zu behandeln sind, ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:auffassungen:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 1,
+  "old": "Eine für die Vorsorge wichtige Streitfrage nennt Ibn Kaṯīr zu 4:12: ob ein Sterbender gültig anerkennen kann, einem seiner Erben etwas zu schulden. Nach Abū Ḥanīfa, Mālik, Aḥmad und der älteren Ansicht aš-Šāfiʿīs ist ein solches Anerkenntnis ungültig, weil es eine verdeckte Begünstigung sein könnte; nach der neueren Ansicht aš-Šāfiʿīs, nach Ṭāwūs, ʿAṭāʾ, al-Ḥasan, ʿUmar ibn ʿAbd al-ʿAzīz und al-Buḫārī ist es gültig. Ist das Anerkenntnis nur ein Vorwand, um einen Erben zu bevorzugen, ist es nach Ibn Kaṯīr einhellig verboten. Für die Praxis heißt das: Schulden gegenüber Familienmitgliedern sollten früh und nachvollziehbar dokumentiert werden, nicht erst auf dem Sterbebett.",
+  "new": "Eine für die Vorsorge wichtige Streitfrage nennt Ibn Kaṯīr zu 4:12: ob ein Sterbender gültig anerkennen kann, einem seiner Erben etwas zu schulden. Nach Abū Ḥanīfa, Mālik, Aḥmad und der älteren Ansicht aš-Šāfiʿīs ist ein solches Anerkenntnis ungültig, weil es eine verdeckte Begünstigung sein könnte; nach der neueren Ansicht aš-Šāfiʿīs, nach Ṭāwūs, ʿAṭāʾ, al-Ḥasan, ʿUmar ibn ʿAbd al-ʿAzīz und al-Buḫārī ist es gültig. Ist das Anerkenntnis nur ein Vorwand, um einen Erben zu bevorzugen, ist es nach Ibn Kaṯīr einhellig verboten.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Schlusssatz hier gestrichen. Die verlangte Verschiebung als Praxis-Hinweis („Schulden gegenüber Familienmitgliedern früh und nachvollziehbar dokumentieren“, ohne „Für die Praxis heißt das“) in den Abschnitt praxis ist im Edit-Format nicht abbildbar (kein neuer Absatz); bei Umsetzung im Quell-Edit als neuen praxis-Satz ergänzen."
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "In Deutschland gibt es viele Formen von Verpflichtungen: Bankkredite, Ratenkäufe, Leasing, Dispositionskredite, private Darlehen in der Familie, laufende Verträge, aber auch Bürgschaften. Gerade Darlehen unter Verwandten oder Freunden werden oft nicht aufgeschrieben und führen später zu Streit oder Misstrauen. Eine kurze, datierte Notiz mit Betrag, Datum, Frist und, wenn möglich, Unterschrift beider Seiten setzt den Gedanken von 2:282 im Alltag um.",
+  "new": "In Deutschland gibt es viele Formen von Verpflichtungen: Bankkredite, Ratenkäufe, Leasing, Dispositionskredite, private Darlehen in der Familie, laufende Verträge, aber auch Bürgschaften. Gerade Darlehen unter Verwandten oder Freunden werden oft nicht aufgeschrieben und führen später zu Streit oder Misstrauen. Eine kurze, datierte Notiz mit Betrag, Datum, Frist und, wenn möglich, Unterschrift beider Seiten entspricht der Anleitung in 2:282, eine Schuld mit Frist aufzuschreiben.",
+  "refsAdd": [
+   "Q2:282"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p26:p25-d-schulden-amana:amanah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p26",
+  "articleId": "p25-d-schulden-amana",
+  "field": "paragraph",
+  "sectionKey": "amanah",
+  "paragraphIndex": 1,
+  "old": "Informiere im Familiengespräch wenigstens eine Vertrauensperson darüber, dass es diese Liste gibt und wo sie zu finden ist. Wenn du möchtest, kannst du im Familienbrief ausdrücklich darum bitten, offene Schulden vorrangig zu begleichen, wie es Ǧābirs Vater tat.",
+  "new": "Informiere im Familiengespräch wenigstens eine Vertrauensperson darüber, dass es diese Liste gibt und wo sie zu finden ist. Wenn du möchtest, kannst du im Familienbrief ausdrücklich darum bitten, offene Schulden vorrangig zu begleichen, wie es Ǧābirs Vater tat (Buḫārī 1351).",
+  "refsAdd": [
+   "B1351"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:summary"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "summary",
+  "old": "Der Qurʾān sagt klar: Jede Seele wird den Tod kosten, die Frist ist von Allah festgesetzt und dem Menschen verborgen, und nach dem Tod folgt die Rückkehr zu Allah. Der Artikel stellt die zentralen Verse im arabischen Wortlaut und auf Deutsch vor, fasst Ibn Kaṯīrs Erklärungen zusammen und zeigt, warum das Gedenken an den Tod zur Vorsorge führt.",
+  "new": "Der Qurʾān sagt klar: Jede Seele wird den Tod kosten, die Frist ist von Allah festgesetzt und dem Menschen verborgen, und nach dem Tod folgt die Rückkehr zu Allah. Der Artikel stellt die zentralen Verse im arabischen Wortlaut und auf Deutsch vor, fasst Ibn Kaṯīrs Erklärungen zusammen; Ibn Kaṯīr versteht mehrere Verse (u. a. 23:99, 63:10) als Aufruf, rechtzeitig zu handeln.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Der Qurʾān spricht offen und oft über den Tod. Seine Kernaussagen sind klar: Jeder Mensch stirbt, ohne Ausnahme. Der Zeitpunkt ist von Allah festgesetzt; ist die Frist gekommen, wird sie nicht aufgeschoben. Niemand weiß, wann und wo er sterben wird. Den Tod führt nicht der Zufall herbei, sondern Allah, der dafür Engel beauftragt hat. Und der Tod ist kein Ende, sondern Rückkehr zu Allah.",
+  "new": "Der Qurʾān spricht offen und oft über den Tod. Seine Kernaussagen sind klar: Jeder Mensch stirbt, ohne Ausnahme. Der Zeitpunkt ist von Allah festgesetzt; ist die Frist gekommen, wird sie nicht aufgeschoben. Niemand weiß, wann und wo er sterben wird. Abberufen wird der Mensch durch den Engel des Todes bzw. Allahs Gesandte (32:11, 6:61). Und der Tod ist kein Ende, sondern Rückkehr zu Allah.",
+  "refsAdd": [
+   "Q3:185",
+   "Q63:11",
+   "Q31:34",
+   "Q32:11",
+   "Q6:61",
+   "Q29:57"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:einleitung:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 1,
+  "old": "Der Qurʾān beschreibt auch die Stunde des Sterbens – die „Trunkenheit des Todes“ und den Wunsch Sterbender, zurückzukehren, um Versäumtes nachzuholen. Diese Bilder sollen nicht lähmen, sondern die Lebenden wachrütteln, solange sie handeln können.",
+  "new": "Der Qurʾān beschreibt auch die Stunde des Sterbens – die „Trunkenheit des Todes“ (50:19) und den Wunsch Sterbender, zurückzukehren, um Versäumtes nachzuholen (23:99–100, 63:10). Ibn Kaṯīr führt zu 23:99 Qatāda an: Was der Sterbende sich wünscht, sollen die Lebenden jetzt tun.",
+  "refsAdd": [
+   "Q50:19",
+   "Q23:99",
+   "Q63:10",
+   "T23:99"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Zitat „Trunkenheit des Todes“ entspricht Bubenheim 50:19 (germanVerbatim)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:einleitung:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 2,
+  "old": "Zugleich ist der Tod im Qurʾān Teil einer Prüfung, die das ganze Leben umfasst: Allah „hat den Tod und das Leben erschaffen, damit Er euch prüfe, wer von euch die besten Taten begeht“. Für Trauernde enthält er Trost – „Wir gehören Allah, und zu Ihm kehren wir zurück“ – und für alle die Einladung, den Tod zu bedenken und rechtzeitig vorzusorgen.",
+  "new": "Zugleich ist der Tod im Qurʾān Teil einer Prüfung, die das ganze Leben umfasst: Allah „hat den Tod und das Leben erschaffen, damit Er euch prüfe, wer von euch die besten Taten begeht“. Für Trauernde enthält er Trost – „Wir gehören Allah, und zu Ihm kehren wir zurück“. Buḫārī 6416: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“",
+  "refsAdd": [
+   "Q67:2",
+   "Q2:156",
+   "B6416"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Schlussteil ab „– und für alle die Einladung …“ durch den Buḫārī-6416-Satz ersetzt; dazu Satzgrenze nach dem 2:156-Zitat gesetzt (einleitender Gedankenstrich bleibt). Zitate 67:2/2:156 laut Opus wörtlich."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:sunnah:1#1",
+   "p27:p27-b-quran-tod:sunnah:1#2"
+  ],
+  "urteil": "K+Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 0,
+  "old": "Den Tod bedenken. Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb). Zu Ibn ʿUmar sagte er: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“ Ibn ʿUmar selbst folgerte daraus: Nimm von deiner Gesundheit für deine Krankheit und von deinem Leben für deinen Tod (Buḫārī 6416).",
+  "new": "Den Tod bedenken. Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb). Zu Ibn ʿUmar sagte er: „Sei in der Welt, als wärst du ein Fremder oder einer, der einen Weg durchquert.“ Ibn ʿUmar pflegte zu sagen: Nimm von deiner Gesundheit für deine Krankheit und von deinem Leben für deinen Tod (Buḫārī 6416).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [
+   " Nach Abū Huraira sagte der Prophet ﷺ: „Gedenkt häufig des Zerstörers der Genüsse“ – gemeint ist der Tod (at-Tirmiḏī 2307; ergänzend angeführt, außerhalb der Quellenstrategie dieses Wissenszentrums; al-Albānī: ḥasan ṣaḥīḥ, at-Tirmiḏī selbst: ḥasan ġarīb)."
+  ],
+  "withheldUntil": "K-Q1",
+  "note": "#2 umgesetzt („folgerte daraus“ → „pflegte zu sagen“); #1 Tirmiḏī-Satz zurückgestellt (K-Q1). Nach Entfernen bezieht sich „Zu Ibn ʿUmar sagte er“ grammatisch nicht mehr eindeutig auf den Propheten ﷺ – redaktionell prüfen. TI2307 bleibt in refs, solange zurückgestellt."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "refsRemove": [
+   "TI2307"
+  ],
+  "old": "Ibn Kaṯīr liest diese Aussagen als Trost (so ausdrücklich zu 3:185) und als Aufruf zum Handeln. Zu 23:99 lenkt Qatāda den Blick weg vom Sterbenden auf die Lebenden: Was jener sich wünscht, können sie jetzt tun. Die Hadithe übersetzen das in eine Haltung: den Tod bedenken, die Welt wie ein Reisender sehen, gut von Allah denken und in der Trauer geduldig sein, ohne Gefühle zu unterdrücken.",
+  "new": "Ibn Kaṯīr nennt 3:185 ausdrücklich einen Trost. Zu 23:99 führt er Qatāda an: Was der Sterbende sich wünscht, können die Lebenden jetzt tun. In den Hadithen heißt es: die Welt wie ein Fremder oder Durchreisender sehen (Buḫārī 6416), gut von Allah denken (Muslim 2877c), Tränen der Trauer sind Barmherzigkeit (Buḫārī 1284).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Korrektur verlangt „refs ohne TI2307“: TI2307 aus refs dieses Absatzes entfernen (refsRemove)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:praxis:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 0,
+  "old": "Den Tod zu bedenken heißt nicht, das Leben geringzuschätzen, sondern Prioritäten zu ordnen, solange Zeit ist. Der Wunsch des Sterbenden in 63:10 und 23:99 ist sehr konkret: Almosen geben, Gutes tun, Versäumtes nachholen. Wer das jetzt tut, wartet nicht auf einen Aufschub, der nicht kommt.",
+  "new": "Der Wunsch des Sterbenden in 63:10 und 23:99–100 ist konkret: Almosen geben, rechtschaffen handeln.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Neuer Volltext = in der Korrektur angegebener „Rest“ (erster und letzter Satz entfallen)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:praxis:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 1,
+  "old": "Zum Gedenken an den Tod gehört deshalb auch Vorsorge: Schulden und anvertraute Güter festhalten, damit sie beglichen werden können; eine Waṣiyya und ein rechtlich wirksames Testament errichten; Wünsche zur Janāza aufschreiben; Angehörige wissen lassen, wo die wichtigen Unterlagen liegen. Welche Form ein Testament in Deutschland braucht, ist eine Rechtsfrage; frag im Einzelfall einen Anwalt oder Notar.",
+  "new": "Buḫārī 2738 hält dazu an, das eigene Vermächtnis schriftlich bereitzuhalten. Praktisch heißt das: Schulden und anvertraute Güter festhalten, damit sie beglichen werden können; eine Waṣiyya und ein rechtlich wirksames Testament errichten; Wünsche zur Janāza aufschreiben; Angehörige wissen lassen, wo die wichtigen Unterlagen liegen. Welche Form ein Testament in Deutschland braucht, ist eine Rechtsfrage; frag im Einzelfall einen Anwalt oder Notar.",
+  "refsAdd": [
+   "B2738"
+  ],
+  "sourcesAdd": [
+   {
+    "ref": "B2738",
+    "fromArticle": "p27-c-bestattungswuensche"
+   }
+  ],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:praxis:3"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "praxis",
+  "paragraphIndex": 2,
+  "old": "Wenn du trauerst: Tränen und Schmerz widersprechen der Geduld nicht – der Prophet ﷺ hat geweint und es Barmherzigkeit genannt. Geduld heißt, nicht an Allah zu verzweifeln und das Gebet aus 2:156 und Muslim 918a zu sprechen, auch wenn es schwerfällt.",
+  "new": "Tränen und Schmerz sind erlaubt – der Prophet ﷺ hat geweint und es Barmherzigkeit genannt (Buḫārī 1284). Beim Verlust kann das Gebet aus 2:156 und Muslim 918a gesprochen werden.",
+  "refsAdd": [
+   "B1284",
+   "Q2:156",
+   "M918a"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Volltext nach Korrektur; refs der im neuen Text genannten Belege ergänzt (alle in sources)."
+ },
+ {
+  "opusIds": [
+   "p27:p27-b-quran-tod:beispiel:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-b-quran-tod",
+  "field": "paragraph",
+  "sectionKey": "beispiel",
+  "paragraphIndex": 1,
+  "old": "Yusuf nimmt sich vor, nicht auf „später“ zu warten. Er notiert die Schuld, spricht mit seiner Frau über seine Wünsche zur Janāza und lässt sich zu einem Testament beraten. Ihm hilft der Gedanke aus der Erklärung Ibn Kaṯīrs zu 23:99: so zu handeln, als hätte er um Aufschub gebeten und ihn bekommen.",
+  "new": "Yusuf nimmt sich vor, nicht auf „später“ zu warten. Er notiert die Schuld, spricht mit seiner Frau über seine Wünsche zur Janāza und lässt sich zu einem Testament beraten. Ihm hilft das Wort von al-ʿAlāʾ b. Ziyād, das Ibn Kaṯīr zu 23:99 anführt: so zu handeln, als hätte er um Aufschub gebeten und ihn bekommen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:differingOpinions"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "differingOpinions",
+  "old": "Sarg: nach Dār al-Iftāʾ (Nr. 8092) bei einer Gruppe von Gelehrten verpönt, bei Notwendigkeit (z. B. staatlicher Pflicht) nicht; Hanafiten bevorzugen ihn bei Frauen. Überführung: nach der Mehrheit (Ibn Qudāma, Ständiges Komitee in IslamQA 8852) nur aus triftigem Grund; das Komitee nennt die Heimat als erlaubtes Beispiel unter Bedingungen (keine Verwesung durch Verzögerung, Wahrung der Würde). Nichtmuslimischer Friedhof: bei Notwendigkeit zulässig (IslamQA 1827). Verhältnis von Eile (B1315) und staatlichen Mindestfristen: in den Quellen nicht entschieden.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": "K-Q1/K-Q3",
+  "note": "Nur durch nicht gelistete Fatwa-/Fiqh-Quellen belegt."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:einleitung:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "einleitung",
+  "paragraphIndex": 0,
+  "old": "Schreib deine Bestattungswünsche in ein eigenes, kurzes Dokument – eine Bestattungsverfügung –, unterschreibe es mit Datum und sorge dafür, dass deine Familie es kennt und im Todesfall sofort findet. Ein Hinweis nur im Testament reicht meist nicht: Ein Testament wird über das Nachlassgericht eröffnet, eine muslimische Bestattung soll dagegen zügig stattfinden. Wenn deine Wünsche erst nach der Beisetzung gelesen werden, kommen sie zu spät.",
+  "new": "Schreib deine Bestattungswünsche in ein eigenes, kurzes Dokument – eine Bestattungsverfügung –, unterschreibe es mit Datum und sorge dafür, dass deine Familie es kennt und im Todesfall sofort findet. Ein Hinweis nur im Testament reicht meist nicht: Ein Testament wird über das Nachlassgericht eröffnet, eine muslimische Bestattung soll dagegen zügig stattfinden (Buḫārī 1315). Wenn deine Wünsche erst nach der Beisetzung gelesen werden, kommen sie zu spät.",
+  "refsAdd": [
+   "B1315"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:thema:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "thema",
+  "paragraphIndex": 0,
+  "old": "Die islamische Bestattung folgt einer festen Reihenfolge: Der Verstorbene wird gewaschen, in schlichte Tücher gehüllt, die Gemeinschaft betet für ihn das Totengebet, und er wird ohne unnötige Verzögerung in der Erde beigesetzt. Das sind Aufgaben der Lebenden. Wenn du deine Wünsche festhältst, nimmst du deinen Angehörigen nichts davon ab. Du machst es ihnen aber leichter, in einer belastenden Lage das Richtige zu tun.",
+  "refsAdd": [
+   "B1253",
+   "B1264",
+   "B1325",
+   "B1315"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:sunnah:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "sunnah",
+  "paragraphIndex": 1,
+  "old": "Leichentuch: ʿĀʾiša berichtet, dass der Prophet ﷺ in drei weiße Baumwolltücher gehüllt wurde, ohne Hemd und ohne Turban (al-Buḫārī 1264). Nach der Fassung bei Muslim (941a) wurde ein für ihn gekauftes Prachtgewand nicht verwendet; ʿAbdullāh ibn Abī Bakr verkaufte es später und spendete den Erlös.",
+  "new": "Leichentuch: ʿĀʾiša berichtet, dass der Prophet ﷺ in drei weiße Baumwolltücher gehüllt wurde, ohne Hemd und ohne Turban (al-Buḫārī 1264). Nach der Fassung bei Muslim (941a) wurde ein Prachtgewand (ḥulla), von dem es unter den Leuten hieß, es sei für sein Leichentuch gekauft worden, nicht verwendet; ʿAbdullāh ibn Abī Bakr verkaufte es später und spendete den Erlös.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:kontext:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 0,
+  "old": "Der Bericht über Saʿd ist hier besonders aufschlussreich: Ein Gefährte hat seine Wünsche zur eigenen Beisetzung zu Lebzeiten ausgesprochen, und sie sind überliefert, weil die Angehörigen sie kannten. Der Hadith über das schriftliche Vermächtnis betrifft dem Wortlaut nach Vermögen; er zeigt aber, wie ernst die Sunna es nimmt, Wichtiges für den Todesfall schriftlich bereitzuhalten.",
+  "new": "Saʿd ibn Abī Waqqāṣ äußerte in seiner letzten Krankheit Wünsche zu seinem eigenen Grab (Muslim 966). Der Hadith über das schriftliche Vermächtnis (Buḫārī 2738) betrifft dem Wortlaut nach Vermögen.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:kontext:2"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "kontext",
+  "paragraphIndex": 1,
+  "old": "Die Berichte über das Leichentuch erklären, warum vielen Muslimen eine schlichte Bestattung im weißen Tuch wichtig ist. Der Hadith über die Eile nennt keine Frist in Stunden. Staatliche Mindestfristen dienen der sicheren Feststellung des Todes und dem Gesundheitsschutz; wie beides zu gewichten ist, beantworten diese Überlieferungen nicht.",
+  "new": "Der Hadith über die Eile (Buḫārī 1315) nennt keine Frist in Stunden. Staatliche Mindestfristen dienen der sicheren Feststellung des Todes und dem Gesundheitsschutz; wie beides zu gewichten ist, beantworten diese Überlieferungen nicht.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null,
+  "note": "Satz zu staatlichen Mindestfristen unverändert belassen; Korrektur „als Rechtshinweis (Kanzlei)“ ist eine Kennzeichnung/Prüfauftrag, kein Wortlaut – im Edit-Format nicht abbildbar, bei Umsetzung als Rechtshinweis markieren bzw. von der Kanzlei prüfen lassen."
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:1"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "fatwa",
+  "paragraphIndex": 0,
+  "old": "Sarg, wenn der Staat ihn verlangt: Die ägyptische Dār al-Iftāʾ wurde gefragt, wie eine Sargbestattung zu beurteilen ist, die staatliche Vorschriften verlangen (Fatwa Nr. 8092, 2015). Antwort: Entscheidend sei eine Grube, die den Körper schützt und ihn und seinen Geruch verbirgt; diese Bestattung sei nicht verboten. Manche Gelehrte hielten den Sarg für verpönt, das entfalle aber bei Notwendigkeit.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": "K-Q1/K-Q3"
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:2"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "fatwa",
+  "paragraphIndex": 1,
+  "old": "Nichtmuslimischer Friedhof: Auf die Frage, ob ein Muslim auf einem nichtmuslimischen Friedhof bestattet werden darf, wenn es keine eigenen muslimischen Friedhöfe gibt und außerhalb der Friedhöfe nicht bestattet werden darf, antwortet IslamQA unter Berufung auf den Islamischen Fiqh-Rat: Das ist zulässig, wenn es notwendig ist (Fatwa Nr. 1827).",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": "K-Q1/K-Q3"
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:fatwa:3"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "fatwa",
+  "paragraphIndex": 2,
+  "old": "Überführung und schriftlicher Wille: In IslamQA-Fatwa Nr. 8852 hatte ein Mann schriftlich verfügt, an seinem Sterbeort beigesetzt zu werden; die Verwandten brachten ihn trotzdem in ihr fernes Heimatdorf. Die Antwort: Die Verfügung des Verstorbenen ist auszuführen. Nach Ibn Qudāma und dem Ständigen Komitee ist eine Überführung vor der Beisetzung nur aus triftigem Grund zulässig; als Beispiel nennt das Komitee die Heimat, damit die Familie das Grab besuchen kann – sofern die Verzögerung nicht zur Verwesung führt und die Würde gewahrt bleibt.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": "K-Q1/K-Q3"
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:auffassungen:1"
+  ],
+  "urteil": "Z",
+  "status": "zurueckgestellt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "auffassungen",
+  "paragraphIndex": 0,
+  "old": "Beim Sarg halten ihn nach der Fatwa der Dār al-Iftāʾ (Nr. 8092) manche Gelehrte ohne Bedarf für verpönt, bei Notwendigkeit aber nicht; dieselbe Fatwa nennt die hanafitische Auffassung, die ihn bei Frauen bevorzugt. Eine einhellige Auffassung gibt es dazu nach den hier gelesenen Quellen nicht. Bei der Überführung steht nach IslamQA 8852 die Mehrheitsmeinung (nur aus triftigem Grund) neben der vom Ständigen Komitee genannten, an Bedingungen geknüpften Ausnahme. Wie eine mehrtägige Überführung aus Deutschland zu bewerten ist, ist eine Frage an Gelehrte.",
+  "refsAdd": [],
+  "sourcesAdd": [],
+  "withhold": true,
+  "withholdParts": [],
+  "withheldUntil": "K-Q1/K-Q3"
+ },
+ {
+  "opusIds": [
+   "p27:p27-c-bestattungswuensche:wuensche:1"
+  ],
+  "urteil": "K",
+  "status": "umgesetzt",
+  "file": "p27",
+  "articleId": "p27-c-bestattungswuensche",
+  "field": "paragraph",
+  "sectionKey": "wuensche",
+  "paragraphIndex": 0,
+  "old": "Waschung und Leichentuch: Wer soll dich waschen? Nach der Sunna waschen Frauen eine verstorbene Frau. Schreib Namen und Telefonnummern auf und halte fest, ob du im Tuch bestattet werden möchtest.",
+  "new": "Waschung und Leichentuch: Wer soll dich waschen? Die verstorbene Tochter des Propheten ﷺ wurde nach Buḫārī 1253 von Frauen gewaschen. Schreib Namen und Telefonnummern auf und halte fest, ob du im Tuch bestattet werden möchtest.",
+  "refsAdd": [
+   "B1253"
+  ],
+  "sourcesAdd": [],
+  "withhold": false,
+  "withholdParts": [],
+  "withheldUntil": null
+ }
+]

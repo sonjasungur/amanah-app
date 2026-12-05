@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOpenGuardedDrafts } from "@/components/vorsorge/guarded-text";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,7 +9,6 @@ import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
 import { JanazahModuleNav } from "@/components/modules/janazah-module-nav";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SaveStatusIndicator } from "@/components/storage/save-status-indicator";
 import { janazahSections } from "@/lib/modules/janazah-sections";
 import { buildAuthHref } from "@/lib/auth/return-url";
 import { flushPendingSave, getStorageLocationLabel } from "@/lib/storage/store-sync";
@@ -59,6 +59,8 @@ export function JanazahWishesForm() {
     }
   }
 
+  const openDraft = useHasOpenGuardedDrafts();
+
   const handleChange = (field: string, value: unknown) => {
     const updated = setNestedValue(values, field, value);
     store.updateField("janazahWishes", updated as never);
@@ -87,12 +89,11 @@ export function JanazahWishesForm() {
             Halte deine islamischen Bestattungswünsche fest — damit deine Familie im schwersten Moment weiß, was zu tun ist.
           </p>
         </div>
-        <SaveStatusIndicator className="shrink-0" />
       </div>
 
       <JanazahLegalNotice className="mb-6" />
 
-      {showSavedBanner && store.saveStatus === "saved" && (
+      {showSavedBanner && !openDraft && store.saveStatus === "saved" && (
         <div
           className="mb-6 flex items-start gap-3 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm text-foreground"
           data-testid="janazah-save-success"

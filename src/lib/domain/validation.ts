@@ -1,5 +1,21 @@
 import { moduleConfigs } from "@/lib/modules/config";
 import type { AmanahOrdnerData, InheritanceProfile, ModuleId } from "./types";
+import { hasGhuslKafanContent } from "@/lib/vorsorge/ghusl-kafan-wishes";
+import { burialDecision } from "@/lib/vorsorge/burial-decision";
+import { directiveStatus, hasTreatmentWishes, hasReligiousMedicalWishes } from "@/lib/vorsorge/medical-wishes";
+
+/**
+ * Fields whose state is computed from the new structure and the old answers together (Fable M4),
+ * with the same rules as the area status of the guided Vorsorge (lib/vorsorge/areas.ts).
+ */
+export const COMPUTED_FIELDS: Record<string, { label: string; filled: (d: AmanahOrdnerData) => boolean }> = {
+  "computed:ghuslKafan": { label: "Wünsche zu Ghusl und Kafan", filled: (d) => hasGhuslKafanContent(d) },
+  // AP22 EA-08: choices and the person's own words count alike.
+  "computed:medicalTreatment": { label: "Wünsche zur Behandlung", filled: (d) => hasTreatmentWishes(d.medicalWishes) },
+  "computed:medicalReligious": { label: "Religiöse Wünsche bei Krankheit", filled: (d) => hasReligiousMedicalWishes(d.medicalWishes) },
+  "computed:barzakhFirstCheck": { label: "Was die Familie zuerst prüfen soll", filled: (d) => Boolean(d.barzakhPlan.firstChecks?.length || d.barzakhPlan.familyFirstCheck?.trim()) },
+  "computed:burial": { label: "Ort der Beisetzung", filled: (d) => burialDecision(d).first.kind !== "" || Boolean(d.burialPreference?.cityPlz?.trim()) },
+};
 
 export interface ValidationResult {
   valid: boolean;
@@ -58,8 +74,8 @@ export function getModuleProgress(data: AmanahOrdnerData, moduleId: ModuleId): M
 
   let filled = 0;
   for (const field of requiredFields) {
-    const value = getNestedValue(data, field);
-    if (isFieldFilled(value)) {
+    const computed = COMPUTED_FIELDS[field];
+    if (computed ? computed.filled(data) : isFieldFilled(getNestedValue(data, field))) {
       filled++;
     } else {
       missingRequired.push(field);
@@ -102,7 +118,8 @@ export function getCriticalMissing(data: AmanahOrdnerData): string[] {
   const missing: string[] = [];
 
   if (!data.emergencyCard.emergencyContact1.name) missing.push(CRITICAL_LABELS["emergencyCard.emergencyContact1.name"]);
-  if (data.emergencyCard.hasPatientenverfuegung === null) missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
+  // Fable K-N5 / K-M3: the status comes from the document list (also "in Arbeit"), else from the card.
+  if (directiveStatus(data) === "") missing.push(CRITICAL_LABELS["emergencyCard.hasPatientenverfuegung"]);
   if (data.emergencyCard.hasVorsorgevollmacht === null) missing.push(CRITICAL_LABELS["emergencyCard.hasVorsorgevollmacht"]);
   if (!data.janazahWishes.preferredFuneralDirector) missing.push(CRITICAL_LABELS["janazahWishes.preferredFuneralDirector"]);
   if (data.debtsAmanah.length === 0) missing.push(CRITICAL_LABELS.debtsAmanah);
@@ -163,52 +180,25 @@ export function validateImportData(data: AmanahOrdnerData): ValidationResult {
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export type InheritanceTrafficLight = "green" | "yellow" | "red";
+/**
+ * The keyword traffic light (formerly checkInheritance) is not part of the client code any more (AB-5, 02.12.2026):
+ * its threshold (one third) and keyword rules are religious and legal statements. It runs on the server
+ * (src/lib/release/erbrecht-ampel.ts, POST /api/testament/ampel) and only after the release.
+ */
 
-export interface InheritanceCheckResult {
-  status: InheritanceTrafficLight;
-  warnings: string[];
-  recommendations: string[];
-}
+export const INHERITANCE_POINTS_NOTICE =
+  "Diese Fragen ergeben sich nur aus deinen Angaben. Sie bewerten deine Wünsche nicht. Ob etwas religiös oder rechtlich passt, klären Gelehrte und Anwalt oder Notar.";
 
-export function checkInheritance(profile: InheritanceProfile): InheritanceCheckResult {
-  const warnings: string[] = [];
-  const recommendations: string[] = [];
-  let status: InheritanceCheckResult["status"] = "green";
-
-  if (profile.desiredWasiyyah.toLowerCase().includes("alles") || profile.desiredWasiyyah.toLowerCase().includes("100%")) {
-    warnings.push("Alles an eine Person zu vererben widerspricht den festen Erbanteilen (Farāʾiḍ).");
-    status = "red";
-  }
-
-  if (profile.desiredWasiyyah.toLowerCase().includes("tochter") && profile.desiredWasiyyah.toLowerCase().includes("ausschlie")) {
-    warnings.push("Töchter haben festgelegte Erbrechte — sie können nicht vollständig ausgeschlossen werden.");
-    status = "red";
-  }
-
-  if (profile.desiredSadaqaJariya && parseFloat(profile.desiredSadaqaJariya.replace(/[^0-9.]/g, "")) > 33) {
-    warnings.push("Sadaqa Jariya aus dem Nachlass ist auf maximal ein Drittel (Waṣiyya) begrenzt.");
-    if (status !== "red") status = "yellow";
-  }
-
-  if (profile.stepchildren && !profile.desiredWasiyyah) {
-    recommendations.push("Stiefkinder sind nicht automatisch Pflicht-Erben. Waṣiyya bis 1/3 kann hier helfen — mit Imam/Notar prüfen.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.nonMuslimRelatives) {
-    recommendations.push("Nicht-muslimische Angehörige: Erbschaftsregeln unterscheiden sich. Imam UND Anwalt konsultieren.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (profile.foreignProperty || profile.companyGmbH) {
-    recommendations.push("Auslandseigentum oder GmbH-Anteile erfordern spezialisierte rechtliche Beratung.");
-    if (status === "green") status = "yellow";
-  }
-
-  if (warnings.length === 0 && recommendations.length === 0) {
-    recommendations.push("Grunddaten erfasst. Bitte Imam/Gelehrte und Anwalt/Notar für verbindliche Prüfung konsultieren.");
-  }
-
-  return { status, warnings, recommendations };
+/** Neutral questions for the conversation. Facts only: never reads the free text, never gives a verdict. */
+export function inheritanceConversationPoints(profile: InheritanceProfile, central: { hasSadaqaWishes?: boolean } = {}): string[] {
+  const points: string[] = [];
+  if (profile.desiredWasiyyah.trim()) points.push("Du hast Notizen zur Waṣiyya festgehalten: Wie lassen sie sich religiös und rechtlich einordnen?");
+  // Fable N10: Sadaqa Jariya is entered centrally; the old profile note still counts.
+  if (central.hasSadaqaWishes || profile.desiredSadaqaJariya.trim()) points.push("Du hast Notizen zur Sadaqa Jariya festgehalten: Was davon lässt sich aus dem Nachlass umsetzen?");
+  if (profile.stepchildren) points.push("Du hast Stiefkinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
+  if (profile.fosterChildren) points.push("Du hast Pflegekinder angegeben: Wie sollen sie in deiner Planung berücksichtigt werden?");
+  if (profile.nonMuslimRelatives) points.push("Du hast nicht-muslimische Angehörige angegeben: Was gilt für sie?");
+  if (profile.foreignProperty) points.push("Du hast Auslandseigentum angegeben: Welches Recht gilt dafür?");
+  if (profile.companyGmbH) points.push("Du hast eine Firma oder GmbH angegeben: Was ist für die Nachfolge zu regeln?");
+  return points;
 }

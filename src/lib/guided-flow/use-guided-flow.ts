@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getStorageMode } from "@/lib/auth/config";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { pickDataFields } from "@/lib/store/store-utils";
+import { importOwnData, type ImportOutcome } from "@/lib/storage/store-sync";
 import { parseGuidedAnswer } from "@/lib/guided-flow/answer-parser";
 import { applyConfirmedUpdates } from "@/lib/guided-flow/apply-confirmed-updates";
 import { GUIDED_FLOW_STORAGE_KEY } from "@/lib/guided-flow/config";
@@ -59,6 +60,12 @@ function persistState(state: GuidedFlowState) {
 function useLocalFlowEngine() {
   return getStorageMode() === "local";
 }
+
+const GUIDED_SAVE_MESSAGES: Record<ImportOutcome, string> = {
+  saved: "Angabe gespeichert.",
+  partial: "Angabe übernommen – nur teilweise gespeichert.",
+  unsaved: "Angabe übernommen – noch nicht gespeichert.",
+};
 
 export function useGuidedFlow() {
   const store = useAmanahStore();
@@ -224,7 +231,7 @@ export function useGuidedFlow() {
           if (!res.ok) throw new Error(r.error || "Speichern fehlgeschlagen.");
           updatedData = r.data;
         }
-        store.importData(updatedData);
+        const outcome = await importOwnData(updatedData);
         setState((s) => {
           const next = {
             ...s,
@@ -233,14 +240,14 @@ export function useGuidedFlow() {
             clarificationNeeded: [],
             answerDraft: "",
             completedQuestions: newCompleted,
-            lastSavedAt: new Date().toISOString(),
+            lastSavedAt: outcome === "unsaved" ? s.lastSavedAt : new Date().toISOString(),
             error: null,
           };
           persistState(next);
           return next;
         });
         setPreviewItems([]);
-        setSuccessMessage("Angabe gespeichert.");
+        setSuccessMessage(GUIDED_SAVE_MESSAGES[outcome]);
 
         const next = await fetchNextQuestion(state.skippedQuestions, newCompleted, updatedData);
         applyNextResult(next, currentQuestion.id);

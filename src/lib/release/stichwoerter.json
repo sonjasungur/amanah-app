@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Fable Strang C H3/R1: Stichwörter für die Ableitung der Fachgebiete. Gemeinsame Grundlage für content-areas.ts (Laufzeit, Tests) und scripts/validate-islamic-release.mjs. Ein * am Ende erlaubt beliebige Buchstaben danach; Wortgrenzen gelten auch für Umlaute.",
+  "medizin": [
+    "Behandlung*", "Heilbehandlung*", "Krankenbehandlung*", "Therapie*", "Hirntod*", "Hirnfunktion*", "Gerät*", "Beatmung*", "Reanimation*", "Wiederbelebung*",
+    "künstliche Ernährung", "künstlichen Ernährung", "Magensonde*", "PEG-Sonde*", "Sonde", "Sonden", "Infusion*", "Sedierung*", "sediert*", "palliativ*", "Morphin*",
+    "Organspende*", "Transplantation*", "Ärztin*", "Ärzte*", "Arzt*", "ärztlich*", "Intensivstation*", "Dialyse*", "Leitlinie*", "Bundesärztekammer",
+    "Wachkoma*", "Schmerz*", "lebenserhaltend*", "Medikament*", "Krankenhaus*", "Klinik*", "Pflegekräfte", "Diagnose*", "Obduktion*", "Leichenschau*",
+    "Todesbescheinigung*", "Notarzt*", "Sterbehilfe*", "Lebensverlängerung*", "Behandlungsabbruch*", "Heilung*"
+  ],
+  "recht": [
+    "§", "BGB", "TPG", "PStG", "PStV", "BestG*", "BestattG*", "EuErbVO", "Pflichtteil*", "Erbschein*", "Testierfreiheit", "Vollmacht*", "Vorsorgevollmacht*",
+    "Betreuungsverfügung*", "Patientenverfügung*", "gesetzliche Erbfolge", "gesetzlichen Erbfolge", "Nachlassgericht*", "Notar*", "Standesamt*",
+    "Bestattungsgesetz*", "Bestattungsrecht*", "Landesrecht*", "deutschen Recht*", "deutsches Recht*", "deutsche Recht*", "Rechtsprechung", "Zugewinn*",
+    "Erbengemeinschaft*", "Ausschlagung*", "Totenfürsorge*", "Friedhofssatzung*", "Friedhofspflicht*", "Sargpflicht*", "Testament*", "Erbrecht*",
+    "Gericht*", "Behörde*", "Gesetz*", "rechtlich*", "Rechtsberatung", "Kanzlei*", "Anwalt*", "Anwältin*"
+  ]
+}

@@ -4,11 +4,29 @@ import { useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ModuleForm } from "@/components/modules/module-form";
+import { PersonPicker } from "@/components/vorsorge/person-picker";
 import { JanazahLegalNotice } from "@/components/modules/janazah-legal-notice";
+import { GhuslKafanEditor } from "@/components/vorsorge/ghusl-kafan-editor";
+import { hasRefusedGuardedFields } from "@/components/vorsorge/guarded-text";
+import { EstatePrintChoice, JanazahNotifyEditor, JanazahPrayerEditor } from "@/components/vorsorge/janazah-wishes-editors";
+import { BurialDecisionEditor } from "@/components/vorsorge/burial-decision-editor";
+import { CentralLegacyTexts, DonationsReference, ObligationsReference } from "@/components/vorsorge/estate-summary";
+
+/** D-14, D-16: Janazah reads debts, Amanah and donations from their central places and asks nothing twice. */
+function JanazahCentralReferences() {
+  return (
+    <div className="mt-6 space-y-4" data-testid="janazah-central-references">
+      <ObligationsReference title="Schulden und Amanah, die geklärt werden sollen" />
+      <DonationsReference />
+      <EstatePrintChoice />
+      <CentralLegacyTexts sections={["janazahWishes"]} testId="janazah-central-legacy" />
+    </div>
+  );
+}
+import type { JanazahEditor } from "@/lib/modules/janazah-sections";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SaveStatusIndicator } from "@/components/storage/save-status-indicator";
-import { getJanazahSections, janazahSections } from "@/lib/modules/janazah-sections";
+import { getJanazahSections, graveNameSuggestion, janazahSections, visibleJanazahFields } from "@/lib/modules/janazah-sections";
 import { flushPendingSave } from "@/lib/storage/store-sync";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { useI18n } from "@/lib/i18n/context";
@@ -45,7 +63,8 @@ function isSectionComplete(
   const criticalFieldsBySection: Record<string, string[]> = {
     grunddaten: ["fullName", "trustedContact"],
     benachrichtigung: [],
-    "ghusl-janazah": ["islamicBurialDesired"],
+    "ghusl-kafan": [],
+    gebet: ["islamicBurialDesired"],
     beisetzung: [],
     persoenlich: [],
   };
@@ -63,6 +82,24 @@ function getInitialStep(values: Record<string, unknown>): number {
   return 0;
 }
 
+/** AP22 EA-11–13: structured editors; they write to the same data as the pages "Ghusl & Kafan" and "Bestattung". */
+function StepEditor({ editor }: { editor: JanazahEditor }) {
+  switch (editor) {
+    case "notify":
+      return <JanazahNotifyEditor />;
+    case "ghuslKafan":
+      return <GhuslKafanEditor />;
+    case "prayer":
+      return <JanazahPrayerEditor />;
+    case "burial":
+      return <BurialDecisionEditor />;
+    case "personal":
+      return <JanazahCentralReferences />;
+    default:
+      return null;
+  }
+}
+
 interface JanazahGuidedFlowProps {
   initialStep?: number;
 }
@@ -72,7 +109,9 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
   const router = useRouter();
   const { locale, t } = useI18n();
   const values = store.janazahWishes as unknown as Record<string, unknown>;
-  const profileBirthDate = store.userProfile.birthDate?.trim();
+  // The birth date is entered in the emergency card; the person profile has no input for it (AP22, Datenlandkarte).
+  const knownBirthDate = store.userProfile.birthDate?.trim() || store.emergencyCard?.birthDate?.trim();
+  const nameSuggestion = graveNameSuggestion(store);
 
   const sections = getJanazahSections(locale);
 
@@ -85,9 +124,7 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
 
   const visibleSections = sections.map((section) => ({
     ...section,
-    fields: section.fields.filter(
-      (field) => !field.showWhenProfileBirthDateEmpty || !profileBirthDate
-    ),
+    fields: visibleJanazahFields(section.fields, { values, knownBirthDate }),
   }));
 
   const totalSteps = visibleSections.length;
@@ -110,6 +147,11 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
   );
 
   const handleNext = async () => {
+    // Owner order: do not move on silently while a protected field holds a change that was not saved.
+    if (hasRefusedGuardedFields()) {
+      setSaveErrorMsg("Eine Eingabe wurde nicht gespeichert, weil sie nach einer Nummer oder einem Code aussieht. Bitte entferne den markierten Teil oder speichere ohne ihn.");
+      return;
+    }
     setIsSaving(true);
     setSaveErrorMsg(null);
     await flushPendingSave();
@@ -128,6 +170,10 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
   };
 
   const handlePreview = async () => {
+    if (hasRefusedGuardedFields()) {
+      setSaveErrorMsg("Eine Eingabe wurde nicht gespeichert, weil sie nach einer Nummer oder einem Code aussieht. Bitte entferne den markierten Teil oder speichere ohne ihn.");
+      return;
+    }
     setIsSaving(true);
     setSaveErrorMsg(null);
     await flushPendingSave();
@@ -152,7 +198,6 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
             {t("janazah.subtitle")}
           </p>
         </div>
-        <SaveStatusIndicator className="shrink-0" />
       </div>
 
       <div
@@ -194,12 +239,35 @@ export function JanazahGuidedFlow({ initialStep }: JanazahGuidedFlowProps) {
         <Card className="border-2 border-border/80 shadow-sm">
           <CardTitle className="text-card-title text-primary-dark">{section.title}</CardTitle>
           <p className="text-sm text-muted mt-1 mb-5">{section.description}</p>
+          {section.fields.some((f) => f.key === "trustedContact") && (
+            <div className="mb-5" data-testid="janazah-person-picker">
+              <PersonPicker field="janazahTrustedContact" label="Vertrauensperson aus Familie & Kontakte" />
+            </div>
+          )}
+          {section.fields.some((f) => f.key === "fullName") && !String(values.fullName ?? "").trim() && nameSuggestion && (
+            <div className="mb-5 rounded-xl border border-border bg-accent-soft px-4 py-3 text-sm" data-testid="janazah-grave-name-suggestion">
+              <p className="text-foreground">
+                Aus deiner {nameSuggestion.from}: <span className="font-semibold">{nameSuggestion.name}</span>
+              </p>
+              <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => handleChange("fullName", nameSuggestion.name)}>
+                Als Name auf dem Grab übernehmen
+              </Button>
+            </div>
+          )}
+          {section.editor && section.editor !== "notify" && section.editor !== "personal" && <StepEditor editor={section.editor} />}
+          {section.editor === "notify" && (
+            <div className="mb-6">
+              <StepEditor editor="notify" />
+            </div>
+          )}
           <ModuleForm
             section="janazahWishes"
             fields={section.fields}
             values={flatValues}
             onChange={handleChange}
+            guardSecrets
           />
+          {section.editor === "personal" && <StepEditor editor="personal" />}
         </Card>
       </div>
 

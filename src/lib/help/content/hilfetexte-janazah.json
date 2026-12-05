@@ -1,0 +1,2600 @@
+{
+  "hinweis": "UNGEPRÜFT – Entwurf zur Prüfung durch eine islamische Fachperson. Keine Fatwa. Stand 27.11.2026.",
+  "version": "0.1-entwurf",
+  "stand": "2026-11-27",
+  "bezug": [
+    "EA-11.1",
+    "EA-12.1",
+    "EA-14.1",
+    "EA-01.3",
+    "JANAZAH-GHUSL-KAFAN-FRAUEN.md"
+  ],
+  "pruefstatus": "ungeprüft – Entwurf zur Prüfung durch eine islamische Fachperson (EA-11.3); keine Fatwa",
+  "schema": [
+    "begriff",
+    "islamischeVorgabe",
+    "auffassungen",
+    "spielraum",
+    "wasDuEntscheidest",
+    "fachauskunft (optional)",
+    "quellen",
+    "artikel"
+  ],
+  "artikelBasis": "/wissen/zentrum/artikel/",
+  "felder": {
+    "janazah.islamicBurialDesired": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "umformulieren",
+      "begruendung": "Waschung, Leichentuch, Totengebet und Beisetzung sind für Muslime keine Wahlleistungen, sondern Aufgabe der Gemeinschaft (JGK-A01, B01, C01). Das Feld ist trotzdem sinnvoll als Erklärung gegenüber Familie und Behörden. Formulierung als Bestätigung, nicht als Ja/Nein-Wahl.",
+      "label_alt": "Islamische Bestattung gewünscht?",
+      "label_neu": "Ich bin Muslim/Muslima und wünsche eine Bestattung nach islamischen Regeln (Bestätigung)",
+      "typ_neu": "checkbox (Bestätigung)",
+      "hilfebaustein": {
+        "begriff": "Islamische Bestattung umfasst Waschung (Ghusl), Leichentuch (Kafan), Totengebet (Ṣalāt al-Ǧanāza) und Beisetzung.",
+        "islamischeVorgabe": "Für einen verstorbenen Muslim sind Waschung, Einhüllen, Totengebet und Beisetzung Aufgabe der Gemeinschaft. Erfüllen es einige, ist die Pflicht für alle erfüllt.",
+        "auffassungen": "Die Rechtsschulen unterscheiden sich in Einzelheiten (Zahl der Waschgänge, Tücher, Gebetsort), nicht darin, dass all das stattfindet.",
+        "spielraum": "Kein Spielraum, ob es stattfindet. Spielraum gibt es bei Personen, Ort und einigen Ausführungsdetails – dazu die folgenden Fragen.",
+        "wasDuEntscheidest": "Du bestätigst, dass deine Familie und die Behörden deinen Wunsch nach einer islamischen Bestattung kennen.",
+        "quellen": [
+          {
+            "id": "Q9:84",
+            "art": "Qurʾān",
+            "stelle": "Q 9:84",
+            "link": "https://quranenc.com/de/browse/german_bubenheim/9/84",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Und bete niemals über jemandem von ihnen, der gestorben ist, und stehe nicht an seinem Grab! Sie verleugneten ja Allah und Seinen Gesandten, und sie starben als Frevler."
+          },
+          {
+            "id": "IK9:84",
+            "art": "Tafsīr Ibn Kaṯīr",
+            "stelle": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+            "link": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern verboten hat, ist eben dieses Tun gegenüber den Gläubigen eine der größten guten Taten; es wurde vorgeschrieben (šuriʿa), und es bringt großen Lohn."
+          },
+          {
+            "id": "B1253",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1253 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „The bath of a dead (Muslim) and his ablution“",
+            "link": "https://sunnah.com/bukhari:1253",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Umm ʿAṭiyya: Der Prophet sagte beim Tod seiner Tochter: „Wascht sie drei- oder fünfmal oder öfter, wenn ihr es für nötig haltet, mit Wasser und Sidr, und gebt beim letzten Mal Kampfer oder etwas Kampfer hinzu; wenn ihr fertig seid, gebt mir Bescheid.“ Dann gab er ihnen sein Hüfttuch: „Legt es ihr unmittelbar an.“"
+          },
+          {
+            "id": "B1264",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1264 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „White cloth for the shroud“",
+            "link": "https://sunnah.com/bukhari:1264",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "ʿĀʾiša: Der Gesandte Allahs wurde in drei weiße jemenitische Saḥūl-Tücher aus Baumwolle gehüllt, ohne Hemd und ohne Turban."
+          },
+          {
+            "id": "BD-ghusl-wer",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 239 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/231",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Man ist sich einig, dass der verstorbene Muslim, der nicht im Kampf gegen die Ungläubigen getötet wurde, gewaschen wird."
+          },
+          {
+            "id": "MG-kifaya-salat",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 90 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/538",
+            "bewertung": null,
+            "deutsch_sinngemaess": "(Im Kapitel über verbotene Gebetszeiten:) … das Totengebet, weil es eine Gemeinschaftspflicht ist und man um den Verstorbenen fürchtet."
+          },
+          {
+            "id": "MG-kafan-pflicht",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/836",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Leichentuch ist Pflicht; es wird aus dem Nachlass vor Schulden, Vermächtnis und Erbe genommen."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-vorbereitung",
+            "link": "/wissen/zentrum/artikel/p25-c-vorbereitung",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.noUnnecessaryDelay": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "umformulieren",
+      "begruendung": "Die zügige Bestattung ist eine feste Empfehlung (JGK-C05) – ein Ja/Nein dazu legt nahe, man könne sie abwählen. Echter Spielraum besteht nur in der Abwägung (kurzes Warten auf Angehörige/Gemeinde ist nach Aḥmad zulässig, MG-warten; Überführung).",
+      "label_alt": "Keine unnötige Verzögerung?",
+      "label_neu": "Wenn abgewogen werden muss: Was ist dir wichtiger?",
+      "typ_neu": "select",
+      "optionen": [
+        "So zügig wie rechtlich möglich – auch wenn nicht alle Angehörigen anreisen können",
+        "Kurz warten, damit nahe Angehörige und viele Betende teilnehmen können – nur wenn Imam und Bestatter zustimmen",
+        "Das sollen Familie und Imam vor Ort entscheiden"
+      ],
+      "hilfebaustein": {
+        "begriff": "Zügige Bestattung: Vorbereitung, Gebet und Beisetzung sollen ohne unnötige Verzögerung geschehen.",
+        "islamischeVorgabe": "„Beeilt euch mit der Bahre“ (Buḫārī 1315, Muslim 944). Die ausgewerteten Handbücher nennen das Beschleunigen der Vorbereitung eine Empfehlung, sobald der Tod sicher ist. Eile soll Gebet und würdiges Leichentuch nicht verdrängen (Muslim 943).",
+        "auffassungen": "Ein kurzes Warten, bis sich die Gemeinde versammelt, ist nach Aḥmad zulässig, solange es dem Verstorbenen nicht schadet. In der mālikitischen Schule wird beim Ertrunkenen gewartet, bis der Tod sicher ist. Ob eine Überführung ins Ausland die Verzögerung rechtfertigt, bewerten Gelehrte unterschiedlich.",
+        "spielraum": "Ob zügig bestattet wird, steht nicht zur Wahl. Du kannst sagen, wie im Konfliktfall abgewogen werden soll.",
+        "wasDuEntscheidest": "Deine Priorität bei der Abwägung zwischen Schnelligkeit und Teilnahme von Angehörigen.",
+        "fachauskunft": "Bei Überführung ins Ausland oder behördlich verlängerten Fristen (z. B. Obduktion): Imam/Gelehrten fragen. Gesetzliche Fristen: Bestatter (Bundesland).",
+        "quellen": [
+          {
+            "id": "B1315",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1315 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1315",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Beeilt euch mit der Bahre: Ist sie (der Verstorbene) rechtschaffen, ist es Gutes, zu dem ihr sie bringt; ist sie es nicht, ist es Übles, das ihr von euren Nacken nehmt.“"
+          },
+          {
+            "id": "M944a",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 944a (ʿAbd al-Bāqī 944.01; hadith-api lfd. Nr. 2186)",
+            "link": "https://sunnah.com/muslim:944a",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Parallelüberlieferung zu Buḫārī 1315."
+          },
+          {
+            "id": "M943",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 943 (ʿAbd al-Bāqī 943; hadith-api lfd. Nr. 2185)",
+            "link": "https://sunnah.com/muslim:943",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen.“"
+          },
+          {
+            "id": "MG-eile-vorb",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 337 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/785",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Empfohlen ist, die Vorbereitung zu beschleunigen, sobald der Tod sicher ist; Aḥmad: „Die Ehre des Verstorbenen ist, ihn nicht warten zu lassen.“"
+          },
+          {
+            "id": "MG-warten",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 337 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/785",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Man darf so lange warten, bis sich eine Gemeinde versammelt hat – wegen der erhofften Bittgebete –, solange dem Verstorbenen nichts droht und es den Leuten nicht schwer wird (Aḥmad)."
+          },
+          {
+            "id": "BD-eile",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 238–239 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/230 ; https://shamela.ws/book/21739/231",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Empfohlen ist, die Beisetzung zu beschleunigen, weil Überlieferungen dazu vorliegen – außer beim Ertrunkenen; bei ihm wird (in der mālikitischen Schule) gewartet, bis der Tod sicher ist."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-vorbereitung",
+            "link": "/wissen/zentrum/artikel/p25-c-vorbereitung",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p26-c-faq",
+            "link": "/wissen/zentrum/artikel/p26-c-faq",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p26-e-bestattungsrecht",
+            "link": "/wissen/zentrum/artikel/p26-e-bestattungsrecht",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.ghusl": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "umformulieren",
+      "begruendung": "Offenes Freitextfeld lädt zu „Wünschen“ zu festen Regeln ein (z. B. Zahl der Waschgänge, gleiches Geschlecht). Ersetzen durch: Info-Block (feste Regeln) + strukturierte Fragen (wer wäscht, wer ist dabei, Rechtsschule) + kurzes Freitextfeld „Weitere Hinweise“.",
+      "label_alt": "Wünsche zur rituellen Waschung (Ghusl)",
+      "label_neu": "Weitere Hinweise zur Waschung (optional)",
+      "typ_neu": "textarea (kurz) unter Info-Block",
+      "hilfebaustein": {
+        "begriff": "Ghusl ist die rituelle Ganzwaschung des Verstorbenen vor Leichentuch und Totengebet.",
+        "islamischeVorgabe": "Gewaschen wird mit Wasser und einem reinigenden Zusatz (Sidr), in ungerader Zahl, beginnend rechts und mit den Stellen der Gebetswaschung, zuletzt mit Kampfer; die Scham (Nabel bis Knie) bleibt bedeckt. Männer waschen Männer, Frauen waschen Frauen.",
+        "auffassungen": "Die Schulen unterscheiden sich u. a. in der Pflichtzahl der Waschgänge (Abū Ḥanīfa drei; aš-Šāfiʿī mindestens drei; Aḥmad höchstens sieben; Mālik ungerade Zahl empfohlen), ob eine Gebetswaschung dazugehört und ob im Hemd gewaschen wird.",
+        "spielraum": "Den Ablauf bestimmt das Waschteam nach seiner Schule. Spielraum hast du bei den Personen und bei der Angabe deiner Rechtsschule.",
+        "wasDuEntscheidest": "Wer waschen soll, wer dabei sein darf, nach welcher Rechtsschule – und besondere Hinweise (z. B. Verletzungen, Prothesen).",
+        "fachauskunft": "Nach Obduktion, bei Infektionskrankheit oder schweren Verletzungen entscheiden Waschteam und Gelehrter, ob gewaschen, nur übergossen oder Tayammum vollzogen wird.",
+        "quellen": [
+          {
+            "id": "B1253",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1253 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „The bath of a dead (Muslim) and his ablution“",
+            "link": "https://sunnah.com/bukhari:1253",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Umm ʿAṭiyya: Der Prophet sagte beim Tod seiner Tochter: „Wascht sie drei- oder fünfmal oder öfter, wenn ihr es für nötig haltet, mit Wasser und Sidr, und gebt beim letzten Mal Kampfer oder etwas Kampfer hinzu; wenn ihr fertig seid, gebt mir Bescheid.“ Dann gab er ihnen sein Hüfttuch: „Legt es ihr unmittelbar an.“"
+          },
+          {
+            "id": "B1255",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1255 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1255",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Beginnt mit ihren rechten Körperteilen und mit den Stellen der Gebetswaschung.“"
+          },
+          {
+            "id": "B1263",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1263 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1263",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Wascht sie mit Sidr in ungerader Zahl, drei- oder fünfmal oder öfter …“ – Umm ʿAṭiyya: Wir flochten ihr Haar zu drei Zöpfen und legten sie nach hinten."
+          },
+          {
+            "id": "MG-aura",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 338 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/786",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Dass der Bereich zwischen Nabel und Knie bedeckt bleibt, ist nach Ibn Qudāma unstrittig, weil das Bedecken der ʿaura geboten ist."
+          },
+          {
+            "id": "BD-zahl",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 244 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/236",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Zur Zahl der Waschungen: Ibn Sīrīn – eine ungerade Zahl ist Pflicht; Abū Ḥanīfa – drei; aš-Šāfiʿī – nicht weniger als drei, ohne Obergrenze; Aḥmad – nicht mehr als sieben; Mālik und seine Schüler – ungerade Zahl empfohlen, ohne Festlegung."
+          },
+          {
+            "id": "BD-wudu",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/235",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Abū Ḥanīfa: Am Toten wird keine Gebetswaschung vollzogen. Aš-Šāfiʿī: doch. Mālik: wenn ja, ist es gut."
+          },
+          {
+            "id": "BD-kleidung",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/235",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Mālik (ebenso Abū Ḥanīfa): Die Kleidung wird abgenommen, die Scham (ʿaura) bleibt bedeckt. Aš-Šāfiʿī: Gewaschen wird im Hemd."
+          },
+          {
+            "id": "MG-tayammum",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 402 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/850",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Pockenkranke, Verbrannte, Ertrunkene: Wenn möglich gewaschen; droht der Körper zu zerfallen, wird Wasser nur darübergegossen, ohne zu berühren; geht auch das nicht, Tayammum, falls möglich. Fehlt Wasser: Tayammum. Was gewaschen werden kann, wird gewaschen, der Rest mit Tayammum."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p26-c-faq",
+            "link": "/wissen/zentrum/artikel/p26-c-faq",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.preferredGhuslPersons": {
+      "datei": "janazah-sections.ts (+ fields.ts preferredGhuslTeam)",
+      "empfehlung": "umformulieren",
+      "begruendung": "Echter Spielraum (wer aus dem gleichen Geschlecht, Team oder Ehegatte). Mit fields.ts `preferredGhuslTeam` zusammenführen (Dublette).",
+      "label_alt": "Bevorzugte Personen oder Organisation für Ghusl",
+      "label_neu": "Wer soll die Waschung übernehmen?",
+      "typ_neu": "select + Namensfeld",
+      "optionen": [
+        "Das Waschteam meiner Moschee/Gemeinde oder des Bestatters",
+        "Bestimmte Person(en) gleichen Geschlechts (Name/Beziehung angeben)",
+        "Meine Ehefrau (bei Männern) – möglich nach allen Schulen",
+        "Mein Ehemann (bei Frauen) – nur soweit nach meiner Rechtsschule zulässig",
+        "Keine Festlegung"
+      ],
+      "hilfebaustein": {
+        "begriff": "Wäscherin/Wäscher: die Person(en), die den Ghusl durchführen.",
+        "islamischeVorgabe": "Grundsätzlich waschen Männer Männer und Frauen Frauen (Ibn Rušd: Einigkeit). Die Ehefrau darf ihren Ehemann waschen (Konsens nach Ibn Rušd und Ibn al-Munḏir). Die waschende Person soll vertrauenswürdig sein und über das Gesehene schweigen.",
+        "auffassungen": "Ob der Ehemann seine Ehefrau waschen darf: Mālik, aš-Šāfiʿī, die bekannte Lehre Aḥmads – ja; Abū Ḥanīfa – nein; bei al-Ḫiraqī nur, wenn sonst niemand da ist. Fehlt eine Person gleichen Geschlechts: die Mehrheit sieht Tayammum vor; bei nahen Verwandten (Maḥram) im Notfall teils Waschung über der Kleidung.",
+        "spielraum": "Du kannst eine Person, eine Gruppe oder ein Team gleichen Geschlechts nennen – oder (als Mann) deine Ehefrau, (als Frau) deinen Ehemann, wenn deine Schule das erlaubt.",
+        "wasDuEntscheidest": "Wen du dir wünschst. Bitte sprich vorher mit der Person; nicht jeder traut sich das zu.",
+        "fachauskunft": "Wenn du (als Frau) möchtest, dass dein Ehemann wäscht, und du der ḥanafitischen Schule folgst oder unsicher bist.",
+        "quellen": [
+          {
+            "id": "BD-gleichgeschlecht",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/232",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Man ist sich einig, dass Männer Männer und Frauen Frauen waschen. Uneinig ist man, wenn eine Frau unter Männern oder ein Mann unter Frauen stirbt und sie nicht Ehegatten sind – drei Auffassungen."
+          },
+          {
+            "id": "BD-ehegatten",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 241 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/233",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Konsens: Die Ehefrau darf ihren Ehemann waschen. Ob der Ehemann seine Ehefrau waschen darf, ist umstritten: die Mehrheit erlaubt es; Abū Ḥanīfa sagt, es sei nicht zulässig."
+          },
+          {
+            "id": "MG-ehefrau",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/838",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Ibn al-Munḏir: Die Gelehrten sind sich einig, dass die Frau ihren verstorbenen Mann wäscht; dazu der Satz ʿĀʾišas (Abū Dāwūd)."
+          },
+          {
+            "id": "MG-ehemann",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/838",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Bekannte Lehre Aḥmads: Der Ehemann darf seine Frau waschen – so auch ʿAlqama, …, Mālik, al-Awzāʿī, aš-Šāfiʿī, Isḥāq. Zweite Überlieferung von Aḥmad: Er darf es nicht – so Abū Ḥanīfa und aṯ-Ṯaurī."
+          },
+          {
+            "id": "MG-ehemann-karaha",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 390 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/838",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Al-Ḫiraqīs Formulierung „wenn die Not es verlangt“ bedeutet: Es ist (nach dieser Darstellung) verpönt, wenn jemand anderes zur Verfügung steht – wegen des Meinungsstreits; verboten ist es nicht."
+          },
+          {
+            "id": "AD3141",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3141",
+            "bewertung": "al-Albānī: ḥasan; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḥasan; Šuʿaib al-Arnaʾūṭ: ḥasan; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "Die Gefährten wuschen den Propheten in seinem Hemd, gossen Wasser über das Hemd und rieben ihn mit dem Hemd, nicht mit den bloßen Händen. ʿĀʾiša sagte: Hätte ich vorher gewusst, was ich später wusste, hätten ihn nur seine Frauen gewaschen."
+          },
+          {
+            "id": "BD-tayammum-fremd",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/232",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Eine Auffassung: Jeder vollzieht am anderen die Trockenreinigung (Tayammum) – so aš-Šāfiʿī, Abū Ḥanīfa und die Mehrheit der Gelehrten."
+          },
+          {
+            "id": "MG-mahram",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 391–392 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/839 ; https://shamela.ws/book/8463/840",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Aḥmad auf die Frage, ob ein Mann seine Schwester wäscht, wenn keine Frauen da sind: Nein – dann aber mit ihrer Kleidung, Wasser darübergießen; ebenso jede Maḥram-Verwandte. Al-Ḥasan, Muḥammad und Mālik: kein Problem bei Maḥram-Verwandten im Notfall."
+          },
+          {
+            "id": "MG-anwesend",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 339 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/787",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Empfohlen: in einem geschlossenen Raum waschen; anwesend nur, wer hilft. Begründung: Man soll den Toten nur bei Bedarf ansehen; der Wäscher soll vertrauenswürdig sein und verbergen, was er sieht. Al-Qāḍī: Der nächste Angehörige (walī) darf hinein; al-Ḫiraqīs Wortlaut ist allgemein."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p26-c-faq",
+            "link": "/wissen/zentrum/artikel/p26-c-faq",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.genderSpecificWishes": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "streichen (in Info + Fragen aufteilen)",
+      "begruendung": "Die Geschlechtertrennung bei der Waschung ist feste Regel (JGK-A02), kein Wunsch. Das Feld ist unklar und überschneidet sich mit preferredGhuslPersons und whoMayBePresent. Bestehende Einträge in „Weitere Hinweise zur Waschung“ übernehmen (Migration, nichts löschen).",
+      "label_alt": "Geschlechtsspezifische Wünsche",
+      "hilfebaustein": {
+        "begriff": "Geschlechtertrennung bei der Waschung.",
+        "islamischeVorgabe": "Männer waschen Männer, Frauen waschen Frauen; Ausnahmen: Ehegatten (siehe dort) und kleine Kinder.",
+        "auffassungen": "Siehe „Wer soll die Waschung übernehmen?“.",
+        "spielraum": "Keiner bei der Grundregel.",
+        "wasDuEntscheidest": "Nichts – die Regel wird als Information angezeigt.",
+        "quellen": [
+          {
+            "id": "BD-gleichgeschlecht",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 240 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/232",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Man ist sich einig, dass Männer Männer und Frauen Frauen waschen. Uneinig ist man, wenn eine Frau unter Männern oder ein Mann unter Frauen stirbt und sie nicht Ehegatten sind – drei Auffassungen."
+          },
+          {
+            "id": "MG-kind",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 392 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/840",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Frauen dürfen ein kleines Kind (Jungen) waschen – ohne Meinungsverschiedenheit; Ibn al-Munḏir nennt Konsens. Grenze: Aḥmad unter sieben Jahren; al-Ḥasan ab Entwöhnung; al-Awzāʿī vier bis fünf Jahre; die Ḥanafiten: solange es noch nicht spricht."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "ghuslKafan.whoMayBePresent": {
+      "datei": "fields.ts ghuslKafanFields",
+      "empfehlung": "umformulieren",
+      "begruendung": "Echter Spielraum innerhalb des Rahmens „nur wer hilft, gleiches Geschlecht“ (JGK-A08). Auswahl statt Freitext, damit kein Wunsch entsteht, der der Regel widerspricht (z. B. gemischte Anwesenheit).",
+      "label_alt": "Wer darf anwesend sein?",
+      "label_neu": "Wer soll bei der Waschung dabei sein?",
+      "typ_neu": "select (Mehrfachauswahl) + Namensfeld",
+      "optionen": [
+        "Nur das Waschteam",
+        "Zusätzlich eine vertraute Person gleichen Geschlechts, die mithilft (Name)",
+        "Meine Ehefrau / mein Ehemann (soweit nach meiner Schule zulässig)",
+        "Das soll meine Familie mit dem Waschteam entscheiden"
+      ],
+      "hilfebaustein": {
+        "begriff": "Anwesende bei der Waschung.",
+        "islamischeVorgabe": "Empfohlen ist ein geschlossener Raum und nur so viele Personen, wie zum Helfen nötig sind; man soll den Verstorbenen nur bei Bedarf ansehen. Wer dabei ist, schweigt über das Gesehene.",
+        "auffassungen": "Bei Ibn Qudāma (ḥanbalitisch): Der nächste Angehörige darf hinzukommen (al-Qāḍī). Positionen der anderen Schulen wurden in dieser Recherche nicht belegt.",
+        "spielraum": "Du kannst festlegen, ob außer dem Team eine vertraute Person gleichen Geschlechts mithilft.",
+        "wasDuEntscheidest": "Ob und wer zusätzlich dabei ist.",
+        "quellen": [
+          {
+            "id": "MG-anwesend",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 339 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/787",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Empfohlen: in einem geschlossenen Raum waschen; anwesend nur, wer hilft. Begründung: Man soll den Toten nur bei Bedarf ansehen; der Wäscher soll vertrauenswürdig sein und verbergen, was er sieht. Al-Qāḍī: Der nächste Angehörige (walī) darf hinein; al-Ḫiraqīs Wortlaut ist allgemein."
+          },
+          {
+            "id": "MG-schweigen",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/788",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Der Waschende und jeder Anwesende soll verbergen, was er an Unschönem sieht, und nicht davon erzählen."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "ghuslKafan.preferredGhuslTeam": {
+      "datei": "fields.ts ghuslKafanFields",
+      "empfehlung": "zusammenführen",
+      "begruendung": "Dublette zu janazah.preferredGhuslPersons; dort aufgehen lassen (Option „Waschteam meiner Gemeinde“).",
+      "label_alt": "Bevorzugtes Ghusl-Team",
+      "hilfebaustein": null
+    },
+    "ghuslKafan.dignityBoundaries": {
+      "datei": "fields.ts ghuslKafanFields",
+      "empfehlung": "info_statt_wunsch (+ kurzer Freitext)",
+      "begruendung": "Bedeckung der Scham und Diskretion sind feste Regeln (JGK-A09, A08) und werden als Information gezeigt. Echter Restspielraum: persönliche Zusatzwünsche (z. B. keine Fotos, bestimmte Person nicht anwesend).",
+      "label_alt": "Würde / Schamgrenzen",
+      "label_neu": "Zusätzliche Wünsche zur Würde (optional)",
+      "typ_neu": "textarea (kurz) unter Info",
+      "hilfebaustein": {
+        "begriff": "Würde und Bedeckung (ʿaura) des Verstorbenen.",
+        "islamischeVorgabe": "Der Bereich zwischen Nabel und Knie bleibt bei der Waschung bedeckt (nach Ibn Qudāma unstrittig). Der Waschende verbirgt, was er sieht, und erzählt nicht davon.",
+        "auffassungen": "Ob im Hemd gewaschen wird (aš-Šāfiʿī) oder entkleidet bei bedeckter Scham (Mālik, Abū Ḥanīfa, Aḥmad), ist Schulunterschied.",
+        "spielraum": "Nur Zusatzwünsche über die Regeln hinaus.",
+        "wasDuEntscheidest": "Was dir zusätzlich wichtig ist, z. B. „keine Fotos“ oder „Person X soll nicht anwesend sein“.",
+        "quellen": [
+          {
+            "id": "MG-aura",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 338 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/786",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Dass der Bereich zwischen Nabel und Knie bedeckt bleibt, ist nach Ibn Qudāma unstrittig, weil das Bedecken der ʿaura geboten ist."
+          },
+          {
+            "id": "MG-schweigen",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 340 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/788",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Der Waschende und jeder Anwesende soll verbergen, was er an Unschönem sieht, und nicht davon erzählen."
+          },
+          {
+            "id": "BD-kleidung",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 243 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/235",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Mālik (ebenso Abū Ḥanīfa): Die Kleidung wird abgenommen, die Scham (ʿaura) bleibt bedeckt. Aš-Šāfiʿī: Gewaschen wird im Hemd."
+          },
+          {
+            "id": "AD3141",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3141 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3141",
+            "bewertung": "al-Albānī: ḥasan; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḥasan; Šuʿaib al-Arnaʾūṭ: ḥasan; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "Die Gefährten wuschen den Propheten in seinem Hemd, gossen Wasser über das Hemd und rieben ihn mit dem Hemd, nicht mit den bloßen Händen. ʿĀʾiša sagte: Hätte ich vorher gewusst, was ich später wusste, hätten ihn nur seine Frauen gewaschen."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "ghuslKafan.spouseNote": {
+      "datei": "fields.ts ghuslKafanFields",
+      "empfehlung": "zusammenführen",
+      "begruendung": "Der Ehegatte ist eine Option in „Wer soll die Waschung übernehmen?“ bzw. „Wer soll dabei sein?“. Als eigenes, unbeschriftetes Freitextfeld unklar. Bestehende Einträge migrieren.",
+      "label_alt": "Ehepartner-Hinweis",
+      "hilfebaustein": null
+    },
+    "ghuslKafan.familyFarewell": {
+      "datei": "fields.ts ghuslKafanFields",
+      "empfehlung": "behalten (Beschriftung präzisieren)",
+      "begruendung": "Echter Spielraum (JGK-B07): Angehörige werden nicht gehindert, den Verstorbenen zu sehen. Optionen Ja/Nein/Unter Bedingungen passen.",
+      "label_alt": "Familie darf Abschied nehmen?",
+      "label_neu": "Darf meine Familie mich vor dem Schließen des Leichentuchs noch einmal sehen?",
+      "typ_neu": "select (wie bisher)",
+      "optionen": [
+        "Ja",
+        "Nein",
+        "Unter Bedingungen (bitte beschreiben)"
+      ],
+      "hilfebaustein": {
+        "begriff": "Abschied am Verstorbenen (meist das Gesicht) nach der Waschung.",
+        "islamischeVorgabe": "Wenn Angehörige den Verstorbenen sehen möchten, werden sie nicht gehindert (Ibn Qudāma mit Belegen: Ǧābir deckte das Gesicht seines Vaters auf, Abū Bakr küsste den Propheten).",
+        "auffassungen": "Weitere Schulpositionen in dieser Recherche nicht erhoben.",
+        "spielraum": "Ja – das kannst du festlegen. Bedeckung und Würde bleiben gewahrt; lautes Klagen gehört nicht dazu.",
+        "wasDuEntscheidest": "Ob und unter welchen Bedingungen (z. B. nur engste Familie, nur gleichen Geschlechts) Abschied genommen wird.",
+        "quellen": [
+          {
+            "id": "MG-sehen",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 350 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/798",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Wenn die Angehörigen den Verstorbenen sehen möchten, hindert man sie nicht (Belege: Ǧābir deckte das Gesicht seines Vaters auf; Abū Bakr küsste den Propheten)."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-angehoerige",
+            "link": "/wissen/zentrum/artikel/p25-c-angehoerige",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.kafan": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "umformulieren",
+      "begruendung": "Zahl, Farbe und Schlichtheit sind feste Regeln bzw. Schullehre → Info. Echter Spielraum: eigenes Tuch, Duft, Stoffherkunft. Freitext durch Auswahl + kurzen Hinweis ersetzen.",
+      "label_alt": "Wünsche zum Kafan (Leichentuch)",
+      "label_neu": "Leichentuch",
+      "typ_neu": "Info-Block + select (Tuch) + select (Duft) + Freitext",
+      "optionen": [
+        "Tuch: schlichtes weißes Baumwolltuch, das Gemeinde/Bestatter stellt",
+        "Tuch: ich habe ein Leichentuch vorbereitet – Aufbewahrungsort: …",
+        "Duft: Kampfer (wie überliefert)",
+        "Duft: Moschus",
+        "Duft: keine Vorgabe"
+      ],
+      "hilfebaustein": {
+        "begriff": "Kafan ist das Leichentuch, in das der Verstorbene nach der Waschung gehüllt wird.",
+        "islamischeVorgabe": "Das Einhüllen ist Pflicht und wird aus dem Nachlass vor Schulden bezahlt. Der Prophet wurde in drei weiße Baumwolltücher ohne Hemd und Turban gehüllt; ein kostbares Gewand wurde nicht verwendet. Das Tuch soll würdig sein („gut“), nicht prunkvoll. Weiß ist empfohlen.",
+        "auffassungen": "Mann: aš-Šāfiʿī und Aḥmad drei Tücher; Abū Ḥanīfa mindestens zwei, Sunna drei (Lendentuch, Obertuch, Hemd); Mālik keine feste Zahl, ein Tuch genügt. Frau: meist fünf Tücher (aš-Šāfiʿī, Aḥmad; Abū Ḥanīfa Sunna fünf, mindestens drei; Mālik keine feste Zahl). Der Hadith zu den fünf Tüchern (Abū Dāwūd 3157) gilt als schwach. Ibn Rušd: „Das alles ist weit.“",
+        "spielraum": "Kein Spielraum bei Pflicht und Bedeckung. Spielraum bei: eigenes vorbereitetes Tuch, Duft (Kampfer, Moschus) und Stoff innerhalb von schlicht und weiß.",
+        "wasDuEntscheidest": "Ob die Gemeinde das Tuch stellt oder du eines vorbereitet hast, und ob du einen Duft wünschst.",
+        "fachauskunft": "Tod im Weihezustand (Ḥaǧǧ/ʿUmra): dann gelten nach aš-Šāfiʿī und Aḥmad besondere Regeln (kein Duft, Kopf unbedeckt).",
+        "quellen": [
+          {
+            "id": "B1264",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1264 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „White cloth for the shroud“",
+            "link": "https://sunnah.com/bukhari:1264",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "ʿĀʾiša: Der Gesandte Allahs wurde in drei weiße jemenitische Saḥūl-Tücher aus Baumwolle gehüllt, ohne Hemd und ohne Turban."
+          },
+          {
+            "id": "M941a",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 941a (ʿAbd al-Bāqī 941.01; hadith-api lfd. Nr. 2179)",
+            "link": "https://sunnah.com/muslim:941a",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "ʿĀʾiša: … in drei weiße Saḥūl-Tücher aus Baumwolle, ohne Hemd und Turban; das eigens gekaufte Gewand (ḥulla) wurde nicht verwendet; ʿAbdallāh b. Abī Bakr verkaufte es und spendete den Erlös."
+          },
+          {
+            "id": "M943",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 943 (ʿAbd al-Bāqī 943; hadith-api lfd. Nr. 2185)",
+            "link": "https://sunnah.com/muslim:943",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Wenn einer von euch seinen Bruder in das Leichentuch hüllt, soll er es gut machen.“"
+          },
+          {
+            "id": "AD3878",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3878 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3878",
+            "bewertung": "al-Albānī: ṣaḥīḥ; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ṣaḥīḥ; Šuʿaib al-Arnaʾūṭ: ṣaḥīḥ; Zubair ʿAlī Zaʾī: ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„Tragt von euren Kleidern die weißen, denn sie gehören zu euren besten Kleidern, und hüllt darin eure Toten ein.“"
+          },
+          {
+            "id": "MG-kafan-pflicht",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/836",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Leichentuch ist Pflicht; es wird aus dem Nachlass vor Schulden, Vermächtnis und Erbe genommen."
+          },
+          {
+            "id": "BD-kafan-zahl",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/237",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Aš-Šāfiʿī, Aḥmad u. a.: Mann drei Tücher, Frau fünf. Abū Ḥanīfa: Frau mindestens drei, Sunna fünf; Mann mindestens zwei, Sunna drei. Mālik: keine Festlegung, ein Tuch genügt für beide, eine ungerade Zahl ist empfohlen."
+          },
+          {
+            "id": "BD-kafan-weit",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/237",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Ibn Rušd: Das alles ist weit, so Gott will; hier gibt es keine fest umrissene Vorschrift – vielleicht ist es eine Überforderung, eine Vorschrift zu sehen, wo keine ist."
+          },
+          {
+            "id": "MG-mann-3",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 346 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/794",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Am besten (Aḥmad): drei weiße Umschlagtücher, ohne Hemd und Turban, nicht mehr und nicht weniger; laut at-Tirmiḏī Praxis der meisten Gelehrten; so auch aš-Šāfiʿī."
+          },
+          {
+            "id": "MG-frau-5b",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 351 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/799",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Die fünf Tücher sind nach den meisten Ḥanbaliten: Lendentuch, Hemdkleid, Kopftuch und zwei Umschlagtücher."
+          },
+          {
+            "id": "AD3157",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3157 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3157",
+            "bewertung": "al-Albānī: ḍaʿīf; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḍaʿīf; Šuʿaib al-Arnaʾūṭ: ḍaʿīf; Zubair ʿAlī Zaʾī: ḍaʿīf (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "Lailā bint Qānif: Bei Umm Kulṯūm gab der Prophet zuerst das Hüfttuch, dann das Hemdkleid, dann das Kopftuch, dann das Umschlagtuch; danach wurde sie in ein weiteres Tuch gehüllt."
+          },
+          {
+            "id": "MG-moschus",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 349 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/797",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Mit Duft aus Moschus und Kampfer werden die Niederwerfungsstellen versehen; Ibn ʿUmar tat Moschus an Körperfalten und Gelenke."
+          },
+          {
+            "id": "MG-hanut",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 388 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/836",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Ḥanūṭ (Duftmischung) und Duftstoff sind nicht Pflicht (Ibn Ḥāmid); die Gewohnheit, das Leichentuch schön zu machen, macht es nicht zur Pflicht."
+          },
+          {
+            "id": "MG-eigenes-tuch",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 348 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/796",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Aḥmad hielt es für gut, dass jemand sein Leichentuch vorbereitet (darin betet oder es im Weihezustand trägt, es wäscht und aufbewahrt)."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.janazahPrayer": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "umformulieren",
+      "begruendung": "Das Gebet selbst ist Gemeinschaftspflicht (JGK-C01) → Info. EA-12.1: als Auswahl umbauen (viele informieren, um Duʿāʾ bitten, Moschee = ein Feld `preferredMosque`, Personen aus Kontakten).",
+      "label_alt": "Wünsche zum Janazah-Gebet",
+      "label_neu": "Wünsche zum Totengebet",
+      "typ_neu": "Mehrfachauswahl + Freitext",
+      "optionen": [
+        "Bitte die Gemeinde informieren, damit möglichst viele mitbeten",
+        "Bitte meine Familie und Freunde um Duʿāʾ für mich bitten",
+        "Das Gebet soll leiten: … (Imam/Person, falls möglich)",
+        "Angehörige im Ausland: Bittgebet für mich; Totengebet in Abwesenheit, soweit ihre Rechtsschule es vorsieht",
+        "Keine besonderen Wünsche"
+      ],
+      "hinweis_fest": "Ort und Umstände können abweichen; eine zügige Bestattung hat Vorrang (EA-12.1).",
+      "hilfebaustein": {
+        "begriff": "Ṣalāt al-Ǧanāza: das gemeinsame Gebet für den Verstorbenen, stehend, mit vier Takbīr, ohne Verbeugung und Niederwerfung.",
+        "islamischeVorgabe": "Das Totengebet ist vorgeschrieben (Gemeinschaftspflicht); sein Kern ist das aufrichtige Bittgebet. Viele Betende sind ein Segen: Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948).",
+        "auffassungen": "Fātiḥa: Pflicht bei aš-Šāfiʿī und Aḥmad, nicht rezitiert bei Mālik und Abū Ḥanīfa. Gebet in Abwesenheit: zulässig bei aš-Šāfiʿī und (bekannteste Überlieferung) Aḥmad, nicht bei Mālik und Abū Ḥanīfa; Ibn Taymiyya: wenn am Sterbeort nicht gebetet wurde.",
+        "spielraum": "Du kannst wünschen, wer informiert wird, um Duʿāʾ bitten und eine Person für die Leitung vorschlagen. Wie gebetet wird, richtet sich nach der Gemeinde.",
+        "wasDuEntscheidest": "Wer informiert werden soll, wen du um Duʿāʾ bittest, ggf. Vorbeter.",
+        "fachauskunft": "Ob ein Bittgebet in deutscher oder anderer Sprache genügt; Abwesenheitsgebet nach der Schule der Angehörigen.",
+        "quellen": [
+          {
+            "id": "Q9:84",
+            "art": "Qurʾān",
+            "stelle": "Q 9:84",
+            "link": "https://quranenc.com/de/browse/german_bubenheim/9/84",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Und bete niemals über jemandem von ihnen, der gestorben ist, und stehe nicht an seinem Grab! Sie verleugneten ja Allah und Seinen Gesandten, und sie starben als Frevler."
+          },
+          {
+            "id": "IK9:84",
+            "art": "Tafsīr Ibn Kaṯīr",
+            "stelle": "Tafsīr Ibn Kaṯīr zu Q 9:84, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+            "link": "https://quran.com/9:84/tafsirs/ar-tafsir-ibn-kathir",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Weil Allah das Gebet für die Heuchler und das Stehen an ihren Gräbern verboten hat, ist eben dieses Tun gegenüber den Gläubigen eine der größten guten Taten; es wurde vorgeschrieben (šuriʿa), und es bringt großen Lohn."
+          },
+          {
+            "id": "M947",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 947 (ʿAbd al-Bāqī 947; hadith-api lfd. Nr. 2198)",
+            "link": "https://sunnah.com/muslim:947",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Über keinen Verstorbenen betet eine Gruppe von Muslimen, die hundert erreicht, die alle für ihn Fürsprache einlegen, ohne dass ihre Fürsprache für ihn angenommen wird.“"
+          },
+          {
+            "id": "M948",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 948 (ʿAbd al-Bāqī 948; hadith-api lfd. Nr. 2199)",
+            "link": "https://sunnah.com/muslim:948",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Kein Muslim stirbt, an dessen Bahre vierzig Männer (zum Gebet) stehen, die Allah nichts beigesellen, ohne dass Allah ihre Fürsprache für ihn annimmt.“ (Ibn ʿAbbās wartete deshalb, bis vierzig versammelt waren.)"
+          },
+          {
+            "id": "M963b",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 963b (ʿAbd al-Bāqī 963.02; hadith-api lfd. Nr. 2233)",
+            "link": "https://sunnah.com/muslim:963b",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Bittgebet des Propheten (ʿAuf b. Mālik): „O Allah, vergib ihm, erbarme dich seiner, gewähre ihm Wohlergehen und verzeih ihm, ehre seine Aufnahme, weite seinen Eingang, wasche ihn mit Wasser, Schnee und Hagel, reinige ihn von Verfehlungen …, gib ihm ein besseres Haus …, lass ihn ins Paradies eingehen und bewahre ihn vor der Strafe des Grabes bzw. des Feuers.“"
+          },
+          {
+            "id": "AD3201",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3201",
+            "bewertung": "al-Albānī: ṣaḥīḥ; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ṣaḥīḥ; Šuʿaib al-Arnaʾūṭ: ḥasan ṣaḥīḥ; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„O Allah, vergib unseren Lebenden und unseren Toten, unseren Kleinen und Großen, Männern und Frauen, Anwesenden und Abwesenden. … Enthalte uns seinen Lohn nicht vor und lass uns nach ihm nicht irregehen.“"
+          },
+          {
+            "id": "AD3199",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3199 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3199",
+            "bewertung": "al-Albānī: ḥasan; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḥasan; Šuʿaib al-Arnaʾūṭ: ḥasan; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„Wenn ihr über den Verstorbenen betet, dann sprecht das Bittgebet für ihn aufrichtig.“"
+          },
+          {
+            "id": "BD-fatiha",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 249 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/241",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Mālik und Abū Ḥanīfa: Im Totengebet wird nicht rezitiert, es ist Bittgebet. Aš-Šāfiʿī (ebenso Aḥmad, Dāwūd): nach dem ersten Takbīr die Fātiḥa."
+          },
+          {
+            "id": "MG-fatiha",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 362 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/810",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Die Fātiḥa ist im Totengebet Pflicht (ḥanbalitisch) – so auch aš-Šāfiʿī und Isḥāq."
+          },
+          {
+            "id": "MG-ghaib",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 382 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/830",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Gebet über einen in einer anderen Stadt Verstorbenen ist zulässig (ḥanbalitisch), mit Ausrichtung zur Qibla – so aš-Šāfiʿī; Mālik und Abū Ḥanīfa: nicht zulässig."
+          },
+          {
+            "id": "IT-ghaib-2",
+            "art": "Ibn Taymiyya (ergänzend)",
+            "stelle": "Ǧāmiʿ al-Masāʾil (Ibn Taymiyya), Bd. 4, S. 177",
+            "link": "https://shamela.ws/book/145376/1236",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Zusammenfassung: Das Gebet für den Negus wird damit erklärt, dass dort niemand für ihn betete. Wer daher das Gebet in Abwesenheit für einen Verstorbenen erlaubt, über den (am Sterbeort) nicht gebetet wurde, hat recht; das ist 'vielleicht die ausgewogenste Meinung', denn was man nicht anders erfüllen kann, erfüllt man so, wie es möglich ist. (Fundstelle laut Bericht `p27-wissenszentrum/ibn-taymiyya/PRUEFUNG.md` bestätigt, nicht erneut ausgeführt)"
+          },
+          {
+            "id": "MG-warten",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 337 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/785",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Man darf so lange warten, bis sich eine Gemeinde versammelt hat – wegen der erhofften Bittgebete –, solange dem Verstorbenen nichts droht und es den Leuten nicht schwer wird (Aḥmad)."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p26-c-faq",
+            "link": "/wissen/zentrum/artikel/p26-c-faq",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.preferredMosque": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "behalten",
+      "begruendung": "EA-12.2 (ein Feld) umgesetzt. Hinweis ergänzen: In Moschee oder auf Friedhof/Gebetsplatz – Schulunterschied, keine Pflichtfrage.",
+      "label_alt": "Moschee oder Gemeinde (Totengebet und Ansprechpartner)",
+      "hilfebaustein": {
+        "begriff": "Moschee oder Gemeinde, die Totengebet und Organisation begleitet.",
+        "islamischeVorgabe": "Der Prophet betete über Verstorbene in der Moschee (Muslim 973) und auf dem Gebetsplatz (Buḫārī 1245).",
+        "auffassungen": "Totengebet in der Moschee: Abū Ḥanīfa und (berichtet) Mālik halten es für verpönt; aš-Šāfiʿī und Aḥmad für unbedenklich, wenn keine Verunreinigung droht. Auf dem Friedhof: aš-Šāfiʿī verpönt, Aḥmad zwei Überlieferungen, nach Ibn Rušd erlaubt es die Mehrheit.",
+        "spielraum": "Ja – du kannst eine Gemeinde nennen. Ob das Gebet in der Moschee, im Hof oder am Friedhof stattfindet, hängt von Gemeinde, Friedhofsordnung und Zeit ab.",
+        "wasDuEntscheidest": "Welche Gemeinde angesprochen wird.",
+        "quellen": [
+          {
+            "id": "M973a",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 973a (ʿAbd al-Bāqī 973.01; hadith-api lfd. Nr. 2252)",
+            "link": "https://sunnah.com/muslim:973a",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "ʿĀʾiša ließ die Bahre Saʿd b. Abī Waqqāṣ' durch die Moschee tragen, um über ihn zu beten; man missbilligte es; sie sagte: Wie schnell die Leute vergessen – der Gesandte Allahs betete über Suhail b. al-Baiḍāʾ nur in der Moschee."
+          },
+          {
+            "id": "B1245",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1245 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „A man who informs the relatives of the deceased (about his death)“",
+            "link": "https://sunnah.com/bukhari:1245",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Der Prophet gab den Tod des Negus an dessen Todestag bekannt, ging zum Gebetsplatz, stellte sie in Reihen auf und sprach vier Takbīr."
+          },
+          {
+            "id": "B1329",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1329 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1329",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "… nahe der Stelle für die Totengebete bei der Moschee."
+          },
+          {
+            "id": "BD-moschee",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/248",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Totengebet in der Moschee: die Gelehrten erlaubten es; einige hielten es für verpönt, darunter Abū Ḥanīfa und einige Mālikiten; auch von Mālik wird Verpöntheit berichtet – genauer: wenn die Bahre außerhalb und die Leute in der Moschee sind."
+          },
+          {
+            "id": "MG-moschee",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 368 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/816",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Kein Problem in der Moschee, wenn keine Verunreinigung zu befürchten ist – so aš-Šāfiʿī, Isḥāq, Abū Ṯaur, Dāwūd; Mālik und Abū Ḥanīfa hielten es für verpönt."
+          },
+          {
+            "id": "MG-friedhof",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 369 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/817",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Totengebet auf dem Friedhof: zwei Überlieferungen von Aḥmad; die zweite: verpönt – so auch ʿAlī, …, ʿAṭāʾ, an-Naḫaʿī, aš-Šāfiʿī, Isḥāq, Ibn al-Munḏir."
+          },
+          {
+            "id": "BD-friedhof",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 257 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/249",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Einige hielten das Totengebet auf Friedhöfen für verpönt; die Mehrheit erlaubte es („Die Erde ist mir zur Gebetsstätte gemacht“)."
+          },
+          {
+            "id": "AD3191",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3191 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3191",
+            "bewertung": "al-Albānī: ḍaʿīf; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḥasan; Šuʿaib al-Arnaʾūṭ: ḍaʿīf; Zubair ʿAlī Zaʾī: ḍaʿīf – **abweichende Bewertungen** (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„Wer über eine Bahre in der Moschee betet, für den ist nichts (dagegen / dafür).“ – Wortlaut und Deutung umstritten."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.peopleToNotify": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "behalten (aus Kontakten wählen, EA-12.1)",
+      "begruendung": "Benachrichtigen ist erlaubt und gewünscht, damit viele beten (JGK-C06, C03). Hinweis zur Art der Bekanntgabe ergänzen.",
+      "label_alt": "Personen, die informiert werden sollen",
+      "optionen": [
+        "Persönlich informieren (Anruf/Nachricht)",
+        "Über die Gemeinde/Moschee bekannt geben",
+        "Nur der engste Kreis"
+      ],
+      "hilfebaustein": {
+        "begriff": "Naʿy: Bekanntgabe des Todes.",
+        "islamischeVorgabe": "Der Prophet gab den Tod des Negus noch am Todestag bekannt und tadelte, dass man ihn über einen Todesfall nicht informiert hatte (Buḫārī 1245, 1337). Viele Betende nützen dem Verstorbenen.",
+        "auffassungen": "Verpönt ist nach Ibn Qudāma das öffentliche Ausrufen nach Art der vorislamischen Zeit; Freunde und Bekannte ohne Ausrufen zu informieren, ist nach vielen Gelehrten unbedenklich. Einige Gefährten (z. B. Ḥuḏaifa, Ibn Masʿūd) wollten nicht bekannt gegeben werden.",
+        "spielraum": "Ja – wen und wie du informieren lassen möchtest.",
+        "wasDuEntscheidest": "Personen und Art der Benachrichtigung; auch der Wunsch nach nur engem Kreis ist möglich.",
+        "quellen": [
+          {
+            "id": "B1245",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1245 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „A man who informs the relatives of the deceased (about his death)“",
+            "link": "https://sunnah.com/bukhari:1245",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Der Prophet gab den Tod des Negus an dessen Todestag bekannt, ging zum Gebetsplatz, stellte sie in Reihen auf und sprach vier Takbīr."
+          },
+          {
+            "id": "B1327",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1327 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „To offer the funeral Salat (prayer) at a Musalla“",
+            "link": "https://sunnah.com/bukhari:1327",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Der Prophet gab uns den Tod des Negus bekannt und sagte: „Bittet um Vergebung für euren Bruder.“"
+          },
+          {
+            "id": "B1337",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1337 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1337",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Eine Person, die die Moschee fegte, starb, ohne dass der Prophet es erfuhr. Er fragte: „Warum habt ihr mir nicht Bescheid gegeben?“ und betete an ihrem Grab."
+          },
+          {
+            "id": "B1247",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1247 (Zählung sunnah.com/Fatḥ al-Bārī)",
+            "link": "https://sunnah.com/bukhari:1247",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Ein Mensch, den der Prophet besuchte, starb nachts und wurde nachts begraben. Der Prophet: „Was hat euch gehindert, es mir zu sagen?“"
+          },
+          {
+            "id": "MG-nay",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/873",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Verpönt ist der Naʿy: dass man einen Ausrufer schickt, der unter den Leuten ruft, jemand sei gestorben, damit sie zur Bestattung kommen."
+          },
+          {
+            "id": "MG-nay-erlaubt",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/873",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Viele Gelehrte: Es ist unbedenklich, Freunde, Bekannte und angesehene Leute zu benachrichtigen, ohne öffentliches Ausrufen. An-Naḫaʿī: Verpönt war nur das Herumgehen in den Versammlungen mit „ich verkünde den Tod von …“, wie in der Ǧāhiliyya."
+          },
+          {
+            "id": "MG-viele",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 426 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/874",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Viele Betende bringen ihnen Lohn und dem Verstorbenen Nutzen."
+          },
+          {
+            "id": "TI986",
+            "art": "Hadith (Ǧāmiʿ at-Tirmiḏī – ergänzend, außerhalb der Quellenstrategie)",
+            "stelle": "Ǧāmiʿ at-Tirmiḏī 986 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/tirmidhi:986",
+            "bewertung": "Aḥmad Šākir: ḥasan; al-Albānī: ḥasan; Baššār ʿAwwād Maʿrūf: ḥasan; Zubair ʿAlī Zaʾī: ḍaʿīf – **abweichende Bewertungen** (laut hadith-api)",
+            "deutsch_sinngemaess": "Ḥuḏaifa: Wenn ich sterbe, gebt niemandem Bescheid; ich fürchte, es wäre Naʿy; ich hörte den Propheten den Naʿy verbieten. (at-Tirmiḏī: ḥasan)"
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-vorbereitung",
+            "link": "/wissen/zentrum/artikel/p25-c-vorbereitung",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "janazah.muslimGraveyard": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "behalten (Paket EA-13)",
+      "begruendung": "Nicht Kern dieser Recherche; Ibn Taymiyya (FK 5/364, laut Bericht) verlangt getrennte Friedhöfe. Ausführlich im Paket Beisetzung prüfen.",
+      "label_alt": "Wunsch nach muslimischem Grabfeld?",
+      "hilfebaustein": null
+    },
+    "janazah.peopleToInclude": {
+      "datei": "janazah-sections.ts",
+      "empfehlung": "behalten (EA-14.2: Hinweis zu Frauen ergänzen)",
+      "begruendung": "Geeigneter Ort, um die Teilnahme von Frauen ausdrücklich zu wünschen – ohne strittige Meinung als Verbot oder als Pflicht darzustellen (JGK-D01–D03).",
+      "label_alt": "Personen, die ausdrücklich einbezogen werden sollen",
+      "hilfebaustein": null
+    },
+    "neu.rechtsschule": {
+      "datei": "neu",
+      "empfehlung": "neu",
+      "begruendung": "Viele Ausführungsdetails (Ehemann wäscht Ehefrau, Zahl der Tücher, Gebetsort, Abwesenheitsgebet, Fehlgeburt) hängen von der Rechtsschule ab. Eine Angabe hilft Waschteam und Imam, ohne dass die App selbst entscheidet.",
+      "label_neu": "Nach welcher Rechtsschule sollen Waschung, Leichentuch und Gebet möglichst ausgeführt werden?",
+      "typ_neu": "select",
+      "optionen": [
+        "Ḥanafī",
+        "Mālikī",
+        "Šāfiʿī",
+        "Ḥanbalī",
+        "Keine Festlegung – nach der Praxis meiner Gemeinde",
+        "Weiß ich nicht"
+      ],
+      "hilfebaustein": {
+        "begriff": "Rechtsschule (maḏhab): eine der vier sunnitischen Lehrtraditionen.",
+        "islamischeVorgabe": "Waschung, Leichentuch und Gebet sind in allen Schulen vorgesehen.",
+        "auffassungen": "Die Schulen unterscheiden sich in Einzelheiten (siehe die anderen Hinweise). Jaʿfarī/schiitische Lehre wurde in dieser Recherche nicht ausgewertet.",
+        "spielraum": "Ja – die Angabe ist freiwillig.",
+        "wasDuEntscheidest": "Ob das Team sich an einer bestimmten Schule orientieren soll.",
+        "quellen": [
+          {
+            "id": "BD-ehegatten",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 241 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/233",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Konsens: Die Ehefrau darf ihren Ehemann waschen. Ob der Ehemann seine Ehefrau waschen darf, ist umstritten: die Mehrheit erlaubt es; Abū Ḥanīfa sagt, es sei nicht zulässig."
+          },
+          {
+            "id": "BD-kafan-zahl",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 245 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/237",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Aš-Šāfiʿī, Aḥmad u. a.: Mann drei Tücher, Frau fünf. Abū Ḥanīfa: Frau mindestens drei, Sunna fünf; Mann mindestens zwei, Sunna drei. Mālik: keine Festlegung, ein Tuch genügt für beide, eine ungerade Zahl ist empfohlen."
+          },
+          {
+            "id": "BD-moschee",
+            "art": "Rechtsschul-Handbuch, vergleichend (mālikitischer Autor) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Rušd (al-Ḥafīd), Bidāyat al-muǧtahid wa-nihāyat al-muqtaṣid, Dār al-Ḥadīṯ, Kairo 1425/2004, Bd. 1, S. 256 (Shamela-Buch 21739; Text über OpenITI)",
+            "link": "https://shamela.ws/book/21739/248",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Totengebet in der Moschee: die Gelehrten erlaubten es; einige hielten es für verpönt, darunter Abū Ḥanīfa und einige Mālikiten; auch von Mālik wird Verpöntheit berichtet – genauer: wenn die Bahre außerhalb und die Leute in der Moschee sind."
+          },
+          {
+            "id": "MG-ghaib",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 382 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/830",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Das Gebet über einen in einer anderen Stadt Verstorbenen ist zulässig (ḥanbalitisch), mit Ausrichtung zur Qibla – so aš-Šāfiʿī; Mālik und Abū Ḥanīfa: nicht zulässig."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-ghusl-kafan",
+            "link": "/wissen/zentrum/artikel/p25-c-ghusl-kafan",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "neu.frauenTeilnahme": {
+      "datei": "neu (oder Option in peopleToInclude)",
+      "empfehlung": "neu",
+      "begruendung": "EA-14.1/14.2: Frauen dürfen am Totengebet teilnehmen (Muslim 973); Begleitung der Bahre und Grabbesuch sind umstritten (verpönt vs. zulässig), aber nicht als allgemeines Verbot belegt. Ein Wunschfeld macht die Haltung des Verstorbenen sichtbar, ohne die Gemeinde zu übergehen.",
+      "label_neu": "Teilnahme der Frauen meiner Familie und Freundinnen",
+      "typ_neu": "select",
+      "optionen": [
+        "Sie sind beim Totengebet und am Grab ausdrücklich willkommen – im Rahmen der Regeln von Gemeinde und Friedhof",
+        "Sie sind beim Totengebet willkommen; ob sie zum Grab mitgehen, entscheiden sie selbst",
+        "Das überlasse ich meiner Familie und der Gemeinde"
+      ],
+      "hilfebaustein": {
+        "begriff": "Teilnahme von Frauen an Totengebet, Leichenzug und Grabbesuch.",
+        "islamischeVorgabe": "Frauen dürfen am Totengebet teilnehmen: Die Frauen des Propheten beteten über Saʿd b. Abī Waqqāṣ (Muslim 973). Zum Leichenzug sagt Umm ʿAṭiyya: „Uns wurde verboten, Leichenzügen zu folgen, aber es wurde uns nicht streng auferlegt“ (Buḫārī 1278, Muslim 938). Das frühere Verbot des Grabbesuchs wurde aufgehoben (Muslim 977); der Prophet lehrte ʿĀʾiša den Gruß an die Gräber (Muslim 974).",
+        "auffassungen": "Ḥanbalitisch (Ibn Qudāma): Begleitung der Bahre durch Frauen verpönt (makrūh), nicht verboten; Grabbesuch: zwei Überlieferungen (verpönt / nicht verpönt). Ibn Taymiyya neigt zur Zurückhaltung beim Grabbesuch, hält Vorbeigehen mit Gruß und Duʿāʾ für gut. Die Positionen der ḥanafitischen, mālikitischen und šāfiʿitischen Schule wurden in dieser Recherche nicht belegt. Die strengsten Hadithe hierzu sind teils schwach.",
+        "spielraum": "Ja – du kannst ausdrücken, dass Frauen willkommen sind. Gemeinde und Friedhof haben eigene Abläufe.",
+        "wasDuEntscheidest": "Deine Haltung zur Teilnahme der Frauen deiner Familie.",
+        "fachauskunft": "Wenn es in Familie oder Gemeinde Streit über die Teilnahme von Frauen gibt.",
+        "quellen": [
+          {
+            "id": "M973b",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 973b (ʿAbd al-Bāqī 973.02; hadith-api lfd. Nr. 2253)",
+            "link": "https://sunnah.com/muslim:973b",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Die Frauen des Propheten ließen die Bahre Saʿds in der Moschee an ihren Gemächern anhalten und beteten über ihn."
+          },
+          {
+            "id": "B1278",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1278 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „(Is it permissible for) women to accompany the funeral procession?“",
+            "link": "https://sunnah.com/bukhari:1278",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Umm ʿAṭiyya: „Uns (Frauen) wurde verboten, Leichenzügen zu folgen, aber es wurde uns nicht streng auferlegt.“"
+          },
+          {
+            "id": "M938a",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 938a (ʿAbd al-Bāqī 938.01; hadith-api lfd. Nr. 2166)",
+            "link": "https://sunnah.com/muslim:938a",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Parallelüberlieferung (Umm ʿAṭiyya): „Uns wurde … verboten, aber nicht streng.“"
+          },
+          {
+            "id": "M977a",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 977a (ʿAbd al-Bāqī 977.01; hadith-api lfd. Nr. 2260)",
+            "link": "https://sunnah.com/muslim:977a",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "„Ich hatte euch verboten, die Gräber zu besuchen – so besucht sie.“"
+          },
+          {
+            "id": "M974b",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 974b (ʿAbd al-Bāqī 974.02; hadith-api lfd. Nr. 2256)",
+            "link": "https://sunnah.com/muslim:974b",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "ʿĀʾiša fragte: „Was soll ich zu ihnen (den Bewohnern der Gräber) sagen?“ Er antwortete: „Sag: Friede sei mit den Bewohnern dieser Stätten, den Gläubigen und Muslimen …“"
+          },
+          {
+            "id": "B1283",
+            "art": "Hadith (Ṣaḥīḥ al-Buḫārī)",
+            "stelle": "Ṣaḥīḥ al-Buḫārī 1283 (Zählung sunnah.com/Fatḥ al-Bārī); Kapitel laut tohed.com: „Visiting the graves“",
+            "link": "https://sunnah.com/bukhari:1283",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Der Prophet kam an einer Frau vorbei, die an einem Grab weinte, und sagte: „Fürchte Allah und sei geduldig.“ … „Die Geduld (zählt) beim ersten Schlag.“"
+          },
+          {
+            "id": "MG-frauen-zug",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 356 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/804",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Verpönt (ḥanbalitisch) ist, dass Frauen dem Leichenzug folgen – mit Umm ʿAṭiyya; ebenso Ibn Masʿūd, Ibn ʿUmar, Abū Umāma, ʿĀʾiša, Masrūq, al-Ḥasan, an-Naḫaʿī, al-Awzāʿī, Isḥāq."
+          },
+          {
+            "id": "MG-frauen-grab",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 424–425 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/872 ; https://shamela.ws/book/8463/873",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Zwei Überlieferungen von Aḥmad zum Grabbesuch durch Frauen; die erste: verpönt – Ibn Qudāma zitiert dafür Umm ʿAṭiyya mit dem Wortlaut „Uns wurde der Besuch der Gräber verboten …“ (siehe Prüfhinweis)."
+          },
+          {
+            "id": "MG-frauen-grab-2",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 425 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/873",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Zweite Überlieferung: nicht verpönt, wegen des allgemeinen „… so besucht sie“."
+          },
+          {
+            "id": "TI1056",
+            "art": "Hadith (Ǧāmiʿ at-Tirmiḏī – ergänzend, außerhalb der Quellenstrategie)",
+            "stelle": "Ǧāmiʿ at-Tirmiḏī 1056 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/tirmidhi:1056",
+            "bewertung": "Aḥmad Šākir: ḥasan; al-Albānī: ḥasan; Baššār ʿAwwād Maʿrūf: ḥasan ṣaḥīḥ; Zubair ʿAlī Zaʾī: isnād ḥasan (laut hadith-api)",
+            "deutsch_sinngemaess": "„… verfluchte die Frauen, die häufig Gräber besuchen (zawwārāt).“ at-Tirmiḏī: ḥasan ṣaḥīḥ. Einige Gelehrte meinen, dies war vor der Erlaubnis; als sie kam, galt sie für Männer und Frauen. Andere: Für Frauen ist der Besuch verpönt wegen geringer Geduld und starker Klage."
+          },
+          {
+            "id": "AD3236",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3236 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3236",
+            "bewertung": "al-Albānī: ḍaʿīf; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḍaʿīf; Zubair ʿAlī Zaʾī: ḍaʿīf (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„Der Gesandte Allahs verfluchte die Frauen, die Gräber besuchen (zāʾirāt), und die, die auf ihnen Gebetsstätten und Lampen errichten.“ (Bewertung beachten)"
+          },
+          {
+            "id": "AD3123",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3123 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3123",
+            "bewertung": "al-Albānī: ḍaʿīf; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ḍaʿīf; Šuʿaib al-Arnaʾūṭ: ḍaʿīf; Zubair ʿAlī Zaʾī: isnād ḥasan – **abweichende Bewertungen** (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "Der Prophet zu Fāṭima: „Vielleicht bist du mit ihnen bis zu den Gräbern (al-kudā) gegangen?“ … mit strenger Warnung. (schwach nach den meisten Bewertern)"
+          },
+          {
+            "id": "IT-frauen-grab",
+            "art": "Ibn Taymiyya (ergänzend)",
+            "stelle": "al-Fatāwā al-Kubrā (Ibn Taymiyya), Bd. 5, S. 364",
+            "link": "https://shamela.ws/book/9690/2271",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Zusammenfassung: Ob das Verbot des Grabbesuchs für Frauen ein Verbot im strengen Sinn ist oder nur Abraten, ist umstritten; nach dem Kompilator neigt Ibn Taymiyya zum Verbot. Für Frauen ist kein Grabbesuch vorgesehen, außer wenn sie an einem Grab vorbeikommen, grüßen und für den Toten bitten – das ist gut. (Fundstelle laut Bericht `p27-wissenszentrum/ibn-taymiyya/PRUEFUNG.md` bestätigt, nicht erneut ausgeführt)"
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p26-c-faq",
+            "link": "/wissen/zentrum/artikel/p26-c-faq",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-c-beisetzung-friedhof",
+            "link": "/wissen/zentrum/artikel/p25-c-beisetzung-friedhof",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    },
+    "neu.duaWunsch": {
+      "datei": "neu (optional, kann in janazahPrayer aufgehen)",
+      "empfehlung": "neu",
+      "begruendung": "Echter Spielraum: Bitte um Bittgebet nach dem Tod und am Grab (JGK-C04).",
+      "label_neu": "Meine Bitte um Duʿāʾ (an Familie und Gemeinde)",
+      "typ_neu": "textarea (kurz)",
+      "hilfebaustein": {
+        "begriff": "Duʿāʾ: Bittgebet für den Verstorbenen.",
+        "islamischeVorgabe": "Das Bittgebet ist Kern des Totengebets. Nach der Beisetzung sagte der Prophet: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit“ (Abū Dāwūd 3221). Die Nachkommenden bitten für die Vorausgegangenen (Q 59:10).",
+        "auffassungen": "Für das Bittgebet im Totengebet gibt es nach Aḥmad keinen festgelegten Wortlaut; überliefert sind u. a. Muslim 963 und Abū Dāwūd 3201.",
+        "spielraum": "Ja – Wortlaut und Personen frei.",
+        "wasDuEntscheidest": "Wen du um Duʿāʾ bittest und ggf. was dir am Herzen liegt.",
+        "quellen": [
+          {
+            "id": "AD3221",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3221 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3221",
+            "bewertung": "al-Albānī: ṣaḥīḥ; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ṣaḥīḥ; Šuʿaib al-Arnaʾūṭ: ḥasan; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "Nach der Beisetzung: „Bittet für euren Bruder um Vergebung und erbittet für ihn Standhaftigkeit, denn jetzt wird er befragt.“"
+          },
+          {
+            "id": "Q59:10",
+            "art": "Qurʾān",
+            "stelle": "Q 59:10",
+            "link": "https://quranenc.com/de/browse/german_bubenheim/59/10",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Und diejenigen, die nach ihnen gekommen sind, sagen: Unser Herr, vergib uns und unseren Brüdern, die uns im Glauben vorausgegangen sind, und lasse in unseren Herzen keinen Groll sein gegen diejenigen, die glauben. Unser Herr, Du bist ja Gnädig und Barmherzig."
+          },
+          {
+            "id": "IK59:10",
+            "art": "Tafsīr Ibn Kaṯīr",
+            "stelle": "Tafsīr Ibn Kaṯīr zu Q 59:10, arabischer Volltext (quran.com-Ressource 14; Druckausgabe dort nicht angegeben)",
+            "link": "https://quran.com/59:10/tafsirs/ar-tafsir-ibn-kathir",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Die ihnen in guter Weise Nachfolgenden sind die, die ihren guten Spuren folgen und für sie heimlich und öffentlich Bittgebete sprechen."
+          },
+          {
+            "id": "Q47:19",
+            "art": "Qurʾān",
+            "stelle": "Q 47:19",
+            "link": "https://quranenc.com/de/browse/german_bubenheim/47/19",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Wisse also, daß es keinen Gott außer Allah gibt. Und bitte um Vergebung für deine Sünde und für die gläubigen Männer und die gläubigen Frauen. Allah kennt euren Wandel und euren Aufenthalt."
+          },
+          {
+            "id": "M963b",
+            "art": "Hadith (Ṣaḥīḥ Muslim)",
+            "stelle": "Ṣaḥīḥ Muslim 963b (ʿAbd al-Bāqī 963.02; hadith-api lfd. Nr. 2233)",
+            "link": "https://sunnah.com/muslim:963b",
+            "bewertung": "ṣaḥīḥ (Aufnahme in aṣ-Ṣaḥīḥ)",
+            "deutsch_sinngemaess": "Bittgebet des Propheten (ʿAuf b. Mālik): „O Allah, vergib ihm, erbarme dich seiner, gewähre ihm Wohlergehen und verzeih ihm, ehre seine Aufnahme, weite seinen Eingang, wasche ihn mit Wasser, Schnee und Hagel, reinige ihn von Verfehlungen …, gib ihm ein besseres Haus …, lass ihn ins Paradies eingehen und bewahre ihn vor der Strafe des Grabes bzw. des Feuers.“"
+          },
+          {
+            "id": "AD3201",
+            "art": "Hadith (Sunan Abī Dāwūd)",
+            "stelle": "Sunan Abī Dāwūd 3201 (Zählung sunnah.com)",
+            "link": "https://sunnah.com/abudawud:3201",
+            "bewertung": "al-Albānī: ṣaḥīḥ; Muḥammad Muḥyī d-Dīn ʿAbd al-Ḥamīd: ṣaḥīḥ; Šuʿaib al-Arnaʾūṭ: ḥasan ṣaḥīḥ; Zubair ʿAlī Zaʾī: isnād ḥasan (Angaben laut hadith-api, Herkunft nicht unabhängig geprüft)",
+            "deutsch_sinngemaess": "„O Allah, vergib unseren Lebenden und unseren Toten, unseren Kleinen und Großen, Männern und Frauen, Anwesenden und Abwesenden. … Enthalte uns seinen Lohn nicht vor und lass uns nach ihm nicht irregehen.“"
+          },
+          {
+            "id": "MG-dua-frei",
+            "art": "Rechtsschul-Handbuch (ḥanbalitisch, vergleichend) – nur zum Beleg von Lehrmeinungen",
+            "stelle": "Ibn Qudāma, al-Muġnī, Maktabat al-Qāhira 1388/1968, Bd. 2, S. 364 (Shamela-Buch 8463; Text über OpenITI)",
+            "link": "https://shamela.ws/book/8463/812",
+            "bewertung": null,
+            "deutsch_sinngemaess": "Aḥmad: Für den Verstorbenen gibt es kein festgelegtes Bittgebet."
+          }
+        ],
+        "artikel": [
+          {
+            "slug": "p25-c-salat-al-janaza",
+            "link": "/wissen/zentrum/artikel/p25-c-salat-al-janaza",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          },
+          {
+            "slug": "p25-f-bittgebete-verstorbene",
+            "link": "/wissen/zentrum/artikel/p25-f-bittgebete-verstorbene",
+            "status": "DRAFT – erst nach Freigabe verlinken"
+          }
+        ]
+      }
+    }
+  },
+  "regeln": [
+    {
+      "id": "JGK-A01",
+      "titel": "Verbindlichkeit der Totenwaschung",
+      "aussage": "Ein verstorbener Muslim wird gewaschen; das ist Aufgabe der Gemeinschaft. Erfüllen es einige, ist die Pflicht für alle erfüllt; kümmert sich sonst niemand, trifft sie den Einzelnen.",
+      "verbindlichkeit": "fest (Pflicht der Gemeinschaft); Einordnung als farḍ oder Sunna kifāya innerhalb der Mālikiyya umstritten",
+      "belege": [
+        "B1253",
+        "M939a",
+        "BD-ghusl-wer",
+        "IT-fardkifaya"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "zwei Auffassungen in der Schule: Gemeinschaftspflicht oder Gemeinschafts-Sunna",
+          "belege": [
+            "BD-ghusl-hukm"
+          ]
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Gemeinschaftspflicht (farḍ kifāya), die dem Einzelnen zufällt, wenn kein anderer da ist",
+          "belege": [
+            "MG-kifaya-ghusl",
+            "IT-fardkifaya"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Einigkeit, dass der nicht im Kampf gefallene Muslim gewaschen wird – laut Ibn Rušd („ittafaqū“).",
+        "belege": [
+          "BD-ghusl-wer"
+        ]
+      },
+      "formular": "Info: Waschung findet statt; kein Ja/Nein-Feld dazu."
+    },
+    {
+      "id": "JGK-A02",
+      "titel": "Wer wäscht: grundsätzlich gleiches Geschlecht",
+      "aussage": "Männer waschen Männer, Frauen waschen Frauen.",
+      "verbindlichkeit": "fest",
+      "belege": [
+        "B1253",
+        "BD-gleichgeschlecht"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "wie Konsens",
+          "belege": [
+            "BD-gleichgeschlecht"
+          ]
+        },
+        "maliki": {
+          "position": "wie Konsens",
+          "belege": [
+            "BD-gleichgeschlecht"
+          ]
+        },
+        "shafii": {
+          "position": "wie Konsens",
+          "belege": [
+            "BD-gleichgeschlecht"
+          ]
+        },
+        "hanbali": {
+          "position": "wie Konsens",
+          "belege": [
+            "BD-gleichgeschlecht"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Ibn Rušd: „ittafaqū“ – Männer waschen Männer, Frauen Frauen.",
+        "belege": [
+          "BD-gleichgeschlecht"
+        ]
+      },
+      "formular": "Info, kein Wunschfeld. Gefragt wird nur, WELCHE Person bzw. welches Team gleichen Geschlechts."
+    },
+    {
+      "id": "JGK-A03",
+      "titel": "Ehefrau wäscht ihren verstorbenen Ehemann",
+      "aussage": "Die Ehefrau darf ihren Ehemann waschen.",
+      "verbindlichkeit": "fest erlaubt (Wahlmöglichkeit)",
+      "belege": [
+        "AD3141",
+        "BD-ehegatten",
+        "MG-ehefrau"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "erlaubt (Konsensangabe)",
+          "belege": [
+            "BD-ehegatten"
+          ]
+        },
+        "maliki": {
+          "position": "erlaubt (Konsensangabe)",
+          "belege": [
+            "BD-ehegatten"
+          ]
+        },
+        "shafii": {
+          "position": "erlaubt (Konsensangabe)",
+          "belege": [
+            "BD-ehegatten"
+          ]
+        },
+        "hanbali": {
+          "position": "erlaubt; Aḥmad: „kein Streit unter den Leuten“",
+          "belege": [
+            "MG-ehefrau"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Ibn Rušd („aǧmaʿū“) und Ibn al-Munḏir bei Ibn Qudāma („aǧmaʿa ahl al-ʿilm“).",
+        "belege": [
+          "BD-ehegatten",
+          "MG-ehefrau"
+        ]
+      },
+      "formular": "Echter Spielraum: Wunsch, dass die Ehefrau wäscht oder mitwirkt (Mann füllt aus)."
+    },
+    {
+      "id": "JGK-A04",
+      "titel": "Ehemann wäscht seine verstorbene Ehefrau",
+      "aussage": "Nach der Mehrheit erlaubt; nach Abū Ḥanīfa nicht zulässig; bei al-Ḫiraqī (ḥanbalitisch) nur, wenn sonst niemand da ist.",
+      "verbindlichkeit": "umstritten",
+      "belege": [
+        "BD-ehegatten",
+        "MG-ehemann",
+        "MG-ehemann-karaha"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "nicht zulässig (Abū Ḥanīfa)",
+          "belege": [
+            "BD-ehegatten",
+            "MG-ehemann"
+          ]
+        },
+        "maliki": {
+          "position": "zulässig (Mālik)",
+          "belege": [
+            "MG-ehemann"
+          ]
+        },
+        "shafii": {
+          "position": "zulässig (aš-Šāfiʿī)",
+          "belege": [
+            "MG-ehemann"
+          ]
+        },
+        "hanbali": {
+          "position": "bekannte Lehre: zulässig; zweite Überlieferung: nicht zulässig; al-Ḫiraqī: verpönt, wenn eine andere Person waschen kann",
+          "belege": [
+            "MG-ehemann",
+            "MG-ehemann-karaha"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Wunschfrage mit Hinweis: „soweit nach deiner Rechtsschule zulässig“. Hanafitische Nutzerinnen: Hinweis, dass dies dort nicht vorgesehen ist. Fachauskunft bei Unsicherheit."
+    },
+    {
+      "id": "JGK-A05",
+      "titel": "Kein gleichgeschlechtlicher Wäscher vorhanden",
+      "aussage": "Fehlt eine Person gleichen Geschlechts (und kein Ehegatte): Mehrheit – Tayammum statt Waschung; bei Maḥram-Verwandten im Notfall teils Waschung über der Kleidung.",
+      "verbindlichkeit": "umstritten; Notfallregel",
+      "belege": [
+        "BD-gleichgeschlecht",
+        "BD-tayammum-fremd",
+        "BD-malik-mahram",
+        "MG-mahram",
+        "MG-fremd",
+        "IT-mahram"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Fremde: Tayammum",
+          "belege": [
+            "BD-tayammum-fremd",
+            "MG-fremd"
+          ]
+        },
+        "maliki": {
+          "position": "Fremde: Tayammum; Maḥram: bekannteste Aussage Mālik – Waschung über der Kleidung (drei Aussagen)",
+          "belege": [
+            "MG-fremd",
+            "BD-malik-mahram"
+          ]
+        },
+        "shafii": {
+          "position": "Fremde: Tayammum",
+          "belege": [
+            "BD-tayammum-fremd"
+          ]
+        },
+        "hanbali": {
+          "position": "Fremde: Tayammum (zweite Überlieferung: über dem Hemd waschen); Maḥram im Notfall: mit Kleidung, Wasser darübergießen",
+          "belege": [
+            "MG-mahram",
+            "MG-fremd"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Wunschfeld (Notfall, entscheidet Gemeinde/Gelehrter). Nur Info."
+    },
+    {
+      "id": "JGK-A06",
+      "titel": "Kinder: Frauen (auch die Mutter) waschen kleine Kinder",
+      "aussage": "Frauen dürfen einen kleinen Jungen waschen; die Altersgrenze ist umstritten. Ein Mann wäscht ein kleines Mädchen nach Aḥmad nicht, außer evtl. der Vater seine kleine Tochter.",
+      "verbindlichkeit": "fest erlaubt; Grenzen umstritten",
+      "belege": [
+        "MG-kind",
+        "MG-maedchen"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Frauen waschen den Jungen, solange er noch nicht spricht (aṣḥāb ar-raʾy)",
+          "belege": [
+            "MG-kind"
+          ]
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Frauen: Jungen unter sieben Jahren; ab zehn nicht; Mann und kleines Mädchen: Aḥmad zurückhaltend, außer Vater/Tochter",
+          "belege": [
+            "MG-kind",
+            "MG-maedchen"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Ibn al-Munḏir bei Ibn Qudāma: Konsens, dass die Frau den kleinen Jungen wäscht.",
+        "belege": [
+          "MG-kind"
+        ]
+      },
+      "formular": "Relevant für Wünsche zu Kindern (Vorsorge für Kinder), nicht für das eigene Formular. Fachauskunft bei Altersgrenzen."
+    },
+    {
+      "id": "JGK-A07",
+      "titel": "Nichtmuslimische Angehörige als Wäscher",
+      "aussage": "Nach ḥanbalitischer Lehre ist die Waschung eines Muslims durch einen Nichtmuslim nicht gültig (gottesdienstliche Handlung).",
+      "verbindlichkeit": "ḥanbalitisch fest; andere Schulen nicht erhoben",
+      "belege": [
+        "MG-kafir"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "nicht gültig",
+          "belege": [
+            "MG-kafir"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info für Konvertitinnen/Konvertiten: nichtmuslimische Angehörige können anwesend sein bzw. Abschied nehmen (siehe A08/B09), die Waschung übernimmt eine muslimische Person. Fachauskunft."
+    },
+    {
+      "id": "JGK-A08",
+      "titel": "Wer ist bei der Waschung anwesend",
+      "aussage": "Empfohlen: geschlossener Raum, nur wer hilft; der nächste Angehörige darf hinein (al-Qāḍī). Wer anwesend ist, schweigt über das Gesehene.",
+      "verbindlichkeit": "Empfehlung (ḥanbalitisch belegt)",
+      "belege": [
+        "MG-anwesend",
+        "MG-schweigen"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "nur Helfende; walī darf hinein (al-Qāḍī); al-Ḫiraqīs Wortlaut allgemein",
+          "belege": [
+            "MG-anwesend"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter Spielraum innerhalb des Rahmens: Wer (gleichen Geschlechts) dabei sein oder helfen soll; ob niemand außer dem Team."
+    },
+    {
+      "id": "JGK-A09",
+      "titel": "Ablauf-Grundzüge",
+      "aussage": "Bedeckung der Scham (Nabel bis Knie) unstrittig; ungerade Zahl von Waschgängen mit Wasser und Sidr, rechts und mit den Stellen der Gebetswaschung beginnen, im letzten Gang Kampfer; bei Frauen drei Zöpfe. Pflicht ist (ḥanbalitisch) Absicht und einmaliges vollständiges Waschen.",
+      "verbindlichkeit": "fest im Kern; Einzelheiten umstritten",
+      "belege": [
+        "B1253",
+        "B1255",
+        "B1263",
+        "M939a",
+        "MG-aura",
+        "MG-wajib-ghusl",
+        "IT-ghusl-fard",
+        "AD3141"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "ausziehen, Scham bedeckt; keine Gebetswaschung; drei Waschgänge Pflicht; Haar nicht flechten",
+          "belege": [
+            "BD-kleidung",
+            "BD-wudu",
+            "BD-zahl",
+            "MG-zoepfe"
+          ]
+        },
+        "maliki": {
+          "position": "ausziehen, Scham bedeckt; Gebetswaschung „gut, wenn“; ungerade Zahl empfohlen ohne Festlegung",
+          "belege": [
+            "BD-kleidung",
+            "BD-wudu",
+            "BD-zahl"
+          ]
+        },
+        "shafii": {
+          "position": "im Hemd waschen; Gebetswaschung ja; mindestens drei; drei Zöpfe",
+          "belege": [
+            "BD-kleidung",
+            "BD-wudu",
+            "BD-zahl",
+            "MG-zoepfe"
+          ]
+        },
+        "hanbali": {
+          "position": "ausziehen, Scham bedeckt; Pflicht: Absicht, einmal waschen; höchstens sieben; drei Zöpfe",
+          "belege": [
+            "MG-aura",
+            "MG-wajib-ghusl",
+            "BD-zahl",
+            "MG-zoepfe"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Bedeckung Nabel–Knie: Ibn Qudāma „lā naʿlamu fīhi ḫilāfan“ (kein Konsensbeleg im engeren Sinn).",
+        "belege": [
+          "MG-aura"
+        ]
+      },
+      "formular": "Nur Info. Kein Nutzerwunsch zur Zahl der Waschgänge o. Ä.; das macht das Waschteam nach seiner Schule. Optional: Rechtsschule angeben."
+    },
+    {
+      "id": "JGK-A10",
+      "titel": "Märtyrer (im Kampf gefallen)",
+      "aussage": "Der im Kampf gegen Ungläubige Gefallene wird nach der Mehrheit nicht gewaschen; ob über ihn gebetet wird, ist umstritten. Wer „wie ein Märtyrer“ ohne Kampf stirbt (Seuche, Ertrinken, Wochenbett u. a.), wird normal gewaschen.",
+      "verbindlichkeit": "fest (Mehrheit); für Alltag in Deutschland kaum relevant",
+      "belege": [
+        "B1343",
+        "B1346",
+        "BD-shahid",
+        "MG-shahid",
+        "MG-shahid-salat",
+        "MG-shahid-andere",
+        "IT-shahid"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Gebet: ja. Waschung: Widerspruch der Quellen – al-Muġnī: nicht gewaschen (Streit nur von al-Ḥasan/Ibn al-Musayyab); Bidāya 1/254: „yuġsal“",
+          "belege": [
+            "MG-shahid-salat",
+            "BD-shahid-salat"
+          ]
+        },
+        "maliki": {
+          "position": "nicht gewaschen, kein Gebet",
+          "belege": [
+            "BD-shahid-salat",
+            "MG-shahid-salat"
+          ]
+        },
+        "shafii": {
+          "position": "nicht gewaschen, kein Gebet",
+          "belege": [
+            "BD-shahid-salat",
+            "MG-shahid-salat"
+          ]
+        },
+        "hanbali": {
+          "position": "nicht gewaschen; Gebet: zwei Überlieferungen (eher empfohlen als Pflicht)",
+          "belege": [
+            "MG-shahid",
+            "MG-shahid-salat"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Formularfeld. Info nur im Wissensartikel: Unfall, Krankheit, Seuche → normale Waschung."
+    },
+    {
+      "id": "JGK-A11",
+      "titel": "Tayammum statt Waschung",
+      "aussage": "Ist Waschen nicht möglich oder würde es den Körper schädigen (Verbrennung, Verletzung, Zerfall), wird Wasser ohne Berühren übergossen oder ersatzweise Tayammum vollzogen; ebenso bei fehlendem Wasser und (nach der Mehrheit) wenn nur Fremde des anderen Geschlechts da sind.",
+      "verbindlichkeit": "Notfallregel",
+      "belege": [
+        "MG-tayammum",
+        "BD-tayammum-fremd"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Tayammum bei Fremden des anderen Geschlechts",
+          "belege": [
+            "BD-tayammum-fremd"
+          ]
+        },
+        "maliki": {
+          "position": "Tayammum bei Fremden",
+          "belege": [
+            "MG-fremd"
+          ]
+        },
+        "shafii": {
+          "position": "Tayammum bei Fremden",
+          "belege": [
+            "BD-tayammum-fremd"
+          ]
+        },
+        "hanbali": {
+          "position": "wie Aussage",
+          "belege": [
+            "MG-tayammum"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Fachauskunft: Obduktion, Infektionskrankheit, schwere Verletzung – nicht vom Nutzer vorab entscheidbar; Hinweis ‚Waschteam und Gelehrter entscheiden im Einzelfall‘."
+    },
+    {
+      "id": "JGK-A12",
+      "titel": "Fehlgeburt (siqṭ)",
+      "aussage": "Lebend geborenes Kind (mit Lebenszeichen): Waschung und Gebet ohne Streit. Tot geborenes Kind ab vier Monaten: umstritten. Unter vier Monaten: keine Waschung, kein Gebet, in ein Tuch gehüllt und begraben.",
+      "verbindlichkeit": "teils fest, teils umstritten",
+      "belege": [
+        "AD3180",
+        "MG-siqt-1",
+        "MG-siqt-2",
+        "MG-siqt-3",
+        "BD-siqt"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Widerspruch: al-Muġnī – kein Gebet ohne Lebenszeichen (aṣḥāb ar-raʾy); Bidāya – Gebet ab Beseelung (vier Monate)",
+          "belege": [
+            "MG-siqt-2",
+            "BD-siqt"
+          ]
+        },
+        "maliki": {
+          "position": "kein Gebet ohne Lebenszeichen",
+          "belege": [
+            "BD-siqt",
+            "MG-siqt-2"
+          ]
+        },
+        "shafii": {
+          "position": "zwei Aussagen (Bidāya: wie Mālik)",
+          "belege": [
+            "MG-siqt-2",
+            "BD-siqt"
+          ]
+        },
+        "hanbali": {
+          "position": "ab vier Monaten waschen und beten",
+          "belege": [
+            "MG-siqt-1"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Lebend geboren → Gebet: Ibn al-Munḏir („aǧmaʿa“) bei Ibn Qudāma; unter vier Monaten kein Gebet: „lā naʿlamu fīhi ḫilāfan“.",
+        "belege": [
+          "MG-siqt-1",
+          "MG-siqt-3"
+        ]
+      },
+      "formular": "Nicht im eigenen Janāza-Formular. Für Eltern: Info-Text + Fachauskunft. Sensibel formulieren."
+    },
+    {
+      "id": "JGK-A13",
+      "titel": "Tod im Weihezustand (Ḥaǧǧ/ʿUmra)",
+      "aussage": "Nach aš-Šāfiʿī und Aḥmad: kein Duftstoff, Kopf unbedeckt, zwei Tücher; nach Mālik und Abū Ḥanīfa wie jeder andere Verstorbene.",
+      "verbindlichkeit": "umstritten",
+      "belege": [
+        "B1265",
+        "BD-muhrim",
+        "MG-muhrim"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "wie jeder Verstorbene",
+          "belege": [
+            "BD-muhrim",
+            "MG-muhrim"
+          ]
+        },
+        "maliki": {
+          "position": "wie jeder Verstorbene",
+          "belege": [
+            "BD-muhrim",
+            "MG-muhrim"
+          ]
+        },
+        "shafii": {
+          "position": "kein Duft, Kopf unbedeckt",
+          "belege": [
+            "BD-muhrim",
+            "MG-muhrim"
+          ]
+        },
+        "hanbali": {
+          "position": "kein Duft, Kopf unbedeckt, zwei Tücher",
+          "belege": [
+            "MG-muhrim"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Formularfeld; ggf. Info im Pilger-Kontext."
+    },
+    {
+      "id": "JGK-B01",
+      "titel": "Leichentuch ist Pflicht und kommt aus dem Nachlass",
+      "aussage": "Das Einhüllen ist Pflicht; das Leichentuch wird aus dem Nachlass vor Schulden, Vermächtnis und Erbe bezahlt. Duftstoffe sind keine Pflicht.",
+      "verbindlichkeit": "fest",
+      "belege": [
+        "B1274-bab",
+        "MG-kafan-pflicht",
+        "MG-hanut",
+        "B1276"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Pflicht, vor Schulden; Ḥanūṭ/Duft nicht Pflicht",
+          "belege": [
+            "MG-kafan-pflicht",
+            "MG-hanut"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info. Verbindung zu Nachlass/Schulden (R2)."
+    },
+    {
+      "id": "JGK-B02",
+      "titel": "Zahl der Tücher beim Mann (drei)",
+      "aussage": "Der Prophet wurde in drei weiße Tücher ohne Hemd und Turban gehüllt. Drei Tücher gelten bei aš-Šāfiʿī und Aḥmad als beste Form; ein den ganzen Körper bedeckendes Tuch genügt nach mehreren Auffassungen.",
+      "verbindlichkeit": "Sunna (Empfehlung); Mindestmaß umstritten",
+      "belege": [
+        "B1264",
+        "M941a",
+        "BD-kafan-zahl",
+        "MG-mann-3",
+        "MG-1-tuch",
+        "MG-mehr-3",
+        "MG-qamis"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Mindestens zwei, Sunna drei; empfohlen Lendentuch, Obertuch und Hemd",
+          "belege": [
+            "BD-kafan-zahl",
+            "MG-hanafi-kafan"
+          ]
+        },
+        "maliki": {
+          "position": "keine Festlegung; ein Tuch genügt; ungerade Zahl empfohlen",
+          "belege": [
+            "BD-kafan-zahl"
+          ]
+        },
+        "shafii": {
+          "position": "drei Tücher",
+          "belege": [
+            "BD-kafan-zahl",
+            "MG-mann-3"
+          ]
+        },
+        "hanbali": {
+          "position": "am besten drei Umschlagtücher, mehr verpönt; Hemd+Lendentuch+Tuch nicht verpönt; ein Tuch genügt (Ibn Qudāma)",
+          "belege": [
+            "MG-mann-3",
+            "MG-mehr-3",
+            "MG-qamis",
+            "MG-1-tuch"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info. Kein Wunsch zur Anzahl; ggf. Rechtsschule angeben."
+    },
+    {
+      "id": "JGK-B03",
+      "titel": "Zahl der Tücher bei der Frau (fünf)",
+      "aussage": "Für die Frau sehen die meisten Gelehrten fünf Tücher vor (Lendentuch, Hemdkleid, Kopftuch, zwei Umschlagtücher). Der einzige konkrete Hadith dazu (Abū Dāwūd 3157) ist nach allen genannten Bewertern schwach; die Praxis stützt sich auf die Schullehre.",
+      "verbindlichkeit": "Empfehlung der Schulen; Hadithbeleg schwach",
+      "belege": [
+        "AD3157",
+        "BD-kafan-zahl",
+        "MG-frau-5",
+        "MG-frau-5b",
+        "MG-maedchen-kafan"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "mindestens drei, Sunna fünf",
+          "belege": [
+            "BD-kafan-zahl"
+          ]
+        },
+        "maliki": {
+          "position": "keine Festlegung, ein Tuch genügt, ungerade Zahl empfohlen",
+          "belege": [
+            "BD-kafan-zahl"
+          ]
+        },
+        "shafii": {
+          "position": "fünf",
+          "belege": [
+            "BD-kafan-zahl"
+          ]
+        },
+        "hanbali": {
+          "position": "fünf: Lendentuch, Hemdkleid, Kopftuch, zwei Umschlagtücher; Mädchen vor der Reife: zwei Tücher und Hemd",
+          "belege": [
+            "MG-frau-5b",
+            "MG-maedchen-kafan"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info. AD 3157 nicht als „Hadith-Beleg“ in der App zeigen."
+    },
+    {
+      "id": "JGK-B04",
+      "titel": "Farbe und Stoff",
+      "aussage": "Weiß ist empfohlen (Abū Dāwūd 3878, als ṣaḥīḥ bewertet); das Leichentuch des Propheten war aus Baumwolle (kursuf). Es soll „gut“ sein, aber kein Luxus: das teure Gewand wurde gespendet. Seide ist bei Aḥmad für die Frau unerwünscht.",
+      "verbindlichkeit": "Empfehlung",
+      "belege": [
+        "AD3878",
+        "B1264",
+        "M941a",
+        "M943",
+        "MG-weiss",
+        "MG-seide",
+        "AD3154"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "weiß empfohlen; Seide (Frau) unerwünscht",
+          "belege": [
+            "MG-weiss",
+            "MG-seide"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter, kleiner Spielraum: schlichtes weißes Baumwolltuch der Gemeinde oder eigenes vorbereitetes Tuch."
+    },
+    {
+      "id": "JGK-B05",
+      "titel": "Duft: Kampfer, Moschus, Räucherwerk",
+      "aussage": "Kampfer im letzten Waschgang ist überliefert (Buḫārī 1253). Moschus und Kampfer an den Niederwerfungsstellen und ʿŪd-Räucherwerk für das Tuch sind bei Ibn Qudāma beschrieben. Pflicht ist Duft nicht. Ausnahme: Tod im Weihezustand.",
+      "verbindlichkeit": "Empfehlung",
+      "belege": [
+        "B1253",
+        "BD-duft",
+        "MG-moschus",
+        "MG-ud",
+        "MG-hanut",
+        "B1265"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Moschus und Kampfer empfohlen, nicht Pflicht",
+          "belege": [
+            "MG-moschus",
+            "MG-hanut"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Ibn Rušd: Einigkeit, dass der Verstorbene mit Duft versehen wird (außer Muḥrim – dort Streit).",
+        "belege": [
+          "BD-duft"
+        ]
+      },
+      "formular": "Echter Spielraum: Kampfer (wie überliefert) / Moschus / keine Vorgabe."
+    },
+    {
+      "id": "JGK-B06",
+      "titel": "Eigenes Leichentuch vorbereiten",
+      "aussage": "Ein Leichentuch zu Lebzeiten vorzubereiten hielt Aḥmad für gut. Das verbreitete Bild, das Leichentuch solle „schnell verfallen“ und daher billig sein, stützt sich auf Abū Dāwūd 3154 (schwach).",
+      "verbindlichkeit": "erlaubt",
+      "belege": [
+        "MG-eigenes-tuch",
+        "AD3154"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "gut (Aḥmad)",
+          "belege": [
+            "MG-eigenes-tuch"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Wunschfeld: „Ich habe ein Tuch vorbereitet – Aufbewahrungsort“."
+    },
+    {
+      "id": "JGK-B07",
+      "titel": "Angehörige dürfen den Verstorbenen sehen",
+      "aussage": "Wenn Angehörige den Verstorbenen sehen möchten, werden sie nicht gehindert.",
+      "verbindlichkeit": "erlaubt",
+      "belege": [
+        "MG-sehen"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "erlaubt",
+          "belege": [
+            "MG-sehen"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter Spielraum: Abschied am offenen Gesicht ja/nein/unter Bedingungen."
+    },
+    {
+      "id": "JGK-C01",
+      "titel": "Totengebet ist Gemeinschaftsaufgabe",
+      "aussage": "Das Gebet über den verstorbenen Muslim ist vorgeschrieben und gilt als Gemeinschaftspflicht; es gehört zur vielfach überlieferten Sunna und bringt großen Lohn.",
+      "verbindlichkeit": "fest",
+      "belege": [
+        "Q9:84",
+        "IK9:84",
+        "B2289",
+        "B1325",
+        "IT-mutawatir"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "farḍ oder Sunna kifāya – je nach Auffassung (Ibn Rušd, allgemein formuliert)",
+          "belege": [
+            "BD-kifaya-salat"
+          ]
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "farḍ kifāya",
+          "belege": [
+            "MG-kifaya-salat"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info. Kein Ja/Nein-Feld „Totengebet gewünscht?“."
+    },
+    {
+      "id": "JGK-C02",
+      "titel": "Ort: Moschee, Gebetsplatz, Friedhof",
+      "aussage": "Der Prophet betete in der Moschee (Suhail b. Baiḍāʾ) und auf dem Gebetsplatz (Negus); es gab einen Platz für Totengebete bei der Moschee. Ob das Gebet in der Moschee verpönt ist, ist ein Schulunterschied.",
+      "verbindlichkeit": "umstritten",
+      "belege": [
+        "M973a",
+        "B1245",
+        "B1329",
+        "AD3191",
+        "BD-moschee",
+        "MG-moschee",
+        "MG-friedhof",
+        "BD-friedhof"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "in der Moschee verpönt",
+          "belege": [
+            "BD-moschee",
+            "MG-moschee"
+          ]
+        },
+        "maliki": {
+          "position": "von Mālik wird Verpöntheit berichtet (bes. Bahre draußen, Betende drinnen)",
+          "belege": [
+            "BD-moschee",
+            "MG-moschee"
+          ]
+        },
+        "shafii": {
+          "position": "in der Moschee unbedenklich; auf dem Friedhof verpönt",
+          "belege": [
+            "MG-moschee",
+            "MG-friedhof"
+          ]
+        },
+        "hanbali": {
+          "position": "in der Moschee unbedenklich, wenn keine Verunreinigung droht; Friedhof: zwei Überlieferungen",
+          "belege": [
+            "MG-moschee",
+            "MG-friedhof"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Wunschfrage (Moschee/Gemeinde – ein Feld) mit Hinweis: Ort richtet sich nach Gemeinde, Friedhofsordnung und Zeitpunkt; zügige Bestattung hat Vorrang."
+    },
+    {
+      "id": "JGK-C03",
+      "titel": "Viele Betende (40/100) und Warten auf die Gemeinde",
+      "aussage": "Beten 40 bzw. 100 Muslime für den Verstorbenen, wird ihre Fürsprache angenommen (Muslim 947, 948). Ein kurzes Warten, bis sich die Gemeinde versammelt, ist nach Aḥmad zulässig, solange es dem Verstorbenen nicht schadet. Der Hadith zu drei Reihen (Abū Dāwūd 3166) ist nach den meisten Bewertern schwach.",
+      "verbindlichkeit": "Empfehlung",
+      "belege": [
+        "M947",
+        "M948",
+        "AD3166",
+        "MG-warten",
+        "MG-viele"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "kurzes Warten auf die Gemeinde zulässig",
+          "belege": [
+            "MG-warten"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter Spielraum: Wunsch, Gemeinde/Freunde zu informieren, damit viele beten."
+    },
+    {
+      "id": "JGK-C04",
+      "titel": "Bittgebet (Duʿāʾ) für den Verstorbenen",
+      "aussage": "Kern des Totengebets ist das aufrichtige Bittgebet; überliefert sind u. a. Muslim 963 und Abū Dāwūd 3201. Ob die Fātiḥa gelesen wird, ist Schulunterschied. Nach der Beisetzung wird für Standhaftigkeit gebetet; die Nachkommenden bitten für die Vorausgegangenen.",
+      "verbindlichkeit": "fest im Kern; Form umstritten",
+      "belege": [
+        "M963b",
+        "AD3201",
+        "AD3199",
+        "AD3221",
+        "Q59:10",
+        "IK59:10",
+        "Q47:19",
+        "B1327"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "keine Rezitation, nur Bittgebet",
+          "belege": [
+            "BD-fatiha"
+          ]
+        },
+        "maliki": {
+          "position": "keine Rezitation, nur Bittgebet",
+          "belege": [
+            "BD-fatiha"
+          ]
+        },
+        "shafii": {
+          "position": "Fātiḥa nach dem ersten Takbīr",
+          "belege": [
+            "BD-fatiha",
+            "MG-fatiha"
+          ]
+        },
+        "hanbali": {
+          "position": "Fātiḥa Pflicht; Mindestmaß Bittgebet Pflicht; kein festgelegter Wortlaut",
+          "belege": [
+            "MG-fatiha",
+            "MG-dua-min",
+            "MG-dua-frei"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter Spielraum: Bitte an Familie/Gemeinde um Duʿāʾ; persönliche Duʿāʾ-Wünsche. Fachauskunft: Bittgebet in anderer Sprache."
+    },
+    {
+      "id": "JGK-C05",
+      "titel": "Zügige Bestattung („Beeilt euch mit der Bahre“)",
+      "aussage": "Die Bahre soll zügig getragen und die Vorbereitung beschleunigt werden, sobald der Tod sicher ist; das ist Empfehlung (mustaḥabb) nach den ausgewerteten Handbüchern, keine Erlaubnis, Gebet oder würdiges Leichentuch zu verkürzen.",
+      "verbindlichkeit": "Empfehlung (stark)",
+      "belege": [
+        "B1315",
+        "M944a",
+        "MG-eile-vorb",
+        "MG-eile-gehen",
+        "BD-eile",
+        "M943",
+        "AD3159"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "zügige Beisetzung empfohlen; beim Ertrunkenen wird gewartet, bis der Tod sicher ist",
+          "belege": [
+            "BD-eile"
+          ]
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Vorbereitung beschleunigen empfohlen; kurzes Warten auf Gemeinde zulässig",
+          "belege": [
+            "MG-eile-vorb",
+            "MG-warten"
+          ]
+        }
+      },
+      "konsens": {
+        "text": "Zügiges Tragen der Bahre: Ibn Qudāma „lā ḫilāfa bain al-aʾimma“.",
+        "belege": [
+          "MG-eile-gehen"
+        ]
+      },
+      "formular": "Info (fest) + echter Spielraum bei der Abwägung (Warten auf Angehörige, Überführung). Fachauskunft bei Überführung ins Ausland."
+    },
+    {
+      "id": "JGK-C06",
+      "titel": "Bekanntgabe des Todes (naʿy)",
+      "aussage": "Den Tod Angehörigen, Freunden und der Gemeinde mitzuteilen, damit sie beten, ist erlaubt (der Prophet gab den Tod des Negus bekannt und tadelte, dass man ihn nicht benachrichtigt hatte). Verpönt ist das öffentliche Ausrufen nach Art der Ǧāhiliyya.",
+      "verbindlichkeit": "Benachrichtigen erlaubt; Ausrufen verpönt",
+      "belege": [
+        "B1245",
+        "B1327",
+        "B1337",
+        "B1247",
+        "MG-nay",
+        "MG-nay-erlaubt",
+        "TI984",
+        "TI986"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "Ausrufen verpönt; Benachrichtigung von Freunden ohne Ausrufen unbedenklich (nach vielen Gelehrten)",
+          "belege": [
+            "MG-nay",
+            "MG-nay-erlaubt"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Echter Spielraum: wer informiert wird und wie (persönlich, Gemeinde, Gruppe). Hinweis: kein öffentliches „Ausrufen“ mit Lobreden."
+    },
+    {
+      "id": "JGK-C07",
+      "titel": "Gebet in Abwesenheit (ṣalāt al-ġāʾib)",
+      "aussage": "Der Prophet betete über den in Abessinien verstorbenen Negus. Ob das allgemein gilt, ist Schulunterschied; Ibn Taymiyya hält es für zulässig, wenn über den Verstorbenen am Sterbeort nicht gebetet wurde.",
+      "verbindlichkeit": "umstritten",
+      "belege": [
+        "B1245",
+        "B1327",
+        "M951a",
+        "MG-ghaib",
+        "MG-ghaib-monat",
+        "BD-ghaib",
+        "IT-ghaib-1",
+        "IT-ghaib-2",
+        "IT-ghaib-fatiha"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "nicht zulässig",
+          "belege": [
+            "MG-ghaib",
+            "IT-ghaib-1"
+          ]
+        },
+        "maliki": {
+          "position": "nicht zulässig",
+          "belege": [
+            "MG-ghaib",
+            "IT-ghaib-1"
+          ]
+        },
+        "shafii": {
+          "position": "zulässig",
+          "belege": [
+            "MG-ghaib",
+            "IT-ghaib-1"
+          ]
+        },
+        "hanbali": {
+          "position": "zulässig (bekannteste Überlieferung), bis ein Monat; andere Überlieferung: nicht zulässig",
+          "belege": [
+            "MG-ghaib",
+            "MG-ghaib-monat",
+            "IT-ghaib-1"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Pflicht-Wunsch. Optionaler Hinweis für Angehörige im Ausland: Bittgebet immer möglich; Abwesenheitsgebet nach eigener Schule/Imam."
+    },
+    {
+      "id": "JGK-D01",
+      "titel": "Frauen beim Totengebet",
+      "aussage": "Die Frauen des Propheten beteten in der Moschee über Saʿd b. Abī Waqqāṣ (Muslim 973). Sind nur Frauen da, beten sie nach Aḥmad und Abū Ḥanīfa gemeinsam. Ein Verbot der Teilnahme von Frauen am Totengebet wurde in den ausgewerteten Quellen nicht gefunden.",
+      "verbindlichkeit": "erlaubt (belegt)",
+      "belege": [
+        "M973b",
+        "M973a",
+        "MG-frauen-gebet"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Frauen unter sich: gemeinsam",
+          "belege": [
+            "MG-frauen-gebet"
+          ]
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Frauen unter sich: einzeln, gemeinsam zulässig",
+          "belege": [
+            "MG-frauen-gebet"
+          ]
+        },
+        "hanbali": {
+          "position": "Frauen unter sich: gemeinsam, Vorbeterin in der Mitte",
+          "belege": [
+            "MG-frauen-gebet"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Info: Frauen dürfen teilnehmen. Kein Verbotstext."
+    },
+    {
+      "id": "JGK-D02",
+      "titel": "Frauen im Leichenzug (Begleitung der Bahre)",
+      "aussage": "Umm ʿAṭiyya: „Uns wurde verboten, Leichenzügen zu folgen, aber nicht streng“ (Buḫārī 1278, Muslim 938). Die ḥanbalitische Lehre hält die Begleitung für verpönt (makrūh), nicht für verboten. Die strengeren Hadithe (Fāṭima/al-kudā: Abū Dāwūd 3123; „ma'zūrāt“: Ibn Māǧa) sind schwach bzw. nicht verifiziert.",
+      "verbindlichkeit": "umstritten (verpönt vs. zulässig); kein allgemeines Verbot belegt",
+      "belege": [
+        "B1278",
+        "M938a",
+        "MG-frauen-zug",
+        "AD3123",
+        "IT-zug"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "verpönt (makrūh)",
+          "belege": [
+            "MG-frauen-zug"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Verbot im Formular. Wunschfrage: Frauen der Familie sind willkommen / der Familie und Gemeinde überlassen. Hinweis auf Unterschiede. Fachauskunft bei Konflikt in der Familie."
+    },
+    {
+      "id": "JGK-D03",
+      "titel": "Grabbesuch durch Frauen",
+      "aussage": "Das frühere Verbot des Grabbesuchs wurde aufgehoben („… so besucht sie“, Muslim 977); der Prophet lehrte ʿĀʾiša den Gruß an die Gräber (Muslim 974) und tadelte die weinende Frau am Grab nicht für ihren Besuch, sondern mahnte Geduld (Buḫārī 1283). Gegenstimmen stützen sich auf „laʿana zawwārāt al-qubūr“ (at-Tirmiḏī 1056, ḥasan) bzw. „zāʾirāt“ (Abū Dāwūd 3236, nach den Bewertern schwach). Innerhalb der Ḥanbaliyya zwei Überlieferungen.",
+      "verbindlichkeit": "umstritten",
+      "belege": [
+        "M977a",
+        "M976b",
+        "M974b",
+        "B1283",
+        "TI1056",
+        "AD3236",
+        "MG-frauen-grab",
+        "MG-frauen-grab-2",
+        "IT-frauen-grab",
+        "IT-grab-trauer"
+      ],
+      "schulen": {
+        "hanafi": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "maliki": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "shafii": {
+          "position": "Zuordnung offen – in den ausgewerteten Quellen keine Stelle gefunden; Prüfung Fachperson",
+          "belege": []
+        },
+        "hanbali": {
+          "position": "zwei Überlieferungen: verpönt / nicht verpönt; Ibn Taymiyya neigt (laut Kompilator) zum Verbot, Vorbeigehen mit Gruß und Duʿāʾ sei gut",
+          "belege": [
+            "MG-frauen-grab",
+            "MG-frauen-grab-2",
+            "IT-frauen-grab"
+          ]
+        }
+      },
+      "konsens": null,
+      "formular": "Kein Formularfeld nötig; Info im Artikel. Keine Verbotsaussage."
+    }
+  ]
+}
