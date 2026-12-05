@@ -51,7 +51,11 @@ case "$JOB" in
       scripts/staging-restore-test.sh > "$LOG" 2>&1
     ;;
   security)
-    BASE_URL="$BASE_URL" scripts/staging-security-check.sh > "$LOG" 2>&1
+    # Two non-secret settings: whether the article review is on, and the public address that must ask for the password.
+    preview="$(grep -m1 '^AMANAH_KNOWLEDGE_PREVIEW=' .env.staging 2>/dev/null | cut -d= -f2- | tr -d "\"'")"
+    public="$(grep -m1 '^NEXT_PUBLIC_SITE_URL=' .env.staging 2>/dev/null | cut -d= -f2- | tr -d "\"'")"
+    BASE_URL="$BASE_URL" EXPECT_ARTICLE_REVIEW="${preview:-false}" PUBLIC_URL="${PUBLIC_URL:-$public}" \
+      scripts/staging-security-check.sh > "$LOG" 2>&1
     ;;
   *)
     echo "usage: $0 health|backup|restore|security" >&2

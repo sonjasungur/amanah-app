@@ -2,6 +2,7 @@
 # Black-box security checks against a running staging instance (read-only requests).
 #   BASE_URL=https://staging.<domain> ./scripts/staging-security-check.sh
 #   Behind Caddy also: EXPECT_BASIC_AUTH=true EXPECT_HSTS=true
+#   Article review switched on (AMANAH_KNOWLEDGE_PREVIEW): EXPECT_ARTICLE_REVIEW=true PUBLIC_URL=https://staging.<domain>
 set -uo pipefail
 
 BASE_URL="${BASE_URL:-http://127.0.0.1:3201}"
@@ -40,10 +41,25 @@ code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${AUTH[@]}" -X POS
 code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${AUTH[@]}" "$BASE_URL/api/amanah")"
 [[ "$code" == "401" ]] && ok "folder API requires a session" || bad "folder API without session answered $code"
 
-for path in /intern/vorsorge-plus /intern/pruefworkflow /wissen/redaktion /brand-review; do
+internal=(/intern/vorsorge-plus /intern/pruefworkflow /brand-review)
+[[ "${EXPECT_ARTICLE_REVIEW:-false}" == "true" ]] || internal+=(/wissen/redaktion)
+for path in "${internal[@]}"; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${AUTH[@]}" "$BASE_URL$path")"
   [[ "$code" == "404" ]] && ok "internal page $path not reachable" || bad "internal page $path answered $code"
 done
+# Article review (owner order 05.12.2026): wanted while the preview switch is on, but only behind the staging password.
+if [[ "${EXPECT_ARTICLE_REVIEW:-false}" == "true" ]]; then
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${AUTH[@]}" "$BASE_URL/wissen/redaktion")"
+  [[ "$code" == "200" ]] && ok "article review reachable (preview switch on)" || bad "article review answered $code although the preview switch is on"
+  if [[ -n "${PUBLIC_URL:-}" ]]; then
+    for path in /wissen/redaktion /wissen/zentrum; do
+      code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "${PUBLIC_URL%/}$path")"
+      [[ "$code" == "401" ]] && ok "public $path needs the password" || bad "public $path answered $code without password (must be 401)"
+    done
+  else
+    bad "article review is on, but no PUBLIC_URL to verify the password"
+  fi
+fi
 
 # The webhook is the only path open without Basic Auth: unsigned events must be refused
 # (400 bad signature; 404 if billing is disabled).
