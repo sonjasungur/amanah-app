@@ -38,6 +38,7 @@ test("a change whose save is in flight when the page is left reaches the account
   await page.goto("/dashboard/notfallkarte");
   const name = page.getByLabel("Name", { exact: true });
   await name.fill("Schon gespeichert");
+  await name.blur(); // protected field: saved on leaving (owner order 01.12.2026)
   await expect.poll(() => accountName(page)).toBe("Schon gespeichert");
 
   await page.route("**/api/amanah", async (route) => {
@@ -45,6 +46,7 @@ test("a change whose save is in flight when the page is left reaches the account
     await route.continue().catch(() => undefined);
   });
   await name.fill("Waehrend des Speicherns verlassen");
+  await name.blur(); // protected field: saved on leaving (owner order 01.12.2026)
   await page.waitForTimeout(700); // the save has started and is held
   await page.goto("/dashboard/vermoegen");
   await page.unroute("**/api/amanah");

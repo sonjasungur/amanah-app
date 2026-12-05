@@ -31,9 +31,16 @@ async function signedIn(page: Page, onPut: (route: Route, n: number) => Promise<
 const ok = (route: Route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ notStored: [] }) });
 const status = (page: Page) => page.getByTestId("save-status-indicator").first();
 
+/** Types into the card's name and leaves the field: protected fields are saved on leaving, never per key (owner order 01.12.2026). */
+async function enterName(page: Page, value: string) {
+  const field = page.getByLabel("Name", { exact: true });
+  await field.fill(value);
+  await field.blur();
+}
+
 test("missing consent is named, the input stays", async ({ page }) => {
   await signedIn(page, (route) => route.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ code: "consent_required", error: "x" }) }));
-  await page.getByLabel("Name", { exact: true }).fill("Vor der Einwilligung");
+  await enterName(page, "Vor der Einwilligung");
   await expect(page.getByTestId("save-status-error")).toContainText("fehlt deine Einwilligung");
   await expect(status(page)).toContainText("Speicherung fehlgeschlagen");
   await expect(status(page)).not.toContainText("Sicher in deinem Konto");
@@ -42,13 +49,13 @@ test("missing consent is named, the input stays", async ({ page }) => {
 
 test("an expired session is named, the input stays", async ({ page }) => {
   await signedIn(page, (route) => route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Nicht angemeldet." }) }));
-  await page.getByLabel("Name", { exact: true }).fill("Sitzung abgelaufen");
+  await enterName(page, "Sitzung abgelaufen");
   await expect(page.getByTestId("save-status-error")).toContainText("Anmeldung ist abgelaufen");
 });
 
 test("without network: shown as such, then sent again by itself and confirmed", async ({ page }) => {
   await signedIn(page, (route, n) => (n === 1 ? route.abort("internetdisconnected") : ok(route)));
-  await page.getByLabel("Name", { exact: true }).fill("Offline erfasst");
+  await enterName(page, "Offline erfasst");
   await expect(page.getByTestId("save-status-error")).toContainText("Keine Verbindung");
   await expect(status(page)).toContainText("Sicher in deinem Konto gespeichert", { timeout: 15_000 });
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Offline erfasst");
@@ -63,7 +70,7 @@ test("a slow save is 'not yet synced' until the account confirms it", async ({ p
     waiting.splice(0).forEach((go) => go());
   };
   await signedIn(page, (route) => (released ? ok(route) : new Promise<void>((done) => waiting.push(() => void ok(route).then(done)))));
-  await page.getByLabel("Name", { exact: true }).fill("Langsam");
+  await enterName(page, "Langsam");
   await expect(status(page)).toContainText("Noch nicht synchronisiert");
   await expect(status(page)).not.toContainText("Sicher in deinem Konto");
   release();

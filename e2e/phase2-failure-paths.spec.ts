@@ -125,8 +125,9 @@ test.describe("API save error and retry", () => {
 
     const fullNameInput = page.getByTestId("janazah-fullName").locator("input");
     await fullNameInput.fill("Updated Name for Error Test");
+    await fullNameInput.blur(); // protected field: saved on leaving (owner order 01.12.2026)
 
-    // Wait for first failing save (autosave on change).
+    // Wait for first failing save (autosave on leaving the field).
     await page.waitForFunction(() => {
       const byTestId = document.querySelector('[data-testid="save-status-error"]');
       const hasErrorText =

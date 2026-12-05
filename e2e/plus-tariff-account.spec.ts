@@ -1,7 +1,9 @@
 /**
  * Plus purchase and refund with synthetic accounts in the browser, while Plus is enforced.
  * API-mode build with AMANAH_BILLING_ENFORCE=true, AMANAH_PLUS_LAUNCH_AT in the past,
- * AMANAH_BILLING_MODE=sandbox and PLUS_TARIFF_E2E=true. No real payment.
+ * AMANAH_BILLING_MODE=sandbox and PLUS_TARIFF_E2E=true. No real payment. A production build with
+ * Postgres counts as production (no purchase, nothing locked): the server also needs
+ * AMANAH_DEPLOYMENT_ENV=staging and AMANAH_BILLING_TEST_APPROVED=true.
  */
 import { expect, test, type Page } from "@playwright/test";
 
@@ -60,6 +62,7 @@ test("buying unlocks paid areas, a refund closes them, and nothing stored is los
   await page.goto("/dashboard/notfallkarte");
   await expect(async () => {
     await page.getByLabel("Name", { exact: true }).fill("Amina Test");
+    await page.getByLabel("Name", { exact: true }).blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await expect.poll(async () => (await folder(page)).data.emergencyCard.name, { timeout: 2000 }).toBe("Amina Test");
   }).toPass();
 
@@ -98,6 +101,7 @@ test("buying unlocks paid areas, a refund closes them, and nothing stored is los
   await page.goto("/dashboard/notfallkarte");
   await expect(async () => {
     await page.getByLabel("Name", { exact: true }).fill("Amina Neu");
+    await page.getByLabel("Name", { exact: true }).blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await expect.poll(async () => (await folder(page)).data.emergencyCard.name, { timeout: 2000 }).toBe("Amina Neu");
   }).toPass();
 });
@@ -142,6 +146,7 @@ test("a change right before leaving the page reaches the account", async ({ page
   await page.goto("/dashboard/notfallkarte");
   await expect(page.getByLabel("Name", { exact: true })).toBeVisible();
   await page.getByLabel("Name", { exact: true }).fill("Schon gespeichert");
+  await page.getByLabel("Name", { exact: true }).blur(); // protected field: saved on leaving (owner order 01.12.2026)
   await expect.poll(async () => (await folder(page)).data.emergencyCard.name).toBe("Schon gespeichert");
   await page.getByLabel("Name", { exact: true }).fill("Direkt vor dem Neuladen");
   await page.reload();
@@ -154,6 +159,8 @@ test("a change right before navigating away reaches the account, on both kinds o
   const name = () => page.getByLabel("Name", { exact: true });
   await page.goto("/dashboard/notfallkarte");
   await name().fill("Schon gespeichert");
+  await name().blur(); // protected field: saved on leaving (owner order 01.12.2026)
+  // The changes below deliberately stay in the focused field: leaving the page alone must save them.
   await expect.poll(async () => (await folder(page)).data.emergencyCard.name).toBe("Schon gespeichert");
 
   await name().fill("Vor dem Seitenwechsel");
@@ -180,6 +187,7 @@ test("large folders: a warning near the limit, a clear refusal above it, and no 
   const big = (mib: number) => "Erdnuss, ".repeat(Math.floor((mib * 1024 * 1024) / 9));
   const fillAllergies = async (text: string) => {
     await page.getByLabel("Allergien").fill(text);
+    await page.getByLabel("Allergien").blur(); // protected field: saved on leaving (owner order 01.12.2026)
   };
   await fillAllergies(big(1.8));
   await expect(page.getByTestId("save-status-near-limit").locator("visible=true").first()).toBeVisible({ timeout: 15_000 });

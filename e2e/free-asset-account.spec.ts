@@ -1,7 +1,9 @@
 /**
  * The free asset overview in a real account while Plus is enforced. API-mode build plus
- * AMANAH_BILLING_ENFORCE=true, AMANAH_PLUS_LAUNCH_AT in the past and FREE_ASSET_E2E=true;
- * setup as in security-session.spec.ts. Synthetic data, mails in the in-memory outbox only.
+ * AMANAH_BILLING_ENFORCE=true, AMANAH_PLUS_LAUNCH_AT in the past and FREE_ASSET_E2E=true. A production
+ * build with Postgres counts as production, where nothing is ever locked: the server also needs
+ * AMANAH_DEPLOYMENT_ENV=staging and AMANAH_BILLING_TEST_APPROVED=true. Setup as in
+ * security-session.spec.ts. Synthetic data, mails in the in-memory outbox only.
  */
 import { expect, test, type Page } from "@playwright/test";
 
@@ -85,6 +87,7 @@ test("emergency card, check and bookmarks reach the account and a second device"
   await expect(page.getByTestId("plus-area-notice")).toHaveCount(0);
   await expect(async () => {
     await page.getByLabel("Name", { exact: true }).fill("Amina Test");
+    await page.getByLabel("Name", { exact: true }).blur(); // protected field: saved on leaving (owner order 01.12.2026)
     await expect
       .poll(async () => (await stored(page)).data.emergencyCard.name, { timeout: 2000 })
       .toBe("Amina Test");
