@@ -1,3 +1,4 @@
+import { createServer, type AddressInfo } from "node:net";
 import { spawn, type ChildProcess } from "child_process";
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
@@ -184,14 +185,22 @@ describe("HTTP reference service (scripts/ledger-reference-server.mjs as a separ
   let data: string;
   beforeAll(async () => {
     data = mkdtempSync(join(tmpdir(), "ref-srv-"));
-    port = 20000 + Math.floor(Math.random() * 20000);
+    // A port the system just handed out; a random number could hit a listener of another program.
+    port = await new Promise<number>((resolve) => {
+      const probe = createServer().listen(0, "127.0.0.1", () => {
+        const free = (probe.address() as AddressInfo).port;
+        probe.close(() => resolve(free));
+      });
+    });
     server = spawn("node", ["scripts/ledger-reference-server.mjs", String(port)], {
       env: { ...process.env, REFERENCE_TOKEN: TOKEN, REFERENCE_DATA: data },
       stdio: ["ignore", "pipe", "pipe"],
     });
     await new Promise<void>((resolve, reject) => {
       server.stdout!.on("data", (d) => String(d).includes("reference service") && resolve());
-      server.once("exit", () => reject(new Error("reference server exited")));
+      let stderr = "";
+      server.stderr!.on("data", (d) => (stderr += String(d)));
+      server.once("exit", (code) => reject(new Error(`reference server exited (${code}): ${stderr.slice(-500)}`)));
     });
   });
   afterAll(() => {
