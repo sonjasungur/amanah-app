@@ -27,7 +27,10 @@ rsync -a --ignore-existing --include='amanah_amanah_[0-9]*_[0-9]*.sql.gz.age' --
 
 # Deletion ledger copy (owner order 01.12.2026): always the newest one, overwritten on purpose. Needed after a
 # complete loss of the server, so that deletions are applied again (docs: 09-TECHNIK-LOESCHUNG-BACKUP-KI.md).
-rsync -a --include='amanah_ledger_latest.tar.gz.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/" || true
+# Errors are reported, not swallowed (Fable NP2-M3).
+if ! rsync -a --include='amanah_ledger_latest.tar.gz.age' --exclude='*' -e "ssh -o BatchMode=yes" "$HOST:$REMOTE" "$TARGET/"; then
+  echo "FAIL Kopie des Loeschprotokolls nicht abgeholt" >&2; LEDGER_PULL_FAILED=1
+fi
 
 bad=0; count=0
 for f in "$TARGET"/*.age; do
@@ -43,6 +46,8 @@ echo "OK   $count verschluesselte Dateien in $TARGET, neueste: $(basename "${new
 if [ -n "$MIRROR" ]; then
   [ -d "$MIRROR" ] || { echo "Ziel fuer die Kopie fehlt: $MIRROR" >&2; exit 1; }
   rsync -a --ignore-existing "$TARGET/" "$MIRROR/"
+  # the ledger copy is always the newest one, also on the mirror
+  [ -f "$TARGET/amanah_ledger_latest.tar.gz.age" ] && cp -f "$TARGET/amanah_ledger_latest.tar.gz.age" "$MIRROR/"
   ( cd "$MIRROR" && sha256sum -c --quiet SHA256SUMS ) && echo "OK   Kopie geprueft: $MIRROR"
 fi
 if [ -n "${WASIYYA_RETENTION_KEY:-}" ]; then
@@ -52,3 +57,4 @@ else
   echo "         scripts/owner-backup-retention.sh --key <schluesseldatei> \"$TARGET\"${MIRROR:+ \"$MIRROR\"}"
 fi
 echo "Hinweis: Die Dateien sind nur mit deinem privaten Schluessel lesbar. Schluessel nie im selben Ordner oder auf demselben Datentraeger aufbewahren."
+[ "${LEDGER_PULL_FAILED:-0}" = 0 ] || exit 1

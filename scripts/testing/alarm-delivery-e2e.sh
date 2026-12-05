@@ -10,7 +10,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/amanah-alarm-e2e.XXXXXX")"
 NAME="amanah-alarm-smtp-$$"
-cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$WORK"; }
+APPC="amanah-alarm-app-$$"
+cleanup() { docker rm -f "$NAME" "$APPC" >/dev/null 2>&1 || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 pass() { echo "OK   $*"; }
 fail() { echo "FAIL $*"; exit 1; }
@@ -53,18 +54,23 @@ ALERT_MAIL_TO=owner@ops.invalid
 ALERT_SMTP_CAFILE=$WORK/smtp/c.pem
 ALERT_SMTP_TIMEOUT=10
 ENV
-# no application container on this machine: docker answers "not running" to the stand-in
-printf '#!/usr/bin/env bash\nexit 1\n' > "$WORK/stub/docker"; chmod +x "$WORK/stub/docker"
+# A stand-in application container (real docker) that logged a deletion-ledger ALARM, as the app does when it refuses
+# to start or finds reappeared data: prod-check.sh must read it with `docker logs` and raise the alarm.
+docker run -d --name "$APPC" --network none --memory 32m alpine:3 \
+  sh -c 'echo "[deletion-ledger] ALARM start refused: ledger_stale"; sleep 120' >/dev/null
+for _ in $(seq 1 20); do docker logs "$APPC" 2>&1 | grep -q ALARM && break; sleep 0.2; done
+# `docker exec amanah-app …` (key reference) finds no such container on this machine: skipped by prod-check.sh
 
 # 3. the cron job
 set +e
-PATH="$WORK/stub:$PATH" BASE="$B" ALERTS="$WORK/alerts.log" LOG="$WORK/check.log" ALERT_STATE_DIR="$WORK/state" \
+APP_CONTAINER="$APPC" BASE="$B" ALERTS="$WORK/alerts.log" LOG="$WORK/check.log" ALERT_STATE_DIR="$WORK/state" \
   bash "$B/prod-check.sh" > "$WORK/run.out" 2>&1
 rc=$?
 set -e
 [ "$rc" -eq 1 ] && pass "prod-check.sh exit 1 (FAIL found)" || fail "prod-check.sh exit $rc"
 grep -q "FAIL  Aufbewahrung gestoppt" "$WORK/check.log" && pass "check-retention: retention stopped reported" || fail "no retention FAIL"
 grep -q "FAIL  1 Sicherung(en) 30 Tage oder aelter" "$WORK/check.log" && pass "check-retention: backup older than 30 days reported" || fail "no age FAIL"
+grep -q "FAIL  Loeschprotokoll: 1 ALARM" "$WORK/check.log" && pass "prod-check: deletion-ledger ALARM read from the container log (real docker)" || fail "no ledger ALARM"
 grep -q "ALARM amanah-prod" "$WORK/alerts.log" && pass "local alarm log written" || fail "no local alarm"
 grep -q "DELIVERY" "$WORK/alerts.log" && fail "delivery problem: $(grep DELIVERY "$WORK/alerts.log" | tail -1 | cut -c1-200)"
 
@@ -83,6 +89,7 @@ checks = {
     "subject: ALARM production prod-check": "[Monitoring] ALARM: production / prod-check" in data,
     "body: retention stopped": "Aufbewahrung gestoppt" in data,
     "body: backup older than 30 days": "30 Tage oder aelter" in data,
+    "body: deletion-ledger ALARM": "Loeschprotokoll" in data,
     "no password in the mail": sys.argv[2] not in data,
 }
 for name, ok in checks.items():

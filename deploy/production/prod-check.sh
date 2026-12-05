@@ -16,10 +16,11 @@ FAIL  Schluesselreferenz: $keys"; rc=1; }
 fi
 # Deletion ledger (owner order 01.12.2026): any ALARM of the app (reappeared deleted data, failed check,
 # refused start) in the last 24 hours raises the alarm here.
-if docker ps --format '{{.Names}}' </dev/null 2>/dev/null | grep -qx amanah-app; then
-  alarms="$(docker logs --since 24h amanah-app </dev/null 2>&1 | grep -c '\[deletion-ledger\] ALARM')"
+APP_CONTAINER="${APP_CONTAINER:-amanah-app}"
+if docker ps -a --format '{{.Names}}' </dev/null 2>/dev/null | grep -qx "$APP_CONTAINER"; then
+  alarms="$(docker logs --since 24h "$APP_CONTAINER" </dev/null 2>&1 | grep -c '\[deletion-ledger\] ALARM')"
   if [ "${alarms:-0}" -gt 0 ]; then out="$out
-FAIL  Loeschprotokoll: $alarms ALARM-Meldung(en) in 24 h (docker logs amanah-app)"; rc=1; fi
+FAIL  Loeschprotokoll: $alarms ALARM-Meldung(en) in 24 h (docker logs $APP_CONTAINER)"; rc=1; fi
 fi
 # T-3 (Fable H2): a stopped retention or a backup of 30 days or more raises the alarm.
 if [ -x "$BASE/check-retention.sh" ]; then

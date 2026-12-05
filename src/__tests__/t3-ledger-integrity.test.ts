@@ -8,6 +8,7 @@ import {
   anchorOf,
   backupTimeFromAnchor,
   checkAnchor,
+  checkClock,
   checkFreshness,
   confirmFreshness,
   purgeDamagedCopies,
@@ -226,12 +227,40 @@ describe("NP-H2: the four cases of the follow-up review, fail closed", () => {
     const t0 = new Date("2026-12-01T03:00:00Z");
     openLedger(c, null, t0);
     recordDeletion(c, { kind: "account_deleted", userId: "user-1" }, t0);
-    copyFileSync(headFile(), join(base, "external-head.json"));
+    copyFileSync(headFile(), join(base, "external-head.json")); // owner copy pulled now
+    recordDeletion(c, { kind: "account_deleted", userId: "user-2" }); // the server goes on
     const entries = verifyLedger(c);
     const later = new Date(Date.now() + 24 * HOUR);
     expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("freshness_unconfirmed");
     confirmFreshness(c, join(base, "external-head.json"), later);
     expect(code(() => checkFreshness(c, entries, 6 * HOUR, later))).toBe("ok");
+  });
+
+  it("1c. confirm-fresh refuses local files: the head or watermark itself, or a copy with identical content (NP2-H2)", () => {
+    const c = cfg();
+    threeDeletions(c);
+    expect(code(() => confirmFreshness(c, headFile()))).toBe("external_copy_local");
+    expect(code(() => confirmFreshness(c, markFile()))).toBe("external_copy_local");
+    copyFileSync(headFile(), join(base, "copy-of-local-head.json"));
+    expect(code(() => confirmFreshness(c, join(base, "copy-of-local-head.json")))).toBe("external_copy_local");
+    // only right after a total loss, volumes filled from exactly this copy (09 §12.5)
+    expect(code(() => confirmFreshness(c, join(base, "copy-of-local-head.json"), new Date(), true))).toBe("ok");
+  });
+
+  it("1d. the window without heartbeat is short: 45 minutes by default, never more than 6 hours", async () => {
+    const { maxGapMs } = await import("@/lib/server/deletion-gate");
+    expect(maxGapMs({} as NodeJS.ProcessEnv)).toBe(45 * 60_000);
+    expect(maxGapMs({ AMANAH_DELETION_LEDGER_MAX_GAP_MINUTES: "10000" } as unknown as NodeJS.ProcessEnv)).toBe(6 * HOUR);
+  });
+
+  it("1e. a clock set back behind the last heartbeat or anchor is refused (NP2-H2)", () => {
+    const c = cfg();
+    threeDeletions(c);
+    expect(code(() => checkClock(c, null, new Date(Date.now() - 3 * HOUR)))).toBe("clock_moved_back");
+    expect(code(() => checkClock(c, null, new Date()))).toBe("ok");
+    const a = anchorOf(verifyLedger(c));
+    const future = { ...a, mac: anchorMacOf(c, a, new Date(Date.now() + 2 * HOUR)) };
+    expect(code(() => checkClock(c, future, new Date()))).toBe("clock_moved_back");
   });
 
   it("2. ledger and head deleted (database without anchor): the start never silently creates a new ledger", async () => {
@@ -259,7 +288,9 @@ describe("NP-H2: the four cases of the follow-up review, fail closed", () => {
     const anchor = { ...a, mac: anchorMacOf(c, a, at) };
     expect(backupTimeFromAnchor(anchor).toISOString()).toBe(at.toISOString());
     expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-12-01T03:15:02Z")))).toBe("ok");
-    expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-12-05T03:15:00Z")))).toBe("backup_time_mismatch"); // renamed file
+    // a later given time (renamed file, long-stopped app) is harmless: the earlier anchor time is used (NP2-N4)
+    expect(backupTimeFromAnchor(anchor, new Date("2026-12-05T03:15:00Z")).toISOString()).toBe(at.toISOString());
+    // a backup cannot be older than its own anchor
     expect(code(() => backupTimeFromAnchor(anchor, new Date("2026-11-01T03:15:00Z")))).toBe("backup_time_mismatch");
     expect(code(() => backupTimeFromAnchor(null))).toBe("anchor_missing");
   });
@@ -271,6 +302,35 @@ describe("NP-H2: the four cases of the follow-up review, fail closed", () => {
     writeFileSync(join(base, "ledger", `deletions.jsonl.damaged-${old}`), "x");
     writeFileSync(join(base, "ledger", `deletions.jsonl.damaged-${Date.now()}`), "x");
     expect(purgeDamagedCopies(c)).toBe(1);
+  });
+});
+
+describe("NP2-H1 / NP2-H3", () => {
+  it("recording never creates a ledger: missing files at runtime fail, the wrapper closes the gate with ALARM", async () => {
+    const c = cfg();
+    expect(code(() => recordDeletion(c, { kind: "account_deleted", userId: "u" }))).toBe("ledger_missing");
+    const { withDeletionLedger } = await import("@/lib/server/deletion-gate");
+    const { isLedgerGateOpen, openLedgerGate } = await import("@/lib/server/ledger-readiness");
+    vi.stubEnv("AMANAH_DELETION_LEDGER", "required");
+    openLedgerGate();
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((m: string) => void errors.push(m));
+    const deleteUser = vi.fn(async () => undefined);
+    const repo = withDeletionLedger({ deleteUser } as never, c);
+    await expect(repo.deleteUser("u")).rejects.toThrow("ledger_missing");
+    expect(deleteUser).not.toHaveBeenCalled();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(isLedgerGateOpen()).toBe(false);
+    expect(errors.join("\n")).toContain("[deletion-ledger] ALARM recording failed (ledger_missing)");
+  });
+
+  it("an anchor row copied from a newer database is refused: its generation was never reached here", () => {
+    const c = cfg();
+    threeDeletions(c);
+    const a = anchorOf(verifyLedger(c));
+    const fromNewerDb = { ...a, mac: anchorMacOf(c, a, new Date(), "a", 500) };
+    expect(code(() => checkAnchor(c, fromNewerDb, 500))).toBe("ok");
+    expect(code(() => checkAnchor(c, fromNewerDb, 300))).toBe("anchor_transplanted");
   });
 });
 
@@ -301,6 +361,20 @@ describe("NP-M3: password changes and sessions after a restore", () => {
     expect(r.credentials).toBe(1);
     expect(calls.find(([sql]) => sql.startsWith("UPDATE users SET password_hash"))?.[1]).toEqual(["user-1", RESET_REQUIRED_HASH]);
     expect(calls.some(([sql]) => sql === "DELETE FROM sessions WHERE user_id = $1")).toBe(true);
+  });
+
+  it("NP2-M1: a late or failed anchor step (database NOT behind) never replaces a fresh password", async () => {
+    const c = cfg();
+    openLedger(c);
+    recordDeletion(c, { kind: "credentials_changed", userId: "user-1" }); // password changed just now
+    const entries = verifyLedger(c);
+    // the anchor step after the change failed: the anchor is from a few minutes before the change
+    const stale = { ...anchorOf(entries), seq: 1, mac: "" };
+    stale.mac = anchorMacOf(c, stale, new Date(Date.now() - 5 * 60_000));
+    const { db, calls } = fakeDb(["user-1"]);
+    const r = await replayDeletions(db, c, entries, stale);
+    expect(r.credentials).toBe(0);
+    expect(calls.some(([sql]) => sql.startsWith("UPDATE users SET password_hash"))).toBe(false);
   });
 
   it("normal operation (anchor newer than the change): nothing is touched", async () => {
@@ -357,10 +431,10 @@ describe("periodic reconciliation and readiness gate", () => {
     const { proxy } = await import("@/proxy");
     closeLedgerGate();
     for (const path of ["/", "/api/health", "/api/amanah", "/dashboard", "/login"]) {
-      expect(proxy(new NextRequest(`http://localhost${path}`)).status, path).toBe(503);
+      expect((await proxy(new NextRequest(`http://localhost${path}`))).status, path).toBe(503);
     }
     openLedgerGate();
-    expect(proxy(new NextRequest("http://localhost/api/health")).status).not.toBe(503);
+    expect((await proxy(new NextRequest("http://localhost/api/health"))).status).not.toBe(503);
   });
 
   it("without the ledger there is no gate", async () => {
@@ -368,7 +442,7 @@ describe("periodic reconciliation and readiness gate", () => {
     const { closeLedgerGate } = await import("@/lib/server/ledger-readiness");
     const { proxy } = await import("@/proxy");
     closeLedgerGate();
-    expect(proxy(new NextRequest("http://localhost/")).status).not.toBe(503);
+    expect((await proxy(new NextRequest("http://localhost/"))).status).not.toBe(503);
   });
 
   it("instrumentation opens the gate only after the reconciliation and starts jobs after it", () => {

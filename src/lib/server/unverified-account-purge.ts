@@ -7,6 +7,7 @@ import {
 import { clearLimit } from "./auth-rate-limit";
 import { emailKey } from "./account-recovery";
 import { failureCode } from "./purge-failure";
+import { isLedgerGateOpen } from "./ledger-readiness";
 import { getServerRepository } from "./repository";
 import type { ServerRepository } from "./repository/types";
 
@@ -58,6 +59,7 @@ export async function purgeUnverifiedAccounts(
 }
 
 export async function runUnverifiedAccountPurge(): Promise<void> {
+  if (!isLedgerGateOpen()) return; // restore lock: no job with personal data before the reconciliation
   try {
     await purgeUnverifiedAccounts();
   } catch (error) {

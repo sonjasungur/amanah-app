@@ -4,7 +4,7 @@ import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { normalizeData } from "@/lib/domain/migration";
 import { withDeletionLedger } from "@/lib/server/deletion-gate";
-import { pseudonymFor, readLedgerConfig, verifyLedger } from "@/lib/server/deletion-ledger";
+import { initLedger, pseudonymFor, readLedgerConfig, verifyLedger } from "@/lib/server/deletion-ledger";
 import { getMemoryStore } from "@/lib/server/memory-store";
 import { MemoryRepository } from "@/lib/server/repository/memory-repository";
 import { translations, locales } from "@/lib/i18n/translations";
@@ -173,6 +173,7 @@ describe("T-1 deletion ledger (restore must not bring the account back)", () => 
 
   it("records an account deletion for each removed registration, pseudonymised", async () => {
     const c = config();
+    initLedger(c);
     const id = await account("ledger@test.invalid", 8 * DAY);
     await purgeUnverifiedAccounts(withDeletionLedger(repo, c), NOW, async () => undefined);
     const entries = verifyLedger(c);
@@ -185,6 +186,7 @@ describe("T-1 deletion ledger (restore must not bring the account back)", () => 
 
   it("cancels the record when the account was confirmed meanwhile", async () => {
     const c = config();
+    initLedger(c);
     const id = await account("confirmed@test.invalid", 8 * DAY);
     await repo.markEmailVerified(id);
     const wrapped = withDeletionLedger(repo, c);

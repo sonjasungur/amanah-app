@@ -6,13 +6,15 @@ export async function register() {
     // The readiness gate stays closed (proxy: 503) until the ledger reconciliation has finished.
     const { closeLedgerGate, openLedgerGate } = await import("@/lib/server/ledger-readiness");
     closeLedgerGate();
-    const { enforceDeletionLedger, startLedgerReconciliation } = await import("@/lib/server/deletion-gate");
+    const { enforceDeletionLedger, failureCodeOf, refuseIfLedgerSwitchedOff, startLedgerReconciliation } = await import(
+      "@/lib/server/deletion-gate"
+    );
     try {
+      await refuseIfLedgerSwitchedOff();
       await enforceDeletionLedger();
     } catch (error) {
-      // Stops the server before it answers a single request. Logs the code only.
-      const code = error instanceof Error ? error.message : "unknown";
-      console.error(`[deletion-ledger] ALARM start refused: ${code}`);
+      // Stops the server before it answers a single request. Logs the code only (never a database message).
+      console.error(`[deletion-ledger] ALARM start refused: ${failureCodeOf(error)}`);
       process.exit(1);
     }
     openLedgerGate();
