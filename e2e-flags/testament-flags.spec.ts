@@ -176,10 +176,12 @@ test.describe("testament preparation with the development flag on", () => {
   test("the inheritance profile form stays usable without the traffic light (AB-3)", async ({ page }) => {
     await page.goto("/dashboard/testament");
     const note = page.getByLabel(/Notizen zur Waṣiyya/);
-    await expect(async () => {
-      await note.fill("Ein Drittel für die Moschee");
-      await expect(page.getByTestId("inheritance-conversation-points")).toContainText("Notizen zur Waṣiyya");
-    }).toPass({ timeout: 15_000 });
+    // The server renders the field empty; input typed before the stored value appears is replaced by it.
+    await expect(note).toHaveValue("alles an meinen Sohn");
+    await note.fill("Ein Drittel für die Moschee");
+    // Protected text fields save on leaving the field.
+    await note.blur();
+    await expect(page.getByTestId("inheritance-conversation-points")).toContainText("Notizen zur Waṣiyya");
     await page.reload();
     await expect(page.getByLabel(/Notizen zur Waṣiyya/)).toHaveValue("Ein Drittel für die Moschee");
     await expect(page.getByTestId("inheritance-hints-request")).toHaveCount(0);
