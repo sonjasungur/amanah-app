@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Full restore drill with synthetic accounts: real server, real pg_dump, the real restore script.
+ * Full restore drill with synthetic accounts: real server, real pg_dump, the real restore script and
+ * the real external reference service (scripts/ledger-reference-server.mjs, here on a loopback port:
+ * a production start without a reference is refused).
  * Only against a throwaway database. Needs an API-mode build in .next and a running container
  * (see docs/strategy/39). Refuses any other database. Prints checks only, no data, no secrets.
  */
@@ -17,6 +19,7 @@ const spawnSync = (command, args, options = {}) => spawnSyncUnbounded(command, a
 const CONTAINER = "amanah-history-test-pg";
 const DB = "hist";
 const PORT = "3096";
+const REFERENCE_PORT = "3095";
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATABASE_URL = `postgresql://test:testonly@127.0.0.1:5447/${DB}`;
 const PASSWORD = "drill-passwort-1";
@@ -35,6 +38,10 @@ const ledgerEnv = {
   AMANAH_DELETION_LEDGER_HEAD: join(work, "second-volume", "head.json"),
   AMANAH_DELETION_LEDGER_KEYS: `a:${keyA}`,
   AMANAH_BACKUP_MAX_RETENTION_DAYS: "30",
+  AMANAH_DELETION_LEDGER_REFERENCE: "http",
+  AMANAH_DELETION_LEDGER_REFERENCE_URL: `http://127.0.0.1:${REFERENCE_PORT}`,
+  AMANAH_DELETION_LEDGER_REFERENCE_TOKEN: randomBytes(24).toString("hex"),
+  AMANAH_DELETION_LEDGER_REFERENCE_INSTANCE: "restore-drill",
 };
 const appEnv = {
   ...process.env,
@@ -157,11 +164,37 @@ function runRestore(file, env = {}) {
 const tool = (args, env = {}) => spawnSync("node", ["scripts/deletion-ledger.mjs", ...args], { encoding: "utf8", env: { ...appEnv, ...env } });
 const ledgerFile = join(work, "ledger", "deletions.jsonl");
 
+/** The reference lives outside application and database; it only ever moves forward. */
+async function startReference() {
+  const child = spawn("node", ["scripts/ledger-reference-server.mjs", REFERENCE_PORT], {
+    env: { PATH: process.env.PATH, REFERENCE_TOKEN: ledgerEnv.AMANAH_DELETION_LEDGER_REFERENCE_TOKEN, REFERENCE_DATA: join(work, "reference") },
+    stdio: "ignore",
+  });
+  for (let i = 0; i < 40; i++) {
+    if (child.exitCode !== null) return null;
+    try {
+      if ((await fetch(`${ledgerEnv.AMANAH_DELETION_LEDGER_REFERENCE_URL}/health`, { signal: AbortSignal.timeout(1000) })).ok) return child;
+    } catch {
+      // not up yet
+    }
+    await sleep(250);
+  }
+  child.kill();
+  return null;
+}
+
+let reference = null;
+
 try {
   console.log("--- scenario: accounts before the backup");
   spawnSync("docker", ["exec", CONTAINER, "psql", "-q", "-U", "test", "-d", DB, "-c", "TRUNCATE users CASCADE; DELETE FROM deletion_ledger_anchor; DELETE FROM data_key_references;"]);
   // This drill brings its own key, so its environment gets its own reference.
   spawnSync("node", ["scripts/key-reference.mjs", "init"], { env: { ...appEnv, AMANAH_KEY_REFERENCE_CONFIRM: "yes" } });
+  reference = await startReference();
+  check("reference service runs", Boolean(reference));
+  check("ledger initialised with anchor and reference", /"initialised":true,"anchor":true,"reference":true/.test(tool(["init"], { AMANAH_LEDGER_INIT: "yes" }).stdout ?? ""));
+  check("without the external reference the application refuses to start", (await startApp({ ...appEnv, AMANAH_DELETION_LEDGER_REFERENCE: "" })) === null);
+  await stopApp();
   let app = await startApp();
   check("application starts with the ledger on", Boolean(app));
   const keep = await account("keep");
@@ -331,6 +364,7 @@ try {
   check(`unexpected: ${error?.name ?? "error"}`, false);
 } finally {
   await stopApp();
+  reference?.kill();
   rmSync(work, { recursive: true, force: true });
 }
 
