@@ -26,7 +26,7 @@ export class ApiStorageProvider implements StorageProvider {
   async load(): Promise<AmanahOrdnerData | null> {
     // A read that never ends would keep the forms away for good; after a minute it counts as failed.
     const res = await fetch("/api/amanah", { headers: this.getHeaders(), signal: AbortSignal.timeout(60_000) });
-    if (res.status === 401) return null;
+    // A refused read (401 too) is a failure: taken as an empty folder, a later save would replace the account.
     await throwIfFolderUnreadable(res);
     if (!res.ok) throw new Error("Laden vom Server fehlgeschlagen.");
     const body = await res.json();

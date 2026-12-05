@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Button, linkButtonClassName } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/context";
 import { useRef, useState } from "react";
+import { importOwnData, useAccountFolderPending } from "@/lib/storage/store-sync";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { findingLabel, nonDateFindings, sicherFindings, withEmptied, withoutMarked, type SecretPathFinding } from "@/lib/validation/secret-scan";
 import { Trash2, Download, Upload, FlaskConical, Heart, FileText, Printer } from "lucide-react";
@@ -25,8 +26,9 @@ export function StorageControls() {
   const [pendingImport, setPendingImport] = useState<{ data: AmanahOrdnerData; warnings: string[]; findings: SecretPathFinding[]; dates: { path: string }[] } | null>(null);
   const storageLabel = useActiveStorageLabel();
   const isApiStorage = storageLabel === "api";
-  // Import, demo data and clearing would act on a folder that is not known right now.
-  if (store.folderProblem) return null;
+  const folderPending = useAccountFolderPending();
+  // Import, export and clearing would act on a folder that is not known right now.
+  if (store.folderProblem || folderPending) return null;
 
   const handleClearLocal = async () => {
     if (confirm(t("storage.clearConfirm"))) {
@@ -79,7 +81,7 @@ export function StorageControls() {
 
   const finishImport = (data: AmanahOrdnerData, warnings: string[]) => {
     setPendingImport(null);
-    store.importData(data);
+    void importOwnData(data);
     const warningMsg = warnings.length ? "\n\n" + warnings.join("\n") : "";
     alert(t("storage.importSuccess") + warningMsg);
   };

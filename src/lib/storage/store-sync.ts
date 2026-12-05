@@ -276,6 +276,15 @@ export async function flushPendingSave(): Promise<void> {
   await persistStoreChanges();
 }
 
+/**
+ * Takes over data the person just confirmed (file import, guided entry) and sends it. `importData`
+ * alone marks the state as saved, so nothing would reach the account until the next change.
+ */
+export function importOwnData(data: AmanahOrdnerData): Promise<void> {
+  useAmanahStore.getState().importData(data);
+  return flushPendingSave();
+}
+
 export function syncStoreWithRemoteAfterAuth(): Promise<void> {
   if (!isRemotePersistenceActive()) return Promise.resolve();
   const run = readAndMergeAccountFolder().finally(() => {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getStorageMode } from "@/lib/auth/config";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 import { pickDataFields } from "@/lib/store/store-utils";
+import { importOwnData } from "@/lib/storage/store-sync";
 import { parseGuidedAnswer } from "@/lib/guided-flow/answer-parser";
 import { applyConfirmedUpdates } from "@/lib/guided-flow/apply-confirmed-updates";
 import { GUIDED_FLOW_STORAGE_KEY } from "@/lib/guided-flow/config";
@@ -224,7 +225,7 @@ export function useGuidedFlow() {
           if (!res.ok) throw new Error(r.error || "Speichern fehlgeschlagen.");
           updatedData = r.data;
         }
-        store.importData(updatedData);
+        void importOwnData(updatedData);
         setState((s) => {
           const next = {
             ...s,
