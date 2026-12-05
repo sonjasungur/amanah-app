@@ -8,7 +8,8 @@ zum Beispiel in einem Tab, der während einer Aktualisierung offen war.
 1. **Den Tab nicht schließen und nicht neu laden.** Deine offenen Eingaben liegen nur in diesem Tab.
 2. Tippe einmal neben das Feld, an dem du gerade schreibst.
 3. Öffne im selben Tab über die Navigation **Einstellungen** (nicht über die Adresszeile).
-4. Wähle **„Vollständige Sicherung (JSON)“** und speichere die Datei.
+4. Wähle **„Vollständige Sicherung (JSON)“** und speichere die Datei. Erscheint stattdessen „Etwas ist schiefgelaufen“,
+   **lade nicht neu**: Gehe mit der Zurück-Taste des Browsers zum Formular und kopiere deine offenen Eingaben von Hand.
 5. Öffne die Datei mit einem Texteditor und prüfe, ob deine letzten Eingaben darin stehen. Fehlt etwas, kopiere den Text
    zusätzlich aus dem Feld.
 6. Lade die Seite neu. Zeigt Wasiyya einen Hinweis, dass der Ordner an anderer Stelle geändert wurde, sichere dort
