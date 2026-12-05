@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { forwardRef, useEffect, useId, useRef, useState, useSyncExternalStore, type InputHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { ART_LABELS, BLOCKED_MESSAGE, WARN_MESSAGE, assessSecret, removeSicher, withoutStartedSecret, type SecretHit } from "@/lib/validation/secret-guard";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -42,6 +42,27 @@ export function hasRefusedGuardedFields(): boolean {
   return refusedFields.size > 0;
 }
 
+/** Fields holding typed text that is not saved yet (owner order K1). Ids only, never the text. */
+const openFields = new Set<string>();
+const openListeners = new Set<() => void>();
+const subscribeOpen = (listener: () => void) => {
+  openListeners.add(listener);
+  return () => void openListeners.delete(listener);
+};
+const anyOpen = () => openFields.size > 0;
+
+/** True while a protected field holds typed or refused text: nothing may then be shown as "saved". */
+export function useHasOpenGuardedDrafts(): boolean {
+  return useSyncExternalStore(subscribeOpen, anyOpen, () => false);
+}
+
+function setOpenField(id: string, on: boolean) {
+  const had = openFields.has(id);
+  if (on) openFields.add(id);
+  else openFields.delete(id);
+  if (had !== on) openListeners.forEach((l) => l());
+}
+
 function setRefusedField(id: string, on: boolean) {
   const had = refusedFields.has(id);
   const before = refusedFields.size;
@@ -64,6 +85,13 @@ function useGuard(value: string, onSave: (v: string) => void) {
   const assessment = assessSecret(shown);
   const blocked = Boolean(refused && refused.base === value && refused.text === shown && assessment.level === "block");
   const pending = Boolean(draft && draft.base === value && draft.text !== value && assessment.level === "block");
+
+  const open = Boolean(draft && draft.base === value && draft.text !== value);
+  useEffect(() => {
+    setOpenField(fieldId, open);
+    if (!open) return;
+    return () => setOpenField(fieldId, false);
+  }, [fieldId, open]);
 
   useEffect(() => {
     setRefusedField(fieldId, pending);

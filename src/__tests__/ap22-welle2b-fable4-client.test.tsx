@@ -225,7 +225,7 @@ describe("S4: refused fields are named; import and merge offer to go on without 
     expect(screen.getByTestId("import-secret-findings").textContent?.includes("4711")).toBe(false);
     fireEvent.click(screen.getByTestId("import-without-marked"));
     expect(useAmanahStore.getState().documents[0].location).toBe("Ordner, Tresor [entfernt]");
-    expect(alert).toHaveBeenCalled();
+    await waitFor(() => expect(alert).toHaveBeenCalled()); // only after the save is answered
   });
 
   it("the account export shows the hint on old entries before downloading", async () => {

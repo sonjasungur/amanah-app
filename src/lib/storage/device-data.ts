@@ -16,6 +16,8 @@ import { STORAGE_KEY } from "./types";
 /** Id of the account the working copy belongs to. Holds no folder content. */
 export const DEVICE_OWNER_KEY = "amanah-ordner-owner";
 export const UNSENT_CHANGE_KEY = "amanah-unsent-change";
+/** Account revision the working copy is based on (folder-base.ts). Holds no folder content. */
+export const FOLDER_BASE_KEY = "amanah-folder-base";
 
 const FAMILY_CONVERSATION_NOTES = "amanah-familiengespraech-v1";
 const GUIDED_FLOW_PROGRESS = "amanah-guided-flow-state";
@@ -23,7 +25,7 @@ const AI_CONSENT_CHOICE = "amanah-ai-consent";
 const CHECK_ANSWERS = "amanah-check-progress-v3";
 
 /** Keys that follow the folder: in the tab while signed in, otherwise in localStorage. */
-const FOLDER_BOUND_KEYS = [STORAGE_KEY, UNSENT_CHANGE_KEY, DEVICE_OWNER_KEY, FAMILY_CONVERSATION_NOTES] as const;
+const FOLDER_BOUND_KEYS = [STORAGE_KEY, UNSENT_CHANGE_KEY, DEVICE_OWNER_KEY, FOLDER_BASE_KEY, FAMILY_CONVERSATION_NOTES] as const;
 
 /** Every key with folder content or per-person progress; a wipe removes them from both storages. */
 export const DEVICE_LOCAL_KEYS = [...FOLDER_BOUND_KEYS, GUIDED_FLOW_PROGRESS, AI_CONSENT_CHOICE] as const;
@@ -127,6 +129,23 @@ export function markUnsentChangeOf(userId: string): void {
 export function clearUnsentChange(): void {
   storage("local")?.removeItem(UNSENT_CHANGE_KEY);
   storage("session")?.removeItem(UNSENT_CHANGE_KEY);
+}
+
+export function readFolderBaseRaw(): string | null {
+  return readEither(FOLDER_BASE_KEY);
+}
+
+export function writeFolderBaseRaw(value: string | null): void {
+  if (value === null) {
+    storage("local")?.removeItem(FOLDER_BASE_KEY);
+    storage("session")?.removeItem(FOLDER_BASE_KEY);
+    return;
+  }
+  try {
+    folderStorage()?.setItem(FOLDER_BASE_KEY, value);
+  } catch {
+    // A full storage: the running page keeps the base in memory.
+  }
 }
 
 /** Drops the folder from memory and from both of this browser's storages. */

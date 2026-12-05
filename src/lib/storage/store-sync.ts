@@ -6,11 +6,12 @@ import { hasAuthSession, sessionUserId } from "@/lib/auth/api-auth-provider";
 import { getStorageMode } from "@/lib/auth/config";
 import { FREE_ACCOUNT_SECTIONS } from "@/lib/billing/plan-matrix";
 import { pickDataFields } from "@/lib/store/store-utils";
-import { useAmanahStore } from "@/lib/store/use-amanah-store";
-import { lastFolderWriteScope, loadAmanahData, saveAmanahData } from "./amanah-storage";
+import { cancelPendingSave, useAmanahStore } from "@/lib/store/use-amanah-store";
+import { lastFolderHead, lastFolderWriteScope, loadAmanahData, saveAmanahData } from "./amanah-storage";
+import { adoptFolderBase, rebaseFolder, matchesFolderBase, readFolderBase } from "./folder-base";
 import { apiStorageProvider } from "./api-storage-provider";
 import { getActiveStorageLabel } from "./storage-config";
-import { FolderUnreadableError, RETRYABLE_SAVE_FAILURES, SaveFailedError } from "./types";
+import { FolderUnreadableError, NO_FOLDER_REVISION, RETRYABLE_SAVE_FAILURES, SAVE_FAILURE_MESSAGES, SaveFailedError, type FolderHeadInfo } from "./types";
 import { useSecretFindings } from "./secret-findings";
 import {
   clearUnsentChange,
@@ -145,6 +146,21 @@ async function saveToAccount(data: AmanahOrdnerData): Promise<void> {
   });
 }
 
+const isSaveFailure = (err: unknown, kind: SaveFailedError["kind"]) => err instanceof SaveFailedError && err.kind === kind;
+
+/**
+ * The account changed since this tab read it (owner order D1). Nothing was written: the account keeps
+ * its newer state, this tab keeps the entries, and nothing is sent until the person decides. The unsent
+ * mark stays, so that a reload keeps the entries too.
+ */
+function reportConflict(): void {
+  const userId = sessionUserId();
+  if (userId) markUnsentChange(userId);
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+  useAmanahStore.setState({ folderConflict: true, saveStatus: "error", saveError: SAVE_FAILURE_MESSAGES.conflict });
+}
+
 /** Saves to the account one after the other, so that an older answer never overtakes a newer state. */
 let saveChain: Promise<unknown> = Promise.resolve();
 
@@ -163,6 +179,7 @@ function scheduleRetry(): void {
 }
 
 function reportSaveFailure(err: unknown): void {
+  if (isSaveFailure(err, "conflict")) return reportConflict();
   if (err instanceof SaveFailedError && RETRYABLE_SAVE_FAILURES.includes(err.kind)) scheduleRetry();
   if (err instanceof SaveFailedError) useSecretFindings.getState().set([...err.findings]);
   useAmanahStore.setState({
@@ -218,6 +235,17 @@ export async function persistStoreChanges(): Promise<void> {
   const state = useAmanahStore.getState();
   const data = pickDataFields(state);
 
+  if (isRemotePersistenceActive() && state.folderConflict) {
+    reportConflict();
+    return;
+  }
+
+  // Nothing of this tab is waiting: writing it again would only replace what another tab stored since.
+  if (isRemotePersistenceActive() && accountState && savesInFlight === 0 && !hasUnsentChange() && sameContent(data, accountState)) {
+    if (state.saveStatus === "saving") useAmanahStore.setState({ saveStatus: "saved", saveError: null });
+    return;
+  }
+
   if (!hasMeaningfulLocalData(data)) {
     useAmanahStore.setState({ saveStatus: "idle", saveError: null });
     return;
@@ -239,6 +267,8 @@ export async function persistStoreChanges(): Promise<void> {
       reportFolderUnreadable(err, accountState ?? data);
       return;
     }
+    // A newer own write was already stored: send what the tab holds now on top of it.
+    if (isSaveFailure(err, "superseded")) return persistStoreChanges();
     reportSaveFailure(err);
   }
 }
@@ -258,7 +288,7 @@ function markUnsentChange(userId: string): void {
  * account state. Larger folders exceed what browsers finish for a leaving page: tried all the same.
  */
 export function saveBeforeLeaving(): void {
-  if (!isRemotePersistenceActive() || !isAccountFolderKnown()) return;
+  if (!isRemotePersistenceActive() || !isAccountFolderKnown() || useAmanahStore.getState().folderConflict) return;
   const data = pickDataFields(useAmanahStore.getState());
   if (!hasMeaningfulLocalData(data)) return;
   // The next page cannot know whether this request arrived, or arrived before it loads the account.
@@ -269,20 +299,69 @@ export function saveBeforeLeaving(): void {
     void persistStoreChanges();
     return;
   }
-  apiStorageProvider.saveWhileLeaving(body);
+  // The page may stay (hidden tab): only the account's answer makes it "saved".
+  void apiStorageProvider.saveWhileLeaving(body).then((result) => {
+    if (result === null || sessionUserId() !== userId) return;
+    if (result instanceof SaveFailedError) {
+      if (result.kind === "conflict") reportConflict();
+      return;
+    }
+    if (savesInFlight > 0 || !sameContent(pickDataFields(useAmanahStore.getState()), data)) return;
+    accountState = data;
+    clearUnsentChange();
+    useAmanahStore.setState({ saveStatus: result.notStored?.length ? "partial" : "saved", saveError: null, lastSaved: new Date().toISOString() });
+  });
 }
 
 export async function flushPendingSave(): Promise<void> {
   await persistStoreChanges();
 }
 
+/** What may be told after taking data over: "saved" and "partial" only once the storage confirmed it. */
+export type ImportOutcome = "saved" | "partial" | "unsaved";
+
 /**
  * Takes over data the person just confirmed (file import, guided entry) and sends it. `importData`
  * alone marks the state as saved, so nothing would reach the account until the next change.
  */
-export function importOwnData(data: AmanahOrdnerData): Promise<void> {
+export function importOwnData(data: AmanahOrdnerData): Promise<ImportOutcome> {
+  const { lastSaved } = useAmanahStore.getState();
   useAmanahStore.getState().importData(data);
-  return flushPendingSave();
+  // In the account nothing is saved before the server confirms it.
+  if (isRemotePersistenceActive()) useAmanahStore.setState({ saveStatus: "saving", lastSaved });
+  return flushPendingSave().then(() => {
+    const { saveStatus } = useAmanahStore.getState();
+    return saveStatus === "saved" || saveStatus === "partial" ? saveStatus : "unsaved";
+  });
+}
+
+/** The account now holds exactly what the tab shows (restore from the history). */
+export function adoptAccountRevision(revision: string): void {
+  adoptFolderBase(revision);
+  clearUnsentChange();
+  useAmanahStore.setState({ folderConflict: false });
+}
+
+/**
+ * The person decides to continue from the account state: the unsaved entries of this tab are replaced.
+ * What the account never holds (no Plus access) stays in this tab. False when it could not be read.
+ */
+export async function takeAccountState(): Promise<boolean> {
+  cancelPendingSave();
+  await saveChain.catch(() => undefined);
+  let remote: AmanahOrdnerData;
+  try {
+    remote = await loadAmanahData();
+  } catch (err) {
+    if (err instanceof FolderUnreadableError) reportFolderUnreadable(err, pickDataFields(useAmanahStore.getState()));
+    return false;
+  }
+  const local = pickDataFields(useAmanahStore.getState());
+  const head = lastFolderHead();
+  if (head) adoptAccountRevision(head.revision);
+  showAccountState(lastFolderWriteScope() === "free_sections" ? keepLocalOnlySections(remote, local) : remote);
+  useAmanahStore.setState({ folderConflict: false, saveError: null });
+  return true;
 }
 
 export function syncStoreWithRemoteAfterAuth(): Promise<void> {
@@ -292,6 +371,32 @@ export function syncStoreWithRemoteAfterAuth(): Promise<void> {
   });
   runningSync = run;
   return run;
+}
+
+/** Takes what was just read into the tab; nothing of it is waiting to be sent. */
+function showAccountState(data: AmanahOrdnerData): void {
+  useAmanahStore.getState().importData(data);
+  accountState = pickDataFields(useAmanahStore.getState());
+}
+
+/** Whether the tab holds something in a section a free account stores that the account does not. */
+function freeSectionsDiffer(merged: AmanahOrdnerData, remote: AmanahOrdnerData): boolean {
+  const keys = [...FREE_ACCOUNT_SECTIONS, "familyConversation"] as (keyof AmanahOrdnerData)[];
+  return keys.some((key) => JSON.stringify(merged[key]) !== JSON.stringify(remote[key]));
+}
+
+/** A working copy based on an existing folder, while the account now holds none. */
+function deletedElsewhere(head: FolderHeadInfo | null, base: string | null): boolean {
+  return head?.revision === NO_FOLDER_REVISION && base !== null && base !== NO_FOLDER_REVISION;
+}
+
+/** Sends a merge made while reading. Until the account confirms it, it is not "saved". */
+async function sendMerged(merged: AmanahOrdnerData): Promise<void> {
+  const userId = sessionUserId();
+  if (userId) markUnsentChange(userId);
+  useAmanahStore.setState({ saveStatus: "saving" });
+  await saveToAccount(merged);
+  clearUnsentChange();
 }
 
 async function readAndMergeAccountFolder(): Promise<void> {
@@ -315,20 +420,36 @@ async function readAndMergeAccountFolder(): Promise<void> {
     useAmanahStore.setState({ folderProblem: "load_failed", saveStatus: "error", saveError: "Daten konnten nicht vom Konto geladen werden." });
     return;
   }
+  const head = lastFolderHead();
+  const base = readFolderBase()?.base ?? null;
   setFolderReadFor(userId);
   unreadBaseline = null;
   accountState = remoteData;
   if (userId) markDeviceDataOwner(userId);
-  useAmanahStore.setState({ folderProblem: null });
+  useAmanahStore.setState({ folderProblem: null, folderConflict: false });
 
   try {
     // Read only now: what was entered while the account data was loading must not be lost.
     const localData = pickDataFields(useAmanahStore.getState());
     if (hasUnsentChange()) {
-      // The browser holds the newest state: it goes to the account, instead of the older account
-      // state replacing it. Sections this account may not write are not stored by the server.
+      // The tab holds entries the account has not confirmed. They go to the account only if it still
+      // stands where they started; otherwise both stay as they are and the person decides.
+      const nothingToLose = head?.revision === NO_FOLDER_REVISION && base === null;
+      if (head && !nothingToLose && !matchesFolderBase(head) && !sameContent(localData, remoteData)) {
+        reportConflict();
+        return;
+      }
+      if (head) rebaseFolder(head);
       await saveToAccount(localData);
       clearUnsentChange();
+      return;
+    }
+    if (head) rebaseFolder(head);
+    if (deletedElsewhere(head, base)) {
+      // The folder this tab holds a copy of was deleted elsewhere: the copy must not bring it back.
+      // Sections the account never holds (no Plus access) exist only here and stay.
+      showAccountState(lastFolderWriteScope() === "free_sections" ? keepLocalOnlySections(remoteData, localData) : remoteData);
+      useAmanahStore.setState({ saveStatus: "idle", saveError: null, lastSaved: null });
       return;
     }
     const editedWhileLoading = (Object.keys(localData) as (keyof AmanahOrdnerData)[]).filter((key) => localData[key] !== atStart[key]);
@@ -339,8 +460,10 @@ async function readAndMergeAccountFolder(): Promise<void> {
 
     if (remoteHasData && lastFolderWriteScope() === "free_sections") {
       const merged = withEdits(keepLocalOnlySections(remoteData, localData));
-      useAmanahStore.getState().importData(merged);
-      if (JSON.stringify(merged) !== JSON.stringify(remoteData)) await saveToAccount(merged);
+      showAccountState(merged);
+      if (editedWhileLoading.length > 0 || freeSectionsDiffer(merged, remoteData)) await sendMerged(merged);
+      // Sections only this tab holds: the account has not got everything shown here.
+      else if (!sameContent(merged, remoteData)) useAmanahStore.setState({ saveStatus: "partial" });
       return;
     }
 
@@ -356,8 +479,8 @@ async function readAndMergeAccountFolder(): Promise<void> {
         (localCheck.phase === "result" || localCheck.index > 0 || Object.keys(localCheck.answers ?? {}).length > 0);
       const takeLocalCheck = Boolean(remoteCheckEmpty && localCheckHasData);
       const merged = withEdits(takeLocalCheck ? { ...remoteData, checkProgress: localCheck } : remoteData);
-      useAmanahStore.getState().importData(merged);
-      if (takeLocalCheck || editedWhileLoading.length > 0) await saveToAccount(merged);
+      showAccountState(merged);
+      if (takeLocalCheck || editedWhileLoading.length > 0) await sendMerged(merged);
       return;
     }
 
@@ -372,6 +495,8 @@ async function readAndMergeAccountFolder(): Promise<void> {
       reportFolderUnreadable(err, remoteData);
       return;
     }
+    if (isSaveFailure(err, "superseded")) return persistStoreChanges();
+    if (isSaveFailure(err, "conflict")) return reportConflict();
     if (err instanceof SaveFailedError) useSecretFindings.getState().set([...err.findings]);
     useAmanahStore.setState({
       saveStatus: "error",

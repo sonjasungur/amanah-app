@@ -9,7 +9,7 @@ import type { AmanahOrdnerData, DebtAmanahItem, DigitalLegacyItem } from "@/lib/
 import { STORAGE_KEY, type FolderProblem, type SaveStatus } from "@/lib/storage/types";
 import { clearAmanahData } from "@/lib/storage/amanah-storage";
 import { isRemotePersistenceActive, isSaveInFlight, persistStoreChanges, saveBeforeLeaving } from "@/lib/storage/store-sync";
-import { folderBackedStorage, onDeviceDataWipe } from "@/lib/storage/device-data";
+import { clearUnsentChange, folderBackedStorage, onDeviceDataWipe } from "@/lib/storage/device-data";
 import { pickDataFields } from "@/lib/store/store-utils";
 import { changedAreas } from "@/lib/vorsorge/areas";
 
@@ -20,6 +20,8 @@ interface AmanahStore extends AmanahOrdnerData {
   saveError: string | null;
   saveNearLimit: boolean;
   folderProblem: FolderProblem | null;
+  /** The account changed elsewhere; this tab holds entries it did not take (owner order D1). */
+  folderConflict: boolean;
   updateField: <K extends keyof AmanahOrdnerData>(section: K, value: AmanahOrdnerData[K]) => void;
   updateNested: (section: string, field: string, value: unknown) => void;
   /** Several sections in one change, e.g. a person and the fields that point at them. */
@@ -70,6 +72,7 @@ export const useAmanahStore = create<AmanahStore>()(
       saveStatus: "idle" as SaveStatus,
       saveError: null,
       saveNearLimit: false,
+      folderConflict: false,
       folderProblem: null,
       updateField: (section, value) =>
         set((state) => ({ ...state, [section]: value, saveStatus: "saving" as SaveStatus, saveError: null })),
@@ -131,7 +134,8 @@ export const useAmanahStore = create<AmanahStore>()(
           if (error) {
             useAmanahStore.setState({ saveStatus: "error", saveError: "Fehler beim Laden der gespeicherten Daten" });
           } else if (state) {
-            useAmanahStore.setState({ saveStatus: "saved", saveError: null });
+            // In the account only the server's confirmation means "saved"; the copy of this tab does not.
+            useAmanahStore.setState({ saveStatus: isRemotePersistenceActive() ? "idle" : "saved", saveError: null });
           }
         });
       },
@@ -201,7 +205,7 @@ if (typeof window !== "undefined") {
 onDeviceDataWipe(() => {
   cancelPendingSave();
   // "idle" so that the subscription above does not send the empty folder to the account.
-  useAmanahStore.setState({ ...defaultAmanahData, saveStatus: "idle", saveError: null, saveNearLimit: false, folderProblem: null, lastSaved: null });
+  useAmanahStore.setState({ ...defaultAmanahData, saveStatus: "idle", saveError: null, saveNearLimit: false, folderProblem: null, folderConflict: false, lastSaved: null });
   useAmanahStore.persist.clearStorage();
 });
 
@@ -220,5 +224,6 @@ export async function flushBeforeSignOut(): Promise<boolean> {
 export async function resetAmanahStore(): Promise<void> {
   cancelPendingSave();
   await clearAmanahData();
-  useAmanahStore.setState({ ...defaultAmanahData, saveStatus: "saved", saveError: null, lastSaved: null });
+  clearUnsentChange();
+  useAmanahStore.setState({ ...defaultAmanahData, saveStatus: "saved", saveError: null, folderConflict: false, lastSaved: null });
 }

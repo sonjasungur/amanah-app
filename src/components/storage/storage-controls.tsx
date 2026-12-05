@@ -83,11 +83,12 @@ export function StorageControls() {
     if (fileRef.current) fileRef.current.value = "";
   };
 
-  const finishImport = (data: AmanahOrdnerData, warnings: string[]) => {
+  const finishImport = async (data: AmanahOrdnerData, warnings: string[]) => {
     setPendingImport(null);
-    void importOwnData(data);
+    const outcome = await importOwnData(data);
     const warningMsg = warnings.length ? "\n\n" + warnings.join("\n") : "";
-    alert(t("storage.importSuccess") + warningMsg);
+    const message = { saved: "storage.importSuccess", partial: "storage.importPartial", unsaved: "storage.importNotSaved" }[outcome];
+    alert(t(message) + warningMsg);
   };
 
   // Export and backup in one place. Deleting account data has its own card in the settings; demo

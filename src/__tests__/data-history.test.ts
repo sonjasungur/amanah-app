@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as historyGET, DELETE as historyDELETE } from "@/app/api/amanah/history/route";
 import { POST as restorePOST } from "@/app/api/amanah/history/[id]/restore/route";
 import { DELETE as versionDELETE, GET as versionGET } from "@/app/api/amanah/history/[id]/route";
-import { DELETE as amanahDELETE, GET as amanahGET, PUT as amanahPUT } from "@/app/api/amanah/route";
+import { DELETE as amanahDELETE, GET as amanahGET, PUT as rawPUT } from "@/app/api/amanah/route";
 import { DELETE as accountDELETE } from "@/app/api/account/route";
 import { GET as exportGET } from "@/app/api/account/export/route";
 import { DELETE as consentDELETE } from "@/app/api/consent/route";
@@ -35,6 +35,9 @@ import type { ServerRepository } from "@/lib/server/repository/types";
 import { getMemoryStore } from "@/lib/server/memory-store";
 import { getServerRepository, resetServerRepository } from "@/lib/server/repository";
 import { browserRequest, registerVerified } from "./session-helpers";
+import { afterReading } from "./folder-helpers";
+
+const amanahPUT = afterReading(rawPUT);
 
 const BASE = "http://localhost";
 const KEY = Buffer.alloc(32, 7).toString("base64");

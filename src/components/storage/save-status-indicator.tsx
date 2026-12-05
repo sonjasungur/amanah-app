@@ -8,6 +8,7 @@ import { AlertCircle, Check, Loader2, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/button";
 import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
+import { useHasOpenGuardedDrafts } from "@/components/vorsorge/guarded-text";
 
 /**
  * The one save status of a page. `compact` keeps it to a single line (status and time); problems
@@ -15,7 +16,11 @@ import { SecretFindingsNotice } from "@/components/storage/secret-findings-notic
  * nothing has been changed yet, so the place of storage is never left unsaid.
  */
 export function SaveStatusIndicator({ className, compact, fallback }: { className?: string; compact?: boolean; fallback?: string }) {
-  const saveStatus = useAmanahStore((s) => s.saveStatus);
+  const storedStatus = useAmanahStore((s) => s.saveStatus);
+  const conflict = useAmanahStore((s) => s.folderConflict);
+  const openDraft = useHasOpenGuardedDrafts();
+  // Typed text that is not saved yet outranks "saved" (owner order K1); a failure stays a failure.
+  const saveStatus = openDraft && storedStatus !== "error" && storedStatus !== "saving" ? "draft" : storedStatus;
   const saveError = useAmanahStore((s) => s.saveError);
   const lastSaved = useAmanahStore((s) => s.lastSaved);
   const nearLimit = useAmanahStore((s) => s.saveNearLimit);
@@ -24,7 +29,9 @@ export function SaveStatusIndicator({ className, compact, fallback }: { classNam
   const storageLabel = useActiveStorageLabel();
 
   const statusLabel =
-    saveStatus === "saved"
+    saveStatus === "draft"
+      ? t("storage.status.draft")
+      : saveStatus === "saved"
       ? storageLabel === "api"
         ? t("storage.status.savedAccount")
         : t("storage.status.savedLocal")
@@ -61,14 +68,14 @@ export function SaveStatusIndicator({ className, compact, fallback }: { classNam
           className={cn(
             "flex items-center gap-2 text-xs font-medium",
             saveStatus === "saved" && "text-green-700",
-            saveStatus === "saving" && "text-primary",
+            (saveStatus === "saving" || saveStatus === "draft") && "text-primary",
             saveStatus === "error" && "text-destructive",
             saveStatus === "partial" && "text-warning"
           )}
         >
           {saveStatus === "saved" && <Check size={14} aria-hidden />}
           {saveStatus === "saving" && <Loader2 size={14} className="animate-spin" aria-hidden />}
-          {(saveStatus === "error" || saveStatus === "partial") && <AlertCircle size={14} aria-hidden />}
+          {(saveStatus === "error" || saveStatus === "partial" || saveStatus === "draft") && <AlertCircle size={14} aria-hidden />}
           <span>{statusLabel}</span>
           {compact && savedAt && <span className="font-normal text-muted">· {savedAt}</span>}
         </div>
@@ -94,7 +101,7 @@ export function SaveStatusIndicator({ className, compact, fallback }: { classNam
         </p>
       )}
       {saveStatus === "error" && !compact && <SecretFindingsNotice />}
-      {saveStatus === "error" && (
+      {saveStatus === "error" && !conflict && (
         <Button
           type="button"
           variant="outline"

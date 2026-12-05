@@ -10,15 +10,18 @@ import { draftSummary, useGoToDraft } from "@/components/storage/date-drafts";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { SecretFindingsNotice } from "@/components/storage/secret-findings-notice";
+import { useHasOpenGuardedDrafts } from "@/components/vorsorge/guarded-text";
 
-export type SaveBarState = "gespeichert" | "ungespeichert" | "fehlgeschlagen" | "teilweise" | "leer" | "korrektur";
+export type SaveBarState = "gespeichert" | "ungespeichert" | "entwurf" | "fehlgeschlagen" | "teilweise" | "leer" | "korrektur";
 
 /** Plain status for the folder: saved, unsaved changes, failed. Pure, so it can be tested. */
-export function saveBarState(saveStatus: string, lastSaved: string | null, openCorrections = 0): SaveBarState {
+export function saveBarState(saveStatus: string, lastSaved: string | null, openCorrections = 0, openDraft = false): SaveBarState {
   if (saveStatus === "error") return "fehlgeschlagen";
   // A field whose text cannot be stored (e.g. "31.02.1962") must not be reported as saved (P2.6, F1).
   if (openCorrections > 0) return "korrektur";
   if (saveStatus === "saving") return "ungespeichert";
+  // Typed text in a protected field is saved only on leaving it (owner order K1).
+  if (openDraft) return "entwurf";
   if (saveStatus === "partial") return "teilweise";
   if (saveStatus === "saved" || lastSaved) return "gespeichert";
   return "leer";
@@ -40,7 +43,8 @@ export function SaveBar({ className, overviewHref = "/dashboard", compact = fals
   const corrections = useFieldCorrections((s) => s.open);
   const correctionIds = Object.keys(corrections);
   const [running, setRunning] = useState(false);
-  const state = saveBarState(saveStatus, lastSaved, correctionIds.length);
+  const openDraft = useHasOpenGuardedDrafts();
+  const state = saveBarState(saveStatus, lastSaved, correctionIds.length, openDraft);
   const goToDraft = useGoToDraft();
   const focusCorrection = () => {
     if (correctionIds[0]) goToDraft(correctionIds[0]);
@@ -69,6 +73,7 @@ export function SaveBar({ className, overviewHref = "/dashboard", compact = fals
   const label: Record<SaveBarState, string> = {
     gespeichert: location === "api" ? "Gespeichert – sicher in deinem Vorsorgeordner" : "Gespeichert – in diesem Browser",
     ungespeichert: "Ungespeicherte Änderungen – werden gerade gespeichert",
+    entwurf: "Noch nicht gespeichert – eine Eingabe ist noch offen",
     fehlgeschlagen: "Speicherung fehlgeschlagen",
     teilweise: "Teilweise gespeichert",
     leer: "Noch nichts gespeichert",
@@ -88,7 +93,7 @@ export function SaveBar({ className, overviewHref = "/dashboard", compact = fals
           <p className={cn("flex items-center gap-2 font-semibold text-sm", warn ? "text-destructive" : "text-foreground")} data-testid="save-bar-status">
             {state === "gespeichert" && <Check size={16} className="text-emerald" aria-hidden />}
             {state === "ungespeichert" && <Loader2 size={16} className="animate-spin text-primary" aria-hidden />}
-            {(warn || state === "teilweise") && <AlertCircle size={16} aria-hidden />}
+            {(warn || state === "teilweise" || state === "entwurf") && <AlertCircle size={16} aria-hidden />}
             {label[state]}
           </p>
           <p className="text-xs text-muted mt-0.5" data-testid="save-bar-time">

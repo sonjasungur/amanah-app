@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { adoptAccountRevision } from "@/lib/storage/store-sync";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FREE_ACCOUNT_SECTIONS } from "@/lib/billing/plan-matrix";
 import { sectionLabel, sectionRows } from "@/lib/history/display";
@@ -95,8 +96,10 @@ export function DataHistoryView() {
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setError("Die Wiederherstellung hat nicht geklappt. Es wurde nichts geändert.");
-    const { data, writeScope, secretFindings } = (await res.json()) as { data: AmanahOrdnerData; writeScope: string; secretFindings?: { path: string; art: SecretArt }[] };
+    const { data, revision, writeScope, secretFindings } = (await res.json()) as { data: AmanahOrdnerData; revision?: string; writeScope: string; secretFindings?: { path: string; art: SecretArt }[] };
     cancelPendingSave();
+    // The restore wrote the account: this tab continues from that revision.
+    if (revision) adoptAccountRevision(revision);
     const store = useAmanahStore.getState();
     if (writeScope === "free_sections") {
       // Without Plus only free sections came back; what lives in this browser stays as it is.

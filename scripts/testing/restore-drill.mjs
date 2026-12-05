@@ -97,12 +97,12 @@ async function isReachable() {
   }
 }
 
-function request(path, method, cookie, body) {
+function request(path, method, cookie, body, extraHeaders = {}) {
   return fetch(`${BASE}${path}`, {
     method,
     redirect: "manual",
     signal: AbortSignal.timeout(20_000),
-    headers: { Origin: BASE, "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}) },
+    headers: { Origin: BASE, "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}), ...extraHeaders },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
@@ -126,7 +126,11 @@ async function account(label) {
   return { email, cookie };
 }
 
-const save = (a, letter) => request("/api/amanah", "PUT", a.cookie, { familyMessage: { familyLetter: letter }, assets: [{ id: "a1", type: "bank", description: letter }] });
+// Like a tab: a write replaces the folder only on the revision it has just read.
+const save = async (a, letter) => {
+  const { revision } = await (await request("/api/amanah", "GET", a.cookie)).json();
+  return request("/api/amanah", "PUT", a.cookie, { familyMessage: { familyLetter: letter }, assets: [{ id: "a1", type: "bank", description: letter }] }, revision ? { "x-folder-base": revision } : {});
+};
 
 async function folderOf(cookie) {
   return (await (await request("/api/amanah", "GET", cookie)).json()).data;

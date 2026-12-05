@@ -5,7 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PATCH as amanahPATCH, PUT as amanahPUT, GET as amanahGET } from "@/app/api/amanah/route";
+import { PATCH as rawPATCH, PUT as rawPUT, GET as amanahGET } from "@/app/api/amanah/route";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { resetRateLimits } from "@/lib/ai/rate-limit";
@@ -22,6 +22,10 @@ import { SECRET_CHECKED_SECTIONS } from "@/lib/validation/protected-sections";
 import { browserRequest, registerVerified } from "./session-helpers";
 import { detectSecrets, hasSicher, looksSecret, normalizeForCheck, PART_WITHHELD, printSafe, SECRET_WITHHELD } from "@/lib/validation/secret-guard";
 import { secretFindings as oldFindings } from "./fixtures/secret-rules-5ab975f/secret-guard";
+import { afterReading } from "./folder-helpers";
+
+const amanahPATCH = afterReading(rawPATCH);
+const amanahPUT = afterReading(rawPUT);
 
 const klassen = (t: string) => detectSecrets(t).map((h) => `${h.klasse}:${h.art}`);
 

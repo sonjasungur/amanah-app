@@ -39,7 +39,9 @@ get_status() { auth; curl -s -m 15 -o "$1" -w '%{http_code}' "${A[@]}" "$API/api
 name_of() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("data",{}).get("emergencyCard",{}).get("name","<leer>"))' "$1" 2>/dev/null || echo "<keine Daten>"; }
 put_name() { # file name: writes the whole folder back, as the client does
   python3 -c 'import json,sys;d=json.load(open(sys.argv[1]))["data"];d.setdefault("emergencyCard",{})["name"]=sys.argv[2];json.dump(d,open(sys.argv[1]+".put","w"))' "$1" "$2"
-  auth; curl -s -m 15 -o /dev/null -w '%{http_code}' -X PUT "${A[@]}" -H 'Content-Type: application/json' -d @"$1.put" "$API/api/amanah"
+  # Newer images replace a folder only on the revision just read (header ignored by older ones).
+  local rev; rev=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("revision",""))' "$1" 2>/dev/null)
+  auth; curl -s -m 15 -o /dev/null -w '%{http_code}' -X PUT "${A[@]}" ${rev:+-H "x-folder-base: $rev"} -H 'Content-Type: application/json' -d @"$1.put" "$API/api/amanah"
 }
 is_enc() { q "SELECT count(*) FROM amanah_data WHERE data ? '\$enc'"; }
 row_md5() { q "SELECT md5(data::text) FROM amanah_data"; }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DELETE as amanahDELETE, GET as amanahGET, PATCH as amanahPATCH, PUT as amanahPUT } from "@/app/api/amanah/route";
+import { DELETE as amanahDELETE, GET as amanahGET, PATCH as rawPATCH, PUT as rawPUT } from "@/app/api/amanah/route";
 import { GET as exportGET } from "@/app/api/account/export/route";
 import { DELETE as accountDELETE } from "@/app/api/account/route";
 import { DELETE as consentDELETE } from "@/app/api/consent/route";
@@ -16,6 +16,10 @@ import { getServerRepository, resetServerRepository } from "@/lib/server/reposit
 import { keepLocalOnlySections } from "@/lib/storage/store-sync";
 import { sanitizeAssets } from "@/lib/testament/asset-labels";
 import { browserRequest, registerVerified } from "./session-helpers";
+import { afterReading } from "./folder-helpers";
+
+const amanahPATCH = afterReading(rawPATCH);
+const amanahPUT = afterReading(rawPUT);
 
 const BASE = "http://localhost";
 const LAUNCH_IN_THE_PAST = "2000-01-01T00:00:00Z";

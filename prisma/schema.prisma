@@ -46,6 +46,10 @@ model AmanahData {
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   schemaVersion Int      @default(1) @map("schema_version")
   data          Json
+  /// New with every write; a client write is accepted only against the revision it was based on.
+  revision      String   @default("0")
+  /// Name of the client request that wrote this revision, if any.
+  writeId       String?  @map("write_id")
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 

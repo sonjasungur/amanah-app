@@ -3,6 +3,7 @@ import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { normalizeData } from "@/lib/domain/migration";
 import type {
   AuthTokenPurpose,
+  FolderCondition,
   PurchaseStatus,
   RepositoryConsent,
   RepositoryDataVersion,
@@ -17,6 +18,7 @@ import {
   createSessionToken,
 } from "../memory-store";
 import { hashPasswordServer, verifyPasswordServer } from "../crypto";
+import { assertFolderCurrent, newFolderRevision, NO_FOLDER, type FolderHead } from "../folder-revision";
 import { openFromStorage, sealForStorage } from "../data-encryption";
 import {
   isDataHistoryEnabled,
@@ -102,11 +104,24 @@ export class MemoryRepository implements ServerRepository {
     return stored ? normalizeData(openFromStorage<Partial<AmanahOrdnerData>>(stored, userId)) : null;
   }
 
-  async saveAmanahData(userId: string, data: AmanahOrdnerData): Promise<AmanahOrdnerData> {
+  async getAmanahFolder(userId: string): Promise<{ data: AmanahOrdnerData | null; head: FolderHead }> {
+    const head = this.headOf(userId);
+    return { data: await this.getAmanahData(userId), head };
+  }
+
+  private headOf(userId: string): FolderHead {
+    const store = getMemoryStore();
+    if (!store.amanahData.has(userId)) return NO_FOLDER;
+    return store.folderHeads.get(userId) ?? { revision: "0", writeId: null };
+  }
+
+  async saveAmanahData(userId: string, data: AmanahOrdnerData, condition?: FolderCondition): Promise<AmanahOrdnerData> {
     const normalized = normalizeData(data);
     const saved = { ...normalized, lastSaved: new Date().toISOString() };
     await this.assertFolderReadable(userId);
-    this.writeFolder(userId, saved, "save");
+    // Check and write without an await between them: nothing can slip in.
+    if (condition) assertFolderCurrent(this.headOf(userId), condition);
+    this.writeFolder(userId, saved, "save", condition);
     return saved;
   }
 
@@ -114,11 +129,12 @@ export class MemoryRepository implements ServerRepository {
     await this.getAmanahData(userId);
   }
 
-  private writeFolder(userId: string, saved: AmanahOrdnerData, changeType: ChangeType): void {
+  private writeFolder(userId: string, saved: AmanahOrdnerData, changeType: ChangeType, condition?: FolderCondition): void {
     const store = getMemoryStore();
     if (isDataHistoryEnabled()) this.recordVersion(userId, saved, changeType);
     // Same storage boundary as Postgres: sealed when keys are configured.
     store.amanahData.set(userId, sealForStorage(saved, userId) as AmanahOrdnerData);
+    store.folderHeads.set(userId, { revision: condition?.next ?? newFolderRevision(), writeId: condition?.writeId ?? null });
   }
 
   private versionsOf(userId: string) {
@@ -172,14 +188,14 @@ export class MemoryRepository implements ServerRepository {
     });
   }
 
-  async restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[]): Promise<AmanahOrdnerData | null> {
+  async restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[], nextRevision?: string): Promise<AmanahOrdnerData | null> {
     const versions = this.versionsOf(userId);
     const target = versions.find((v) => v.id === versionId && v.createdAt >= retentionCutoff());
     const current = await this.getAmanahData(userId);
     if (!target || !current) return null;
     const chain = versions.filter((v) => v.seq >= target.seq).map((v) => openVersion(v.data, userId, v.seq));
     const saved = { ...normalizeData(overlayVersions(current, chain, allowedSections)), lastSaved: new Date().toISOString() };
-    this.writeFolder(userId, saved, "restore");
+    this.writeFolder(userId, saved, "restore", nextRevision ? { base: "", own: [], writeId: null, next: nextRevision } : undefined);
     return saved;
   }
 
@@ -204,9 +220,13 @@ export class MemoryRepository implements ServerRepository {
     return before - store.dataVersions.length;
   }
 
-  async patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>): Promise<AmanahOrdnerData> {
+  async patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>, condition?: FolderCondition): Promise<AmanahOrdnerData> {
+    // The head before reading: a write slipping in while reading must not be merged over.
+    const before = this.headOf(userId);
     const existing = (await this.getAmanahData(userId)) ?? normalizeData({});
-    return this.saveAmanahData(userId, normalizeData({ ...existing, ...partial }));
+    if (condition) assertFolderCurrent(this.headOf(userId), condition);
+    else if (this.headOf(userId).revision !== before.revision) return this.patchAmanahData(userId, partial);
+    return this.saveAmanahData(userId, normalizeData({ ...existing, ...partial }), condition);
   }
 
   async deleteAmanahData(userId: string): Promise<void> {

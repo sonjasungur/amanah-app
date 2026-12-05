@@ -5,7 +5,7 @@ import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { localStorageProvider } from "./local-storage-provider";
 import { resolveStorageProvider } from "./storage-config";
-import { STORAGE_KEY, type FolderWriteScope, type SaveResult, type StorageProvider } from "./types";
+import { STORAGE_KEY, type FolderHeadInfo, type FolderWriteScope, type SaveResult, type StorageProvider } from "./types";
 
 export { STORAGE_KEY };
 
@@ -33,6 +33,11 @@ export async function saveAmanahData(data: AmanahOrdnerData): Promise<SaveResult
 
 export function lastFolderWriteScope(): FolderWriteScope {
   return getStorageProvider().lastWriteScope?.() ?? "full";
+}
+
+/** The account revision belonging to the last load; null for storages without revisions. */
+export function lastFolderHead(): FolderHeadInfo | null {
+  return getStorageProvider().lastHead?.() ?? null;
 }
 
 export async function clearAmanahData(): Promise<void> {

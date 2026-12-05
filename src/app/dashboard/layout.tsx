@@ -3,6 +3,7 @@ import { DashboardLayout } from "@/components/dashboard/dashboard-layout";
 import { DashboardAuthGate } from "@/components/dashboard/dashboard-auth-gate";
 import { ConsentGate } from "@/components/dashboard/consent-gate";
 import { FolderProblemGate } from "@/components/dashboard/folder-problem-gate";
+import { FolderConflictNotice } from "@/components/storage/folder-conflict-notice";
 import { StorageModeBanner } from "@/components/auth/storage-mode-banner";
 import { EmailVerificationNotice } from "@/components/dashboard/email-verification-notice";
 import { PlusAreaNotice } from "@/components/billing/plus-area-notice";
@@ -22,6 +23,7 @@ export default function DashboardRootLayout({ children }: { children: React.Reac
         <PlusAreaNotice />
         <DateDraftNotice />
         <DateDraftLeaveGuard />
+        <FolderConflictNotice />
         <FolderProblemGate>
           <ConsentGate>{children}</ConsentGate>
         </FolderProblemGate>

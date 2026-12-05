@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DELETE as amanahDELETE, GET as amanahGET, PATCH as amanahPATCH, PUT as amanahPUT } from "@/app/api/amanah/route";
+import { DELETE as amanahDELETE, GET as amanahGET, PATCH as rawPATCH, PUT as rawPUT } from "@/app/api/amanah/route";
 import { GET as exportGET } from "@/app/api/account/export/route";
 import { POST as restorePOST } from "@/app/api/amanah/history/[id]/restore/route";
 import { DELETE as consentDELETE } from "@/app/api/consent/route";
@@ -10,6 +10,10 @@ import { clearOutbox } from "@/lib/server/mailer";
 import { getMemoryStore } from "@/lib/server/memory-store";
 import { getServerRepository, resetServerRepository } from "@/lib/server/repository";
 import { browserRequest, registerVerified } from "./session-helpers";
+import { afterReading } from "./folder-helpers";
+
+const amanahPATCH = afterReading(rawPATCH);
+const amanahPUT = afterReading(rawPUT);
 
 const BASE = "http://localhost";
 const RIGHT = Buffer.alloc(32, 7).toString("base64");

@@ -18,6 +18,15 @@ export type FolderProblem = "unreadable" | "load_failed";
 
 export const STORAGE_KEY = "amanah-ordner-data";
 
+/** Revision of an account that holds no folder. */
+export const NO_FOLDER_REVISION = "none";
+
+/** Request headers of a folder write (owner order D1): base revision, own unanswered writes, own name. */
+export const FOLDER_HEADERS = { base: "x-folder-base", own: "x-folder-own", write: "x-folder-write" } as const;
+
+/** Sent by the API when the folder changed since the writer read it. Nothing was written. */
+export const FOLDER_CONFLICT_CODE = "folder_conflict";
+
 /** Sent by the API when a stored folder exists but cannot be decrypted. */
 export const FOLDER_UNREADABLE_CODE = "folder_unreadable";
 
@@ -33,7 +42,7 @@ export class FolderUnreadableError extends Error {
  * Why a save to the account did not go through. Each kind has its own message, so that nobody sees a
  * generic failure for a missing consent or an expired session. The input always stays in this tab.
  */
-export type SaveFailureKind = "consent" | "session" | "offline" | "server" | "rejected";
+export type SaveFailureKind = "consent" | "session" | "offline" | "server" | "rejected" | "conflict" | "superseded";
 
 export const SAVE_FAILURE_MESSAGES: Record<SaveFailureKind, string> = {
   consent: "Für die Speicherung im Konto fehlt deine Einwilligung. Deine Eingaben bleiben in diesem Tab erhalten.",
@@ -41,6 +50,8 @@ export const SAVE_FAILURE_MESSAGES: Record<SaveFailureKind, string> = {
   offline: "Keine Verbindung zum Server. Deine Eingaben bleiben in diesem Tab und werden gesendet, sobald die Verbindung wieder steht.",
   server: "Der Server hat die Speicherung nicht bestätigt. Deine Eingaben bleiben in diesem Tab und werden erneut gesendet.",
   rejected: "Die Speicherung wurde abgelehnt. Deine Eingaben bleiben in diesem Tab erhalten.",
+  conflict: "Nicht gespeichert: Dein Ordner wurde inzwischen an anderer Stelle geändert. Es wurde nichts überschrieben. Deine Eingaben bleiben in diesem Tab erhalten.",
+  superseded: "Ein neuerer Stand aus diesem Tab ist schon im Konto. Deine Eingaben bleiben in diesem Tab und werden erneut gesendet.",
 };
 
 /** Kinds that can succeed later without the person doing anything. */
@@ -58,11 +69,19 @@ export class SaveFailedError extends Error {
   }
 }
 
+/** The account revision belonging to the last load. */
+export interface FolderHeadInfo {
+  revision: string;
+  writeId: string | null;
+}
+
 export interface StorageProvider {
   load(): Promise<AmanahOrdnerData | null>;
   save(data: AmanahOrdnerData): Promise<SaveResult | void>;
   /** From the last load; only the account provider knows it. */
   lastWriteScope?(): FolderWriteScope;
+  /** From the last load; only the account provider knows it. */
+  lastHead?(): FolderHeadInfo;
   clear(): Promise<void>;
 }
 

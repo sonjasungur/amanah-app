@@ -80,6 +80,7 @@ browser_spec security "$TESTKAUF SECURITY_API_E2E=true" "e2e/security-session.sp
 browser_spec regression "SECURITY_API_E2E=true PHASE2_API_TESTS=true" "e2e/phase2-failure-paths.spec.ts e2e/legacy-email-verification.spec.ts e2e/p2-save-status.spec.ts e2e/p25-consent.spec.ts e2e/p25-family-account.spec.ts e2e/p26-letter-account.spec.ts e2e/folder-pending.spec.ts"
 browser_spec hydration "HYDRATION=api" "e2e/hydration-session.spec.ts"
 browser_spec devicedata "SECURITY_API_E2E=true" "e2e/device-data-logout.spec.ts e2e/save-before-leaving.spec.ts"
+browser_spec conflict "SECURITY_API_E2E=true" "e2e/folder-conflict.spec.ts"
 browser_spec free "$BILLING FREE_ASSET_E2E=true" "e2e/free-asset-account.spec.ts"
 browser_spec history "$BILLING DATA_HISTORY_E2E=true" "e2e/data-history.spec.ts"
 browser_spec plus "$BILLING PLUS_TARIFF_E2E=true" "e2e/plus-tariff-account.spec.ts"

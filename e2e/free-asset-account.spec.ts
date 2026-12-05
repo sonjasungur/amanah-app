@@ -35,11 +35,13 @@ async function registerFreeAccount(page: Page): Promise<string> {
   return email;
 }
 
-/** A real same-origin request from the page, as the app itself sends it. */
+/** A real same-origin request from the page, as the app itself sends it: a folder write on the revision just read. */
 const browserFetch = (page: Page, method: string, url: string, data?: unknown) =>
   page.evaluate(
     async ({ method, url, data }) => {
-      const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: data === undefined ? undefined : JSON.stringify(data) });
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (method !== "GET" && url === "/api/amanah") headers["x-folder-base"] = (await (await fetch(url)).json()).revision;
+      const res = await fetch(url, { method, headers, body: data === undefined ? undefined : JSON.stringify(data) });
       return { status: res.status, body: await res.json().catch(() => null) };
     },
     { method, url, data },

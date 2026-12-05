@@ -3,6 +3,7 @@ import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { SCHEMA_VERSION } from "@/lib/domain/schema";
 import { normalizeData } from "@/lib/domain/migration";
 import { prisma } from "../prisma";
+import { assertFolderCurrent, newFolderRevision, NO_FOLDER, type FolderHead } from "../folder-revision";
 import { assertKeyReferences, isKeyReferenceEnforced, openFromStorage, sealForStorage } from "../data-encryption";
 import {
   isDataHistoryEnabled,
@@ -24,6 +25,7 @@ import {
 } from "../crypto";
 import type {
   AuthTokenPurpose,
+  FolderCondition,
   PurchaseStatus,
   RepositoryConsent,
   RepositoryDataVersion,
@@ -115,23 +117,33 @@ export class PostgresRepository implements ServerRepository {
     return normalizeData(openFromStorage<Partial<AmanahOrdnerData>>(row.data, userId));
   }
 
-  async saveAmanahData(userId: string, data: AmanahOrdnerData): Promise<AmanahOrdnerData> {
+  async getAmanahFolder(userId: string): Promise<{ data: AmanahOrdnerData | null; head: FolderHead }> {
+    await assertConfiguredKeys(prisma);
+    const row = await prisma.amanahData.findUnique({ where: { userId } });
+    if (!row) return { data: null, head: NO_FOLDER };
+    return { data: normalizeData(openFromStorage<Partial<AmanahOrdnerData>>(row.data, userId)), head: { revision: row.revision, writeId: row.writeId } };
+  }
+
+  async saveAmanahData(userId: string, data: AmanahOrdnerData, condition?: FolderCondition): Promise<AmanahOrdnerData> {
     const normalized = normalizeData(data);
     const payload = { ...normalized, lastSaved: new Date().toISOString() };
     await prisma.$transaction(async (tx) => {
       await lockFolder(tx, userId);
-      await writeFolder(tx, userId, payload, await readFolder(tx, userId), "save");
+      const existing = await readFolder(tx, userId);
+      if (condition) assertFolderCurrent(await readHead(tx, userId), condition);
+      await writeFolder(tx, userId, payload, existing, "save", condition);
     });
     return payload;
   }
 
-  async patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>): Promise<AmanahOrdnerData> {
+  async patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>, condition?: FolderCondition): Promise<AmanahOrdnerData> {
     // Under the lock: a parallel write cannot slip in between reading and merging.
     return prisma.$transaction(async (tx) => {
       await lockFolder(tx, userId);
       const existing = await readFolder(tx, userId);
+      if (condition) assertFolderCurrent(await readHead(tx, userId), condition);
       const payload = { ...normalizeData({ ...(existing ?? {}), ...partial }), lastSaved: new Date().toISOString() };
-      await writeFolder(tx, userId, payload, existing, "save");
+      await writeFolder(tx, userId, payload, existing, "save", condition);
       return payload;
     });
   }
@@ -171,7 +183,7 @@ export class PostgresRepository implements ServerRepository {
     });
   }
 
-  async restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[]): Promise<AmanahOrdnerData | null> {
+  async restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[], nextRevision?: string): Promise<AmanahOrdnerData | null> {
     return prisma.$transaction(async (tx) => {
       await lockFolder(tx, userId);
       const target = await tx.amanahDataVersion.findFirst({ where: { id: versionId, userId, createdAt: { gte: retentionCutoff() } } });
@@ -180,7 +192,7 @@ export class PostgresRepository implements ServerRepository {
       const rows = await tx.amanahDataVersion.findMany({ where: { userId, seq: { gte: target.seq } }, orderBy: { seq: "desc" } });
       const chain = rows.map((row) => openVersion(row.data, userId, row.seq));
       const payload = { ...normalizeData(overlayVersions(folder, chain, allowedSections)), lastSaved: new Date().toISOString() };
-      await writeFolder(tx, userId, payload, folder, "restore");
+      await writeFolder(tx, userId, payload, folder, "restore", nextRevision ? { base: "", own: [], writeId: null, next: nextRevision } : undefined);
       return payload;
     });
   }
@@ -336,13 +348,20 @@ export class PostgresRepository implements ServerRepository {
   }
 }
 
-async function upsertFolder(tx: Prisma.TransactionClient, userId: string, payload: AmanahOrdnerData): Promise<void> {
+async function upsertFolder(tx: Prisma.TransactionClient, userId: string, payload: AmanahOrdnerData, condition?: FolderCondition): Promise<void> {
   const stored = sealForStorage(payload, userId) as object;
+  const head = { revision: condition?.next ?? newFolderRevision(), writeId: condition?.writeId ?? null };
   await tx.amanahData.upsert({
     where: { userId },
-    create: { userId, schemaVersion: SCHEMA_VERSION, data: stored },
-    update: { schemaVersion: SCHEMA_VERSION, data: stored },
+    create: { userId, schemaVersion: SCHEMA_VERSION, data: stored, ...head },
+    update: { schemaVersion: SCHEMA_VERSION, data: stored, ...head },
   });
+}
+
+/** Only inside the transaction that holds the folder lock. */
+async function readHead(tx: Prisma.TransactionClient, userId: string): Promise<FolderHead> {
+  const row = await tx.amanahData.findUnique({ where: { userId }, select: { revision: true, writeId: true } });
+  return row ?? NO_FOLDER;
 }
 
 /** Serialises writes of one account, also before its first row exists. Released with the transaction. */
@@ -362,7 +381,7 @@ async function readFolder(tx: Prisma.TransactionClient, userId: string): Promise
   return current ? normalizeData(openFromStorage<Partial<AmanahOrdnerData>>(current.data, userId)) : null;
 }
 
-async function writeFolder(tx: Prisma.TransactionClient, userId: string, payload: AmanahOrdnerData, before: AmanahOrdnerData | null, changeType: ChangeType): Promise<void> {
+async function writeFolder(tx: Prisma.TransactionClient, userId: string, payload: AmanahOrdnerData, before: AmanahOrdnerData | null, changeType: ChangeType, condition?: FolderCondition): Promise<void> {
   if (before && isDataHistoryEnabled()) {
     const latestRow = await tx.amanahDataVersion.findFirst({ where: { userId }, orderBy: { seq: "desc" } });
     const plan = planHistoryWrite({
@@ -386,7 +405,7 @@ async function writeFolder(tx: Prisma.TransactionClient, userId: string, payload
       if (prune.length) await tx.amanahDataVersion.deleteMany({ where: { userId, id: { in: prune } } });
     }
   }
-  await upsertFolder(tx, userId, payload);
+  await upsertFolder(tx, userId, payload, condition);
 }
 
 function toDataVersion(row: { id: string; changeType: string; createdAt: Date }, sections: string[]): RepositoryDataVersion {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOpenGuardedDrafts } from "@/components/vorsorge/guarded-text";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -58,6 +59,8 @@ export function JanazahWishesForm() {
     }
   }
 
+  const openDraft = useHasOpenGuardedDrafts();
+
   const handleChange = (field: string, value: unknown) => {
     const updated = setNestedValue(values, field, value);
     store.updateField("janazahWishes", updated as never);
@@ -90,7 +93,7 @@ export function JanazahWishesForm() {
 
       <JanazahLegalNotice className="mb-6" />
 
-      {showSavedBanner && store.saveStatus === "saved" && (
+      {showSavedBanner && !openDraft && store.saveStatus === "saved" && (
         <div
           className="mb-6 flex items-start gap-3 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm text-foreground"
           data-testid="janazah-save-success"

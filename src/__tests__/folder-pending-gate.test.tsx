@@ -17,6 +17,7 @@ vi.mock("@/lib/storage/amanah-storage", () => ({
   saveAmanahData: vi.fn(async () => undefined),
   loadAmanahData: vi.fn(),
   lastFolderWriteScope: () => "full",
+  lastFolderHead: () => null,
   clearAmanahData: vi.fn(),
 }));
 

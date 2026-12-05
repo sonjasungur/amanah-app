@@ -20,6 +20,7 @@ vi.mock("@/lib/storage/amanah-storage", () => ({
   saveAmanahData: vi.fn(async () => undefined),
   loadAmanahData: vi.fn(async () => defaultAmanahData),
   lastFolderWriteScope: vi.fn(() => "full"),
+  lastFolderHead: () => null,
 }));
 
 describe("schema migration v1 to v2", () => {

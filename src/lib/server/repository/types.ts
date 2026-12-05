@@ -1,3 +1,4 @@
+import type { FolderHead, FolderWriteClaim } from "../folder-revision";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 
 export interface RepositoryUser {
@@ -55,6 +56,11 @@ export interface RepositoryDataVersionExport extends RepositoryDataVersion {
   prior: Record<string, unknown> | null;
 }
 
+export interface FolderCondition extends FolderWriteClaim {
+  /** The revision this write will set. */
+  next: string;
+}
+
 export interface ServerRepository {
   registerUser(email: string, password: string, name: string): Promise<RepositoryUser | { error: string }>;
   authenticateUser(email: string, password: string): Promise<RepositoryUser | null>;
@@ -63,8 +69,15 @@ export interface ServerRepository {
   deleteSession(token: string): Promise<void>;
   getUserById(userId: string): Promise<RepositoryUser | null>;
   getAmanahData(userId: string): Promise<AmanahOrdnerData | null>;
-  saveAmanahData(userId: string, data: AmanahOrdnerData): Promise<AmanahOrdnerData>;
-  patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>): Promise<AmanahOrdnerData>;
+  /** The folder together with its revision, read as one. */
+  getAmanahFolder(userId: string): Promise<{ data: AmanahOrdnerData | null; head: FolderHead }>;
+  /**
+   * Every write sets a new revision. With a condition the write happens only if the stored head matches
+   * it (checked and written atomically); otherwise FolderConflictError and nothing changes. Client
+   * requests always pass one; without it the caller replaces whatever is stored.
+   */
+  saveAmanahData(userId: string, data: AmanahOrdnerData, condition?: FolderCondition): Promise<AmanahOrdnerData>;
+  patchAmanahData(userId: string, partial: Partial<AmanahOrdnerData>, condition?: FolderCondition): Promise<AmanahOrdnerData>;
   /** Removes the folder and its whole history. */
   deleteAmanahData(userId: string): Promise<void>;
   /** Throws DataEncryptionError when a stored folder exists but cannot be opened. */
@@ -76,7 +89,7 @@ export interface ServerRepository {
   /** What the history holds, for the account export (Art. 15/20 DSGVO). Expired versions are deleted first. */
   exportDataVersions(userId: string): Promise<RepositoryDataVersionExport[]>;
   /** Only ever called on an explicit user action. Null when the version is not this user's or expired. */
-  restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[]): Promise<AmanahOrdnerData | null>;
+  restoreDataVersion(userId: string, versionId: string, allowedSections?: readonly string[], nextRevision?: string): Promise<AmanahOrdnerData | null>;
   deleteDataVersions(userId: string): Promise<void>;
   /** Deletes this version and all older ones, so that the remaining ones stay complete. False when it is not this user's. */
   deleteDataVersionsUpTo(userId: string, versionId: string): Promise<boolean>;

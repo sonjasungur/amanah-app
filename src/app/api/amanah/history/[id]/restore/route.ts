@@ -6,6 +6,7 @@ import { isDataHistoryEnabled } from "@/lib/server/data-history";
 import { folderWriteBlocked } from "@/lib/server/email-verification";
 import { folderWriteScope } from "@/lib/server/folder-access";
 import { folderUnreadableResponse } from "@/lib/server/folder-unreadable";
+import { newFolderRevision } from "@/lib/server/folder-revision";
 import { isSameOriginRequest } from "@/lib/server/session-cookie";
 import { folderTextSet, sicherFindings } from "@/lib/validation/secret-scan";
 
@@ -36,10 +37,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const scope = await folderWriteScope(repo, userId);
   try {
     const before = await repo.getAmanahData(userId);
-    const data = await repo.restoreDataVersion(userId, id, scope === "free_sections" ? FREE_ACCOUNT_SECTIONS : undefined);
+    const revision = newFolderRevision();
+    const data = await repo.restoreDataVersion(userId, id, scope === "free_sections" ? FREE_ACCOUNT_SECTIONS : undefined, revision);
     if (!data) return NextResponse.json({ error: "Version nicht gefunden." }, { status: 404 });
     const secretFindings = sicherFindings(data as unknown as Record<string, unknown>, folderTextSet(before as unknown as Record<string, unknown>));
-    return NextResponse.json({ data, lastSaved: data.lastSaved, writeScope: scope, secretFindings });
+    return NextResponse.json({ data, lastSaved: data.lastSaved, revision, writeScope: scope, secretFindings });
   } catch (error) {
     return folderUnreadableResponse(error) ?? NextResponse.json({ error: "Wiederherstellung fehlgeschlagen. Es wurde nichts geändert." }, { status: 500 });
   }

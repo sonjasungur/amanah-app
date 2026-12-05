@@ -6,7 +6,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { PATCH as amanahPATCH, PUT as amanahPUT, GET as amanahGET } from "@/app/api/amanah/route";
+import { PATCH as rawPATCH, PUT as rawPUT, GET as amanahGET } from "@/app/api/amanah/route";
 import { defaultAmanahData } from "@/lib/domain/defaults";
 import { normalizeData } from "@/lib/domain/migration";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
@@ -31,6 +31,10 @@ import { deriveBurialDecision } from "@/lib/vorsorge/burial-decision";
 import { estateTextFindings, estateBlocked } from "@/lib/vorsorge/estate";
 import { browserRequest, registerVerified } from "./session-helpers";
 import { serveUnreviewed } from "./unreviewed-fetch";
+import { afterReading } from "./folder-helpers";
+
+const amanahPATCH = afterReading(rawPATCH);
+const amanahPUT = afterReading(rawPUT);
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard/ghusl-kafan", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 

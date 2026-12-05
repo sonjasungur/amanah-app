@@ -41,6 +41,8 @@ interface MemoryStoreState {
   usersByEmail: Map<string, string>;
   sessions: Map<string, StoredSession>;
   amanahData: Map<string, AmanahOrdnerData>;
+  /** Revision of each stored folder (owner order D1). */
+  folderHeads: Map<string, { revision: string; writeId: string | null }>;
   consents: StoredConsent[];
   /** keyed by token hash */
   authTokens: Map<string, StoredAuthToken>;
@@ -69,6 +71,7 @@ function createStore(): MemoryStoreState {
     usersByEmail: new Map(),
     sessions: new Map(),
     amanahData: new Map(),
+    folderHeads: new Map(),
     consents: [],
     authTokens: new Map(),
     purchases: [],
