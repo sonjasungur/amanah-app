@@ -61,6 +61,16 @@ describe("products", () => {
   });
 });
 
+describe("payments disabled, tab from before the update (M5, 05.12.2026)", () => {
+  it("a signed-in account also gets the old fields, empty; the public answer stays { enabled: false }", async () => {
+    const cookie = await registerVerified(BASE, `bill-off-${crypto.randomUUID()}@test.invalid`);
+    vi.stubEnv("AMANAH_BILLING_MODE", "disabled");
+    const signedIn = await (await statusGET(browserRequest(`${BASE}/api/billing/status`, {}, cookie))).json();
+    expect(signedIn).toEqual({ enabled: false, mode: "disabled", enforced: false, products: [], purchases: [], entitlements: [] });
+    expect(await (await statusGET(new Request(`${BASE}/api/billing/status`))).json()).toEqual({ enabled: false });
+  });
+});
+
 describe("sandbox purchase flow", () => {
   it("creates a pending purchase and unlocks Vorsorge Plus after a signed success event", async () => {
     const { cookie, res, ref, checkoutUrl, email } = await userWithCheckout();

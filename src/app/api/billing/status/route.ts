@@ -7,13 +7,18 @@ import { resolvePlusAccess, resolvePlusAccessByFeature } from "@/lib/billing/plu
 /**
  * Fable 6-H1: no catalog, price or internal reason in public. Without a payment mode the answer is only
  * { enabled: false }; with a test mode the catalog goes to signed-in accounts only.
+ *
+ * A tab loaded before this answer existed (69b4ccf) reads products and entitlements without checking and its settings
+ * page crashed after an update, taking away the way to save open entries (owner order 05.12.2026, M5). Signed-in
+ * accounts therefore also get the old fields, empty: no catalog, no price.
  */
 export async function GET(request: Request) {
   const mode = getBillingMode();
-  if (mode === "disabled") {
-    return NextResponse.json({ enabled: false }, { headers: { "Cache-Control": "no-store" } });
-  }
   const userId = await getAuthenticatedUserId(request);
+  if (mode === "disabled") {
+    const oldClientFields = userId ? { mode, enforced: false, products: [], purchases: [], entitlements: [] } : {};
+    return NextResponse.json({ enabled: false, ...oldClientFields }, { headers: { "Cache-Control": "no-store" } });
+  }
   if (!userId) {
     return NextResponse.json({ enabled: true, mode, enforced: isBillingEnforced(), entitlements: [] }, { headers: { "Cache-Control": "no-store" } });
   }
