@@ -212,6 +212,7 @@ describe("S4: refused fields are named; import and merge offer to go on without 
 
     const { StorageControls } = await import("@/components/storage/storage-controls");
     const alert = vi.spyOn(window, "alert").mockImplementation(() => undefined);
+    vi.spyOn(window, "confirm").mockReturnValue(true); // the import asks first
     render(
       <I18nProvider>
         <StorageControls />
@@ -246,6 +247,7 @@ describe("Fable review 6, N32: a backup with old values in date fields", () => {
     const bundle = createExportBundle(d);
     const { StorageControls } = await import("@/components/storage/storage-controls");
     vi.spyOn(window, "alert").mockImplementation(() => undefined);
+    vi.spyOn(window, "confirm").mockReturnValue(true); // the import asks first
     render(
       <I18nProvider>
         <StorageControls />

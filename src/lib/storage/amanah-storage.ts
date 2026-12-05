@@ -1,6 +1,7 @@
 import { createEmergencyExportBundle, createExportBundle, type AmanahExportBundle } from "@/lib/domain/schema";
 import { extractDataFromImport, normalizeData } from "@/lib/domain/migration";
 import { validateImportData } from "@/lib/domain/validation";
+import { defaultAmanahData } from "@/lib/domain/defaults";
 import type { AmanahOrdnerData } from "@/lib/domain/types";
 import { localStorageProvider } from "./local-storage-provider";
 import { resolveStorageProvider } from "./storage-config";
@@ -71,7 +72,18 @@ export function parseImportJson(raw: unknown): ImportResult {
       return { success: false, errors: ["Ungültige JSON-Datei"] };
     }
 
-    const data = extractDataFromImport(raw as Record<string, unknown>);
+    // An import replaces the whole folder, and missing areas are filled with empty ones: an excerpt or a
+    // file of something else would empty the folder.
+    const record = raw as Record<string, unknown>;
+    if (typeof record.disclaimer === "string") {
+      return { success: false, errors: ["Die Notfallmappe ist nur ein Auszug und kann nicht importiert werden. Wähle die vollständige Sicherung."] };
+    }
+    const payload = (record.data && typeof record.data === "object" ? record.data : record) as Record<string, unknown>;
+    if (!Object.keys(defaultAmanahData).some((key) => key !== "schemaVersion" && key !== "lastSaved" && key in payload)) {
+      return { success: false, errors: ["Die Datei ist keine Sicherung eines Vorsorgeordners."] };
+    }
+
+    const data = extractDataFromImport(record);
     const validation = validateImportData(data);
 
     if (!validation.valid) {

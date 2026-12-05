@@ -69,6 +69,10 @@ export function StorageControls() {
     if (!file) return;
     const result = await importFromJson(file);
     if (result.success && result.data) {
+      if (!confirm(t("storage.importConfirm"))) {
+        if (fileRef.current) fileRef.current.value = "";
+        return;
+      }
       const findings = sicherFindings(result.data as unknown as Record<string, unknown>);
       const dates = nonDateFindings(result.data as unknown as Record<string, unknown>);
       if (findings.length || dates.length) setPendingImport({ data: result.data, warnings: result.warnings ?? [], findings, dates });

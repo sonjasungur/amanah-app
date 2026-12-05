@@ -2,10 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StorageControls } from "@/components/storage/storage-controls";
 import { defaultAmanahData } from "@/lib/domain/defaults";
-import { createExportBundle } from "@/lib/domain/schema";
+import { createEmergencyExportBundle, createExportBundle } from "@/lib/domain/schema";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ApiStorageProvider } from "@/lib/storage/api-storage-provider";
-import { loadAmanahData, saveAmanahData } from "@/lib/storage/amanah-storage";
+import { loadAmanahData, parseImportJson, saveAmanahData } from "@/lib/storage/amanah-storage";
 import { syncStoreWithRemoteAfterAuth } from "@/lib/storage/store-sync";
 import { useAmanahStore } from "@/lib/store/use-amanah-store";
 
@@ -48,6 +48,7 @@ describe("writes around the account folder read", () => {
   it("an imported file reaches the account without a further change", async () => {
     user = "u-import";
     vi.stubGlobal("alert", vi.fn());
+    vi.stubGlobal("confirm", vi.fn(() => true));
     vi.mocked(loadAmanahData).mockResolvedValueOnce(defaultAmanahData);
     await act(() => syncStoreWithRemoteAfterAuth());
     const { container } = show();
@@ -56,5 +57,27 @@ describe("writes around the account folder read", () => {
     fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } });
     await waitFor(() => expect(saveAmanahData).toHaveBeenCalled(), { timeout: 3_000 });
     expect(vi.mocked(saveAmanahData).mock.calls.at(-1)![0].emergencyCard.allergies).toBe("Penicillin");
+  });
+
+  it("without the person's consent nothing is replaced or sent", async () => {
+    user = "u-declined";
+    vi.stubGlobal("alert", vi.fn());
+    const ask = vi.fn(() => false);
+    vi.stubGlobal("confirm", ask);
+    vi.mocked(loadAmanahData).mockResolvedValueOnce(defaultAmanahData);
+    await act(() => syncStoreWithRemoteAfterAuth());
+    const { container } = show();
+    const bundle = createExportBundle({ ...defaultAmanahData, emergencyCard: { ...defaultAmanahData.emergencyCard, allergies: "Penicillin" } });
+    const file = new File([JSON.stringify(bundle)], "ordner.json", { type: "application/json" });
+    fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } });
+    await waitFor(() => expect(ask).toHaveBeenCalled(), { timeout: 3_000 });
+    expect(useAmanahStore.getState().emergencyCard.allergies).toBe("");
+    expect(saveAmanahData).not.toHaveBeenCalled();
+  });
+
+  it("refuses an excerpt and a foreign file, which would empty the folder", () => {
+    expect(parseImportJson(createEmergencyExportBundle(defaultAmanahData)).success).toBe(false);
+    expect(parseImportJson({ name: "package", version: "1.0.0" }).success).toBe(false);
+    expect(parseImportJson(createExportBundle(defaultAmanahData)).success).toBe(true);
   });
 });
