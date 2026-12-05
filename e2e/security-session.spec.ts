@@ -6,6 +6,8 @@
  * NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED=true AMANAH_PUBLIC_REGISTRATION_ENABLED=true
  * SESSION_SECRET=<32+ chars>, AMANAH_MAIL_TRANSPORT=outbox, AMANAH_INTERNAL_TOOLS=true,
  * AMANAH_PUBLIC_BASE_URL=http://127.0.0.1:3099, AMANAH_BILLING_MODE=sandbox and SECURITY_API_E2E=true.
+ * With server storage "postgres" the build counts as production and refuses the test purchase: then
+ * AMANAH_DEPLOYMENT_ENV=staging and AMANAH_BILLING_TEST_APPROVED=true are needed as well.
  * Mails go to the in-memory outbox only (no real e-mails).
  */
 import { test, expect, request as playwrightRequest, type BrowserContext, type Page } from "@playwright/test";

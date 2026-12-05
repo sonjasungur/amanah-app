@@ -33,6 +33,8 @@ api_env() {
   export AMANAH_DATA_KEYS="t:$DATA_KEY" AMANAH_DATA_KEY_ACTIVE=t SESSION_SECRET="$(openssl rand -hex 32)"
   export AMANAH_MAIL_TRANSPORT=outbox AMANAH_INTERNAL_TOOLS=true AMANAH_PUBLIC_BASE_URL="http://127.0.0.1:$PORT"
   export AMANAH_BILLING_MODE=sandbox AMANAH_SANDBOX_WEBHOOK_SECRET="$(openssl rand -hex 32)" AMANAH_DATA_HISTORY=true
+  # No external AI from a test server, whatever the developer shell carries.
+  unset OPENAI_API_KEY
 }
 
 # Fresh server and fresh login/registration counters per project: the brake stays in force within a
@@ -70,8 +72,12 @@ step migrate-diff 90 env DATABASE_URL="$DB" npx prisma migrate diff --from-confi
 step migration-rehearsal 200 scripts/testing/migration-rehearsal.sh
 
 step build-api 600 env NEXT_PUBLIC_AUTH_MODE=api NEXT_PUBLIC_STORAGE_MODE=api NEXT_PUBLIC_AMANAH_PUBLIC_REGISTRATION_ENABLED=true NEXT_PUBLIC_AMANAH_AI_ENABLED=true npx next build
-BILLING="AMANAH_BILLING_ENFORCE=true AMANAH_PLUS_LAUNCH_AT=2000-01-01T00:00:00Z"
-browser_spec regression "SECURITY_API_E2E=true PHASE2_API_TESTS=true" "e2e/security-session.spec.ts e2e/phase2-failure-paths.spec.ts e2e/legacy-email-verification.spec.ts e2e/p2-save-status.spec.ts e2e/p25-consent.spec.ts e2e/p25-family-account.spec.ts e2e/p26-letter-account.spec.ts"
+# A production build with Postgres counts as production: no test purchase and nothing is ever locked (Fable 6-M2/M3).
+# Only the runs that prove purchase and Plus lock get the staging label with the explicit test approval.
+TESTKAUF="AMANAH_DEPLOYMENT_ENV=staging AMANAH_BILLING_TEST_APPROVED=true"
+BILLING="$TESTKAUF AMANAH_BILLING_ENFORCE=true AMANAH_PLUS_LAUNCH_AT=2000-01-01T00:00:00Z"
+browser_spec security "$TESTKAUF SECURITY_API_E2E=true" "e2e/security-session.spec.ts"
+browser_spec regression "SECURITY_API_E2E=true PHASE2_API_TESTS=true" "e2e/phase2-failure-paths.spec.ts e2e/legacy-email-verification.spec.ts e2e/p2-save-status.spec.ts e2e/p25-consent.spec.ts e2e/p25-family-account.spec.ts e2e/p26-letter-account.spec.ts"
 browser_spec hydration "HYDRATION=api" "e2e/hydration-session.spec.ts"
 browser_spec devicedata "SECURITY_API_E2E=true" "e2e/device-data-logout.spec.ts e2e/save-before-leaving.spec.ts"
 browser_spec free "$BILLING FREE_ASSET_E2E=true" "e2e/free-asset-account.spec.ts"
